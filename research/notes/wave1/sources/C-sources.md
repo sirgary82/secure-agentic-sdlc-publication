@@ -194,7 +194,7 @@ Workstream: **C** for every entry. Retrieved and reviewed **2026-09-26**; eviden
 - **Organization/author:** Nx; Juri Strumpflohner.
 - **Title:** S1ngularity — What Happened, How We Responded, What We Learned.
 - **URL:** [Maintainer s1ngularity postmortem](https://nx.dev/blog/s1ngularity-postmortem).
-- **Date/version:** Published 2025-09-05; malicious publications 2025-08-26, approximately four-hour availability. Detailed versions in C-S19.
+- **Date/version:** Published 2025-09-05; malicious publications began 2025-08-26. The postmortem summarizes approximately four-hour availability; C-S19 gives package-specific removal times, including a longer window for `@nx/key` and `@nx/enterprise-cloud` 3.2.0. Detailed versions and timing are in C-S19.
 - **Type/status:** Maintainer incident postmortem; **primary**.
 - **Relevance:** C-10; CI confused deputy, stolen publishing credentials, postinstall execution, AI CLI misuse, unenforced provenance.
 - **Claim locators:** What Happened; The Attack Chain; Lessons Learned and Actions Taken.
@@ -208,8 +208,8 @@ Workstream: **C** for every entry. Retrieved and reviewed **2026-09-26**; eviden
 - **Date/version:** Published 2025-08-27. Affected `nx`: 21.5.0, 20.9.0, 20.10.0, 21.6.0, 20.11.0, 21.7.0, 21.8.0, 20.12.0. `@nx/devkit`, `@nx/js`, `@nx/node`, `@nx/workspace`: 21.5.0 and 20.9.0; `@nx/eslint`: 21.5.0; `@nx/key`, `@nx/enterprise-cloud`: 3.2.0. Malicious releases removed; record lists other versions as unaffected.
 - **Type/status:** Maintainer incident advisory; **primary**.
 - **Relevance:** C-10; affected artifacts, GitHub credential revocation, incident evidence.
-- **Claim locators:** Package table; Summary; Immediate Actions Required.
-- **Verification notes:** Read version table and recovery guidance. Advisory version status is specific to this incident and is not a blanket assurance about all other security defects.
+- **Claim locators:** Package table; Summary; Immediate Actions Required; affected-version sections; Timeline entries for August 26–27, 2025.
+- **Verification notes:** Read version table and recovery guidance. Advisory version status is specific to this incident and is not a blanket assurance about all other security defects. Bounded post-workstream audit: the advisory records removal of `nx` and most plugins at 22:44 EDT on August 26, but `@nx/key` and `@nx/enterprise-cloud` 3.2.0 at 06:20 EDT on August 27. Preserve this package-specific distinction alongside C-S18's broader postmortem summary; see [REVIEW.md](../REVIEW.md), R06.
 
 ## C-S20
 
