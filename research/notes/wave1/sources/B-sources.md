@@ -9,7 +9,8 @@ Workstream for every entry: **B — Frontier Lab & Platform Practices**. Access 
 - **Date/version:** Published 2026-08-21; mutable HTML, no formal edition; worked configuration specifies minimum Claude Code 2.1.193.
 - **Source type:** Workflow/adoption guide with technical examples; primary.
 - **Relevance:** Lifecycle mapping, change records, governance, illustrative approval implementation.
-- **Verification/locators:** Opened stage and governance sections across Plan–Maintain. Key locators: “What is an AI-native SDLC?”, “Skills,” “Give Claude a feedback loop,” “Hooks as approval gates,” “And the gate itself,” “Managed settings for a regulated enterprise,” “Closing the loop.” Hook example uses `deploy`, `production`, and `RELEASE_APPROVAL`. No separately verified PDF found. Direct HTTP retrieval returned 403; official HTML was accessible through web retrieval.
+- **Verification/locators:** Initial selective inspection was completed by a bounded follow-up on 2026-09-26 UTC: all available article text, code examples, tables, and captions through “Resources and acknowledgments” were read. Newly completed locators include “Legacy systems and the source of truth,” “Hooks as build-time guardrails,” “Continuous evals in CI,” “CI/CD integration and deployment,” the complete “Recurring codebase scans,” “Claude on call with Claude Tag,” and “Closing thoughts.” The report's coverage section records the intervening passages completed. Image pixels and linked references were not all inspected. No separately verified PDF found. Direct HTTP retrieval returned 403; official HTML remained accessible through web retrieval.
+- **Follow-up effect:** Source-of-truth flexibility and retention of conventional scanning were acknowledged explicitly; no change to candidate controls or structural conclusions. Cutoff/access date remains 2026-09-26 UTC (follow-up began 21:11 UTC).
 
 ## B-S02
 
