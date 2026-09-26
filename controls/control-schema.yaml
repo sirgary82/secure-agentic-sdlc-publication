@@ -1,0 +1,18 @@
+id: SASDLC-EXE-001
+domain: D4
+title: Fail-closed agent isolation
+status: proposed
+objective: Prevent loss of required isolation from silently resulting in unrestricted execution.
+statement: >
+  Agent execution environments SHALL fail closed when required isolation controls
+  cannot be established or maintained.
+rationale: >
+  A sandbox that silently degrades to unrestricted execution is not a dependable security boundary.
+assurance: {L1: optional, L2: required, L3: required}
+capabilities: {A0: not_applicable, A1: recommended, A2: required, A3: required}
+lifecycle: [build, test, deploy]
+enforcement_boundary: execution_platform
+verification: [configuration_review, negative_test, runtime_evidence]
+failure_mode: sandbox_unavailable_or_bypassed
+references: []
+notes: Example only; not an approved v0.1 control.

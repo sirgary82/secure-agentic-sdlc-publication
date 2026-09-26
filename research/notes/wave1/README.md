@@ -1,0 +1,60 @@
+# Wave 1 research record
+
+## Scope and status
+
+Execute the six bootstrap assignments independently, then reconcile them in `SYNTHESIS.md`. Stop after synthesis and `OPEN-QUESTIONS.md`; domain/control drafting is outside this run.
+
+The initial directory was a bootstrap file tree with an empty `.git` directory and no Git history. Git was initialized locally for the requested incremental research record. The first commit preserves the supplied bootstrap and this protocol. No prior history was rewritten.
+
+## Method
+
+- Evidence cutoff: 2026-09-26. Access dates record when sources were inspected; later source content is not evidence for this cutoff.
+- A–F receive the same user request and original bootstrap. They may read the assignments but may not read another workstream's conclusions before submitting their own.
+- The environment permits three concurrent researchers alongside the coordinator; six independent contexts are scheduled as slots become available.
+- Each workstream owns one report and one source-register fragment under `sources/`. The coordinator integrates shared outputs after the independent reports are complete.
+- Separate FACT, INFERENCE, RECOMMENDATION and OPEN QUESTION. Record whether sources are standards, official product documentation, original disclosures, studies or commentary.
+- A primary-source claim requires inspection of the underlying source. Search snippets and inaccessible documents are not verified primary evidence. Unknown publication dates, versions, affected populations and incident status stay explicit.
+- Source IDs are namespaced by workstream (for example A-S01). Repeated URLs retain these IDs to preserve provenance; the consolidated register records overlap.
+- Candidate controls remain research proposals. Each must identify threat, property, enforcement, agent ability to alter/bypass it, verification, assurance and capability applicability, lifecycle, prerequisites, and boundary strength.
+- Synthesis may compare reports, reject weak candidates and recommend structural changes. The constitution, taxonomy, levels and schema remain unchanged pending a later adoption decision.
+- Contradictions and negative results are preserved. No domain chapters or approved control catalog are produced.
+
+## Planned outputs
+
+| Workstream | Report |
+|---|---|
+| A — Existing security frameworks | `A-existing-frameworks.md` |
+| B — Frontier/platform practices | `B-frontier-practices.md` |
+| C — Incidents and failure modes | `C-incidents-failures.md` |
+| D — Conventional secure SDLC | `D-secure-sdlc-baseline.md` |
+| E — High assurance | `E-high-assurance.md` |
+| F — Framework red team | `F-framework-red-team.md` |
+
+Integration: `../../../research/sources.md` (repository path `research/sources.md`), `mappings/related-work.md`, `SYNTHESIS.md`, `OPEN-QUESTIONS.md`, and a completion/verification record.
+
+## Bootstrap fingerprints
+
+SHA-256 before research. These fingerprints distinguish the supplied hypotheses from later proposals. `mappings/related-work.md` is intentionally expanded in integration; the other files are retained.
+
+| File | SHA-256 |
+|---|---|
+| `README.md` | `214c3fc9afbf420a08c1510f7a01bbda723aaba98132993d2651638a299f97d7` |
+| `FRAMEWORK.md` | `46422e6c2897c73f254912e003613bdc1c5a8b15f375f1430eb5a7c96b618860` |
+| `CONTRIBUTING.md` | `b24855348c0f52958152a9edcdd71feebe6e11ef5375222c9b6ab57c91c2d88b` |
+| `framework/assurance-levels.md` | `f44d18b0c9e9801de2ec03590a998673c6d47310f3d0455f3085b0ebf371726b` |
+| `framework/capability-levels.md` | `a325437fb72adacbf7c2563690e62c381ce4bbc55a0b62c1bdc17e987038f958` |
+| `framework/domains/README.md` | `f5777f0b1dbf411fa90db8ea8cea835aa0a35bf899efc57b5a78217a643f6198` |
+| `framework/domains.md` | `2a157bb716cb4f7d34e8741e1868cd82192deba24e9b54562edacd1614e0a83a` |
+| `framework/lifecycle.md` | `4672ecdb6380411c5ecf75f65a7ecdcdc6c62a28d26f6e1986c3b16eabbc44a0` |
+| `framework/threat-model.md` | `ff80e07e2363e064303564caa58e795c44bc09cf61bf784c0be54eca101cb787` |
+| `research/README.md` | `828cfb5d53c732f844c15e96a49ba04ddd6a2f144bd8decdabe9b2b9f6c70549` |
+| `research/agents/01-existing-frameworks.md` | `14b113d1a67f802e99b7842e427fd235e8f53fe5e2d606a06c2ec4b274d9d930` |
+| `research/agents/02-frontier-platform-practices.md` | `84946378a98387f7e8a066c6fd6636b73e1e1f516115cbeb8433db47a1c2f40b` |
+| `research/agents/03-incidents-failures.md` | `51f07024dc2e9cfdaa16d2335b7a8b036c775cb2739f95347e142185ef8132e2` |
+| `research/agents/04-traditional-secure-sdlc.md` | `24f72344016e64d5ab100ced27818c6cb4ed206679fd06cf35914cc0b2c6d727` |
+| `research/agents/05-high-assurance.md` | `5e9f30a709b60c21ba0979f5c4887d108953dc7c7a18f4d1a55ef57f6e50db1e` |
+| `research/agents/06-red-team-framework.md` | `016b7a47ce9ec25504dc6370b63f31915dfaf52f2767396b2a9b50711e97bd84` |
+| `research/agents/07-synthesis-after-wave1.md` | `3c829e161559fe4ce5bcb9958edaf97be3b7a9b2589f9d39e7b5fd0581df2090` |
+| `controls/control-schema.yaml` | `997bd58f9ca27dc84be1b755f540ee50fdf9ce57b6c4f4e913989fb77f11c7b1` |
+| `controls/controls.yaml` | `0a6a7d8e15f882608ef1184af4f7edbf06adefcec6516f0f964c3afb6c4a042e` |
+| `mappings/related-work.md` | `5b43933ef3b23c72e660ebbbf9680a4936f1bd7d25c9d44ded4d3be529c4c945` |
