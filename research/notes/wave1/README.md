@@ -1,5 +1,7 @@
 # Wave 1 research record
 
+The sections below preserve the original Wave 1 record. For the current proposal and its evidence, see [Post-reconciliation completion and current research proposal](#post-reconciliation-completion-and-current-research-proposal).
+
 ## Scope and status
 
 Execute the six bootstrap assignments independently, then reconcile them in `SYNTHESIS.md`. Stop after synthesis and `OPEN-QUESTIONS.md`; domain/control drafting is outside this run.
@@ -78,7 +80,7 @@ The following hashes identify the report inputs at synthesis dispatch. Source me
 
 [REVIEW.md](REVIEW.md) records fourteen risk-selected primary-source claim checks. After synthesis dispatch, C-09 received one additional primary-source citation supporting its already-attributed impact statement; its wording and conclusions were unchanged. C-S18/C-S19 received package-specific Nx timing qualifications. The hashes above intentionally identify the earlier synthesis inputs; Git and the review record preserve these provenance repairs. F corrected its RFC bibliography during its own final checks before commitment. No independent workstream conclusion was removed or rewritten to fit synthesis.
 
-## Completion and verification
+## Original Wave 1 completion and verification
 
 Wave 1 is complete. The synthesis retains all eight foundational principles, proposes revisions to the eight-domain index, and groups all 50 original candidate controls into 16 traceable families. Every family answers the ten control-quality questions. Eight bounded Wave 1.5 packages identify the decisions and evidence still needed; Q1–Q5 are required gates before domain/control drafting. Those packages have not been executed.
 
@@ -108,3 +110,26 @@ The initial commit records the supplied bootstrap. Research then added the follo
 | Created | [research/notes/wave1/OPEN-QUESTIONS.md](OPEN-QUESTIONS.md) |
 | Created | [research/sources.md](../../sources.md) |
 | Expanded | [mappings/related-work.md](../../../mappings/related-work.md) |
+
+
+## Post-reconciliation completion and current research proposal
+
+**Status:** the earlier completion and manifest sections above describe the original independent Wave 1 and pre-pack synthesis. The current [SYNTHESIS.md](SYNTHESIS.md) and [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md) now incorporate the prior evidence pack, verified I/L/P findings, [Evidence Reconciliation](EVIDENCE-RECONCILIATION.md), and [F2 post-reconciliation red team](F2-post-reconciliation-red-team.md). The pre-pack proposal at `701eff4` is preserved in history and was treated as a hypothesis. Evidence cutoff remains **2026-09-26 UTC**.
+
+**Method and preservation:** the pack was read README → SOURCE-REGISTER → PRIOR-SYNTHESIS → all six topic files; all six original reports, core framework and completed reconciliation/F2 inputs were read. Decisions use primary-source scope, enforcement, objective tests and simpler equivalent architecture, not author votes. Original A–F reports/source fragments, the imported pack and core framework/schema/catalog remain preserved. The [input manifest](reconciliation/INPUT-MANIFEST.json) records the supplied inputs. Reconciliation added **54 records to the original 115, for 169 combined records**; repeated sources and supplier lineages are not independent studies. F2 added **twelve constructed cases**, not observed incidents or experimental results. No runtime test, exploit reproduction, tenant change or Wave 1.5/2 experiment was performed.
+
+| Post-pack artifact | Purpose |
+|---|---|
+| [Original evidence pack](../../evidence-pack/README.md) | Preserved prior research and H01–H14 hypotheses; not ground truth |
+| [Evidence Reconciliation](EVIDENCE-RECONCILIATION.md) | Primary-evidence reconciliation, corrections, fourteen verdicts and seven invariant families |
+| [F2 red team](F2-post-reconciliation-red-team.md) | Twelve constructed counterexamples and bounded correction/closure proposals |
+| [I findings](reconciliation/I-incidents.md) / [RI source fragment](reconciliation/RI-sources.md) | Incident mechanisms, prerequisites, independent-investigation limits and unresolved corroboration |
+| [L findings](reconciliation/L-prior-related.md) / [RL source fragment](reconciliation/RL-sources.md) | LKDV lineage, canonical Academy comparison, Tenable and Google qualifications |
+| [P findings](reconciliation/P-platform-government.md) / [RP source fragment](reconciliation/RP-sources.md) | Platform scope/default/failure limits and government/source-status distinctions |
+| [Input manifest](reconciliation/INPUT-MANIFEST.json) | Provenance of inputs to reconciliation |
+| [Revised synthesis](SYNTHESIS.md) / [revised research packages](OPEN-QUESTIONS.md) | Adjudicated structure, sixteen traceable candidate families and finite Q1–Q8 closure plan |
+| [Related-work map](../../../mappings/related-work.md) | Concise comparison corrections, without duplicating the evidence inventory |
+
+**Outcome:** the synthesis preserves all principles, proposes seven peer domains with original IDs retained and all D3 duties redistributed, and consolidates governance/assessment records without another score. Q5 must validate that proposal against amended eight-domain ownership before freezing it. All sixteen candidate IDs and fifty original-candidate mappings remain; the seven invariants and twelve F2 cases map to them. H01–H14 remain **five confirmed, eight refined, H14 partially supported**, with literal H13 equivalence rejected inside its refinement. Scanner privilege, each material acceptance predicate, separate-root/shared-service budgets, effective policy and independent effect observations are explicit.
+
+**Readiness:** research reconciliation, F2 and post-reconciliation synthesis are complete. Domain/control requirements are **not ready to freeze**: Q1–Q5 and required baseline evidence under Q6 still need accepted decisions, demonstrated restrictions or narrowed claims. Advanced Q6 and exact source-dependent Q7 claims remain conditional; Q8 is a bounded residual-evidence search. Wave 2 assignments are conditional and no chapters were started. Final artifact checks cover headings, source IDs, local links/anchors, candidate traceability and preservation; they do not establish control effectiveness.
