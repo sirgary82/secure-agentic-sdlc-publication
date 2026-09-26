@@ -58,3 +58,22 @@ SHA-256 before research. These fingerprints distinguish the supplied hypotheses 
 | `controls/control-schema.yaml` | `997bd58f9ca27dc84be1b755f540ee50fdf9ce57b6c4f4e913989fb77f11c7b1` |
 | `controls/controls.yaml` | `0a6a7d8e15f882608ef1184af4f7edbf06adefcec6516f0f964c3afb6c4a042e` |
 | `mappings/related-work.md` | `5b43933ef3b23c72e660ebbbf9680a4936f1bd7d25c9d44ded4d3be529c4c945` |
+
+## Independent-analysis completion gate
+
+All six independent reports were completed before the synthesis assignment was dispatched on 2026-09-26 UTC. Three researcher slots were reused with fresh contexts for D, E and F. No prior workstream conclusions were supplied to those researchers. B completed a bounded additional reading of the remaining Anthropic playbook text before synthesis; its independent conclusions were unchanged.
+
+The following hashes identify the report inputs at synthesis dispatch. Source metadata may receive separately recorded audit corrections; the original report decisions remain preserved in Git.
+
+| Report | SHA-256 at synthesis dispatch |
+|---|---|
+| [A-existing-frameworks.md](A-existing-frameworks.md) | `6f4944d869c729363b4a6b2f4eb440bbe9a5ae0b2ee2f2b5eea9e39594cc7210` |
+| [B-frontier-practices.md](B-frontier-practices.md) | `573f3666e22be887b9f58e08fb01f452016988ed97d16cf7e5d410ba1c831f79` |
+| [C-incidents-failures.md](C-incidents-failures.md) | `84b666b6454460634b03539977f7693be786dc4b0f1cb7e12219eb171034c317` |
+| [D-secure-sdlc-baseline.md](D-secure-sdlc-baseline.md) | `168e6161066a21d0ae0ad149276ea0b04db29dd01b8589a6138a0a925d4bca0d` |
+| [E-high-assurance.md](E-high-assurance.md) | `ab28e09353c74df1f978d7112e14b26f0449436193c613f45de5c2574dcd26c4` |
+| [F-framework-red-team.md](F-framework-red-team.md) | `344781b0b91e357d5305225f6309243ac09797305b88ace4da93c5f0b65dfb01` |
+
+## Post-completion source review
+
+[REVIEW.md](REVIEW.md) records fourteen risk-selected primary-source claim checks. After synthesis dispatch, C-09 received one additional primary-source citation supporting its already-attributed impact statement; its wording and conclusions were unchanged. C-S18/C-S19 received package-specific Nx timing qualifications. The hashes above intentionally identify the earlier synthesis inputs; Git and the review record preserve these provenance repairs. F corrected its RFC bibliography during its own final checks before commitment. No independent workstream conclusion was removed or rewritten to fit synthesis.
