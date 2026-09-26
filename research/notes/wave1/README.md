@@ -19,7 +19,7 @@ The initial directory was a bootstrap file tree with an empty `.git` directory a
 - Synthesis may compare reports, reject weak candidates and recommend structural changes. The constitution, taxonomy, levels and schema remain unchanged pending a later adoption decision.
 - Contradictions and negative results are preserved. No domain chapters or approved control catalog are produced.
 
-## Planned outputs
+## Workstream outputs
 
 | Workstream | Report |
 |---|---|
@@ -30,7 +30,7 @@ The initial directory was a bootstrap file tree with an empty `.git` directory a
 | E — High assurance | `E-high-assurance.md` |
 | F — Framework red team | `F-framework-red-team.md` |
 
-Integration: `../../../research/sources.md` (repository path `research/sources.md`), `mappings/related-work.md`, `SYNTHESIS.md`, `OPEN-QUESTIONS.md`, and a completion/verification record.
+Integration: [source register](../../sources.md), [related work](../../../mappings/related-work.md), [synthesis](SYNTHESIS.md), [open questions](OPEN-QUESTIONS.md), and the completion/verification record below.
 
 ## Bootstrap fingerprints
 
@@ -77,3 +77,34 @@ The following hashes identify the report inputs at synthesis dispatch. Source me
 ## Post-completion source review
 
 [REVIEW.md](REVIEW.md) records fourteen risk-selected primary-source claim checks. After synthesis dispatch, C-09 received one additional primary-source citation supporting its already-attributed impact statement; its wording and conclusions were unchanged. C-S18/C-S19 received package-specific Nx timing qualifications. The hashes above intentionally identify the earlier synthesis inputs; Git and the review record preserve these provenance repairs. F corrected its RFC bibliography during its own final checks before commitment. No independent workstream conclusion was removed or rewritten to fit synthesis.
+
+## Completion and verification
+
+Wave 1 is complete. The synthesis retains all eight foundational principles, proposes revisions to the eight-domain index, and groups all 50 original candidate controls into 16 traceable families. Every family answers the ten control-quality questions. Eight bounded Wave 1.5 packages identify the decisions and evidence still needed; Q1–Q5 are required gates before domain/control drafting. Those packages have not been executed.
+
+Final repository checks found no missing outputs, unresolved source IDs, broken local file-link targets, internal tool citation tokens, or whitespace errors. All 19 protected bootstrap fingerprints remain unchanged. The 115 registered source records preserve repeated references; they do not represent 115 independent studies. The separate source review sampled 14 claim groups. These checks verify the research artifacts and provenance structure, not the operation of any security control. No runtime tests or attack experiments were performed.
+
+### Files created or changed
+
+The initial commit records the supplied bootstrap. Research then added the following 17 files and expanded one existing file:
+
+| Status | Repository file |
+|---|---|
+| Created | [research/notes/wave1/README.md](README.md) |
+| Created | [research/notes/wave1/A-existing-frameworks.md](A-existing-frameworks.md) |
+| Created | [research/notes/wave1/B-frontier-practices.md](B-frontier-practices.md) |
+| Created | [research/notes/wave1/C-incidents-failures.md](C-incidents-failures.md) |
+| Created | [research/notes/wave1/D-secure-sdlc-baseline.md](D-secure-sdlc-baseline.md) |
+| Created | [research/notes/wave1/E-high-assurance.md](E-high-assurance.md) |
+| Created | [research/notes/wave1/F-framework-red-team.md](F-framework-red-team.md) |
+| Created | [research/notes/wave1/sources/A-sources.md](sources/A-sources.md) |
+| Created | [research/notes/wave1/sources/B-sources.md](sources/B-sources.md) |
+| Created | [research/notes/wave1/sources/C-sources.md](sources/C-sources.md) |
+| Created | [research/notes/wave1/sources/D-sources.md](sources/D-sources.md) |
+| Created | [research/notes/wave1/sources/E-sources.md](sources/E-sources.md) |
+| Created | [research/notes/wave1/sources/F-sources.md](sources/F-sources.md) |
+| Created | [research/notes/wave1/REVIEW.md](REVIEW.md) |
+| Created | [research/notes/wave1/SYNTHESIS.md](SYNTHESIS.md) |
+| Created | [research/notes/wave1/OPEN-QUESTIONS.md](OPEN-QUESTIONS.md) |
+| Created | [research/sources.md](../../sources.md) |
+| Expanded | [mappings/related-work.md](../../../mappings/related-work.md) |
