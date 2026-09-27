@@ -1,0 +1,21 @@
+status: SYNTHETIC_FIXTURE
+profile_id: local-isolated-development
+scope_limit: Only the finite listed transitions; real alternate credentials, helpers,
+  queues and restores are untested.
+nodes:
+- agent
+- repo
+- model
+- test-runner
+- internal-export
+edges:
+- source: agent
+  target: repo
+  operation: draft edit
+- source: agent
+  target: test-runner
+  operation: bounded test
+- source: agent
+  target: internal-export
+  operation: proposed dependent output
+release_output_path_present: false

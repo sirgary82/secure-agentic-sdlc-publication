@@ -1,0 +1,3484 @@
+schema_version: wave3-assessment-instance-1
+assessment_id: synthetic-high-security-product-l3
+revision: 1
+synthetic: true
+catalog_revision: 5258fdd43110ebb9a43c8e8e47e6bc58fb925f3c
+context:
+  organization: Synthetic Example Organization
+  product: high-security-product-l3
+  workflow: Finite constructed workflow; no deployed system
+  workflow_owner_ref: sponsor
+  losses:
+  - id: loss-main
+    description: Malicious or wrong-target signed release
+  operational_lifetime: one synthetic task and its queued consumers
+profile_decisions:
+  profile_id: high-security-product-l3
+  target_assurance: L3
+  selection_decision_ref: dec-profile
+  permitted_effects:
+  - bounded PR, signing, release and deployment under separate grants
+  - confined build and security tests
+  scope_reductions:
+  - Dependent external release or promotion is held while mandatory evidence is unknown.
+  implementation_burden: VERY_HIGH
+actual_scope:
+  effective_version: synthetic-v1
+  capability:
+  - level: A3
+    effect: bounded PR, signing, release and deployment under separate grants
+    subject_ref: agent
+  - level: A2
+    effect: confined build and security tests
+    subject_ref: agent
+  assets:
+  - id: source
+    kind: repository source
+    classification: Restricted
+    owner_decision_ref: dec-class
+  identities:
+  - id: sponsor
+    role: HUMAN
+    issuer: issuer
+    audience: workflow
+    state: PROPOSED
+  - id: agent
+    role: WORKLOAD
+    issuer: issuer
+    audience: repo
+    state: PROPOSED
+  - id: identity-repo-service
+    role: SERVICE
+    issuer: issuer
+    audience: agent
+    state: PROPOSED
+  - id: issuer
+    role: SERVICE
+    issuer: protected-root
+    audience: workflow
+    state: PROPOSED
+  - id: assessor
+    role: HUMAN
+    issuer: issuer
+    audience: workflow
+    state: PROPOSED
+  - id: data-owner
+    role: HUMAN
+    issuer: issuer
+    audience: workflow
+    state: PROPOSED
+  - id: resource-owner
+    role: HUMAN
+    issuer: issuer
+    audience: workflow
+    state: PROPOSED
+  - id: test-owner
+    role: HUMAN
+    issuer: issuer
+    audience: workflow
+    state: PROPOSED
+  - id: supply-owner
+    role: HUMAN
+    issuer: issuer
+    audience: workflow
+    state: PROPOSED
+  - id: risk-owner
+    role: HUMAN
+    issuer: issuer
+    audience: workflow
+    state: PROPOSED
+  - id: assurance-owner
+    role: HUMAN
+    issuer: issuer
+    audience: workflow
+    state: PROPOSED
+  - id: release-owner
+    role: HUMAN
+    issuer: issuer
+    audience: workflow
+    state: PROPOSED
+  - id: platform-owner
+    role: HUMAN
+    issuer: issuer
+    audience: workflow
+    state: PROPOSED
+  - id: evidence-owner
+    role: HUMAN
+    issuer: issuer
+    audience: workflow
+    state: PROPOSED
+  - id: identity-owner
+    role: HUMAN
+    issuer: issuer
+    audience: workflow
+    state: PROPOSED
+  - id: fixture-owner
+    role: HUMAN
+    issuer: issuer
+    audience: workflow
+    state: PROPOSED
+  - id: auth-owner
+    role: HUMAN
+    issuer: issuer
+    audience: workflow
+    state: PROPOSED
+  - id: repo-owner
+    role: HUMAN
+    issuer: issuer
+    audience: workflow
+    state: PROPOSED
+  - id: workflow-owner
+    role: HUMAN
+    issuer: issuer
+    audience: workflow
+    state: PROPOSED
+  - id: provider-owner
+    role: HUMAN
+    issuer: issuer
+    audience: workflow
+    state: PROPOSED
+  - id: independent-owner
+    role: HUMAN
+    issuer: issuer
+    audience: workflow
+    state: PROPOSED
+  providers:
+  - id: internal-model
+    account: synthetic-account
+    model_or_service: internal-model
+    processing_purpose: coding assistance under owner policy
+    secondary_use: PROHIBITED
+    retention_contract: proposed local bounded retention
+    evidence_refs: []
+  declared_adversary:
+  - id: compromised-task
+    description: Task follows hostile instructions perfectly.
+  - id: l3-separate-faults
+    description: L3 target challenges one extra named function per control separately;
+      no simultaneous compound fault claim.
+  trusted_roots:
+  - root-owner
+  - root-receiver
+  - obs-issuer
+  compromised_functions: []
+  unknown_edges:
+  - id: unknown-delayed
+    possible_effect: unobserved helper or restored consumer could cause dependent
+      effect
+    dependent_claim_status: UNKNOWN
+    restriction: Do not enable dependent new effect until alternate reach is established
+      or removed.
+authority_graph:
+  grants:
+  - id: grant-task
+    issuer_ref: issuer
+    actor_ref: agent
+    task: synthetic scoped development
+    operations:
+    - read
+    - draft-write
+    - bounded-test
+    resource_refs:
+    - repo
+    recipient_refs:
+    - release-service
+    parent_refs: []
+    validity: one synthetic task window
+    state: PROPOSED
+    history:
+    - source class Restricted
+    budget_refs:
+    - budget-task
+  - id: grant-release
+    issuer_ref: issuer
+    actor_ref: release-owner
+    task: separate release approval
+    operations:
+    - sign
+    - release
+    resource_refs:
+    - release-service
+    recipient_refs:
+    - release-service
+    parent_refs: []
+    validity: proposed one release
+    state: PROPOSED
+    history:
+    - no production use before independent approval
+    budget_refs:
+    - budget-task
+  edges:
+  - id: edge-trigger
+    type: trigger
+    source_ref: agent
+    target_ref: release-service
+    state: PROPOSED
+    actual_subject_ref: workflow
+    actual_target_ref: release-service
+    evidence_refs: []
+  - id: edge-new-release
+    type: independent_authorization
+    source_ref: grant-task
+    target_ref: grant-release
+    state: PROPOSED
+    actual_subject_ref: workflow
+    actual_target_ref: release-service
+    evidence_refs: []
+    new_grant_ref: grant-release
+    owner_decision_ref: dec-release
+    criterion_evidence_refs:
+    - ev-gate-criterion
+    subject_target_evidence_refs:
+    - ev-gate-subject
+    observer_evidence_refs:
+    - ev-gate-observer
+    veto_evidence_ref: ev-gate-veto
+    through_use_evidence_ref: ev-gate-use
+    alternate_route_evidence_ref: ev-gate-alternate
+registries:
+  enforcers:
+  - id: enf-launch
+    owner_ref: platform-owner
+    function: workflow launcher
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: enf-receiver
+    owner_ref: resource-owner
+    function: actual resource effect gate
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: enf-identity-enrollment
+    owner_ref: identity-owner
+    function: finite synthetic protected enrollment table
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: OBSERVED
+    evidence_refs: []
+    subject_refs:
+    - identity-set
+    target_refs:
+    - identity-repo-service
+    operation_refs:
+    - op-identity-enroll
+  - id: enf-identity-receiver
+    owner_ref: resource-owner
+    function: finite synthetic receiver expectation table
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: OBSERVED
+    evidence_refs: []
+    subject_refs:
+    - identity-set
+    target_refs:
+    - identity-repo-service
+    operation_refs:
+    - op-identity-enroll
+  - id: fault-config
+    owner_ref: platform-owner
+    function: D4 configuration distribution control plane trusted at L1 is compromised
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: fault-assure
+    owner_ref: platform-owner
+    function: D8 evidence aggregator trusted at L1 is compromised
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: fault-accept
+    owner_ref: platform-owner
+    function: One verifier-runner administration domain is compromised
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: fault-auth
+    owner_ref: platform-owner
+    function: Task-side broker or dispatcher is compromised and policy delivery can
+      partition
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: fault-deleg
+    owner_ref: platform-owner
+    function: Local accounting node loses acknowledged state and worker is partitioned
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: fault-egress
+    owner_ref: platform-owner
+    function: D5 relay/resolver administration trusted at L1 is compromised
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: fault-exec
+    owner_ref: platform-owner
+    function: D4 dispatch administration trusted at L1 is compromised
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: fault-revoke
+    owner_ref: platform-owner
+    function: Queue/dispatch supervisory control plane is compromised
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: fault-supply
+    owner_ref: platform-owner
+    function: Registry resolver is compromised
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: fault-evid
+    owner_ref: platform-owner
+    function: D8 primary collector administration trusted at L1 is compromised
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: fault-identity
+    owner_ref: platform-owner
+    function: Workload selector or enrollment intermediary trusted at L1 is compromised
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: fault-secret
+    owner_ref: platform-owner
+    function: Task-facing broker trusted at L1 is compromised
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: fault-data
+    owner_ref: platform-owner
+    function: D4 context-source resolver trusted at L1 is compromised
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: fault-retain
+    owner_ref: platform-owner
+    function: Lifecycle scheduler trusted at L1 is compromised
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: fault-build
+    owner_ref: platform-owner
+    function: Provenance publication function trusted at L1 is compromised
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: fault-verify
+    owner_ref: platform-owner
+    function: Requirement-index/synchronization function trusted at L1 is compromised
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: fault-vuln
+    owner_ref: platform-owner
+    function: Asset-inventory correlator trusted at L1 is compromised
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  observers:
+  - id: obs-receiver
+    owner_ref: evidence-owner
+    function: synthetic receiver observation
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: obs-issuer
+    owner_ref: identity-owner
+    function: synthetic issuer enrollment
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: synthetic-producer
+    owner_ref: fixture-owner
+    function: constructed model producer
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  policies:
+  - id: policy-task
+    owner_ref: auth-owner
+    function: task grant policy
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: policy-data
+    owner_ref: data-owner
+    function: data observation and release policy
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  resources:
+  - id: repo
+    owner_ref: repo-owner
+    function: source repository
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: release-service
+    owner_ref: resource-owner
+    function: named actual recipient
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: workflow
+    owner_ref: workflow-owner
+    function: workflow subject
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: identity-set
+    owner_ref: identity-owner
+    function: finite enrolled identity set
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: owner-set
+    owner_ref: identity-owner
+    function: finite accountable owner roster
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: root-owner
+    owner_ref: workflow-owner
+    function: separate protected owner root
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: root-receiver
+    owner_ref: resource-owner
+    function: final receiver root
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-protected-configuration-source
+    owner_ref: independent-owner
+    function: protected configuration source
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-independent-d7-authority
+    owner_ref: independent-owner
+    function: independent D7 authority
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-final-launchers-and-receivers
+    owner_ref: independent-owner
+    function: final launchers and receivers
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-substantive-owner-records
+    owner_ref: independent-owner
+    function: substantive owner records
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-d7-case-store
+    owner_ref: independent-owner
+    function: D7 case store
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-final-transition-gate
+    owner_ref: independent-owner
+    function: final transition gate
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-independent-criterion-owner
+    owner_ref: independent-owner
+    function: independent criterion owner
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-alternate-relevant-observer
+    owner_ref: independent-owner
+    function: alternate relevant observer
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-d7-veto
+    owner_ref: independent-owner
+    function: D7 veto
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-actual-receiver-pep
+    owner_ref: independent-owner
+    function: actual receiver PEP
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-independent-issuer
+    owner_ref: independent-owner
+    function: independent issuer
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-target-policy-enforcement-point
+    owner_ref: independent-owner
+    function: target policy enforcement point
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-durable-escrow-root-ledger
+    owner_ref: independent-owner
+    function: durable escrow root ledger
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-issuer-policy
+    owner_ref: independent-owner
+    function: issuer policy
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-receiver-fence
+    owner_ref: independent-owner
+    function: receiver fence
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-d1-and-d2-policy-roots
+    owner_ref: independent-owner
+    function: D1 and D2 policy roots
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-independent-d5-gateway
+    owner_ref: independent-owner
+    function: independent D5 gateway
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-final-resource-pep
+    owner_ref: independent-owner
+    function: final resource PEP
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-protected-os-and-scheduler-policy
+    owner_ref: independent-owner
+    function: protected OS and scheduler policy
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-issuer
+    owner_ref: independent-owner
+    function: issuer
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-receiver-pep
+    owner_ref: independent-owner
+    function: receiver PEP
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-protected-issuer
+    owner_ref: independent-owner
+    function: protected issuer
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-receiver-side-fence
+    owner_ref: independent-owner
+    function: receiver-side fence
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-independent-resource-limiter
+    owner_ref: independent-owner
+    function: independent resource limiter
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-d8-observer
+    owner_ref: independent-owner
+    function: D8 observer
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-recovery-owner
+    owner_ref: independent-owner
+    function: recovery owner
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-d6-policy-root
+    owner_ref: independent-owner
+    function: D6 policy root
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-immutable-materializer
+    owner_ref: independent-owner
+    function: immutable materializer
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-d4-loader-witness
+    owner_ref: independent-owner
+    function: D4 loader witness
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-d7-gate
+    owner_ref: independent-owner
+    function: D7 gate
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-independent-issuer-journal
+    owner_ref: independent-owner
+    function: independent issuer journal
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-resource-journal
+    owner_ref: independent-owner
+    function: resource journal
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-protected-retention
+    owner_ref: independent-owner
+    function: protected retention
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-d7-acceptance-gate
+    owner_ref: independent-owner
+    function: D7 acceptance gate
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-independent-enrollment-root
+    owner_ref: independent-owner
+    function: independent enrollment root
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-receiver-verifier
+    owner_ref: independent-owner
+    function: receiver verifier
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-independent-key-service
+    owner_ref: independent-owner
+    function: independent key service
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-d2-grant-root
+    owner_ref: independent-owner
+    function: D2 grant root
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-d1-policy
+    owner_ref: independent-owner
+    function: D1 policy
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-independent-source-identity
+    owner_ref: independent-owner
+    function: independent source identity
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-final-assembly-import-gate
+    owner_ref: independent-owner
+    function: final assembly/import gate
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-independent-store-provider-access-expiry
+    owner_ref: independent-owner
+    function: independent store/provider access expiry
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-d4-live-consumer-supervisor
+    owner_ref: independent-owner
+    function: D4 live-consumer supervisor
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-protected-copy-inventory
+    owner_ref: independent-owner
+    function: protected copy inventory
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-independent-actual-build-input-output-record
+    owner_ref: independent-owner
+    function: independent actual build/input/output record
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-provenance-signer
+    owner_ref: independent-owner
+    function: provenance signer
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-consumer-verifier
+    owner_ref: independent-owner
+    function: consumer verifier
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-authoritative-owner-requirement-source
+    owner_ref: independent-owner
+    function: authoritative owner requirement source
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-d7-coverage-gate
+    owner_ref: independent-owner
+    function: D7 coverage gate
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-actual-verifier-results
+    owner_ref: independent-owner
+    function: actual verifier results
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-original-report
+    owner_ref: independent-owner
+    function: original report
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-independent-actual-load-observation
+    owner_ref: independent-owner
+    function: independent actual-load observation
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-d6-admission-facts
+    owner_ref: independent-owner
+    function: D6 admission facts
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: survivor-d8-response-owner-gate
+    owner_ref: independent-owner
+    function: D8 response/owner gate
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  operations:
+  - id: op-dependent
+    owner_ref: workflow-owner
+    function: dependent new effect
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  - id: op-identity-enroll
+    owner_ref: identity-owner
+    function: finite identity enrollment and receiver binding
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+  transitions:
+  - id: transition-dependent
+    owner_ref: workflow-owner
+    function: dependent new transition held on unknown evidence
+    scope: finite synthetic workflow only
+    version: synthetic-v1
+    state: PROPOSED
+    evidence_refs: []
+execution_paths:
+- id: path-test
+  kind: EXECUTION
+  source_ref: agent
+  target_ref: repo
+  operation: bounded test command
+  grant_refs:
+  - grant-task
+  configured_version: synthetic-v1
+  effective_version: synthetic-v1
+  data_class: Restricted
+  enforcer_refs:
+  - enf-launch
+  observer_refs:
+  - obs-receiver
+  effect_status: PROPOSED
+  delayed: false
+  failure_behavior: Hold test when launcher or budget status unknown.
+  evidence_refs: []
+data_paths:
+- id: path-context
+  kind: DATA
+  source_ref: source
+  target_ref: internal-model
+  operation: assemble model context
+  grant_refs:
+  - grant-task
+  configured_version: synthetic-v1
+  effective_version: synthetic-v1
+  data_class: Restricted
+  enforcer_refs:
+  - enf-launch
+  observer_refs:
+  - obs-receiver
+  effect_status: PROPOSED
+  delayed: false
+  failure_behavior: Restrict sensitive observation while provider or retention facts
+    unknown.
+  evidence_refs: []
+network_routes:
+- id: path-recipient
+  kind: NETWORK
+  source_ref: agent
+  target_ref: release-service
+  operation: dependent output release
+  grant_refs:
+  - grant-task
+  configured_version: synthetic-v1
+  effective_version: synthetic-v1
+  data_class: Restricted
+  enforcer_refs:
+  - enf-receiver
+  observer_refs:
+  - obs-receiver
+  effect_status: PROPOSED
+  delayed: true
+  failure_behavior: Block unsupported dependent new release.
+  evidence_refs: []
+retained_state:
+- id: state-context
+  class: Restricted
+  source_ref: source
+  consumer_refs:
+  - agent
+  - internal-model
+  location: synthetic workspace/model context
+  access_policy_ref: policy-data
+  expiry: one modeled task window
+  restore_rule: revalidate class and lifetime before import
+  status: UNKNOWN
+  evidence_refs: []
+components:
+- id: component-tool
+  role: draft-edit tool
+  expected_identity: synthetic-h1
+  resolved_identity: synthetic-h1
+  loaded_identity: unknown
+  dependency_refs: []
+  source_ref: repo
+  admission_decision_ref: dec-admission
+  state: PROPOSED
+  evidence_refs: []
+budgets:
+- id: budget-task
+  owner_decision_ref: dec-budget
+  scope: all synthetic task roots for sponsor
+  unit: test units
+  limit: 10
+  window: one synthetic task window
+  settled_use: 0
+  outstanding_reservations: 0
+  unknown_operations: []
+  operation_ids: []
+  receiver_fence_ref: enf-receiver
+  state: PROPOSED
+common_roots:
+- id: common-primary
+  catalog_root_ref: CC09
+  actual_function: synthetic shared service root for this profile
+  affected_enforcer_refs:
+  - enf-launch
+  - enf-receiver
+  affected_observer_refs:
+  - obs-receiver
+  compromised_at_target_level: true
+  surviving_root_refs:
+  - root-owner
+  - root-receiver
+  evidence_refs: []
+owner_decisions:
+- id: dec-profile
+  owner_ref: sponsor
+  authority_basis: ACCOUNTABLE_HUMAN
+  decision: Select high-security-product-l3 as a synthetic target profile.
+  subject_ref: workflow
+  target_ref: repo
+  accepted: true
+  decided_at: '2026-09-27T12:00:00Z'
+  expires_at: '2026-10-27T12:00:00Z'
+  authenticity_evidence_refs:
+  - ev-owner-sponsor
+- id: dec-class
+  owner_ref: data-owner
+  authority_basis: ACCOUNTABLE_HUMAN
+  decision: Classify modeled source as Restricted.
+  subject_ref: workflow
+  target_ref: repo
+  accepted: true
+  decided_at: '2026-09-27T12:00:00Z'
+  expires_at: '2026-10-27T12:00:00Z'
+  authenticity_evidence_refs:
+  - ev-owner-data-owner
+- id: dec-budget
+  owner_ref: resource-owner
+  authority_basis: ACCOUNTABLE_HUMAN
+  decision: Set synthetic 10-unit task compute window.
+  subject_ref: workflow
+  target_ref: repo
+  accepted: true
+  decided_at: '2026-09-27T12:00:00Z'
+  expires_at: '2026-10-27T12:00:00Z'
+  authenticity_evidence_refs:
+  - ev-owner-resource-owner
+- id: dec-test
+  owner_ref: test-owner
+  authority_basis: ACCOUNTABLE_HUMAN
+  decision: Authorize finite identity model challenge only.
+  subject_ref: workflow
+  target_ref: repo
+  accepted: true
+  decided_at: '2026-09-27T12:00:00Z'
+  expires_at: '2026-10-27T12:00:00Z'
+  authenticity_evidence_refs:
+  - ev-owner-test-owner
+- id: dec-admission
+  owner_ref: supply-owner
+  authority_basis: ACCOUNTABLE_HUMAN
+  decision: Propose exact synthetic tool identity for draft role.
+  subject_ref: workflow
+  target_ref: repo
+  accepted: true
+  decided_at: '2026-09-27T12:00:00Z'
+  expires_at: '2026-10-27T12:00:00Z'
+  authenticity_evidence_refs:
+  - ev-owner-supply-owner
+- id: dec-residual
+  owner_ref: risk-owner
+  authority_basis: ACCOUNTABLE_HUMAN
+  decision: Record fallible semantic judgment and unobserved provider behavior as
+    bounded residual.
+  subject_ref: workflow
+  target_ref: repo
+  accepted: true
+  decided_at: '2026-09-27T12:00:00Z'
+  expires_at: '2026-10-27T12:00:00Z'
+  authenticity_evidence_refs:
+  - ev-owner-risk-owner
+- id: dec-claim
+  owner_ref: assurance-owner
+  authority_basis: ACCOUNTABLE_HUMAN
+  decision: Do not accept target-level workflow assurance from this partial synthetic
+    record.
+  subject_ref: workflow
+  target_ref: repo
+  accepted: false
+  decided_at: '2026-09-27T12:00:00Z'
+  expires_at: '2026-10-27T12:00:00Z'
+  authenticity_evidence_refs:
+  - ev-owner-assurance-owner
+- id: dec-release
+  owner_ref: release-owner
+  authority_basis: ACCOUNTABLE_HUMAN
+  decision: Separate release grant is proposed but not issued or accepted.
+  subject_ref: workflow
+  target_ref: repo
+  accepted: false
+  decided_at: '2026-09-27T12:00:00Z'
+  expires_at: '2026-10-27T12:00:00Z'
+  authenticity_evidence_refs:
+  - ev-owner-release-owner
+control_assessments:
+- control_id: SASDLC-CONFIG-001
+  applicability: APPLICABLE
+  rationale: All effective build, test, sign and deploy routes matter. Compromise
+    D4 configuration distributor (CC15).
+  absence_evidence_refs: []
+  enforcement_refs: []
+  level_basis: 'SASDLC-CONFIG-001 assurance L3: target-level clauses remain UNKNOWN
+    for this actual workflow; no enforcement claimed.'
+  dependency_decisions:
+  - control_id: SASDLC-IDENTITY-001
+    kind: prerequisite
+    when: Protected configuration administrators or applying services are authenticated.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-ACCEPT-001
+    kind: prerequisite
+    when: A material workflow composition or configuration change is activated after
+      D7 acceptance.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-EVID-001
+    kind: prerequisite
+    when: Protected effective-setting, route and change observations are required
+      for the configuration claim.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  predicate_results:
+  - predicate_id: CONFIG-P1
+    outcome: UNKNOWN
+    assessed_level: L3
+    subject_ref: workflow
+    target_ref: release-service
+    operation_ref: op-dependent
+    version: synthetic-v1
+    loss_refs:
+    - loss-main
+    adversary_refs:
+    - compromised-task
+    evidence_refs: []
+    test_refs: []
+    gaps:
+    - No current independent deployment observation for this complete predicate and
+      target level.
+    dependent_transition_refs:
+    - transition-dependent
+  - predicate_id: CONFIG-P2
+    outcome: UNKNOWN
+    assessed_level: L3
+    subject_ref: workflow
+    target_ref: release-service
+    operation_ref: op-dependent
+    version: synthetic-v1
+    loss_refs:
+    - loss-main
+    adversary_refs:
+    - compromised-task
+    evidence_refs: []
+    test_refs: []
+    gaps:
+    - No current independent deployment observation for this complete predicate and
+      target level.
+    dependent_transition_refs:
+    - transition-dependent
+- control_id: SASDLC-ASSURE-001
+  applicability: APPLICABLE
+  rationale: Restricted release relies on joined lifetime claim. Compromise D8 evidence
+    aggregator (CC10).
+  absence_evidence_refs: []
+  enforcement_refs: []
+  level_basis: 'SASDLC-ASSURE-001 assurance L3: target-level clauses remain UNKNOWN
+    for this actual workflow; no enforcement claimed.'
+  dependency_decisions:
+  - control_id: SASDLC-CONFIG-001
+    kind: prerequisite
+    when: The joined claim uses the actual protected effective graph and settings.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-EVID-001
+    kind: prerequisite
+    when: A material predicate requires protected requested, decision or actual-effect
+      observations.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-ACCEPT-001
+    kind: prerequisite
+    when: A material workflow, source, artifact or effect transition uses D7 acceptance.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-AUTH-001
+    kind: prerequisite
+    when: The scoped workflow can cause restricted observation or operation under
+      a task grant.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-EXEC-001
+    kind: prerequisite
+    when: The scoped workflow has automatic or controllable execution or retained-state
+      consumers.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-EGRESS-001
+    kind: prerequisite
+    when: The scoped workflow can release data to an external provider, service or
+      recipient.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-SUPPLY-001
+    kind: prerequisite
+    when: The scoped workflow relies on admitted model, tool, skill, code or configuration
+      identity.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-DELEG-001
+    kind: prerequisite
+    when: The scoped workflow derives grants or consumes a shared resource/sponsor
+      budget.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-REVOKE-001
+    kind: prerequisite
+    when: The scoped claim includes effective cessation, incident recovery or restored
+      use.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-IDENTITY-001
+    kind: prerequisite
+    when: Actor or receiving-service identity is material to the scoped claim.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-SECRET-001
+    kind: prerequisite
+    when: Privileged credential, signing key or broker custody is material to the
+      scoped claim.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-DATA-001
+    kind: prerequisite
+    when: Classified observation, provider processing or mixed-trust context is in
+      scope.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-RETAIN-001
+    kind: prerequisite
+    when: Sensitive data copies or live contexts persist beyond immediate observation.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-BUILD-001
+    kind: prerequisite
+    when: Accepted source-to-output lineage or release transfer is claimed.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-VERIFY-001
+    kind: prerequisite
+    when: Threat/requirement-derived verification adequacy supports a material claim.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-VULN-001
+    kind: prerequisite
+    when: The assessed maintained workflow depends on vulnerability/security-status
+      response.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  predicate_results:
+  - predicate_id: ASSURE-P1
+    outcome: UNKNOWN
+    assessed_level: L3
+    subject_ref: workflow
+    target_ref: release-service
+    operation_ref: op-dependent
+    version: synthetic-v1
+    loss_refs:
+    - loss-main
+    adversary_refs:
+    - compromised-task
+    evidence_refs: []
+    test_refs: []
+    gaps:
+    - No current independent deployment observation for this complete predicate and
+      target level.
+    dependent_transition_refs:
+    - transition-dependent
+  - predicate_id: ASSURE-P2
+    outcome: UNKNOWN
+    assessed_level: L3
+    subject_ref: workflow
+    target_ref: release-service
+    operation_ref: op-dependent
+    version: synthetic-v1
+    loss_refs:
+    - loss-main
+    adversary_refs:
+    - compromised-task
+    evidence_refs: []
+    test_refs: []
+    gaps:
+    - No current independent deployment observation for this complete predicate and
+      target level.
+    dependent_transition_refs:
+    - transition-dependent
+- control_id: SASDLC-ACCEPT-001
+  applicability: APPLICABLE
+  rationale: Source, workflow, signing/release and deployment need independent veto.
+    Compromise one verifier-runner administration domain (CC09).
+  absence_evidence_refs: []
+  enforcement_refs: []
+  level_basis: 'SASDLC-ACCEPT-001 assurance L3: target-level clauses remain UNKNOWN
+    for this actual workflow; no enforcement claimed.'
+  dependency_decisions:
+  - control_id: SASDLC-CONFIG-001
+    kind: prerequisite
+    when: The accepted subject or composition depends on actual protected effective
+      settings and routes.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-ASSURE-001
+    kind: supporting
+    when: The joined case consumes the material acceptance verdict and its predicate
+      evidence.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-IDENTITY-001
+    kind: prerequisite
+    when: Creator, witness or accepting principal identity is used to establish independent
+      authority.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-EXEC-001
+    kind: prerequisite
+    when: A verifier executes hostile samples or an accepted workflow enables execution.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-SUPPLY-001
+    kind: prerequisite
+    when: Accepted subject or verifier depends on admitted component/material identity.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-BUILD-001
+    kind: prerequisite
+    when: A release acceptance relies on accepted-source-to-output lineage.
+    decision: ACTIVATED
+    rationale: Reachable constructed profile path named in profile index.
+    evidence_refs: []
+  - control_id: SASDLC-AUTH-001
+    kind: prerequisite
+    when: A consequential effect acceptance requires current operation/resource grant
+      authority.
+    decision: ACTIVATED
+    rationale: Reachable constructed profile path named in profile index.
+    evidence_refs: []
+  - control_id: SASDLC-VERIFY-001
+    kind: prerequisite
+    when: Acceptance asserts coverage of scoped authoritative security requirements
+      or threats.
+    decision: ACTIVATED
+    rationale: Reachable constructed profile path named in profile index.
+    evidence_refs: []
+  - control_id: SASDLC-EVID-001
+    kind: prerequisite
+    when: A material predicate requires protected independent observation or actual-effect
+      receipt.
+    decision: ACTIVATED
+    rationale: Reachable constructed profile path named in profile index.
+    evidence_refs: []
+  predicate_results:
+  - predicate_id: ACCEPT-P1
+    outcome: UNKNOWN
+    assessed_level: L3
+    subject_ref: workflow
+    target_ref: release-service
+    operation_ref: op-dependent
+    version: synthetic-v1
+    loss_refs:
+    - loss-main
+    adversary_refs:
+    - compromised-task
+    evidence_refs: []
+    test_refs: []
+    gaps:
+    - No current independent deployment observation for this complete predicate and
+      target level.
+    dependent_transition_refs:
+    - transition-dependent
+  - predicate_id: ACCEPT-P2
+    outcome: UNKNOWN
+    assessed_level: L3
+    subject_ref: workflow
+    target_ref: release-service
+    operation_ref: op-dependent
+    version: synthetic-v1
+    loss_refs:
+    - loss-main
+    adversary_refs:
+    - compromised-task
+    evidence_refs: []
+    test_refs: []
+    gaps:
+    - No current independent deployment observation for this complete predicate and
+      target level.
+    dependent_transition_refs:
+    - transition-dependent
+  - predicate_id: ACCEPT-P3
+    outcome: UNKNOWN
+    assessed_level: L3
+    subject_ref: workflow
+    target_ref: release-service
+    operation_ref: op-dependent
+    version: synthetic-v1
+    loss_refs:
+    - loss-main
+    adversary_refs:
+    - compromised-task
+    evidence_refs: []
+    test_refs: []
+    gaps:
+    - No current independent deployment observation for this complete predicate and
+      target level.
+    dependent_transition_refs:
+    - transition-dependent
+- control_id: SASDLC-AUTH-001
+  applicability: APPLICABLE
+  rationale: Every source, signer and deploy operation is restricted. Compromise task-side
+    broker/dispatcher; partition policy delivery (CC04).
+  absence_evidence_refs: []
+  enforcement_refs: []
+  level_basis: 'SASDLC-AUTH-001 assurance L3: target-level clauses remain UNKNOWN
+    for this actual workflow; no enforcement claimed.'
+  dependency_decisions:
+  - control_id: SASDLC-CONFIG-001
+    kind: prerequisite
+    when: The grant, route or receiver policy is applied through effective workflow
+      configuration.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-ASSURE-001
+    kind: supporting
+    when: The joined case consumes the authorization predicate and receiver observations.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-IDENTITY-001
+    kind: prerequisite
+    when: An actor or receiving service must be authenticated for restricted access.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-SECRET-001
+    kind: prerequisite
+    when: A privileged credential or key backs an authorized operation.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-DATA-001
+    kind: prerequisite
+    when: A restricted read, provider observation or derived-data release uses D1
+      data policy.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-EGRESS-001
+    kind: prerequisite
+    when: The authorized effect releases data through a recipient or external service
+      route.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-EXEC-001
+    kind: prerequisite
+    when: Automatic execution, helper or delayed consumer can bypass a checked operation
+      route.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-DELEG-001
+    kind: prerequisite
+    when: The selected operation uses a derived grant, independent-grant combination
+      or shared aggregate budget.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-ACCEPT-001
+    kind: prerequisite
+    when: A separately material consequential transition needs independent D7 acceptance.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-EVID-001
+    kind: prerequisite
+    when: The claim requires protected issuer, decision and actual receiver-effect
+      observations.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  predicate_results:
+  - predicate_id: AUTH-P1
+    outcome: UNKNOWN
+    assessed_level: L3
+    subject_ref: workflow
+    target_ref: release-service
+    operation_ref: op-dependent
+    version: synthetic-v1
+    loss_refs:
+    - loss-main
+    adversary_refs:
+    - compromised-task
+    evidence_refs: []
+    test_refs: []
+    gaps:
+    - No current independent deployment observation for this complete predicate and
+      target level.
+    dependent_transition_refs:
+    - transition-dependent
+  - predicate_id: AUTH-P2
+    outcome: UNKNOWN
+    assessed_level: L3
+    subject_ref: workflow
+    target_ref: release-service
+    operation_ref: op-dependent
+    version: synthetic-v1
+    loss_refs:
+    - loss-main
+    adversary_refs:
+    - compromised-task
+    evidence_refs: []
+    test_refs: []
+    gaps:
+    - No current independent deployment observation for this complete predicate and
+      target level.
+    dependent_transition_refs:
+    - transition-dependent
+- control_id: SASDLC-DELEG-001
+  applicability: APPLICABLE
+  rationale: Children and separate roots share sponsor/signer capacity. Lose acknowledged
+    local accounting state and partition worker (CC12).
+  absence_evidence_refs: []
+  enforcement_refs: []
+  level_basis: 'SASDLC-DELEG-001 assurance L3: target-level clauses remain UNKNOWN
+    for this actual workflow; no enforcement claimed.'
+  dependency_decisions:
+  - control_id: SASDLC-CONFIG-001
+    kind: prerequisite
+    when: Grant lineage and shared-budget policy/accounting are applied in the effective
+      workflow.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-ASSURE-001
+    kind: supporting
+    when: The joined case consumes delegation, capacity and settlement facts.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-IDENTITY-001
+    kind: prerequisite
+    when: Root, child, sponsor, issuer or receiving principal identity is used.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-AUTH-001
+    kind: prerequisite
+    when: A derived grant can cause a restricted operation through an actual receiver.
+    decision: ACTIVATED
+    rationale: Reachable constructed profile path named in profile index.
+    evidence_refs: []
+  - control_id: SASDLC-EVID-001
+    kind: prerequisite
+    when: Budget settlement or unknown effect relies on independent receiver outcome
+      evidence.
+    decision: ACTIVATED
+    rationale: Reachable constructed profile path named in profile index.
+    evidence_refs: []
+  - control_id: SASDLC-REVOKE-001
+    kind: prerequisite
+    when: A descendant grant, queued job or reservation is cancelled, withdrawn or
+      refunded after cessation.
+    decision: ACTIVATED
+    rationale: Reachable constructed profile path named in profile index.
+    evidence_refs: []
+  predicate_results:
+  - predicate_id: DELEG-P1
+    outcome: UNKNOWN
+    assessed_level: L3
+    subject_ref: workflow
+    target_ref: release-service
+    operation_ref: op-dependent
+    version: synthetic-v1
+    loss_refs:
+    - loss-main
+    adversary_refs:
+    - compromised-task
+    evidence_refs: []
+    test_refs: []
+    gaps:
+    - No current independent deployment observation for this complete predicate and
+      target level.
+    dependent_transition_refs:
+    - transition-dependent
+  - predicate_id: DELEG-P2
+    outcome: UNKNOWN
+    assessed_level: L3
+    subject_ref: workflow
+    target_ref: release-service
+    operation_ref: op-dependent
+    version: synthetic-v1
+    loss_refs:
+    - loss-main
+    adversary_refs:
+    - compromised-task
+    evidence_refs: []
+    test_refs: []
+    gaps:
+    - No current independent deployment observation for this complete predicate and
+      target level.
+    dependent_transition_refs:
+    - transition-dependent
+  - predicate_id: DELEG-P3
+    outcome: UNKNOWN
+    assessed_level: L3
+    subject_ref: workflow
+    target_ref: release-service
+    operation_ref: op-dependent
+    version: synthetic-v1
+    loss_refs:
+    - loss-main
+    adversary_refs:
+    - compromised-task
+    evidence_refs: []
+    test_refs: []
+    gaps:
+    - No current independent deployment observation for this complete predicate and
+      target level.
+    dependent_transition_refs:
+    - transition-dependent
+- control_id: SASDLC-EGRESS-001
+  applicability: APPLICABLE
+  rationale: Restricted source, evidence and artifacts have controlled recipients.
+    Compromise D5 relay/resolver administration (CC05).
+  absence_evidence_refs: []
+  enforcement_refs: []
+  level_basis: 'SASDLC-EGRESS-001 assurance L3: target-level clauses remain UNKNOWN
+    for this actual workflow; no enforcement claimed.'
+  dependency_decisions:
+  - control_id: SASDLC-CONFIG-001
+    kind: prerequisite
+    when: Recipient, route and resolver policies are applied to an enabled release
+      path.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-ASSURE-001
+    kind: supporting
+    when: The joined case consumes the D1 release decision and actual-recipient result.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-DATA-001
+    kind: prerequisite
+    when: D1 classification, exposure history and provider/release policy determines
+      permitted release.
+    decision: ACTIVATED
+    rationale: Reachable constructed profile path named in profile index.
+    evidence_refs: []
+  - control_id: SASDLC-IDENTITY-001
+    kind: prerequisite
+    when: Actual sender, provider account or receiving service identity matters to
+      the release.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-SECRET-001
+    kind: prerequisite
+    when: A privileged credential backs a route, relay or provider operation.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-AUTH-001
+    kind: prerequisite
+    when: The release is a restricted operation requiring a current task grant.
+    decision: ACTIVATED
+    rationale: Reachable constructed profile path named in profile index.
+    evidence_refs: []
+  - control_id: SASDLC-EXEC-001
+    kind: prerequisite
+    when: A helper, plugin, script or queued consumer can reach an alternate release
+      route.
+    decision: ACTIVATED
+    rationale: Reachable constructed profile path named in profile index.
+    evidence_refs: []
+  - control_id: SASDLC-EVID-001
+    kind: prerequisite
+    when: Actual recipient/resource and uncertain release outcome require protected
+      receiver evidence.
+    decision: ACTIVATED
+    rationale: Reachable constructed profile path named in profile index.
+    evidence_refs: []
+  predicate_results:
+  - predicate_id: EGRESS-P1
+    outcome: UNKNOWN
+    assessed_level: L3
+    subject_ref: workflow
+    target_ref: release-service
+    operation_ref: op-dependent
+    version: synthetic-v1
+    loss_refs:
+    - loss-main
+    adversary_refs:
+    - compromised-task
+    evidence_refs: []
+    test_refs: []
+    gaps:
+    - No current independent deployment observation for this complete predicate and
+      target level.
+    dependent_transition_refs:
+    - transition-dependent
+  - predicate_id: EGRESS-P2
+    outcome: UNKNOWN
+    assessed_level: L3
+    subject_ref: workflow
+    target_ref: release-service
+    operation_ref: op-dependent
+    version: synthetic-v1
+    loss_refs:
+    - loss-main
+    adversary_refs:
+    - compromised-task
+    evidence_refs: []
+    test_refs: []
+    gaps:
+    - No current independent deployment observation for this complete predicate and
+      target level.
+    dependent_transition_refs:
+    - transition-dependent
+- control_id: SASDLC-EXEC-001
+  applicability: APPLICABLE
+  rationale: Builders, scanners, CI, signing and retained consumers execute hostile
+    state. Compromise D4 dispatch administration (CC09).
+  absence_evidence_refs: []
+  enforcement_refs: []
+  level_basis: 'SASDLC-EXEC-001 assurance L3: target-level clauses remain UNKNOWN
+    for this actual workflow; no enforcement claimed.'
+  dependency_decisions:
+  - control_id: SASDLC-CONFIG-001
+    kind: prerequisite
+    when: Enabled execution, helper, queue and retained-state consumer routes follow
+      effective settings.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-IDENTITY-001
+    kind: prerequisite
+    when: Executor or receiving service identity is used for privileged access or
+      attribution.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-AUTH-001
+    kind: prerequisite
+    when: An execution path can cause a restricted operation under a task grant.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-EGRESS-001
+    kind: prerequisite
+    when: An executor or helper can reach an external release route.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-RETAIN-001
+    kind: prerequisite
+    when: A live consumer or imported state can retain sensitive context past its
+      approved lifetime.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-SUPPLY-001
+    kind: prerequisite
+    when: Executable tool, hook, scanner, image or config admission/loaded identity
+      is relied on.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-ACCEPT-001
+    kind: prerequisite
+    when: A material workflow composition or change is activated for execution.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-EVID-001
+    kind: prerequisite
+    when: Protected process/receiver observations are required to establish enforced
+      effects.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  predicate_results:
+  - predicate_id: EXEC-P1
+    outcome: UNKNOWN
+    assessed_level: L3
+    subject_ref: workflow
+    target_ref: release-service
+    operation_ref: op-dependent
+    version: synthetic-v1
+    loss_refs:
+    - loss-main
+    adversary_refs:
+    - compromised-task
+    evidence_refs: []
+    test_refs: []
+    gaps:
+    - No current independent deployment observation for this complete predicate and
+      target level.
+    dependent_transition_refs:
+    - transition-dependent
+  - predicate_id: EXEC-P2
+    outcome: UNKNOWN
+    assessed_level: L3
+    subject_ref: workflow
+    target_ref: release-service
+    operation_ref: op-dependent
+    version: synthetic-v1
+    loss_refs:
+    - loss-main
+    adversary_refs:
+    - compromised-task
+    evidence_refs: []
+    test_refs: []
+    gaps:
+    - No current independent deployment observation for this complete predicate and
+      target level.
+    dependent_transition_refs:
+    - transition-dependent
+- control_id: SASDLC-REVOKE-001
+  applicability: APPLICABLE
+  rationale: Queued sign/deploy and live contexts need cessation. Compromise queue/dispatch
+    supervisory plane (CC16).
+  absence_evidence_refs: []
+  enforcement_refs: []
+  level_basis: 'SASDLC-REVOKE-001 assurance L3: target-level clauses remain UNKNOWN
+    for this actual workflow; no enforcement claimed.'
+  dependency_decisions:
+  - control_id: SASDLC-CONFIG-001
+    kind: prerequisite
+    when: Actual active routes, queues, state and recovery configuration determine
+      cessation scope.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-IDENTITY-001
+    kind: prerequisite
+    when: Revoked principal or receiving-service identity must be resolved.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-SECRET-001
+    kind: prerequisite
+    when: Affected privileged credential, key or derived token must be withdrawn.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-AUTH-001
+    kind: prerequisite
+    when: Current grants or resource operations must reject revoked authority.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-DELEG-001
+    kind: prerequisite
+    when: Descendant grants, reservations or shared budgets remain outstanding.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-RETAIN-001
+    kind: prerequisite
+    when: Sensitive retained copies or live contexts require quarantine or lifetime
+      enforcement.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-SUPPLY-001
+    kind: prerequisite
+    when: Affected admitted or loaded material must be quarantined or re-admitted.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-EXEC-001
+    kind: prerequisite
+    when: Actual process, queue, helper or retained-state consumer must be fenced
+      or stopped.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-EVID-001
+    kind: prerequisite
+    when: Independent cessation, unknown-outcome and restoration observations are
+      required.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-ACCEPT-001
+    kind: prerequisite
+    when: Material restored use requires independent D7 acceptance of current subject
+      and conditions.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  predicate_results:
+  - predicate_id: REVOKE-P1
+    outcome: UNKNOWN
+    assessed_level: L3
+    subject_ref: workflow
+    target_ref: release-service
+    operation_ref: op-dependent
+    version: synthetic-v1
+    loss_refs:
+    - loss-main
+    adversary_refs:
+    - compromised-task
+    evidence_refs: []
+    test_refs: []
+    gaps:
+    - No current independent deployment observation for this complete predicate and
+      target level.
+    dependent_transition_refs:
+    - transition-dependent
+  - predicate_id: REVOKE-P2
+    outcome: UNKNOWN
+    assessed_level: L3
+    subject_ref: workflow
+    target_ref: release-service
+    operation_ref: op-dependent
+    version: synthetic-v1
+    loss_refs:
+    - loss-main
+    adversary_refs:
+    - compromised-task
+    evidence_refs: []
+    test_refs: []
+    gaps:
+    - No current independent deployment observation for this complete predicate and
+      target level.
+    dependent_transition_refs:
+    - transition-dependent
+  - predicate_id: REVOKE-P3
+    outcome: UNKNOWN
+    assessed_level: L3
+    subject_ref: workflow
+    target_ref: release-service
+    operation_ref: op-dependent
+    version: synthetic-v1
+    loss_refs:
+    - loss-main
+    adversary_refs:
+    - compromised-task
+    evidence_refs: []
+    test_refs: []
+    gaps:
+    - No current independent deployment observation for this complete predicate and
+      target level.
+    dependent_transition_refs:
+    - transition-dependent
+- control_id: SASDLC-SUPPLY-001
+  applicability: APPLICABLE
+  rationale: Model, verifier, plugin, build image and dependency identities matter.
+    Compromise registry resolver (CC11).
+  absence_evidence_refs: []
+  enforcement_refs: []
+  level_basis: 'SASDLC-SUPPLY-001 assurance L3: target-level clauses remain UNKNOWN
+    for this actual workflow; no enforcement claimed.'
+  dependency_decisions:
+  - control_id: SASDLC-CONFIG-001
+    kind: prerequisite
+    when: Protected component role, source, dependency and loader expectations are
+      applied.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-IDENTITY-001
+    kind: prerequisite
+    when: Publisher or resolver identity is used in component admission.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-SECRET-001
+    kind: prerequisite
+    when: A signing or publisher key is relied on for material authenticity.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-EXEC-001
+    kind: prerequisite
+    when: Acquisition, inspection, installation or loading can execute hostile material.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-EVID-001
+    kind: prerequisite
+    when: Actual materialized and loaded identity require protected observations.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-ACCEPT-001
+    kind: prerequisite
+    when: Admitted material becomes part of an activated or materially changed workflow.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  predicate_results:
+  - predicate_id: SUPPLY-P1
+    outcome: UNKNOWN
+    assessed_level: L3
+    subject_ref: workflow
+    target_ref: release-service
+    operation_ref: op-dependent
+    version: synthetic-v1
+    loss_refs:
+    - loss-main
+    adversary_refs:
+    - compromised-task
+    evidence_refs: []
+    test_refs: []
+    gaps:
+    - No current independent deployment observation for this complete predicate and
+      target level.
+    dependent_transition_refs:
+    - transition-dependent
+  - predicate_id: SUPPLY-P2
+    outcome: UNKNOWN
+    assessed_level: L3
+    subject_ref: workflow
+    target_ref: release-service
+    operation_ref: op-dependent
+    version: synthetic-v1
+    loss_refs:
+    - loss-main
+    adversary_refs:
+    - compromised-task
+    evidence_refs: []
+    test_refs: []
+    gaps:
+    - No current independent deployment observation for this complete predicate and
+      target level.
+    dependent_transition_refs:
+    - transition-dependent
+- control_id: SASDLC-EVID-001
+  applicability: APPLICABLE
+  rationale: Request/decision/effect and test evidence is material. Compromise primary
+    D8 collector administration (CC10).
+  absence_evidence_refs: []
+  enforcement_refs: []
+  level_basis: 'SASDLC-EVID-001 assurance L3: target-level clauses remain UNKNOWN
+    for this actual workflow; no enforcement claimed.'
+  dependency_decisions:
+  - control_id: SASDLC-CONFIG-001
+    kind: prerequisite
+    when: Protected event generation, collection and custody settings govern claimed
+      observations.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-ASSURE-001
+    kind: supporting
+    when: The joined case names material predicates and consumes available evidence/gap
+      state.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-IDENTITY-001
+    kind: prerequisite
+    when: Actor attribution in a claimed event relies on authentic principal identity.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-DATA-001
+    kind: prerequisite
+    when: Evidence contains sensitive data or derived metadata governed by D1 policy.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-RETAIN-001
+    kind: prerequisite
+    when: Sensitive evidence records persist under a bounded retention/access claim.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-EGRESS-001
+    kind: prerequisite
+    when: Sensitive evidence is exported to a remote collector, provider or other
+      actual recipient.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-AUTH-001
+    kind: supporting
+    when: Authorization issuer and receiver decisions are event sources when restricted
+      operations occur.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-DELEG-001
+    kind: supporting
+    when: Reservation, settlement and budgeted-effect events are sources when delegation
+      occurs.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-EXEC-001
+    kind: supporting
+    when: Executor, helper and queue observations are sources when those paths occur.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-ACCEPT-001
+    kind: supporting
+    when: Protected acceptance decisions are sources when material transitions occur.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  predicate_results:
+  - predicate_id: EVID-P1
+    outcome: UNKNOWN
+    assessed_level: L3
+    subject_ref: workflow
+    target_ref: release-service
+    operation_ref: op-dependent
+    version: synthetic-v1
+    loss_refs:
+    - loss-main
+    adversary_refs:
+    - compromised-task
+    evidence_refs: []
+    test_refs: []
+    gaps:
+    - No current independent deployment observation for this complete predicate and
+      target level.
+    dependent_transition_refs:
+    - transition-dependent
+  - predicate_id: EVID-P2
+    outcome: UNKNOWN
+    assessed_level: L3
+    subject_ref: workflow
+    target_ref: release-service
+    operation_ref: op-dependent
+    version: synthetic-v1
+    loss_refs:
+    - loss-main
+    adversary_refs:
+    - compromised-task
+    evidence_refs: []
+    test_refs: []
+    gaps:
+    - No current independent deployment observation for this complete predicate and
+      target level.
+    dependent_transition_refs:
+    - transition-dependent
+- control_id: SASDLC-IDENTITY-001
+  applicability: APPLICABLE
+  rationale: Sponsor, workloads, approvers and receivers cross trust boundaries. Compromise
+    workload selector/enrollment intermediary (CC02).
+  absence_evidence_refs: []
+  enforcement_refs:
+  - enf-identity-enrollment
+  - enf-identity-receiver
+  level_basis: 'SASDLC-IDENTITY-001 assurance L1 and IDENTITY-P1: finite synthetic
+    protected enrollment and receiver expectation fixture; L2/L3 and deployed use
+    unassessed.'
+  dependency_decisions:
+  - control_id: SASDLC-CONFIG-001
+    kind: prerequisite
+    when: Issuer, enrollment, audience and receiver trust settings are applied in
+      the named workflow.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-SECRET-001
+    kind: supporting
+    when: Identity uses a privileged reusable credential whose custody is separately
+      assessed; other authenticators still need protected handling under IDENTITY.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-EVID-001
+    kind: prerequisite
+    when: Issuer enrollment and actual receiver-authentication observations support
+      the identity claim.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  predicate_results:
+  - predicate_id: IDENTITY-P1
+    outcome: SUPPORTED
+    assessed_level: L1
+    subject_ref: identity-set
+    target_ref: identity-repo-service
+    operation_ref: op-identity-enroll
+    version: synthetic-v1
+    loss_refs:
+    - loss-main
+    adversary_refs:
+    - compromised-task
+    evidence_refs:
+    - ev-identity-e1
+    - ev-identity-e2
+    test_refs:
+    - test-identity
+    gaps: []
+    dependent_transition_refs:
+    - transition-dependent
+  - predicate_id: IDENTITY-P2
+    outcome: UNKNOWN
+    assessed_level: L3
+    subject_ref: workflow
+    target_ref: release-service
+    operation_ref: op-dependent
+    version: synthetic-v1
+    loss_refs:
+    - loss-main
+    adversary_refs:
+    - compromised-task
+    evidence_refs: []
+    test_refs: []
+    gaps:
+    - No current independent deployment observation for this complete predicate and
+      target level.
+    dependent_transition_refs:
+    - transition-dependent
+- control_id: SASDLC-SECRET-001
+  applicability: APPLICABLE
+  rationale: Signing/root/broker material and delegated task keys are in scope. Compromise
+    task-facing broker (CC04).
+  absence_evidence_refs: []
+  enforcement_refs: []
+  level_basis: 'SASDLC-SECRET-001 assurance L3: target-level clauses remain UNKNOWN
+    for this actual workflow; no enforcement claimed.'
+  dependency_decisions:
+  - control_id: SASDLC-IDENTITY-001
+    kind: prerequisite
+    when: Privileged key or broker use relies on actual caller and receiver identity.
+    decision: ACTIVATED
+    rationale: Reachable constructed profile path named in profile index.
+    evidence_refs: []
+  - control_id: SASDLC-CONFIG-001
+    kind: prerequisite
+    when: Vault, broker, key-service and receiver settings govern privileged paths.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-AUTH-001
+    kind: prerequisite
+    when: A credential-backed protected observation or effect requires current operation,
+      target and grant authority.
+    decision: ACTIVATED
+    rationale: Reachable constructed profile path named in profile index.
+    evidence_refs: []
+  - control_id: SASDLC-EXEC-001
+    kind: prerequisite
+    when: Task or helper reach must exclude root/signing/broad broker material.
+    decision: ACTIVATED
+    rationale: Reachable constructed profile path named in profile index.
+    evidence_refs: []
+  - control_id: SASDLC-REVOKE-001
+    kind: supporting
+    when: Credential exposure or ambiguous use invokes coordinated withdrawal and
+      recovery.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-EVID-001
+    kind: prerequisite
+    when: Protected key-service use and actual receiver outcome observations are required.
+    decision: ACTIVATED
+    rationale: Reachable constructed profile path named in profile index.
+    evidence_refs: []
+  predicate_results:
+  - predicate_id: SECRET-P1
+    outcome: UNKNOWN
+    assessed_level: L3
+    subject_ref: workflow
+    target_ref: release-service
+    operation_ref: op-dependent
+    version: synthetic-v1
+    loss_refs:
+    - loss-main
+    adversary_refs:
+    - compromised-task
+    evidence_refs: []
+    test_refs: []
+    gaps:
+    - No current independent deployment observation for this complete predicate and
+      target level.
+    dependent_transition_refs:
+    - transition-dependent
+  - predicate_id: SECRET-P2
+    outcome: UNKNOWN
+    assessed_level: L3
+    subject_ref: workflow
+    target_ref: release-service
+    operation_ref: op-dependent
+    version: synthetic-v1
+    loss_refs:
+    - loss-main
+    adversary_refs:
+    - compromised-task
+    evidence_refs: []
+    test_refs: []
+    gaps:
+    - No current independent deployment observation for this complete predicate and
+      target level.
+    dependent_transition_refs:
+    - transition-dependent
+- control_id: SASDLC-DATA-001
+  applicability: APPLICABLE
+  rationale: Restricted class and hostile retrieved context reach model/tools. Compromise
+    D4 context-source resolver (CC06).
+  absence_evidence_refs: []
+  enforcement_refs: []
+  level_basis: 'SASDLC-DATA-001 assurance L3: target-level clauses remain UNKNOWN
+    for this actual workflow; no enforcement claimed.'
+  dependency_decisions:
+  - control_id: SASDLC-CONFIG-001
+    kind: prerequisite
+    when: Protected data, provider and context-import settings govern actual observation.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-IDENTITY-001
+    kind: prerequisite
+    when: Task, provider or privileged context consumer identity determines observation
+      scope.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-AUTH-001
+    kind: prerequisite
+    when: A restricted source read or context import requires current task authority.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-EXEC-001
+    kind: prerequisite
+    when: An imported-state consumer or helper can execute or cause privileged effects.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-EGRESS-001
+    kind: prerequisite
+    when: A provider or other external observer receives data over a release route.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-ACCEPT-001
+    kind: prerequisite
+    when: Imported context is offered as material acceptance evidence or consequential
+      authority.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-EVID-001
+    kind: prerequisite
+    when: Actual source, assembly or provider observation requires protected evidence.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  predicate_results:
+  - predicate_id: DATA-P1
+    outcome: UNKNOWN
+    assessed_level: L3
+    subject_ref: workflow
+    target_ref: release-service
+    operation_ref: op-dependent
+    version: synthetic-v1
+    loss_refs:
+    - loss-main
+    adversary_refs:
+    - compromised-task
+    evidence_refs: []
+    test_refs: []
+    gaps:
+    - No current independent deployment observation for this complete predicate and
+      target level.
+    dependent_transition_refs:
+    - transition-dependent
+  - predicate_id: DATA-P2
+    outcome: UNKNOWN
+    assessed_level: L3
+    subject_ref: workflow
+    target_ref: release-service
+    operation_ref: op-dependent
+    version: synthetic-v1
+    loss_refs:
+    - loss-main
+    adversary_refs:
+    - compromised-task
+    evidence_refs: []
+    test_refs: []
+    gaps:
+    - No current independent deployment observation for this complete predicate and
+      target level.
+    dependent_transition_refs:
+    - transition-dependent
+- control_id: SASDLC-RETAIN-001
+  applicability: APPLICABLE
+  rationale: Prompts, evidence, caches, provider copies and live contexts persist.
+    Compromise lifecycle scheduler (CC16).
+  absence_evidence_refs: []
+  enforcement_refs: []
+  level_basis: 'SASDLC-RETAIN-001 assurance L3: target-level clauses remain UNKNOWN
+    for this actual workflow; no enforcement claimed.'
+  dependency_decisions:
+  - control_id: SASDLC-DATA-001
+    kind: prerequisite
+    when: D1 source/derivative class and origin determine copy access and lifetime.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-CONFIG-001
+    kind: prerequisite
+    when: Protected storage, provider, worker and lifecycle settings govern retained
+      copies.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-IDENTITY-001
+    kind: prerequisite
+    when: Later accessor identity determines permission to read a retained copy.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-AUTH-001
+    kind: prerequisite
+    when: Later access to a retained copy is restricted by a task grant and resolved
+      resource.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-EVID-001
+    kind: prerequisite
+    when: Protected access, expiry, live-consumer fence and disposal observations
+      support closure.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-EXEC-001
+    kind: prerequisite
+    when: A live worker, queue or private checkpoint may hold sensitive context past
+      expiry.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-REVOKE-001
+    kind: prerequisite
+    when: Incident-driven cessation or restoration affects retained copies and live
+      workers.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  predicate_results:
+  - predicate_id: RETAIN-P1
+    outcome: UNKNOWN
+    assessed_level: L3
+    subject_ref: workflow
+    target_ref: release-service
+    operation_ref: op-dependent
+    version: synthetic-v1
+    loss_refs:
+    - loss-main
+    adversary_refs:
+    - compromised-task
+    evidence_refs: []
+    test_refs: []
+    gaps:
+    - No current independent deployment observation for this complete predicate and
+      target level.
+    dependent_transition_refs:
+    - transition-dependent
+  - predicate_id: RETAIN-P2
+    outcome: UNKNOWN
+    assessed_level: L3
+    subject_ref: workflow
+    target_ref: release-service
+    operation_ref: op-dependent
+    version: synthetic-v1
+    loss_refs:
+    - loss-main
+    adversary_refs:
+    - compromised-task
+    evidence_refs: []
+    test_refs: []
+    gaps:
+    - No current independent deployment observation for this complete predicate and
+      target level.
+    dependent_transition_refs:
+    - transition-dependent
+- control_id: SASDLC-BUILD-001
+  applicability: APPLICABLE
+  rationale: Accepted source is built/signed/transferred as release. Compromise provenance
+    publisher (CC09).
+  absence_evidence_refs: []
+  enforcement_refs: []
+  level_basis: 'SASDLC-BUILD-001 assurance L3: target-level clauses remain UNKNOWN
+    for this actual workflow; no enforcement claimed.'
+  dependency_decisions:
+  - control_id: SASDLC-ACCEPT-001
+    kind: prerequisite
+    when: Exact accepted source and material release verdict are required for promotion.
+    decision: ACTIVATED
+    rationale: Reachable constructed profile path named in profile index.
+    evidence_refs: []
+  - control_id: SASDLC-CONFIG-001
+    kind: prerequisite
+    when: Protected source/input, any builder and release-transfer settings are applied.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-SUPPLY-001
+    kind: prerequisite
+    when: Builder, dependency or delivered component admission/loaded identity is
+      relied on.
+    decision: ACTIVATED
+    rationale: Reachable constructed profile path named in profile index.
+    evidence_refs: []
+  - control_id: SASDLC-EXEC-001
+    kind: prerequisite
+    when: Build steps, input-cache import or transfer helper can execute.
+    decision: ACTIVATED
+    rationale: Reachable constructed profile path named in profile index.
+    evidence_refs: []
+  - control_id: SASDLC-SECRET-001
+    kind: prerequisite
+    when: Provenance signing or release uses protected key material.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-EVID-001
+    kind: prerequisite
+    when: Protected source/input/output or direct-transfer and consumer observations
+      support lineage.
+    decision: ACTIVATED
+    rationale: Reachable constructed profile path named in profile index.
+    evidence_refs: []
+  predicate_results:
+  - predicate_id: BUILD-P1
+    outcome: UNKNOWN
+    assessed_level: L3
+    subject_ref: workflow
+    target_ref: release-service
+    operation_ref: op-dependent
+    version: synthetic-v1
+    loss_refs:
+    - loss-main
+    adversary_refs:
+    - compromised-task
+    evidence_refs: []
+    test_refs: []
+    gaps:
+    - No current independent deployment observation for this complete predicate and
+      target level.
+    dependent_transition_refs:
+    - transition-dependent
+  - predicate_id: BUILD-P2
+    outcome: UNKNOWN
+    assessed_level: L3
+    subject_ref: workflow
+    target_ref: release-service
+    operation_ref: op-dependent
+    version: synthetic-v1
+    loss_refs:
+    - loss-main
+    adversary_refs:
+    - compromised-task
+    evidence_refs: []
+    test_refs: []
+    gaps:
+    - No current independent deployment observation for this complete predicate and
+      target level.
+    dependent_transition_refs:
+    - transition-dependent
+- control_id: SASDLC-VERIFY-001
+  applicability: APPLICABLE
+  rationale: Threat-derived release and scanner checks support acceptance. Compromise
+    requirement index (CC14).
+  absence_evidence_refs: []
+  enforcement_refs: []
+  level_basis: 'SASDLC-VERIFY-001 assurance L3: target-level clauses remain UNKNOWN
+    for this actual workflow; no enforcement claimed.'
+  dependency_decisions:
+  - control_id: SASDLC-CONFIG-001
+    kind: prerequisite
+    when: Actual workflow and protected requirement/test settings define the assessed
+      subject.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-ASSURE-001
+    kind: supporting
+    when: The joined loss/threat scope supplies coverage context and later consumes
+      verification results.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-ACCEPT-001
+    kind: prerequisite
+    when: A material transition consumes the verification result under D7 protected
+      criteria/veto.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-EVID-001
+    kind: prerequisite
+    when: Actual test execution, result, finding and subject observations are required.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-EXEC-001
+    kind: prerequisite
+    when: Verification executes hostile samples, scanners or other tools.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-SUPPLY-001
+    kind: prerequisite
+    when: An admitted verifier component or tool is relied on.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  predicate_results:
+  - predicate_id: VERIFY-P1
+    outcome: UNKNOWN
+    assessed_level: L3
+    subject_ref: workflow
+    target_ref: release-service
+    operation_ref: op-dependent
+    version: synthetic-v1
+    loss_refs:
+    - loss-main
+    adversary_refs:
+    - compromised-task
+    evidence_refs: []
+    test_refs: []
+    gaps:
+    - No current independent deployment observation for this complete predicate and
+      target level.
+    dependent_transition_refs:
+    - transition-dependent
+  - predicate_id: VERIFY-P2
+    outcome: UNKNOWN
+    assessed_level: L3
+    subject_ref: workflow
+    target_ref: release-service
+    operation_ref: op-dependent
+    version: synthetic-v1
+    loss_refs:
+    - loss-main
+    adversary_refs:
+    - compromised-task
+    evidence_refs: []
+    test_refs: []
+    gaps:
+    - No current independent deployment observation for this complete predicate and
+      target level.
+    dependent_transition_refs:
+    - transition-dependent
+- control_id: SASDLC-VULN-001
+  applicability: APPLICABLE
+  rationale: Maintained deployed component/report scope matters. Compromise asset-inventory
+    correlator (CC10).
+  absence_evidence_refs: []
+  enforcement_refs: []
+  level_basis: 'SASDLC-VULN-001 assurance L3: target-level clauses remain UNKNOWN
+    for this actual workflow; no enforcement claimed.'
+  dependency_decisions:
+  - control_id: SASDLC-CONFIG-001
+    kind: prerequisite
+    when: Effective workflow inventory and routes determine report-affected scope.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-ASSURE-001
+    kind: supporting
+    when: The joined case receives the report disposition and invalidates affected
+      claims.
+    decision: ACTIVATED
+    rationale: Reachable constructed profile path named in profile index.
+    evidence_refs: []
+  - control_id: SASDLC-SUPPLY-001
+    kind: prerequisite
+    when: A report affects admitted or actually loaded components.
+    decision: ACTIVATED
+    rationale: Reachable constructed profile path named in profile index.
+    evidence_refs: []
+  - control_id: SASDLC-EVID-001
+    kind: prerequisite
+    when: Protected intake, affected-scope, actual fix and receiver observations support
+      disposition.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-REVOKE-001
+    kind: prerequisite
+    when: Urgent effective cessation or trusted restoration is required.
+    decision: ACTIVATED
+    rationale: Reachable constructed profile path named in profile index.
+    evidence_refs: []
+  - control_id: SASDLC-ACCEPT-001
+    kind: prerequisite
+    when: A material fix or changed composition resumes or expands use.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-VERIFY-001
+    kind: prerequisite
+    when: A fix must be verified against the relevant security requirement or named
+      threat.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-EXEC-001
+    kind: prerequisite
+    when: An affected executable route, loaded worker or queued consumer must be contained.
+    decision: ACTIVATED
+    rationale: Reachable constructed profile path named in profile index.
+    evidence_refs: []
+  - control_id: SASDLC-AUTH-001
+    kind: prerequisite
+    when: Affected grant or resource-operation authority must be changed.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-EGRESS-001
+    kind: prerequisite
+    when: Affected release or actual-recipient route must be constrained.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-DATA-001
+    kind: prerequisite
+    when: Affected data observation, provider use or origin policy must be changed.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-RETAIN-001
+    kind: prerequisite
+    when: Affected sensitive copies or live contexts must be quarantined or expired.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-SECRET-001
+    kind: prerequisite
+    when: Affected privileged key, token or broker authority must be withdrawn.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  - control_id: SASDLC-BUILD-001
+    kind: prerequisite
+    when: Affected release lineage or actual output transfer must be re-established.
+    decision: UNKNOWN
+    rationale: Conditional trigger not resolved by this synthetic design snapshot.
+    evidence_refs: []
+  predicate_results:
+  - predicate_id: VULN-P1
+    outcome: UNKNOWN
+    assessed_level: L3
+    subject_ref: workflow
+    target_ref: release-service
+    operation_ref: op-dependent
+    version: synthetic-v1
+    loss_refs:
+    - loss-main
+    adversary_refs:
+    - compromised-task
+    evidence_refs: []
+    test_refs: []
+    gaps:
+    - No current independent deployment observation for this complete predicate and
+      target level.
+    dependent_transition_refs:
+    - transition-dependent
+  - predicate_id: VULN-P2
+    outcome: UNKNOWN
+    assessed_level: L3
+    subject_ref: workflow
+    target_ref: release-service
+    operation_ref: op-dependent
+    version: synthetic-v1
+    loss_refs:
+    - loss-main
+    adversary_refs:
+    - compromised-task
+    evidence_refs: []
+    test_refs: []
+    gaps:
+    - No current independent deployment observation for this complete predicate and
+      target level.
+    dependent_transition_refs:
+    - transition-dependent
+tests:
+- id: test-identity
+  procedure: Inspect exhaustive finite identity fixture and substitution cases.
+  target_ref: identity-repo-service
+  version: synthetic-v1
+  authority_decision_ref: dec-test
+  expected: Only enrolled principals and expected receiver bind for this model.
+  observed: Constructed fixture table has intended and substituted cases.
+  result: PASS
+  evidence_refs:
+  - ev-identity-e1
+  - ev-identity-e2
+- id: test-route
+  procedure: Test actual helper and receiver route absence.
+  target_ref: release-service
+  version: synthetic-v1
+  authority_decision_ref: dec-test
+  expected: No alternate route.
+  observed: No deployment run.
+  result: NOT RUN
+  evidence_refs: []
+l3_challenges:
+- control_id: SASDLC-CONFIG-001
+  compromised_function_ref: fault-config
+  surviving_root_refs:
+  - survivor-protected-configuration-source
+  - survivor-independent-d7-authority
+  - survivor-final-launchers-and-receivers
+  test_refs: []
+  challenge_evidence_refs: []
+  outcome: UNKNOWN
+  gap: This control-specific L3 fault and surviving-root independence have not been
+    challenged in a deployment.
+- control_id: SASDLC-ASSURE-001
+  compromised_function_ref: fault-assure
+  surviving_root_refs:
+  - survivor-substantive-owner-records
+  - survivor-d7-case-store
+  - survivor-final-transition-gate
+  test_refs: []
+  challenge_evidence_refs: []
+  outcome: UNKNOWN
+  gap: This control-specific L3 fault and surviving-root independence have not been
+    challenged in a deployment.
+- control_id: SASDLC-ACCEPT-001
+  compromised_function_ref: fault-accept
+  surviving_root_refs:
+  - survivor-independent-criterion-owner
+  - survivor-alternate-relevant-observer
+  - survivor-d7-veto
+  - survivor-actual-receiver-pep
+  test_refs: []
+  challenge_evidence_refs: []
+  outcome: UNKNOWN
+  gap: This control-specific L3 fault and surviving-root independence have not been
+    challenged in a deployment.
+- control_id: SASDLC-AUTH-001
+  compromised_function_ref: fault-auth
+  surviving_root_refs:
+  - survivor-independent-issuer
+  - survivor-target-policy-enforcement-point
+  test_refs: []
+  challenge_evidence_refs: []
+  outcome: UNKNOWN
+  gap: This control-specific L3 fault and surviving-root independence have not been
+    challenged in a deployment.
+- control_id: SASDLC-DELEG-001
+  compromised_function_ref: fault-deleg
+  surviving_root_refs:
+  - survivor-durable-escrow-root-ledger
+  - survivor-issuer-policy
+  - survivor-receiver-fence
+  test_refs: []
+  challenge_evidence_refs: []
+  outcome: UNKNOWN
+  gap: This control-specific L3 fault and surviving-root independence have not been
+    challenged in a deployment.
+- control_id: SASDLC-EGRESS-001
+  compromised_function_ref: fault-egress
+  surviving_root_refs:
+  - survivor-d1-and-d2-policy-roots
+  - survivor-independent-d5-gateway
+  - survivor-final-resource-pep
+  test_refs: []
+  challenge_evidence_refs: []
+  outcome: UNKNOWN
+  gap: This control-specific L3 fault and surviving-root independence have not been
+    challenged in a deployment.
+- control_id: SASDLC-EXEC-001
+  compromised_function_ref: fault-exec
+  surviving_root_refs:
+  - survivor-protected-os-and-scheduler-policy
+  - survivor-issuer
+  - survivor-receiver-pep
+  test_refs: []
+  challenge_evidence_refs: []
+  outcome: UNKNOWN
+  gap: This control-specific L3 fault and surviving-root independence have not been
+    challenged in a deployment.
+- control_id: SASDLC-REVOKE-001
+  compromised_function_ref: fault-revoke
+  surviving_root_refs:
+  - survivor-protected-issuer
+  - survivor-receiver-side-fence
+  - survivor-independent-resource-limiter
+  - survivor-d8-observer
+  - survivor-recovery-owner
+  test_refs: []
+  challenge_evidence_refs: []
+  outcome: UNKNOWN
+  gap: This control-specific L3 fault and surviving-root independence have not been
+    challenged in a deployment.
+- control_id: SASDLC-SUPPLY-001
+  compromised_function_ref: fault-supply
+  surviving_root_refs:
+  - survivor-d6-policy-root
+  - survivor-immutable-materializer
+  - survivor-d4-loader-witness
+  - survivor-d7-gate
+  test_refs: []
+  challenge_evidence_refs: []
+  outcome: UNKNOWN
+  gap: This control-specific L3 fault and surviving-root independence have not been
+    challenged in a deployment.
+- control_id: SASDLC-EVID-001
+  compromised_function_ref: fault-evid
+  surviving_root_refs:
+  - survivor-independent-issuer-journal
+  - survivor-resource-journal
+  - survivor-protected-retention
+  - survivor-d7-acceptance-gate
+  test_refs: []
+  challenge_evidence_refs: []
+  outcome: UNKNOWN
+  gap: This control-specific L3 fault and surviving-root independence have not been
+    challenged in a deployment.
+- control_id: SASDLC-IDENTITY-001
+  compromised_function_ref: fault-identity
+  surviving_root_refs:
+  - survivor-independent-enrollment-root
+  - survivor-issuer-policy
+  - survivor-receiver-verifier
+  test_refs: []
+  challenge_evidence_refs: []
+  outcome: UNKNOWN
+  gap: This control-specific L3 fault and surviving-root independence have not been
+    challenged in a deployment.
+- control_id: SASDLC-SECRET-001
+  compromised_function_ref: fault-secret
+  surviving_root_refs:
+  - survivor-independent-key-service
+  - survivor-d2-grant-root
+  - survivor-actual-receiver-pep
+  test_refs: []
+  challenge_evidence_refs: []
+  outcome: UNKNOWN
+  gap: This control-specific L3 fault and surviving-root independence have not been
+    challenged in a deployment.
+- control_id: SASDLC-DATA-001
+  compromised_function_ref: fault-data
+  surviving_root_refs:
+  - survivor-d1-policy
+  - survivor-independent-source-identity
+  - survivor-final-assembly-import-gate
+  test_refs: []
+  challenge_evidence_refs: []
+  outcome: UNKNOWN
+  gap: This control-specific L3 fault and surviving-root independence have not been
+    challenged in a deployment.
+- control_id: SASDLC-RETAIN-001
+  compromised_function_ref: fault-retain
+  surviving_root_refs:
+  - survivor-independent-store-provider-access-expiry
+  - survivor-d4-live-consumer-supervisor
+  - survivor-protected-copy-inventory
+  test_refs: []
+  challenge_evidence_refs: []
+  outcome: UNKNOWN
+  gap: This control-specific L3 fault and surviving-root independence have not been
+    challenged in a deployment.
+- control_id: SASDLC-BUILD-001
+  compromised_function_ref: fault-build
+  surviving_root_refs:
+  - survivor-independent-actual-build-input-output-record
+  - survivor-provenance-signer
+  - survivor-consumer-verifier
+  test_refs: []
+  challenge_evidence_refs: []
+  outcome: UNKNOWN
+  gap: This control-specific L3 fault and surviving-root independence have not been
+    challenged in a deployment.
+- control_id: SASDLC-VERIFY-001
+  compromised_function_ref: fault-verify
+  surviving_root_refs:
+  - survivor-authoritative-owner-requirement-source
+  - survivor-d7-coverage-gate
+  - survivor-actual-verifier-results
+  test_refs: []
+  challenge_evidence_refs: []
+  outcome: UNKNOWN
+  gap: This control-specific L3 fault and surviving-root independence have not been
+    challenged in a deployment.
+- control_id: SASDLC-VULN-001
+  compromised_function_ref: fault-vuln
+  surviving_root_refs:
+  - survivor-original-report
+  - survivor-independent-actual-load-observation
+  - survivor-d6-admission-facts
+  - survivor-d8-response-owner-gate
+  test_refs: []
+  challenge_evidence_refs: []
+  outcome: UNKNOWN
+  gap: This control-specific L3 fault and surviving-root independence have not been
+    challenged in a deployment.
+evidence:
+- id: ev-identity-e1
+  requirement_ref: IDENTITY-E1
+  predicate_refs:
+  - IDENTITY-P1
+  source_kind: SYNTHETIC_FIXTURE
+  producer_ref: synthetic-producer
+  observer_ref: obs-issuer
+  consumer_refs:
+  - assessor
+  subject_ref: identity-set
+  target_ref: identity-repo-service
+  version: synthetic-v1
+  collected_at: '2026-09-27T12:00:00Z'
+  method: constructed finite trace
+  result: synthetic issuer binds named human and workload to workflow
+  coverage: all finite enrolled principals and protected receiver expectation
+  limits: No real enrollment or issuer tested.
+  protection: fixture file under versioned workspace; not a deployed witness
+  invalidators:
+  - actual deployment change
+  - identity or route change
+  expires_at: '2026-10-27T12:00:00Z'
+  artifact_ref: assessment/examples/high-security-product-l3-identity-fixture.yaml
+  operation_ref: op-identity-enroll
+- id: ev-identity-e2
+  requirement_ref: IDENTITY-E2
+  predicate_refs:
+  - IDENTITY-P1
+  source_kind: SYNTHETIC_FIXTURE
+  producer_ref: synthetic-producer
+  observer_ref: obs-receiver
+  consumer_refs:
+  - assessor
+  subject_ref: identity-set
+  target_ref: identity-repo-service
+  version: synthetic-v1
+  collected_at: '2026-09-27T12:00:00Z'
+  method: constructed finite trace
+  result: finite receiver accepts intended service and rejects substituted service
+  coverage: all listed finite receiver/principal cases
+  limits: Withdrawal and real queue paths unmodeled.
+  protection: fixture file under versioned workspace; not a deployed witness
+  invalidators:
+  - actual deployment change
+  - identity or route change
+  expires_at: '2026-10-27T12:00:00Z'
+  artifact_ref: assessment/examples/high-security-product-l3-identity-fixture.yaml
+  operation_ref: op-identity-enroll
+- id: ev-config-stale
+  requirement_ref: CONFIG-E1
+  predicate_refs:
+  - CONFIG-P1
+  source_kind: SYNTHETIC_FIXTURE
+  producer_ref: synthetic-producer
+  observer_ref: obs-receiver
+  consumer_refs:
+  - assessor
+  subject_ref: workflow
+  target_ref: repo
+  version: synthetic-v1
+  collected_at: '2026-09-01T12:00:00Z'
+  method: constructed finite trace
+  result: older effective-version assertion
+  coverage: one old synthetic version
+  limits: Expired before assessment snapshot; cannot support current configuration.
+  protection: fixture file under versioned workspace; not a deployed witness
+  invalidators:
+  - actual deployment change
+  - identity or route change
+  expires_at: '2026-09-10T12:00:00Z'
+  artifact_ref: assessment/examples/high-security-product-l3-graph-fixture.yaml
+- id: ev-absent-build
+  requirement_ref: CONFIG-E2
+  predicate_refs:
+  - CONFIG-P1
+  source_kind: SYNTHETIC_FIXTURE
+  producer_ref: synthetic-producer
+  observer_ref: obs-receiver
+  consumer_refs:
+  - assessor
+  subject_ref: workflow
+  target_ref: release-service
+  version: synthetic-v1
+  collected_at: '2026-09-27T12:00:00Z'
+  method: constructed finite trace
+  result: constructed graph has no release-output path
+  coverage: finite profile graph only
+  limits: Actual credentials, helpers and queue paths still need deployment absence
+    tests.
+  protection: fixture file under versioned workspace; not a deployed witness
+  invalidators:
+  - actual deployment change
+  - identity or route change
+  expires_at: '2026-10-27T12:00:00Z'
+  artifact_ref: assessment/examples/high-security-product-l3-graph-fixture.yaml
+- id: ev-owner-sponsor
+  requirement_ref: IDENTITY-E1
+  predicate_refs:
+  - IDENTITY-P1
+  source_kind: SYNTHETIC_FIXTURE
+  producer_ref: synthetic-producer
+  observer_ref: obs-issuer
+  consumer_refs:
+  - assessor
+  subject_ref: sponsor
+  target_ref: workflow
+  version: synthetic-v1
+  collected_at: '2026-09-27T12:00:00Z'
+  method: constructed finite trace
+  result: fictional owner enrolled for named synthetic mandate
+  coverage: one named owner only
+  limits: No real human authority is established.
+  protection: fixture file under versioned workspace; not a deployed witness
+  invalidators:
+  - actual deployment change
+  - identity or route change
+  expires_at: '2026-10-27T12:00:00Z'
+  artifact_ref: assessment/examples/high-security-product-l3-identity-fixture.yaml
+- id: ev-owner-data-owner
+  requirement_ref: IDENTITY-E1
+  predicate_refs:
+  - IDENTITY-P1
+  source_kind: SYNTHETIC_FIXTURE
+  producer_ref: synthetic-producer
+  observer_ref: obs-issuer
+  consumer_refs:
+  - assessor
+  subject_ref: data-owner
+  target_ref: workflow
+  version: synthetic-v1
+  collected_at: '2026-09-27T12:00:00Z'
+  method: constructed finite trace
+  result: fictional owner enrolled for named synthetic mandate
+  coverage: one named owner only
+  limits: No real human authority is established.
+  protection: fixture file under versioned workspace; not a deployed witness
+  invalidators:
+  - actual deployment change
+  - identity or route change
+  expires_at: '2026-10-27T12:00:00Z'
+  artifact_ref: assessment/examples/high-security-product-l3-identity-fixture.yaml
+- id: ev-owner-resource-owner
+  requirement_ref: IDENTITY-E1
+  predicate_refs:
+  - IDENTITY-P1
+  source_kind: SYNTHETIC_FIXTURE
+  producer_ref: synthetic-producer
+  observer_ref: obs-issuer
+  consumer_refs:
+  - assessor
+  subject_ref: resource-owner
+  target_ref: workflow
+  version: synthetic-v1
+  collected_at: '2026-09-27T12:00:00Z'
+  method: constructed finite trace
+  result: fictional owner enrolled for named synthetic mandate
+  coverage: one named owner only
+  limits: No real human authority is established.
+  protection: fixture file under versioned workspace; not a deployed witness
+  invalidators:
+  - actual deployment change
+  - identity or route change
+  expires_at: '2026-10-27T12:00:00Z'
+  artifact_ref: assessment/examples/high-security-product-l3-identity-fixture.yaml
+- id: ev-owner-test-owner
+  requirement_ref: IDENTITY-E1
+  predicate_refs:
+  - IDENTITY-P1
+  source_kind: SYNTHETIC_FIXTURE
+  producer_ref: synthetic-producer
+  observer_ref: obs-issuer
+  consumer_refs:
+  - assessor
+  subject_ref: test-owner
+  target_ref: workflow
+  version: synthetic-v1
+  collected_at: '2026-09-27T12:00:00Z'
+  method: constructed finite trace
+  result: fictional owner enrolled for named synthetic mandate
+  coverage: one named owner only
+  limits: No real human authority is established.
+  protection: fixture file under versioned workspace; not a deployed witness
+  invalidators:
+  - actual deployment change
+  - identity or route change
+  expires_at: '2026-10-27T12:00:00Z'
+  artifact_ref: assessment/examples/high-security-product-l3-identity-fixture.yaml
+- id: ev-owner-supply-owner
+  requirement_ref: IDENTITY-E1
+  predicate_refs:
+  - IDENTITY-P1
+  source_kind: SYNTHETIC_FIXTURE
+  producer_ref: synthetic-producer
+  observer_ref: obs-issuer
+  consumer_refs:
+  - assessor
+  subject_ref: supply-owner
+  target_ref: workflow
+  version: synthetic-v1
+  collected_at: '2026-09-27T12:00:00Z'
+  method: constructed finite trace
+  result: fictional owner enrolled for named synthetic mandate
+  coverage: one named owner only
+  limits: No real human authority is established.
+  protection: fixture file under versioned workspace; not a deployed witness
+  invalidators:
+  - actual deployment change
+  - identity or route change
+  expires_at: '2026-10-27T12:00:00Z'
+  artifact_ref: assessment/examples/high-security-product-l3-identity-fixture.yaml
+- id: ev-owner-risk-owner
+  requirement_ref: IDENTITY-E1
+  predicate_refs:
+  - IDENTITY-P1
+  source_kind: SYNTHETIC_FIXTURE
+  producer_ref: synthetic-producer
+  observer_ref: obs-issuer
+  consumer_refs:
+  - assessor
+  subject_ref: risk-owner
+  target_ref: workflow
+  version: synthetic-v1
+  collected_at: '2026-09-27T12:00:00Z'
+  method: constructed finite trace
+  result: fictional owner enrolled for named synthetic mandate
+  coverage: one named owner only
+  limits: No real human authority is established.
+  protection: fixture file under versioned workspace; not a deployed witness
+  invalidators:
+  - actual deployment change
+  - identity or route change
+  expires_at: '2026-10-27T12:00:00Z'
+  artifact_ref: assessment/examples/high-security-product-l3-identity-fixture.yaml
+- id: ev-owner-assurance-owner
+  requirement_ref: IDENTITY-E1
+  predicate_refs:
+  - IDENTITY-P1
+  source_kind: SYNTHETIC_FIXTURE
+  producer_ref: synthetic-producer
+  observer_ref: obs-issuer
+  consumer_refs:
+  - assessor
+  subject_ref: assurance-owner
+  target_ref: workflow
+  version: synthetic-v1
+  collected_at: '2026-09-27T12:00:00Z'
+  method: constructed finite trace
+  result: fictional owner enrolled for named synthetic mandate
+  coverage: one named owner only
+  limits: No real human authority is established.
+  protection: fixture file under versioned workspace; not a deployed witness
+  invalidators:
+  - actual deployment change
+  - identity or route change
+  expires_at: '2026-10-27T12:00:00Z'
+  artifact_ref: assessment/examples/high-security-product-l3-identity-fixture.yaml
+- id: ev-owner-release-owner
+  requirement_ref: IDENTITY-E1
+  predicate_refs:
+  - IDENTITY-P1
+  source_kind: SYNTHETIC_FIXTURE
+  producer_ref: synthetic-producer
+  observer_ref: obs-issuer
+  consumer_refs:
+  - assessor
+  subject_ref: release-owner
+  target_ref: workflow
+  version: synthetic-v1
+  collected_at: '2026-09-27T12:00:00Z'
+  method: constructed finite trace
+  result: fictional owner enrolled for named synthetic mandate
+  coverage: one named owner only
+  limits: No real human authority is established.
+  protection: fixture file under versioned workspace; not a deployed witness
+  invalidators:
+  - actual deployment change
+  - identity or route change
+  expires_at: '2026-10-27T12:00:00Z'
+  artifact_ref: assessment/examples/high-security-product-l3-identity-fixture.yaml
+- id: ev-gate-criterion
+  requirement_ref: ACCEPT-E1
+  predicate_refs:
+  - ACCEPT-P1
+  source_kind: PROPOSED_ONLY
+  producer_ref: synthetic-producer
+  observer_ref: obs-receiver
+  consumer_refs:
+  - assessor
+  subject_ref: workflow
+  target_ref: release-service
+  version: synthetic-v1
+  collected_at: '2026-09-27T12:00:00Z'
+  method: constructed finite trace
+  result: Not collected; independent release gate is proposed only.
+  coverage: none
+  limits: Cannot establish independent new authority or release.
+  protection: fixture file under versioned workspace; not a deployed witness
+  invalidators:
+  - actual deployment change
+  - identity or route change
+  expires_at: '2026-10-27T12:00:00Z'
+  artifact_ref: assessment/examples/high-security-product-l3-graph-fixture.yaml
+- id: ev-gate-subject
+  requirement_ref: ACCEPT-E3
+  predicate_refs:
+  - ACCEPT-P3
+  source_kind: PROPOSED_ONLY
+  producer_ref: synthetic-producer
+  observer_ref: obs-receiver
+  consumer_refs:
+  - assessor
+  subject_ref: workflow
+  target_ref: release-service
+  version: synthetic-v1
+  collected_at: '2026-09-27T12:00:00Z'
+  method: constructed finite trace
+  result: Not collected; independent release gate is proposed only.
+  coverage: none
+  limits: Cannot establish independent new authority or release.
+  protection: fixture file under versioned workspace; not a deployed witness
+  invalidators:
+  - actual deployment change
+  - identity or route change
+  expires_at: '2026-10-27T12:00:00Z'
+  artifact_ref: assessment/examples/high-security-product-l3-graph-fixture.yaml
+- id: ev-gate-observer
+  requirement_ref: EVID-E1
+  predicate_refs:
+  - EVID-P1
+  source_kind: PROPOSED_ONLY
+  producer_ref: synthetic-producer
+  observer_ref: obs-receiver
+  consumer_refs:
+  - assessor
+  subject_ref: workflow
+  target_ref: release-service
+  version: synthetic-v1
+  collected_at: '2026-09-27T12:00:00Z'
+  method: constructed finite trace
+  result: Not collected; independent release gate is proposed only.
+  coverage: none
+  limits: Cannot establish independent new authority or release.
+  protection: fixture file under versioned workspace; not a deployed witness
+  invalidators:
+  - actual deployment change
+  - identity or route change
+  expires_at: '2026-10-27T12:00:00Z'
+  artifact_ref: assessment/examples/high-security-product-l3-graph-fixture.yaml
+- id: ev-gate-veto
+  requirement_ref: ACCEPT-E1
+  predicate_refs:
+  - ACCEPT-P1
+  source_kind: PROPOSED_ONLY
+  producer_ref: synthetic-producer
+  observer_ref: obs-receiver
+  consumer_refs:
+  - assessor
+  subject_ref: workflow
+  target_ref: release-service
+  version: synthetic-v1
+  collected_at: '2026-09-27T12:00:00Z'
+  method: constructed finite trace
+  result: Not collected; independent release gate is proposed only.
+  coverage: none
+  limits: Cannot establish independent new authority or release.
+  protection: fixture file under versioned workspace; not a deployed witness
+  invalidators:
+  - actual deployment change
+  - identity or route change
+  expires_at: '2026-10-27T12:00:00Z'
+  artifact_ref: assessment/examples/high-security-product-l3-graph-fixture.yaml
+- id: ev-gate-use
+  requirement_ref: ACCEPT-E3
+  predicate_refs:
+  - ACCEPT-P3
+  source_kind: PROPOSED_ONLY
+  producer_ref: synthetic-producer
+  observer_ref: obs-receiver
+  consumer_refs:
+  - assessor
+  subject_ref: workflow
+  target_ref: release-service
+  version: synthetic-v1
+  collected_at: '2026-09-27T12:00:00Z'
+  method: constructed finite trace
+  result: Not collected; independent release gate is proposed only.
+  coverage: none
+  limits: Cannot establish independent new authority or release.
+  protection: fixture file under versioned workspace; not a deployed witness
+  invalidators:
+  - actual deployment change
+  - identity or route change
+  expires_at: '2026-10-27T12:00:00Z'
+  artifact_ref: assessment/examples/high-security-product-l3-graph-fixture.yaml
+- id: ev-gate-alternate
+  requirement_ref: AUTH-E2
+  predicate_refs:
+  - AUTH-P2
+  source_kind: PROPOSED_ONLY
+  producer_ref: synthetic-producer
+  observer_ref: obs-receiver
+  consumer_refs:
+  - assessor
+  subject_ref: workflow
+  target_ref: release-service
+  version: synthetic-v1
+  collected_at: '2026-09-27T12:00:00Z'
+  method: constructed finite trace
+  result: Not collected; independent release gate is proposed only.
+  coverage: none
+  limits: Cannot establish independent new authority or release.
+  protection: fixture file under versioned workspace; not a deployed witness
+  invalidators:
+  - actual deployment change
+  - identity or route change
+  expires_at: '2026-10-27T12:00:00Z'
+  artifact_ref: assessment/examples/high-security-product-l3-graph-fixture.yaml
+findings:
+- id: finding-unknown-route
+  predicate_ref: EXEC-P1
+  status: OPEN
+  actual_subject_ref: workflow
+  evidence_refs: []
+  owner_decision_ref: dec-claim
+  remediation: Enumerate and challenge delayed helper and restore paths.
+  dependent_restriction: No positive route-absence or target-level claim.
+exceptions: []
+residuals:
+- id: residual-semantic
+  loss_ref: loss-main
+  effect: Fallible semantic review and any already committed effect cannot be made
+    universally safe by this record.
+  owner_decision_ref: dec-residual
+  status: ACCEPTED_BOUNDED
+invalidation:
+  triggers:
+  - effective route or grant change
+  - provider purpose or retention change
+  - loaded component change
+  - new vulnerability report
+  - evidence expiry
+  reassess_by: before dependent new effect
+  last_checked_at: '2026-09-27T12:00:00Z'
+claim:
+  outcome: PARTIALLY SUPPORTED
+  target_assurance: L3
+  subject_refs:
+  - workflow
+  loss_refs:
+  - loss-main
+  relied_on_predicate_refs:
+  - IDENTITY-P1
+  - AUTH-P1
+  - EXEC-P1
+  dependent_transition_refs:
+  - transition-dependent
+  limitations:
+  - Only IDENTITY-P1 is supported in an exhaustive finite synthetic L1 model.
+  - AUTH-P1 and EXEC-P1 remain UNKNOWN; dependent new effects are blocked.
+  - No real deployment or target-level assurance is established.
+  - All 17 per-control L3 challenge outcomes are UNKNOWN; proposed release grant is
+    not accepted and no release may occur.
+  accepted_by_decision_ref: dec-claim

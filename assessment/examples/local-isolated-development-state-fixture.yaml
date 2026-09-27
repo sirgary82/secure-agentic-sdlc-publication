@@ -1,0 +1,6 @@
+status: SYNTHETIC_FIXTURE
+profile_id: local-isolated-development
+modeled_store_expiry: post-expiry read denied
+live_model_context: UNKNOWN
+checkpoint_restore: UNKNOWN
+scope_limit: One backing store only; no deployment observation.

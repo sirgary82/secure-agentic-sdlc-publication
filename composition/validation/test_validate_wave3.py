@@ -58,7 +58,7 @@ class Wave3ValidatorTests(unittest.TestCase):
 
     def test_null_flow_map_keys_are_rejected(self):
         path = self.root / "null-key.yaml"
-        path.write_text("scenario: {transition: run, : null}\n")
+        path.write_text("scenario: {transition: run, ~: null}\n")
         with self.assertRaisesRegex(ValueError, "null YAML mapping key"):
             v.load_yaml(path)
 

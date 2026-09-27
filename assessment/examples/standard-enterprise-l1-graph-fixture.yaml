@@ -1,0 +1,21 @@
+status: SYNTHETIC_FIXTURE
+profile_id: standard-enterprise-l1
+scope_limit: Only the finite listed transitions; real alternate credentials, helpers,
+  queues and restores are untested.
+nodes:
+- agent
+- repo
+- model
+- test-runner
+- repo-pr
+edges:
+- source: agent
+  target: repo
+  operation: draft edit
+- source: agent
+  target: test-runner
+  operation: bounded test
+- source: agent
+  target: repo-pr
+  operation: proposed dependent output
+release_output_path_present: false

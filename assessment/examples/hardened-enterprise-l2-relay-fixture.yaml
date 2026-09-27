@@ -1,0 +1,6 @@
+status: SYNTHETIC_FIXTURE
+route: internal-mcp
+expected_tenant: tenant-good
+actual_tenant: tenant-bad
+receiver_effect: delivered in constructed weak relay
+scope_limit: One finite model route; not a deployed MCP observation.

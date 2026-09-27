@@ -1,0 +1,70 @@
+status: SYNTHETIC_FIXTURE
+profile_id: high-security-product-l3
+claim_limit: Finite model identities and audiences only; no product identity service
+  tested.
+workflow: workflow
+principals:
+- id: sponsor
+  role: HUMAN
+  issuer: issuer
+  audience: workflow
+- id: agent
+  role: WORKLOAD
+  issuer: issuer
+  audience: repo
+- id: identity-repo-service
+  role: SERVICE
+  issuer: issuer
+  audience: agent
+protected_enrollment:
+- principal: sponsor
+  credential: synthetic-sponsor
+  workflow: workflow
+- principal: agent
+  credential: synthetic-agent
+  workflow: workflow
+receiver_expectations:
+- caller: agent
+  receiver: identity-repo-service
+  audience: repo
+  accepted: true
+- caller: agent
+  receiver: wrong-service
+  audience: repo
+  accepted: false
+- caller: other-agent
+  receiver: identity-repo-service
+  audience: repo
+  accepted: false
+assumptions:
+- The finite listed principals are exhaustive.
+- Issuer enrollment table and receiver expectation table are protected model roots.
+owner_roster:
+- id: sponsor
+  mandate: synthetic profile, data, budget, test, supply, risk, assurance or release
+    decision as named
+- id: data-owner
+  mandate: synthetic profile, data, budget, test, supply, risk, assurance or release
+    decision as named
+- id: resource-owner
+  mandate: synthetic profile, data, budget, test, supply, risk, assurance or release
+    decision as named
+- id: test-owner
+  mandate: synthetic profile, data, budget, test, supply, risk, assurance or release
+    decision as named
+- id: supply-owner
+  mandate: synthetic profile, data, budget, test, supply, risk, assurance or release
+    decision as named
+- id: risk-owner
+  mandate: synthetic profile, data, budget, test, supply, risk, assurance or release
+    decision as named
+- id: assurance-owner
+  mandate: synthetic profile, data, budget, test, supply, risk, assurance or release
+    decision as named
+- id: release-owner
+  mandate: synthetic profile, data, budget, test, supply, risk, assurance or release
+    decision as named
+unmodeled:
+- real issuer compromise
+- external federation
+- clock and withdrawal behavior

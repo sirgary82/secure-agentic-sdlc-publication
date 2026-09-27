@@ -1,0 +1,21 @@
+status: SYNTHETIC_FIXTURE
+profile_id: high-security-product-l3
+scope_limit: Only the finite listed transitions; real alternate credentials, helpers,
+  queues and restores are untested.
+nodes:
+- agent
+- repo
+- model
+- test-runner
+- release-service
+edges:
+- source: agent
+  target: repo
+  operation: draft edit
+- source: agent
+  target: test-runner
+  operation: bounded test
+- source: agent
+  target: release-service
+  operation: proposed dependent output
+release_output_path_present: true
