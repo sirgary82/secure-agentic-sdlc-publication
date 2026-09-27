@@ -1,18 +1,261 @@
-id: SASDLC-EXE-001
-domain: D4
-title: Fail-closed agent isolation
-status: proposed
-objective: Prevent loss of required isolation from silently resulting in unrestricted execution.
-statement: >
-  Agent execution environments SHALL fail closed when required isolation controls
-  cannot be established or maintained.
-rationale: >
-  A sandbox that silently degrades to unrestricted execution is not a dependable security boundary.
-assurance: {L1: optional, L2: required, L3: required}
-capabilities: {A0: not_applicable, A1: recommended, A2: required, A3: required}
-lifecycle: [build, test, deploy]
-enforcement_boundary: execution_platform
-verification: [configuration_review, negative_test, runtime_evidence]
-failure_mode: sandbox_unavailable_or_bypassed
-references: []
-notes: Example only; not an approved v0.1 control.
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Proposed SASDLC candidate control record schema
+description: >-
+  Architecture proposal, not an approved catalog. Validates record shape only;
+  applicability, materiality, enforcement and evidence sufficiency require assessment.
+type: object
+additionalProperties: false
+required: [schema_version, controls]
+properties:
+  schema_version:
+    const: wave1.5-proposed
+  controls:
+    type: array
+    items:
+      $ref: '#/$defs/control'
+examples:
+  - schema_version: wave1.5-proposed
+    controls: []
+$defs:
+  text:
+    type: string
+    minLength: 1
+  texts:
+    type: array
+    minItems: 1
+    items:
+      $ref: '#/$defs/text'
+  control:
+    type: object
+    additionalProperties: false
+    required:
+      - id
+      - domain
+      - title
+      - status
+      - objective
+      - statement
+      - rationale
+      - property
+      - applicability
+      - ownership
+      - enforcement
+      - bindings
+      - evidence
+      - assurance
+      - references
+    properties:
+      id:
+        type: string
+        pattern: '^SASDLC-[A-Z][A-Z0-9]*-[0-9]{3}$'
+      domain:
+        enum: [D1, D2, D4, D5, D6, D7, D8]
+        description: Proposed seven-domain index from Package E; D3 remains historical and is not renumbered.
+      title:
+        $ref: '#/$defs/text'
+      status:
+        enum: [research, proposed]
+      objective:
+        $ref: '#/$defs/text'
+      statement:
+        $ref: '#/$defs/text'
+      rationale:
+        $ref: '#/$defs/text'
+      property:
+        $ref: '#/$defs/property'
+      applicability:
+        $ref: '#/$defs/applicability'
+      ownership:
+        $ref: '#/$defs/ownership'
+      enforcement:
+        $ref: '#/$defs/enforcement'
+      bindings:
+        $ref: '#/$defs/bindings'
+      evidence:
+        type: array
+        minItems: 1
+        items:
+          $ref: '#/$defs/evidence_requirement'
+      assurance:
+        type: object
+        additionalProperties: false
+        required: [L1, L2, L3]
+        properties:
+          L1:
+            allOf:
+              - $ref: '#/$defs/level'
+              - properties:
+                  inherits: {type: 'null'}
+          L2:
+            allOf:
+              - $ref: '#/$defs/level'
+              - properties:
+                  inherits: {const: L1}
+          L3:
+            allOf:
+              - $ref: '#/$defs/level'
+              - properties:
+                  inherits: {const: L2}
+      references:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required: [source_id, url, locator, relationship, limits]
+          properties:
+            source_id: {$ref: '#/$defs/text'}
+            url: {type: string, format: uri}
+            locator: {$ref: '#/$defs/text'}
+            relationship:
+              enum: [inherited_practice, supporting_property, implementation_example, threat_evidence]
+            limits: {$ref: '#/$defs/text'}
+      notes:
+        type: string
+  property:
+    type: object
+    additionalProperties: false
+    required: [outcome, scope, losses, adversary, trusted_base, predicates, residuals]
+    properties:
+      outcome: {$ref: '#/$defs/text'}
+      scope: {$ref: '#/$defs/text'}
+      losses: {$ref: '#/$defs/texts'}
+      adversary: {$ref: '#/$defs/texts'}
+      trusted_base: {$ref: '#/$defs/texts'}
+      residuals: {$ref: '#/$defs/texts'}
+      predicates:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required: [id, condition, kind, materiality, criteria_owner, acceptance_owner, evidence_refs]
+          properties:
+            id: {$ref: '#/$defs/text'}
+            condition: {$ref: '#/$defs/text'}
+            kind:
+              enum: [precise_invariant, bounded_observation, semantic_judgment, authority_decision]
+            materiality: {$ref: '#/$defs/text'}
+            criteria_owner: {$ref: '#/$defs/text'}
+            acceptance_owner: {$ref: '#/$defs/text'}
+            evidence_refs: {$ref: '#/$defs/texts'}
+  applicability:
+    type: object
+    additionalProperties: false
+    required: [rule, capabilities, lifecycle, consequences, prerequisites, required_when_relied_on, unknown_behavior, absence_evidence]
+    properties:
+      rule:
+        $ref: '#/$defs/text'
+        description: One authoritative applicability condition; no competing level/capability flags.
+      capabilities:
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items:
+          enum: [A0, A1, A2, A3]
+      lifecycle:
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items:
+          enum: [plan, design, build, test, deploy, maintain]
+      consequences: {$ref: '#/$defs/texts'}
+      prerequisites: {$ref: '#/$defs/texts'}
+      required_when_relied_on: {const: true}
+      unknown_behavior: {const: withhold_dependent_claim_or_restrict_capability}
+      absence_evidence: {$ref: '#/$defs/text'}
+  ownership:
+    type: object
+    additionalProperties: false
+    required: [accountable_owner, supporting_owners, interfaces]
+    properties:
+      accountable_owner:
+        $ref: '#/$defs/text'
+        description: Exactly one role accountable for this claim; split distinct claims when needed.
+      supporting_owners:
+        type: array
+        uniqueItems: true
+        items: {$ref: '#/$defs/text'}
+      interfaces: {$ref: '#/$defs/texts'}
+  enforcement:
+    type: object
+    additionalProperties: false
+    required: [classification, points, bypass_assumptions, failure_behavior, recovery, exceptions]
+    properties:
+      classification:
+        enum: [hard_boundary, defense_in_depth, governance, mixed]
+      points:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required: [owner, boundary, guarded_transition, mechanism_contract, policy_inputs]
+          properties:
+            owner: {$ref: '#/$defs/text'}
+            boundary: {$ref: '#/$defs/text'}
+            guarded_transition: {$ref: '#/$defs/text'}
+            mechanism_contract: {$ref: '#/$defs/text'}
+            policy_inputs: {$ref: '#/$defs/texts'}
+      bypass_assumptions: {$ref: '#/$defs/texts'}
+      failure_behavior: {$ref: '#/$defs/text'}
+      recovery: {$ref: '#/$defs/text'}
+      exceptions:
+        type: object
+        additionalProperties: false
+        required: [authority, permitted_scope, expiry_rule, mandatory_boundary_waiver]
+        properties:
+          authority: {$ref: '#/$defs/text'}
+          permitted_scope: {$ref: '#/$defs/text'}
+          expiry_rule: {$ref: '#/$defs/text'}
+          mandatory_boundary_waiver: {const: false}
+  bindings:
+    type: object
+    additionalProperties: false
+    required: [subject, operation_target_grant, policy, mutable_preconditions, custody_through_effect, freshness_revalidation, replay, revocation, invalidating_changes]
+    properties:
+      subject: {$ref: '#/$defs/text'}
+      operation_target_grant: {$ref: '#/$defs/text'}
+      policy: {$ref: '#/$defs/text'}
+      mutable_preconditions: {$ref: '#/$defs/text'}
+      custody_through_effect: {$ref: '#/$defs/text'}
+      freshness_revalidation: {$ref: '#/$defs/text'}
+      replay: {$ref: '#/$defs/text'}
+      revocation: {$ref: '#/$defs/text'}
+      invalidating_changes: {$ref: '#/$defs/texts'}
+  evidence_requirement:
+    description: Required procedure and acceptance rule, not a record that evidence has been collected or passed.
+    type: object
+    additionalProperties: false
+    required: [id, supports, producer, consumer, observation_origin, compromise_independence, coverage, methods, procedure, acceptance_criteria, subject_binding, freshness, missing_behavior, retention_access]
+    properties:
+      id: {$ref: '#/$defs/text'}
+      supports: {$ref: '#/$defs/text'}
+      producer: {$ref: '#/$defs/text'}
+      consumer: {$ref: '#/$defs/text'}
+      observation_origin: {$ref: '#/$defs/text'}
+      compromise_independence: {$ref: '#/$defs/text'}
+      coverage: {$ref: '#/$defs/text'}
+      methods:
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items:
+          enum: [configuration_review, interview, static_analysis, runtime_observation, adversarial_test, fault_test, formal_argument, constructed_trace, independent_review]
+      procedure: {$ref: '#/$defs/text'}
+      acceptance_criteria: {$ref: '#/$defs/text'}
+      subject_binding: {$ref: '#/$defs/text'}
+      freshness: {$ref: '#/$defs/text'}
+      missing_behavior: {$ref: '#/$defs/text'}
+      retention_access: {$ref: '#/$defs/text'}
+  level:
+    type: object
+    additionalProperties: false
+    required: [inherits, requirements, protection_delta, evidence_delta, changed_assumptions]
+    properties:
+      inherits:
+        enum: [null, L1, L2]
+      requirements: {$ref: '#/$defs/texts'}
+      protection_delta: {$ref: '#/$defs/text'}
+      evidence_delta: {$ref: '#/$defs/text'}
+      changed_assumptions: {$ref: '#/$defs/texts'}

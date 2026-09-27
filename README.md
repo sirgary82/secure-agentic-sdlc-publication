@@ -1,26 +1,18 @@
 # Secure Agentic SDLC Framework
 
-**Status:** v0.1 bootstrap / research draft
+**Status:** Architecture v0.1 — FROZEN. Human approval adopted the Wave 1.5 architecture. The framework is unreleased; controls remain under development and the catalog is empty. The approved architecture is the basis for a future Wave 2; this adoption does not begin or authorize Wave 2 work.
 
-A vendor-neutral security and assurance framework for software development lifecycles in which AI agents participate as active actors rather than passive assistants.
+This vendor-neutral framework defines security and assurance conditions for software development in which AI agents can read and modify code, execute tools, use delegated authority, communicate externally and cause consequential effects. Secure conventional SDLC foundations remain necessary.
 
-This framework is not primarily about securing AI applications. It addresses how to secure software development when AI systems can read and modify source code, execute commands, invoke tools, use credentials, communicate externally, and initiate consequential actions.
+## Approved architecture
 
-## Core thesis
+- [Constitution](FRAMEWORK.md) and [threat model](framework/threat-model.md)
+- [Seven domains](framework/domains.md): D1 Code & Data; D2 Identity, Authorization & Delegation; D4 Execution Environment; D5 Network & Communications; D6 Software & Agentic Supply Chain; D7 Verification & Assurance; D8 Evidence, Response & Recovery. D3 is retired as a peer and its ID remains reserved; historical mappings retain their original IDs.
+- [Lifecycle](framework/lifecycle.md): iterative Plan → Design → Build → Test → Deploy → Maintain
+- [Capability](framework/capability-levels.md): A0 Assist, A1 Modify, A2 Execute, A3 Act
+- [Assurance](framework/assurance-levels.md): cumulative L1 Baseline, L2 Hardened, L3 High Assurance
+- [Control schema](controls/control-schema.yaml): the approved record shape for future controls. Its `wave1.5-proposed` identifier names the retained schema format, not the architecture's status. [The catalog](controls/controls.yaml) remains empty and in research status.
 
-You cannot build a secure agentic SDLC on top of an insecure human SDLC.
+The historical [Wave 1.5 architecture decision](research/notes/wave1.5/ARCHITECTURE-DECISION.md) and [candidate files](research/notes/wave1.5/proposed-framework/FRAMEWORK.md) document the approved architecture's origin and bounded evidence. Earlier [Wave 1 research](research/notes/wave1/README.md) and [original mappings](mappings/) preserve the initial eight-domain hypothesis. Their phase-specific status language remains historical.
 
-## v0.1 research hypothesis
-
-1. **Lifecycle:** Plan → Design → Build → Test → Deploy → Maintain
-2. **Security domains:** eight provisional control domains
-3. **Agent capability:** A0 Assist → A1 Modify → A2 Execute → A3 Act
-4. **Assurance:** L1 Baseline → L2 Hardened → L3 High Assurance
-
-The eight-domain taxonomy is deliberately provisional. Wave 1 research must challenge it before controls are stabilized.
-
-## Research workflow
-
-`hypothesis → independent research → adversarial critique → taxonomy revision → domain research → control synthesis → review`
-
-Do not start by filling the control catalog. First establish what should be inherited from conventional Secure SDLC, what changes because agents are active actors, and which proposed controls create actual security boundaries.
+During future Wave 2 work, evidence may refine control wording and mappings. Changes to the frozen architecture require an explicit architecture-change proposal and decision. The [constitution](FRAMEWORK.md#architecture-change-rule) defines this rule; see also [contribution guidance](CONTRIBUTING.md).
