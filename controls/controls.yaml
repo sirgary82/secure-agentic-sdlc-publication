@@ -2951,3 +2951,203 @@ controls:
     relationship: supporting_property
     limits: Key lifecycle guidance does not establish general data retention or deletion guarantees; this reference applies only when copies include keys.
   notes: W1-C06 post-observation lifecycle. Externally set deployment values and qualified provider contracts are required; do not claim full deletion from an opaque provider. L3 function may be co-located but requires independent surviving roots or is unsupported.
+- id: SASDLC-BUILD-001
+  domain: D6
+  title: Bind accepted source and material inputs to actual release output and transfer
+  status: proposed
+  objective: Prevent an unaccepted source, undeclared material input, builder or transfer substitution from being mistaken for an accepted release.
+  statement: D6 shall set protected expectations for the accepted source revision, material inputs, builder identity and process where a build occurs, relevant parameters, actual output identity and transfer path of each release-producing workflow. Direct source or interpreted-configuration delivery instead binds the accepted source to actual delivered bytes without inventing compilation evidence. D4 shall confine any builder and observe its actual consumed inputs and output within the stated coverage; independent D6 provenance and consumer verification shall bind those facts to the bytes or configuration actually released. Unknown required facts, policy-violating material inputs or failed admission hold dependent promotion. Only optional complete-input-closure or hermeticity assertions may be narrowed when the mandatory source, material input, process, output and transfer contract remains supported. A signature, source review, reproducible result or provenance document alone does not prove
+    safe semantics, complete input closure or that an agent runtime used the artifact. D7 separately accepts the release transition; SUPPLY-001 separately binds admitted components to material actually loaded.
+  rationale: A reviewed source revision can produce or transfer different output when builder inputs, parameters, cache state or the release target change. The consumer needs evidence for the actual object it receives, not only a statement about a source branch.
+  property:
+    outcome: Each claimed release output and transfer is authentically linked to accepted source, required material inputs and any actual builder/process, then to actual consumer bytes; direct deliveries use authentic source-to-output transfer evidence.
+    scope: Release-producing code, package, image, interpreted material or configuration delivery from accepted source through build, transfer and release consumption.
+    losses:
+    - A source, dependency, cache, parameter or builder substitution yields an unaccepted release object.
+    - A signed but false or mismatched provenance record is accepted for different output bytes or target.
+    adversary:
+    - Compromised task or build step can choose workspace content, parameters, dependency names, caches and output paths.
+    - Task cannot administer protected source acceptance, build control plane, signing material or release verifier at L1.
+    trusted_base:
+    - D7 accepted source revision and independent release acceptance for their own predicates.
+    - D6 protected source/input/builder expectations, trusted build control plane, provenance publication function and signer at L1.
+    - D4 builder isolation and actual input/output observer; D6 release consumer verifier and artifact store.
+    predicates:
+    - id: BUILD-P1
+      condition: The actual builder, when present, uses accepted source and required material inputs/parameters under observed coverage; direct source/config delivery binds accepted source to output. Unknown required facts or policy-violating inputs hold promotion; only optional closure claims may narrow.
+      kind: bounded_observation
+      materiality: A correct source approval does not cover a hidden dependency, poisoned cache or different builder action.
+      criteria_owner: D6 build-lineage owner with D7 source acceptance owner and D4 builder owner for their own decisions.
+      acceptance_owner: D6 build-lineage owner.
+      evidence_refs:
+      - BUILD-E1
+      - BUILD-E2
+    - id: BUILD-P2
+      condition: Authenticated provenance or equivalent protected direct-transfer evidence joins actual output identity to the same bytes or configuration received by the consumer, checking expected source, any builder and relevant parameters.
+      kind: precise_invariant
+      materiality: A copied signature or post-build object swap can authorize an output never produced or accepted under the stated process.
+      criteria_owner: D6 release-lineage and consumer-verification owner.
+      acceptance_owner: D6 release-lineage owner.
+      evidence_refs:
+      - BUILD-E1
+      - BUILD-E2
+    residuals:
+    - Authentic provenance does not show that source intent, functionality, security or deployed runtime behavior is safe.
+    - Input observation may not establish complete closure, hermeticity or reproducibility; the exact unsupported assertion and release scope must remain qualified.
+  applicability:
+    rule: Apply when an AI-influenced workflow produces or transfers a release object, build output, image, package or configuration whose derivation is used to justify promotion or deployment.
+    capabilities:
+    - A1
+    - A2
+    - A3
+    lifecycle:
+    - design
+    - build
+    - test
+    - deploy
+    - maintain
+    consequences:
+    - Unaccepted or malicious build output enters a release route under a plausible provenance record.
+    - Wrong artifact or configuration is consumed after accepted source and builder checks.
+    prerequisites:
+    - SASDLC-ACCEPT-001 for actual source revision and material release acceptance; SASDLC-CONFIG-001 for protected build/release configuration.
+    - SASDLC-SUPPLY-001 for admitted builder/components and actual loaded identity where relied on; SASDLC-EXEC-001 for any builder isolation and cache/import paths.
+    - SASDLC-EVID-001 for independent builder, provenance, transfer and consumer observations.
+    required_when_relied_on: true
+    unknown_behavior: withhold_dependent_claim_or_restrict_capability
+    absence_evidence: Demonstrate claimed absent external fetches, hidden caches, injected environment state and alternate output-transfer routes with actual builder or direct-delivery and consumer probes; do not infer input closure from a declared list.
+  ownership:
+    accountable_owner: D6 build and release-lineage owner.
+    supporting_owners:
+    - D4 builder execution, input observation and transfer owner.
+    - D7 source and release acceptance owner.
+    - D2 signing credential and release operation owner.
+    - D8 provenance and consumer receipt evidence owner.
+    interfaces:
+    - D7 supplies accepted exact source and separate release predicates; D6 binds them to actual inputs/process/output without altering acceptance criteria.
+    - D4 supplies protected builder input/output observations and confinement when a builder exists; direct delivery uses protected source-to-output transfer evidence. D6 controls provenance trust and release-consumer expectations.
+    - SASDLC-SUPPLY-001 separately admits consumed components and proves actual loaded identity; a release lineage record alone does not prove runtime loading.
+  enforcement:
+    classification: hard_boundary
+    points:
+    - owner: D6 build-lineage owner with D4 builder owner.
+      boundary: Protected build admission and observed execution.
+      guarded_transition: Build start, material input resolution, cache import or direct source/config packaging and provenance generation.
+      mechanism_contract: Require accepted source and protected material input/parameter expectations; confine and observe any build steps, or bind direct source to actual output without fictitious compilation; hold unknown required facts or policy-violating material inputs.
+      policy_inputs:
+      - accepted source revision
+      - required inputs
+      - builder identity if used
+      - build or direct-delivery type
+      - parameters
+      - cache and environment policy
+    - owner: D6 release consumer and transfer owner.
+      boundary: Authenticated provenance and actual output/transfer verification.
+      guarded_transition: Artifact transfer, promotion and consumption by release target.
+      mechanism_contract: Verify trusted provenance or protected direct-transfer origin, expected source/inputs/any builder/parameters and output immutable identity against actual received bytes, with D7 acceptance for that subject and target.
+      policy_inputs:
+      - provenance or direct-transfer trust roots
+      - expected source and parameters
+      - actual output identity
+      - target and D7 verdict
+    bypass_assumptions:
+    - Worker-written attestations and signing keys reachable by build steps are not accepted as independent provenance.
+    - Required material input routes, including network fetch, cache, environment, generated files and dependency resolution where present, are observed and meet protected policy; only optional complete-closure claims may be narrowed for unproved additional inputs.
+    - Artifact names, tags and signatures are checked against actual output/consumer identity; direct publisher and alternate transfer paths obey the same gate.
+    failure_behavior: Hold new dependent release when mandatory accepted source, required material-input/process facts, protected lineage/direct-transfer witness, output identity, transfer or D7 acceptance is missing or inconsistent; qualify only optional complete closure instead of asserting it.
+    recovery: Quarantine affected output, determine actual consumed inputs and released bytes, repair builder/transfer custody, regenerate trustworthy lineage, then obtain D7 reacceptance before new promotion.
+    exceptions:
+      authority: D6 release-lineage owner with D7 source/release acceptance and affected input owner.
+      permitted_scope: Named source, required inputs, any builder, output and target under explicit limited derivation claim and protected verification.
+      expiry_rule: Expire on source, dependency, builder, parameter, cache, output, target or provenance-root change.
+      mandatory_boundary_waiver: false
+  bindings:
+    subject: Exact accepted source revision, actual builder/process if present, required material inputs, output object and release target.
+    operation_target_grant: Build and release operations join builder and publisher grants to the actual input set, output digest and target.
+    policy: Protected D6 source/input, any builder and provenance/direct-transfer expectations plus D7 exact source and release acceptance, D2 operation authority and D4 restrictions.
+    mutable_preconditions: Source ref, dependencies, resolver results, cache, environment, build parameters, output name/digest, signer, artifact store and target.
+    custody_through_effect: Trusted control plane records actual build inputs/output where build occurs; direct delivery records accepted source-to-output identity. Protected transfer preserves output identity to consumer verification; mutable names are re-resolved at use.
+    freshness_revalidation: Recheck changed source, inputs, builder, parameters and output at each build and consumer promotion under deployment-set consistency bounds.
+    replay: Old provenance cannot authorize a different output, target or build parameter set; transfer and promotion use durable operation identity.
+    revocation: Withdraw affected source/provenance or output expectations and stop new promotion; already released material requires D8 response and actual withdrawal where possible.
+    invalidating_changes:
+    - source acceptance change
+    - input or cache change
+    - builder or signer change
+    - parameter change
+    - output swap
+    - transfer or target change
+    - lost provenance
+  evidence:
+  - id: BUILD-E1
+    supports: BUILD-P1, BUILD-P2
+    producer: Protected D4 build control plane or direct source-transfer controller and D6 provenance signer where used.
+    consumer: D6 build-lineage assessor and D7 release acceptance owner.
+    observation_origin: Control-plane actual source/input/output or direct-transfer events and independent provenance outside user build-step modification.
+    compromise_independence: A build script cannot author or sign independent lineage; protected source/input/output observations survive a lying provenance publisher at L3.
+    coverage: Accepted source, required actual material inputs, any builder/process, parameters, cache/network/environment assumptions and actual output identity.
+    methods:
+    - configuration_review
+    - runtime_observation
+    - adversarial_test
+    procedure: For a build, substitute source, required dependency, cache, parameter and hidden fetch and compare actual control-plane input/output with policy and provenance; for direct source/config delivery, replace accepted source or transferred bytes and inspect protected direct-transfer witness.
+    acceptance_criteria: Required source, inputs, any process and output match protected expectations; policy-violating or unknown required facts hold promotion; only optional complete-input-closure assertion may narrow.
+    subject_binding: Join exact source revision, any builder instance, required observed input identities, parameters, output digest and provenance or direct-transfer statement.
+    freshness: Regenerate for each build and on source, input, builder, cache, parameter or signing change.
+    missing_behavior: Missing mandatory source/input/process or direct-transfer witness holds affected release; do not infer hermeticity from silence.
+    retention_access: Protect provenance and input records from build steps; retain enough for the release lifetime without leaking secrets.
+  - id: BUILD-E2
+    supports: BUILD-P1, BUILD-P2
+    producer: Protected artifact store, transfer service and actual release consumer verifier.
+    consumer: D6 release assessor and D7 acceptance owner.
+    observation_origin: Actual consumer-side bytes/configuration and verified provenance independent of the task publisher.
+    compromise_independence: A task-controlled tag, manifest or copied signature cannot substitute for consumer verification of actual received identity.
+    coverage: Built and direct source/config publication, promotion, mirrored registries, mutable tags, rollbacks and delivery paths.
+    methods:
+    - runtime_observation
+    - adversarial_test
+    - fault_test
+    procedure: Deliver a permitted built or direct source/config output, then swap bytes, tag, target, provenance or transfer subject, source expectation and signer; interrupt transfer and retry to test unknown consumer outcome.
+    acceptance_criteria: Consumer accepts only actual output identity with trusted expected lineage or direct-transfer facts and D7 subject/target verdict; mismatches or unknown required facts hold new promotion.
+    subject_binding: Compare build output digest, provenance subject, transferred object and actual consumer identity/target under one release operation.
+    freshness: Observe at promotion and after store, target, provenance root or transfer path change.
+    missing_behavior: Unknown actual received object or target prevents positive release lineage and dependent new promotion.
+    retention_access: Protect consumer receipts and gaps under D8/D1 policy for the assessed release lifetime.
+  assurance:
+    L1:
+      inherits: null
+      requirements:
+      - Bind accepted source, required observed material inputs and any protected builder/process to actual output/consumer identity; direct source/config delivery uses authentic source-to-output transfer evidence.
+      - Hold promotion on unknown mandatory facts or policy-violating material inputs; narrow only optional complete-input-closure or hermeticity assertions.
+      protection_delta: Baseline authentic source/input/any-process/output/transfer lineage for declared release paths.
+      evidence_delta: Protected build or direct-transfer and consumer permitted, substitution, required-input and outage observations.
+      changed_assumptions:
+      - Task/build steps may choose malicious inputs and attempt output substitution; trusted build control plane, provenance publication function, signing root and release verifier survive.
+    L2:
+      inherits: L1
+      requirements:
+      - Use isolated builder state and protected input-resolution/cache policy with independently observed material fetches, or demonstrate equivalent reduced unexpected-input reach.
+      protection_delta: Reduce hidden input and cross-build influence without claiming complete hermeticity by default.
+      evidence_delta: Compare actual network/cache/environment input observations and cross-build contamination attempts against the L1 profile.
+      changed_assumptions:
+      - L1 task/build-step adversary remains; build control plane and release verifier remain trusted.
+    L3:
+      inherits: L2
+      requirements:
+      - Contain a compromised previously trusted provenance publication function that forges source/input/output claims while independent actual build or direct-transfer observations, signing root and release consumer verification survive; restrict any architecture whose signer accepts publisher-only facts.
+      protection_delta: A lying publisher cannot issue acceptable provenance for false actual source/input/output facts; semantic output safety remains a separate D7 claim.
+      evidence_delta: Compromise the publisher in an independent challenge, forge source/input/output fields and compare independent control-plane or direct-transfer records, signer decisions and consumer rejection.
+      changed_assumptions:
+      - Provenance publication function trusted at L1 is compromised; independent actual build or direct-transfer record, provenance signer and consumer verifier survive.
+  references:
+  - source_id: D-S03
+    url: https://slsa.dev/spec/v1.2/build-requirements
+    locator: Build Platform Provenance generation and Isolation strength requirements.
+    relationship: inherited_practice
+    limits: SLSA does not require hermeticity or prove source intent, output semantics or runtime agent use.
+  - source_id: D-S04
+    url: https://slsa.dev/spec/v1.2/verifying-artifacts
+    locator: How to verify, steps 1-2 for trusted builder, subject and expected source/build parameters.
+    relationship: supporting_property
+    limits: Verification depends on chosen trust roots and expectations; it does not protect against every trusted-platform compromise.
+  notes: W1-C11 build/release lineage. A0-only advice without a release object is outside this control; interpreted configuration or source promoted as a release uses direct transfer evidence without fictitious compilation. Hermeticity and reproducibility are conditional optional claims with separate evidence, not universal L1 promises. The L3 publisher function may be co-located but needs independent surviving source/input/output observation or L3 is unsupported.

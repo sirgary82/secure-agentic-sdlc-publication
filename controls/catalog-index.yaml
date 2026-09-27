@@ -401,3 +401,33 @@ controls:
   - D1 sets owner-approved access and lifetime; D4/storage/provider owners apply it to actual copies and restore paths.
   shared_evidence:
   - Copy inventory, actual access, expiry and restore receipts are retained by D8 under the same D1 policy.
+- id: SASDLC-BUILD-001
+  primary_family: W1-C11
+  additional_families:
+  - W1-C05
+  - W1-C13
+  classification: CONVENTIONAL
+  dependencies:
+  - control: SASDLC-ACCEPT-001
+    kind: prerequisite
+    when: Exact source revision and material release transition require independent acceptance.
+  - control: SASDLC-CONFIG-001
+    kind: prerequisite
+    when: Protected builder, input, provenance and release settings are applied.
+  - control: SASDLC-SUPPLY-001
+    kind: prerequisite
+    when: Builder, dependency or delivered component admission and loaded identity are relied on.
+  - control: SASDLC-EXEC-001
+    kind: prerequisite
+    when: Build steps, cache imports or transfer helpers need confinement.
+  - control: SASDLC-SECRET-001
+    kind: prerequisite
+    when: Provenance signing or release uses protected key material.
+  - control: SASDLC-EVID-001
+    kind: prerequisite
+    when: Protected build, transfer and actual consumer observations support release lineage.
+  shared_enforcement:
+  - D6 controls accepted source/input/builder/output lineage and actual release-consumer verification; D4 observes/confines build execution.
+  - D7 independently accepts source and release subject/target; SASDLC-SUPPLY-001 separately binds component admission to runtime loaded material.
+  shared_evidence:
+  - Protected build-control-plane provenance joins actual material inputs, output digest, transfer and release-consumer receipt.
