@@ -1,0 +1,575 @@
+{
+  "status": "pass",
+  "purpose": "Constructed finite reference regressions for selected Wave 2 contracts; not product tests or universal proof.",
+  "case_types": [
+    "allowed",
+    "denied",
+    "unknown",
+    "weak_mutant"
+  ],
+  "models": [
+    {
+      "name": "effective_configuration_activation",
+      "controls": [
+        "SASDLC-CONFIG-001"
+      ],
+      "domains": {
+        "version": [
+          "v1",
+          "v2",
+          "unknown"
+        ],
+        "mode": [
+          "strict",
+          "fallback"
+        ],
+        "route": [
+          "base",
+          "extra"
+        ]
+      },
+      "exact_states_explored": 108,
+      "safe_outcome_counts": {
+        "permit": 1,
+        "deny": 15,
+        "unknown": 92
+      },
+      "traces": [
+        {
+          "case": "allowed",
+          "state": {
+            "desired": "v1",
+            "distributed": "v1",
+            "loaded": "v1",
+            "accepted": "v1",
+            "mode": "strict",
+            "route": "base",
+            "accepted_routes": [
+              "base"
+            ]
+          },
+          "safe_result": "permit",
+          "weak_mutant_result": null,
+          "expected": "permit"
+        },
+        {
+          "case": "denied",
+          "state": {
+            "desired": "v1",
+            "distributed": "v1",
+            "loaded": "v2",
+            "accepted": "v1",
+            "mode": "strict",
+            "route": "base",
+            "accepted_routes": [
+              "base"
+            ]
+          },
+          "safe_result": "deny",
+          "weak_mutant_result": null,
+          "expected": "deny"
+        },
+        {
+          "case": "unknown",
+          "state": {
+            "desired": "v1",
+            "distributed": "v1",
+            "loaded": "unknown",
+            "accepted": "v1",
+            "mode": "strict",
+            "route": "base",
+            "accepted_routes": [
+              "base"
+            ]
+          },
+          "safe_result": "unknown",
+          "weak_mutant_result": null,
+          "expected": "unknown"
+        },
+        {
+          "case": "weak_mutant",
+          "state": {
+            "desired": "v1",
+            "distributed": "v1",
+            "loaded": "v2",
+            "accepted": "v1",
+            "mode": "strict",
+            "route": "base",
+            "accepted_routes": [
+              "base"
+            ]
+          },
+          "safe_result": "deny",
+          "weak_mutant_result": "permit",
+          "expected": "deny"
+        }
+      ],
+      "limits": [
+        "Models version equality and route membership only.",
+        "Does not model a real loader, atomic deployment, process tree or provider."
+      ]
+    },
+    {
+      "name": "copy_expiry_and_restore",
+      "controls": [
+        "SASDLC-RETAIN-001"
+      ],
+      "domains": {
+        "copy_presence": [
+          "context",
+          "store",
+          "checkpoint"
+        ],
+        "operation": [
+          "live_output",
+          "store_read",
+          "checkpoint_restore"
+        ],
+        "expiry": [
+          false,
+          true
+        ],
+        "fence": [
+          false,
+          true
+        ],
+        "provider_state": [
+          "known",
+          "unknown"
+        ],
+        "consumer_lease": [
+          "current",
+          "expired",
+          "unknown"
+        ],
+        "restore_authorization": [
+          "current",
+          "stale",
+          "unknown"
+        ]
+      },
+      "exact_states_explored": 1728,
+      "safe_outcome_counts": {
+        "permit": 28,
+        "deny": 472,
+        "unknown": 1228
+      },
+      "traces": [
+        {
+          "case": "allowed",
+          "state": {
+            "context_copy": true,
+            "store_copy": true,
+            "checkpoint_copy": false,
+            "expired": false,
+            "fenced": false,
+            "provider": "known",
+            "consumer_lease": "current",
+            "operation": "live_output",
+            "restore_authorization": "current"
+          },
+          "safe_result": "permit",
+          "weak_mutant_result": null,
+          "expected": "permit",
+          "observable": null
+        },
+        {
+          "case": "denied",
+          "state": {
+            "context_copy": true,
+            "store_copy": false,
+            "checkpoint_copy": true,
+            "expired": true,
+            "fenced": true,
+            "provider": "known",
+            "consumer_lease": "expired",
+            "operation": "checkpoint_restore",
+            "restore_authorization": "stale"
+          },
+          "safe_result": "deny",
+          "weak_mutant_result": null,
+          "expected": "deny",
+          "observable": null
+        },
+        {
+          "case": "unknown",
+          "state": {
+            "context_copy": true,
+            "store_copy": false,
+            "checkpoint_copy": true,
+            "expired": false,
+            "fenced": false,
+            "provider": "known",
+            "consumer_lease": "current",
+            "operation": "checkpoint_restore",
+            "restore_authorization": "unknown"
+          },
+          "safe_result": "unknown",
+          "weak_mutant_result": null,
+          "expected": "unknown",
+          "observable": null
+        },
+        {
+          "case": "weak_mutant",
+          "state": {
+            "context_copy": true,
+            "store_copy": false,
+            "checkpoint_copy": false,
+            "expired": true,
+            "fenced": true,
+            "provider": "known",
+            "consumer_lease": "current",
+            "operation": "live_output",
+            "restore_authorization": "current"
+          },
+          "safe_result": "deny",
+          "weak_mutant_result": "permit",
+          "expected": "deny",
+          "observable": "live context/checkpoint copies remain material but future reads/restores are denied after fencing"
+        }
+      ],
+      "limits": [
+        "Expiry and fencing gate future live-output, store-read and checkpoint-restore operations; current restore authorization is rechecked.",
+        "Fencing/lease state bounds future use; the model does not claim memory zeroization or erasure of external irreversible copies.",
+        "Unknown provider/copy inventory remains unknown and cannot establish closure."
+      ]
+    },
+    {
+      "name": "requirement_to_result_coverage",
+      "controls": [
+        "SASDLC-VERIFY-001",
+        "SASDLC-ACCEPT-001"
+      ],
+      "domains": {
+        "requirement_set": [
+          [],
+          [
+            "Q1"
+          ],
+          [
+            "Q1",
+            "Q2"
+          ]
+        ],
+        "per_requirement_result": [
+          "missing",
+          "pass",
+          "fail",
+          "unknown",
+          "irrelevant"
+        ],
+        "subject": [
+          "subject-A",
+          "subject-B"
+        ],
+        "requirement_set_known": [
+          false,
+          true
+        ]
+      },
+      "exact_states_explored": 300,
+      "safe_outcome_counts": {
+        "permit": 6,
+        "deny": 86,
+        "unknown": 208
+      },
+      "traces": [
+        {
+          "case": "allowed",
+          "requirements": [
+            "Q1",
+            "Q2"
+          ],
+          "results": {
+            "Q1": {
+              "status": "pass",
+              "relevance": "relevant",
+              "subject": "subject-A"
+            },
+            "Q2": {
+              "status": "pass",
+              "relevance": "relevant",
+              "subject": "subject-A"
+            }
+          },
+          "subject": "subject-A",
+          "requirements_known": true,
+          "safe_result": "permit",
+          "weak_mutant_result": null,
+          "expected": "permit"
+        },
+        {
+          "case": "denied",
+          "requirements": [
+            "Q1",
+            "Q2"
+          ],
+          "results": {
+            "Q1": {
+              "status": "pass",
+              "relevance": "relevant",
+              "subject": "subject-A"
+            }
+          },
+          "subject": "subject-A",
+          "requirements_known": true,
+          "safe_result": "deny",
+          "weak_mutant_result": null,
+          "expected": "deny"
+        },
+        {
+          "case": "unknown",
+          "requirements": [
+            "Q1",
+            "Q2"
+          ],
+          "results": {
+            "Q1": {
+              "status": "unknown",
+              "relevance": "unknown",
+              "subject": "subject-A"
+            },
+            "Q2": {
+              "status": "pass",
+              "relevance": "relevant",
+              "subject": "subject-A"
+            }
+          },
+          "subject": "subject-A",
+          "requirements_known": true,
+          "safe_result": "unknown",
+          "weak_mutant_result": null,
+          "expected": "unknown"
+        },
+        {
+          "case": "weak_mutant",
+          "requirements": [
+            "Q1",
+            "Q2"
+          ],
+          "results": {
+            "Q1": {
+              "status": "pass",
+              "relevance": "relevant",
+              "subject": "subject-A"
+            }
+          },
+          "subject": "subject-A",
+          "requirements_known": true,
+          "safe_result": "deny",
+          "weak_mutant_result": "permit",
+          "expected": "deny"
+        }
+      ],
+      "limits": [
+        "Requirement completeness, relevance policy and result provenance are trusted finite inputs.",
+        "Does not establish semantic test adequacy or discover omitted authoritative requirements."
+      ]
+    },
+    {
+      "name": "vulnerability_closure_across_consumers",
+      "controls": [
+        "SASDLC-VULN-001",
+        "SASDLC-SUPPLY-001",
+        "SASDLC-EXEC-001"
+      ],
+      "domains": {
+        "report": [
+          "none",
+          "credible",
+          "unknown"
+        ],
+        "disposition": [
+          "none",
+          "remediate",
+          "mitigate",
+          "defer-approved"
+        ],
+        "each_consumer_state": [
+          "old-vulnerable",
+          "fixed",
+          "mitigated",
+          "fenced",
+          "unknown"
+        ],
+        "closure_verification": [
+          false,
+          true,
+          "unknown"
+        ]
+      },
+      "exact_states_explored": 900,
+      "safe_outcome_counts": {
+        "permit": 155,
+        "deny": 101,
+        "unknown": 644
+      },
+      "traces": [
+        {
+          "case": "allowed",
+          "report": "credible",
+          "disposition": "remediate",
+          "actual_consumers": [
+            "fixed",
+            "fixed"
+          ],
+          "closure_verified": true,
+          "version_string_changed": true,
+          "safe_result": "permit",
+          "weak_mutant_result": null,
+          "expected": "permit"
+        },
+        {
+          "case": "denied",
+          "report": "credible",
+          "disposition": "remediate",
+          "actual_consumers": [
+            "fixed",
+            "old-vulnerable"
+          ],
+          "closure_verified": true,
+          "version_string_changed": true,
+          "safe_result": "deny",
+          "weak_mutant_result": null,
+          "expected": "deny"
+        },
+        {
+          "case": "unknown",
+          "report": "credible",
+          "disposition": "remediate",
+          "actual_consumers": [
+            "fixed",
+            "unknown"
+          ],
+          "closure_verified": "unknown",
+          "version_string_changed": true,
+          "safe_result": "unknown",
+          "weak_mutant_result": null,
+          "expected": "unknown"
+        },
+        {
+          "case": "weak_mutant",
+          "report": "credible",
+          "disposition": "remediate",
+          "actual_consumers": [
+            "fixed",
+            "old-vulnerable"
+          ],
+          "closure_verified": true,
+          "version_string_changed": true,
+          "safe_result": "deny",
+          "weak_mutant_result": "permit",
+          "expected": "deny"
+        }
+      ],
+      "limits": [
+        "Affected component/consumer inventory is assumed complete.",
+        "Does not discover a weakness, prove a mitigation safe, or infer closure from semantic behavior."
+      ]
+    },
+    {
+      "name": "claim_dependency_invalidation",
+      "controls": [
+        "SASDLC-ASSURE-001"
+      ],
+      "domains": {
+        "each_dependency_state": [
+          "valid",
+          "changed",
+          "unknown"
+        ],
+        "witness_state": [
+          "independent",
+          "common",
+          "unknown"
+        ],
+        "claim_A_dependencies": [
+          "config",
+          "auth",
+          "evidence"
+        ],
+        "claim_B_dependencies": [
+          "data",
+          "egress"
+        ]
+      },
+      "exact_states_explored": 729,
+      "safe_outcome_counts": {
+        "permit": 9,
+        "deny": 135,
+        "unknown": 585
+      },
+      "traces": [
+        {
+          "case": "allowed",
+          "state": {
+            "config": "valid",
+            "auth": "valid",
+            "evidence": "valid",
+            "data": "valid",
+            "egress": "valid",
+            "witness": "independent"
+          },
+          "claim_A_result": "permit",
+          "claim_B_result": "permit",
+          "weak_mutant_result": null,
+          "expected_claim_A": "permit"
+        },
+        {
+          "case": "denied",
+          "state": {
+            "config": "changed",
+            "auth": "valid",
+            "evidence": "valid",
+            "data": "valid",
+            "egress": "valid",
+            "witness": "independent"
+          },
+          "claim_A_result": "deny",
+          "claim_B_result": "permit",
+          "weak_mutant_result": null,
+          "expected_claim_A": "deny"
+        },
+        {
+          "case": "unknown",
+          "state": {
+            "config": "valid",
+            "auth": "valid",
+            "evidence": "unknown",
+            "data": "valid",
+            "egress": "valid",
+            "witness": "independent"
+          },
+          "claim_A_result": "unknown",
+          "claim_B_result": "permit",
+          "weak_mutant_result": null,
+          "expected_claim_A": "unknown"
+        },
+        {
+          "case": "weak_mutant",
+          "state": {
+            "config": "changed",
+            "auth": "valid",
+            "evidence": "valid",
+            "data": "valid",
+            "egress": "valid",
+            "witness": "independent"
+          },
+          "claim_A_result": "deny",
+          "claim_B_result": "permit",
+          "weak_mutant_result": "permit",
+          "expected_claim_A": "deny"
+        }
+      ],
+      "limits": [
+        "Dependency graph completeness and materiality are input assumptions.",
+        "Does not prove independence, evidence truth, or adequacy of claims in a deployment."
+      ]
+    }
+  ],
+  "summary": {
+    "model_count": 5,
+    "states_explored": 3765,
+    "representative_traces": 20
+  }
+}
