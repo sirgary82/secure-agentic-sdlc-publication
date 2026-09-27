@@ -1,6 +1,6 @@
 # Secure Agentic SDLC Framework — Constitution
 
-**Status:** Architecture v0.1 — FROZEN. Human approval of the Wave 1.5 architecture adopted this canonical constitution. The historical [architecture decision](research/notes/wave1.5/ARCHITECTURE-DECISION.md) records its proposed origin and bounded evidence, with a cutoff of 2026-09-26 UTC. The framework is unreleased; the normative catalog has been populated in Wave 2. The [Wave 2 decision](research/notes/wave2/WAVE2-DECISION.md) records catalog acceptance and validation separately from architecture status.
+**Status:** Architecture v0.1 — FROZEN. Normative Control Catalog v0.1 — FROZEN. Framework release — NOT YET RELEASED. The historical [architecture decision](research/notes/wave1.5/ARCHITECTURE-DECISION.md) records the architecture's origin; the [Wave 2 decision](research/notes/wave2/WAVE2-DECISION.md) records catalog validation. The [catalog freeze record](controls/CATALOG-FREEZE.md) adopts human approval without changing the seventeen normative records.
 
 ## Purpose
 
@@ -41,7 +41,11 @@ The [control schema](controls/control-schema.yaml) defines record shape and evid
 
 ## Architecture change rule
 
-During control development, evidence may refine control wording and mappings. Changes to the frozen architecture require an explicit architecture-change proposal and decision. This includes the domain taxonomy, lifecycle, authority model, capability and assurance axes, and core trust-boundary semantics. Do not change them silently.
+During validation, record findings and proposed changes without modifying the frozen normative records. Changes to the frozen architecture require an explicit architecture-change proposal and decision. This includes the domain taxonomy, lifecycle, authority model, capability and assurance axes, and core trust-boundary semantics. Do not change them silently.
+
+## Normative catalog change rule
+
+The seventeen control records, their schema and approved dependency index are frozen for Wave 3. Record a control defect under `research/change-proposals/control/`, a schema defect under `research/change-proposals/schema/`, and an architecture defect under `research/architecture-change-proposals/`. Test current and proposed semantics separately where useful. Only explicit post-Wave-3 human approval can adopt a normative correction. Profiles, examples, simulations and generated summaries cannot amend a control or waive an applicable L1 boundary.
 
 ## Research rule
 
