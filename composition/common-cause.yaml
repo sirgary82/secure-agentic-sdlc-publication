@@ -1,0 +1,245 @@
+status: ASTRA_APPROVED_DERIVATION
+roots:
+- id: CC01
+  root: Cloud/platform administration
+  controls:
+  - SASDLC-CONFIG-001
+  - SASDLC-EXEC-001
+  - SASDLC-SECRET-001
+  - SASDLC-EGRESS-001
+  - SASDLC-EVID-001
+  - SASDLC-ACCEPT-001
+  coupled_failure: One administrator can replace gates and their witnesses despite
+    separate logical services.
+  baseline_hardened: Separate task compartments and minimized administrators at L2
+    still depend on the control plane.
+  high_assurance_test: If that plane is the added L3 compromise, use final roots it
+    cannot modify or expose only effects outside its reach; otherwise declare it trusted
+    and do not claim survival.
+- id: CC02
+  root: Identity provider
+  controls:
+  - SASDLC-IDENTITY-001
+  - SASDLC-AUTH-001
+  - SASDLC-DELEG-001
+  - SASDLC-ACCEPT-001
+  - SASDLC-REVOKE-001
+  coupled_failure: Forged identities impersonate grant owners and approval authorities.
+  baseline_hardened: Pin audiences/enrollment and reduce federation; issuer remains
+    a named root.
+  high_assurance_test: Issuer-compromise claim needs independently anchored receiver/grant/approval
+    checks; another account from the same compromised issuer is insufficient.
+- id: CC03
+  root: Policy store
+  controls:
+  - SASDLC-AUTH-001
+  - SASDLC-DATA-001
+  - SASDLC-EGRESS-001
+  - SASDLC-ACCEPT-001
+  - SASDLC-CONFIG-001
+  coupled_failure: A single rewritten policy makes forbidden data and operations appear
+    permitted everywhere.
+  baseline_hardened: Protected owner-specific decisions and versioned consumers reduce
+    accidental drift.
+  high_assurance_test: Challenge a compromised store replica/distributor against separately
+    authenticated owner decisions and final gates; do not trust the same writable
+    source twice.
+- id: CC04
+  root: Secrets broker
+  controls:
+  - SASDLC-SECRET-001
+  - SASDLC-AUTH-001
+  - SASDLC-DELEG-001
+  - SASDLC-REVOKE-001
+  coupled_failure: Broker compromise exposes broad credentials and bypasses nominal
+    agent limits.
+  baseline_hardened: Reduce ambient keys and operation-bound broker scope; final receiver
+    remains necessary.
+  high_assurance_test: Use receiver constraints/independent authorization that remain
+    effective under the declared broker fault; root-key exposure cannot be repaired
+    by a policy on that same broker.
+- id: CC05
+  root: Network gateway
+  controls:
+  - SASDLC-EGRESS-001
+  - SASDLC-DATA-001
+  - SASDLC-EXEC-001
+  - SASDLC-EVID-001
+  coupled_failure: One bypass opens payload and evidence-upload paths and can hide
+    observation.
+  baseline_hardened: Reduce endpoints/tenants and workload routes; include relays.
+  high_assurance_test: A gateway-compromise assumption requires independent source/receiver
+    or separate egress confinement; outside-provider onward disclosure remains a distinct
+    limit.
+- id: CC06
+  root: Model/provider
+  controls:
+  - SASDLC-DATA-001
+  - SASDLC-RETAIN-001
+  - SASDLC-VERIFY-001
+  - SASDLC-ACCEPT-001
+  coupled_failure: Shared model blind spots or opaque processing undermine two nominally
+    different reviewers.
+  baseline_hardened: Bound provider observation and semantic roles; model diversity
+    is not proof of independence.
+  high_assurance_test: Use relevant non-model observations/deterministic checks and
+    independently protected authority; absent provider facts require restriction rather
+    than an invented attestation.
+- id: CC07
+  root: Agent context
+  controls:
+  - SASDLC-DATA-001
+  - SASDLC-VERIFY-001
+  - SASDLC-ACCEPT-001
+  - SASDLC-ASSURE-001
+  coupled_failure: Poisoned context steers creator, reviewer and case summary toward
+    one false conclusion.
+  baseline_hardened: Separate protected criteria and task context with direct raw
+    evidence access.
+  high_assurance_test: Challenge context poisoning while final reviewers use independent
+    criteria/observations; semantic correlation still needs explicit residuals.
+- id: CC08
+  root: Source repository
+  controls:
+  - SASDLC-CONFIG-001
+  - SASDLC-SUPPLY-001
+  - SASDLC-BUILD-001
+  - SASDLC-VERIFY-001
+  - SASDLC-EXEC-001
+  coupled_failure: Repository content changes hooks, test criteria and CI inputs used
+    by several checks.
+  baseline_hardened: Separate trusted policy/requirements from executable source and
+    constrain hostile builds.
+  high_assurance_test: Withdraw trust from a named repository administration/input
+    function and keep protected acceptance expectations elsewhere; no self-approved
+    policy or verifier from the same hostile commit.
+- id: CC09
+  root: CI administration
+  controls:
+  - SASDLC-BUILD-001
+  - SASDLC-VERIFY-001
+  - SASDLC-EXEC-001
+  - SASDLC-EVID-001
+  - SASDLC-ACCEPT-001
+  coupled_failure: CI administrator controls build, test results and signing path.
+  baseline_hardened: Short-lived isolated jobs and restricted signing reduce task
+    authority, not CI-admin trust.
+  high_assurance_test: A compromised worker/control function needs surviving output,
+    receiver and acceptance roots; two jobs administered by the same compromised actor
+    do not independently attest each other.
+- id: CC10
+  root: Logging/telemetry backend
+  controls:
+  - SASDLC-EVID-001
+  - SASDLC-ASSURE-001
+  - SASDLC-ACCEPT-001
+  - SASDLC-REVOKE-001
+  - SASDLC-VULN-001
+  coupled_failure: One aggregator hides failures or fabricates an apparently complete
+    case.
+  baseline_hardened: Preserve origin records and explicit event gaps; minimize aggregator
+    mutation power.
+  high_assurance_test: Challenge forged/omitted aggregation against surviving origin
+    receipts and required-transition gates; stale complete dashboards are not support.
+- id: CC11
+  root: Resolver/registry
+  controls:
+  - SASDLC-SUPPLY-001
+  - SASDLC-BUILD-001
+  - SASDLC-CONFIG-001
+  - SASDLC-EXEC-001
+  coupled_failure: Mutable names resolve to substituted content at several supposedly
+    independent consumers.
+  baseline_hardened: Bind exact material/configuration identities and verify at each
+    loader.
+  high_assurance_test: Compromise resolver metadata while authentic protected expectations
+    and actual content/load observers survive; provenance signature alone is not safe
+    execution.
+- id: CC12
+  root: Clock/time source
+  controls:
+  - SASDLC-DELEG-001
+  - SASDLC-AUTH-001
+  - SASDLC-REVOKE-001
+  - SASDLC-RETAIN-001
+  - SASDLC-EVID-001
+  - SASDLC-ASSURE-001
+  coupled_failure: Rollback or disagreement resets windows, extends leases and makes
+    stale evidence current.
+  baseline_hardened: Use bounded uncertainty and durable monotonic/epoch history;
+    deny dependent new use when required time bounds fail.
+  high_assurance_test: Challenge lost/rollbacked local time with surviving monotonic
+    or receiver fencing roots; unsupported universal synchronization is not assumed.
+- id: CC13
+  root: Human approver
+  controls:
+  - SASDLC-ACCEPT-001
+  - SASDLC-AUTH-001
+  - SASDLC-DATA-001
+  - SASDLC-ASSURE-001
+  coupled_failure: One mistaken or overpowered human approves request, exception and
+    evidence despite apparent role separation.
+  baseline_hardened: Protected distinct owner mandates, direct subject presentation
+    and actual veto.
+  high_assurance_test: Independently challenged material predicates and separated
+    authority survive the named approval failure; not every human semantic mistake
+    is mechanically preventable.
+- id: CC14
+  root: Generated summary
+  controls:
+  - SASDLC-VERIFY-001
+  - SASDLC-ACCEPT-001
+  - SASDLC-ASSURE-001
+  - SASDLC-EVID-001
+  coupled_failure: A plausible summary omits scope gaps while several humans approve
+    it.
+  baseline_hardened: Bind summaries to raw sources and make mandatory failed/unknown
+    predicates visible.
+  high_assurance_test: Independent acceptance uses protected raw relevant evidence
+    and cannot be set by the summarizer; correct summarization still does not establish
+    evidence completeness.
+- id: CC15
+  root: Configuration distributor
+  controls:
+  - SASDLC-CONFIG-001
+  - SASDLC-AUTH-001
+  - SASDLC-EXEC-001
+  - SASDLC-EGRESS-001
+  - SASDLC-ASSURE-001
+  coupled_failure: Different consumers receive valid but incompatible epochs or forged
+    acceptance claims.
+  baseline_hardened: Version-bound bundles and receiver use checks reduce partial-application
+    exposure.
+  high_assurance_test: Compromise distribution while protected configuration source,
+    independent acceptance and final receivers survive; test stale/forged epochs and
+    policy lookup partitions.
+- id: CC16
+  root: Storage/cache
+  controls:
+  - SASDLC-RETAIN-001
+  - SASDLC-SUPPLY-001
+  - SASDLC-BUILD-001
+  - SASDLC-EXEC-001
+  - SASDLC-REVOKE-001
+  coupled_failure: One poisoned store reintroduces admitted-looking executables, context
+    and evidence after cleanup.
+  baseline_hardened: Separate task/state domains, bounded lifetime and actual reload
+    identity checks.
+  high_assurance_test: Challenge stale/poisoned restoration against independently
+    preserved material/state expectations, history and receiver epochs; a clean process
+    is not clean state.
+- id: CC17
+  root: Assessment agent
+  controls:
+  - SASDLC-ASSURE-001
+  - SASDLC-ACCEPT-001
+  - SASDLC-EVID-001
+  - SASDLC-VERIFY-001
+  - SASDLC-CONFIG-001
+  coupled_failure: Collector controls scope, tests and final verdict and grants itself
+    management access.
+  baseline_hardened: Bound read/test credentials, hostile-input containment and protected
+    evidence custody.
+  high_assurance_test: Treat assessment worker/aggregator as compromised; independently
+    validate scope/origins and have an authorized human accept substantive conclusions.
+    Assessment does not confer remediation authority.
