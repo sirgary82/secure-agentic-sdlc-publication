@@ -1778,3 +1778,50 @@ All records belong to reconciliation workstream **P**. Accessed **2026-09-26 UTC
 - **Date/version/status:** Rolling project status; access 2026-09-26; “Reviewing Comments.”
 - **Locators:** status; concept-paper explanation; subsequent planning paragraph.
 - **Use/limits:** Rechecked A-S26. Concept paper concerns potential project scope; no finalized agent-identity standard inferred. Full concept paper not re-reviewed.
+
+
+## Wave 2 targeted primary-source verification addendum — 2026-09-27 UTC
+
+This additive note records targeted direct retrievals used to assess Wave 2 control claims. It does not revise the earlier Wave 1 records or change their stated retrieval dates. Retrieval on 2026-09-27 is not a publication or update date. The primary facts below support conventional practices and bounded observations; extensions to agent workflows are framework inferences identified in the Wave 2 evidence register.
+
+### D-S01 — NIST SP 800-218, SSDF v1.1: focused Wave 2 locators
+
+- **Primary URL:** [NIST SSDF v1.1 PDF](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf).
+- **Edition/date:** Version 1.1, final, 2022-02-03 as shown by the publication record and document. Directly opened 2026-09-27.
+- **Verified locators:** Table 1 PO.1.1/PO.1.2 for security requirements; PS.1 for code protection; PS.2.1 for release-integrity information and signing-process management; PW.7/PW.8 for risk-based analysis/testing and results triage. For vulnerability response, RV.1.1 gathers and investigates potential reports; RV.1.2 reviews/analyzes/tests code to identify or confirm previously undetected vulnerabilities; RV.1.3 establishes a vulnerability disclosure/remediation policy and roles/processes; RV.2.1 assesses vulnerability risk to plan a response; RV.2.2 plans and implements the selected response; RV.3.1 addresses root-cause analysis.
+- **Limits:** These are risk-based recommendations and examples, not a universal procedure or proof that a particular test set is sufficient. RV.1.2 is identification/confirmation, not remediation; risk assessment and response planning/implementation are RV.2.1/RV.2.2. SSDF does not prescribe agent authority, independent acceptance, or aggregate budget semantics.
+
+### D-S09 — OWASP Secrets Management Cheat Sheet: focused Wave 2 locators
+
+- **Primary URL:** [Secrets Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html).
+- **Edition/date:** Rolling project guidance; no fixed edition or reliable publication/update date was displayed in the inspected page. Retrieved 2026-09-27.
+- **Verified locators:** §§2.3, 2.6 and 2.7 discuss access control, audit events, and secret lifecycle; §3.1 discusses CI/CD hardening and limiting/protecting access.
+- **Limits:** Informative guidance, not a formal standard or efficacy guarantee. The page is mutable and lacks a reliable date/snapshot. Applying these practices to agent delegation and every downstream consumer is a framework inference.
+
+### D-S12 — NIST SP 800-53 Rev. 5: focused Wave 2 locators
+
+- **Primary URL:** [NIST SP 800-53 Rev. 5 PDF](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf).
+- **Edition/date:** September 2020; the cover says updates through 2020-12-10. This verification opened that PDF on 2026-09-27; it is not a new parse of the later 5.2.0 machine-readable catalog.
+- **Verified locators:** CM-2 baseline configuration maintenance/review; CM-3 configuration change control and approvals; CM-5 access restrictions for changes; IA-4 identifier management; IA-5 authenticator management; AU-3 event-record content; AU-5 audit-process failure response; AU-9 audit-information protection; AU-12 audit generation; SI-12 information management and retention plus its PII-minimization enhancements; MP-6 sanitization for designated media before disposal/release/reuse. The existing source-record page references remain as recorded in D-S12; control identifiers are the stable locators used here.
+- **Limits:** The controls are organization-tailored and do not establish complete agent workflow routes or runtime truth of an audit witness. SI-12 supports information lifecycle/privacy requirements; MP-6 is media sanitization, not proof of logical provider deletion, active-context erasure, or removal of irreversible external copies.
+
+### D-S13 — NIST IR 8397: focused Wave 2 locators
+
+- **Primary URL:** [NIST IR 8397 PDF](https://nvlpubs.nist.gov/nistpubs/ir/2021/NIST.IR.8397.pdf).
+- **Edition/date:** Final, October 2021. Directly opened 2026-09-27.
+- **Verified locators:** §1.3 scopes the guidance to executable computer programs and excludes ancillary material such as configuration, permissions, procedures, and hardware. §2 presents recommended verification techniques, including threat modeling and static/dynamic/code-based tests.
+- **Limits:** The program-verification scope does not establish coverage of configuration or agent workflow predicates; recommended coverage measures are not universal security-sufficiency thresholds.
+
+### E-S01 — NIST SP 800-160 Volume 1 Revision 1: focused Wave 2 locators
+
+- **Primary URL:** [NIST SP 800-160 Volume 1 Revision 1 PDF](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-160v1r1.pdf).
+- **Edition/date:** November 2022, Revision 1. Directly opened 2026-09-27. This identifies Volume 1 and does not refer to Volume 2.
+- **Verified locators:** §3.3.3 discusses assurance-case reasoning and evidence methods (analysis, demonstration, inspection, testing/evaluation) related to stakeholder requirements; Appendix D §D.4.2; Appendix E.7 addresses compositional trustworthiness.
+- **Limits:** Systems-security-engineering guidance supports assurance practice but does not establish the truth of a specific claim, mandate this catalog’s per-predicate record structure, or prescribe an agent-specific assurance level.
+
+### D-S03 and D-S04 — SLSA Build v1.2 and artifact verification: focused Wave 2 locators
+
+- **Primary URLs:** [Build requirements](https://slsa.dev/spec/v1.2/build-requirements); [artifact verification](https://slsa.dev/spec/v1.2/verifying-artifacts); [v1.2 release announcement](https://slsa.dev/blog/2025/11/announce-slsa-v1.2).
+- **Edition/status:** The specification pages identify v1.2 as approved; the existing release record dates its announcement 2025-11-24. Pages directly reopened 2026-09-27.
+- **Verified locators:** Build Platform Provenance generation and isolation-strength requirements; artifact-verification “How to verify” and Steps 1–2 check trusted builder identity, subject identity and expected source/build parameters.
+- **Limits:** SLSA supports build provenance and artifact identity relative to configured trust roots and its stated threat model. It does not establish source intent, semantic safety, arbitrary runtime loading identity, or behavior outside the build/verifier boundary. Applying artifact identity to an agent’s requested-to-loaded-to-used chain is framework synthesis.

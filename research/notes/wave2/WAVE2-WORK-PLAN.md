@@ -26,7 +26,7 @@ For each group: existing primary evidence → candidate properties → Astra KEE
 
 ## Representation and separation
 
-`controls/controls.yaml` will hold complete records in the unchanged frozen schema. The eight golden entries will remain structurally equal to their approved standalone records. Human-readable family documents and the catalog index will expose properties and assessment expectations without dumping every field.
+`controls/controls.yaml` holds complete records in the unchanged frozen schema. The eight golden entries remain structurally equal to their approved standalone records. Human-readable family documents and the catalog index expose properties and assessment expectations without dumping every field.
 
 A separate catalog index may record family membership, explanatory classification and typed dependency relationships. It cannot weaken normative applicability or invent new schema fields. Dependency conditions must identify the path or transition that requires them.
 
@@ -40,5 +40,13 @@ Complete only after all families have a disposition, all accepted controls have 
 
 ## Progress
 
-- Approved golden snapshot validated and committed.
-- Property derivation, independent boundary review and family evidence inventory in progress.
+- Approved golden snapshot validated and committed (`5fd34ad`).
+- All sixteen families dispositioned; nine additional property records selected after Sol derivation and two Astra boundary reviews. The count follows the property decisions in the derivation log.
+- CONFIG and ASSURE reviewed, corrected, schema-validated and committed with the eight unchanged golden records (`9e55237`).
+- IDENTITY and SECRET reviewed, corrected, schema-validated and committed (`86e4150`). The credential review explicitly preserves a compromised worker even where it can use a narrowly bounded task token.
+- DATA/RETAIN reviewed and committed (`68bb48a`); actual retained live context, private checkpoints and consumer fencing are explicit.
+- BUILD reviewed and committed (`6278fb4`); mandatory lineage cannot be narrowed away and direct configuration delivery requires no invented compilation.
+- VERIFY/VULN reviewed and committed (`059dbcc`); relevant authoritative requirement coverage and maintained vulnerability intake/monitoring close the remaining property gaps.
+- All seventeen records accepted by Astra after revision; the independent bounded catalog review recommends acceptance. Family/navigation/dependency/schema-review documents committed (`b73e37a`), with 135 scoped joins and sixteen family views.
+- Validator regressions and finite reference models passed and were committed separately from preserved historical validation artifacts (`aa88ac1`). Primary-source verification reused registered sources; no broad landscape search was performed.
+- Final evidence, traceability, assessment and bounded adversarial reports are complete. The strict full-output/reference/preservation gate passes with no issues, and all eighteen generated reading/traceability files reproduce byte-for-byte. The [decision](WAVE2-DECISION.md) records `WAVE2_CONTROL_CATALOG_COMPLETE`; the completion commit preserves the remaining reports and validation evidence. Wave 3, website, commercial assessment implementation and release work have not begun.

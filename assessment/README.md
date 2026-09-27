@@ -2,7 +2,7 @@
 
 These notes describe requirements for future assessments. They do not implement an assessment service, scoring system, certification, or commercial methodology.
 
-The [normative catalog](../controls/CONTROL-CATALOG.md) defines reusable security properties, enforcement contracts and evidence requirements. A human-approved profile selects the workflow scope, losses, classifications, permitted autonomy, threat assumptions and assurance expectations. An assessment instance binds those requirements and decisions to actual systems and observations.
+The [normative catalog](../controls/CONTROL-CATALOG.md) defines reusable security properties, enforcement contracts and evidence requirements. A human-approved profile selects the workflow scope, losses, classifications, permitted autonomy, threat assumptions and assurance expectations. The profile may narrow permitted reach and choose a proportionate assurance level, but cannot weaken an applicable control's L1 minimum or relabel a declared compromised actor as trusted to claim conformance. An assessment instance binds those requirements and decisions to actual systems and observations.
 
 Keep these three layers distinct:
 

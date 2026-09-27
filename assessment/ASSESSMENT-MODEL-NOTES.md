@@ -6,7 +6,7 @@
 
 A named workflow owner joins the record. Resource, data, authorization, execution, acceptance, evidence and response owners retain their distinct decisions. Record the human authority behind classifications, permitted recipients/operations, consequence limits, autonomy, stronger compromise assumptions, assurance selection and accepted residuals. A generated recommendation or another agent's agreement is not that authority.
 
-Implementation complexity, staffing, operational burden, cost tolerance and available budget are profile constraints. They may motivate a narrower workflow or lower exposure. They cannot turn missing L1 protection into conformance. A higher assurance level is appropriate only for a supported stronger scope and threat argument; it is not universally the correct business choice.
+Implementation complexity, staffing, operational burden, cost tolerance and available budget are profile constraints. They may motivate a narrower workflow or lower exposure. A profile may scope permitted reach, but cannot weaken an applicable control's L1 minimum or relabel a declared compromised actor as trusted to claim conformance. L2 strengthens protection for the same scoped property; L3 additionally states a stronger compromise or failure assumption and surviving roots. Humans choose a proportionate supported level; a higher level is not universally the correct business choice.
 
 ## Instance identity and scope
 
