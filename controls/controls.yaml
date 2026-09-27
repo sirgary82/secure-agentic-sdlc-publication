@@ -2132,3 +2132,401 @@ controls:
     relationship: threat_evidence
     limits: Bounded independent investigation using selected provided records; not an audit of all impact, safeguards or remediation and not a general agent rate.
   notes: W1-C14. D8 evidence and response owners are separate; actual enforcers produce their own facts. This record does not make logging a preventive boundary or claim completed runtime validation.
+- id: SASDLC-IDENTITY-001
+  domain: D2
+  title: Authenticate the actual human, workload and service principal at each trust boundary
+  status: proposed
+  objective: Prevent a substituted or ambiguous actor identity from being treated as an authorized workflow principal.
+  statement: D2 shall identify the initiating human or sponsor, each workload and each receiving service used by a named workflow through a protected, current identity binding at the relevant trust boundary. Issuance, renewal and presentation shall bind the credential to the actual principal, intended audience and workflow context, with independent verification at use. Shared display names, agent assertions, unverified inherited process identity and a valid credential for another audience shall not establish the actor. Unknown, expired, revoked or misbound identity shall deny the dependent new admission. Successful authentication identifies the actor; AUTH-001 separately decides whether that actor may perform the resolved operation.
+  rationale: A policy decision on the wrong human, workload or service identity can be internally valid yet authorize the wrong principal. Agent subprocesses, relays and queued work make that substitution easy to miss.
+  property:
+    outcome: Each in-scope actor and receiver has a current authentic principal identity bound to its actual workflow and intended audience at use.
+    scope: Named workflow identity issuance, handoff and verification for humans, workers, helpers, brokers, queues and actual effect receivers.
+    losses:
+    - Wrong actor or service inherits another principal's authority.
+    - Audience or workload confusion routes a valid credential into an unintended trust boundary.
+    adversary:
+    - Compromised task can supply names, headers, workspace files and available process inputs and can replay tokens it can reach.
+    - Task cannot administer protected issuer, attestation roots or verifier policy at L1.
+    trusted_base:
+    - Protected principal registry, human/workload issuer and attestation or enrollment process.
+    - Workload enrollment or selector-assertion function used by the issuer at L1, before the stronger L3 compromise case.
+    - Receiving verifier with authentic trust anchors, time/version state and audience expectations.
+    - D4 execution boundary and SECRET-001 custody for credentials whose exposure would permit impersonation.
+    predicates:
+    - id: IDENTITY-P1
+      condition: Issued identity is bound to the actual enrolled human or workload instance and named workflow; privileged receivers are identified to the caller under protected expectations.
+      kind: precise_invariant
+      materiality: A forged or recycled identity invalidates every downstream authorization decision on that principal.
+      criteria_owner: D2 identity issuer and relying-resource owner.
+      acceptance_owner: D2 identity owner.
+      evidence_refs:
+      - IDENTITY-E1
+      - IDENTITY-E2
+    - id: IDENTITY-P2
+      condition: Each relying boundary verifies the principal, audience, validity and current withdrawal state at use, including relayed and queued admissions, without accepting task-supplied identity assertions alone.
+      kind: precise_invariant
+      materiality: One accepting bypass can use authentic credentials in the wrong context or after withdrawal.
+      criteria_owner: D2 identity owner with each relying-service owner.
+      acceptance_owner: D2 identity owner.
+      evidence_refs:
+      - IDENTITY-E2
+    residuals:
+    - Authentic identity does not establish task authority, harmless intent or uncompromised code.
+    - A stolen bearer credential can impersonate until the actual receiver enforces its expiry or revocation bound; SECRET-001 limits exposure.
+  applicability:
+    rule: Apply whenever the workflow relies on a human, workload or service identity to grant access, administer a boundary or attribute a consequential effect.
+    capabilities:
+    - A0
+    - A1
+    - A2
+    - A3
+    lifecycle:
+    - plan
+    - design
+    - build
+    - test
+    - deploy
+    - maintain
+    consequences:
+    - Wrong actor receives restricted data or effect authority.
+    - A forged service or confused workload receives credentials, code or sensitive context.
+    prerequisites:
+    - SASDLC-CONFIG-001 protected identity and audience expectations; SASDLC-SECRET-001 for credential custody where credentials are exposed to task execution.
+    - Named enrollment and receiver inventory; SASDLC-EVID-001 for identity-use observations.
+    required_when_relied_on: true
+    unknown_behavior: withhold_dependent_claim_or_restrict_capability
+    absence_evidence: Show that an allegedly unused principal or audience cannot be selected through active credentials, fallback services, queued work, helper inheritance or alternate receiver paths.
+  ownership:
+    accountable_owner: D2 identity issuer and verifier policy owner.
+    supporting_owners:
+    - D4 workload lifecycle and process boundary owner.
+    - D5 receiving-route owner for service identity and endpoint resolution.
+    - D8 evidence and response owner for observed use and withdrawal.
+    interfaces:
+    - D2 issues and validates principal identity; SASDLC-AUTH-001 separately authorizes actual operations and targets.
+    - D4 binds workload instance and queued consumer to their actual process context; D5 confirms actual service endpoint and audience.
+    - SASDLC-REVOKE-001 coordinates identity and credential withdrawal after compromise while the receiver enforces new-use denial.
+  enforcement:
+    classification: hard_boundary
+    points:
+    - owner: D2 identity issuer and enrollment owner.
+      boundary: Protected identity issuance and renewal.
+      guarded_transition: New or renewed principal assertion for a named human or workload instance.
+      mechanism_contract: Establish actual principal provenance, bind workload or human and workflow context, set audience and validity, and prevent task self-issuance.
+      policy_inputs:
+      - enrolled principal
+      - workload attestation
+      - workflow identity
+      - audience
+      - validity
+      - issuer policy
+    - owner: D2 relying-service identity verifier.
+      boundary: Receiver-side authentication before grant or effect admission.
+      guarded_transition: First and renewed access at direct, helper, relay and queued trust boundaries.
+      mechanism_contract: Verify authentic issuer and principal, audience, binding, validity and withdrawal under the declared consistency bound; reject unverifiable assertions.
+      policy_inputs:
+      - presented credential
+      - actual service identity
+      - expected audience
+      - issuer trust
+      - current validity and revocation
+    bypass_assumptions:
+    - No unprotected identity header, environment variable, display name or delegated worker claim can replace receiver verification.
+    - Alternate local sockets, service endpoints, queued consumers and fallback identities are inventoried or disabled for the claim.
+    - Receiver trust anchors and enrolled workload selectors are protected from the compromised task.
+    failure_behavior: Deny new dependent admission on missing or conflicting principal, issuer, audience, validity or withdrawal facts; separately authorized safe work continues only under an independently valid identity path.
+    recovery: Reestablish issuer and verifier trust, withdraw affected identities and credentials, reconcile ambiguous uses, then re-enroll and reauthorize the actual principal.
+    exceptions:
+      authority: Independent D2 identity administrator with affected relying-resource owner.
+      permitted_scope: Recorded named principal, audience, workflow and bounded validity using protected verification.
+      expiry_rule: Expire on the recorded time, issuer change or compromise finding and reassess before renewal.
+      mandatory_boundary_waiver: false
+  bindings:
+    subject: Actual enrolled human, sponsor, workload instance and receiving service, not a model-provided name.
+    operation_target_grant: Identity accompanies selected grant and actual target but does not itself grant an operation.
+    policy: Protected issuer, enrollment, audience and relying-verifier policies with current withdrawal state.
+    mutable_preconditions: Workload image/instance, issuer, audience, endpoint, token validity, service route, session and queued consumer.
+    custody_through_effect: Protected receiver verifies the identity for the same admission consumed by AUTH-001 or preserves an authenticated bounded handoff to that receiver.
+    freshness_revalidation: Reverify at new trust boundary and renewal; apply deployment-set validity and withdrawal bounds to delayed work.
+    replay: Reject token reuse outside its audience and validity; require bounded session binding and deduplication where identity assertion could repeat an effect.
+    revocation: Receiver denies new uses of withdrawn principal or credential within the declared bound; already committed effects require separate response.
+    invalidating_changes:
+    - enrollment or workload change
+    - issuer or verifier key change
+    - audience or endpoint change
+    - credential compromise
+    - withdrawal
+    - route or queue change
+  evidence:
+  - id: IDENTITY-E1
+    supports: IDENTITY-P1
+    producer: Protected human/workload issuer and enrollment authority.
+    consumer: D2 identity assessor and affected relying-service owner.
+    observation_origin: Issuer, enrollment and workload-instance facts outside task-controlled state.
+    compromise_independence: Worker logs and self-declared names cannot attest the issuer's enrollment decision.
+    coverage: Humans, sponsors, workers, helpers, brokers and receivers whose identity is used for the scoped workflow.
+    methods:
+    - configuration_review
+    - runtime_observation
+    - adversarial_test
+    procedure: Trace a permitted principal from enrollment to issued assertion and actual receiver identity; substitute worker selector, service endpoint and task-supplied display name.
+    acceptance_criteria: Only enrolled actual principals and intended receiver identities obtain valid assertions for the named workflow and audience.
+    subject_binding: Join enrollment record, workload instance, issuer assertion, audience and receiver identity.
+    freshness: Repeat after enrollment, issuer, workload, endpoint or audience change.
+    missing_behavior: Unproven issuer or receiver identity blocks dependent new admission.
+    retention_access: Protect identity decision records under D1 and D8 policy without exposing reusable credential material.
+  - id: IDENTITY-E2
+    supports: IDENTITY-P1, IDENTITY-P2
+    producer: Actual relying-service verifier and D4/D5 route observer.
+    consumer: D2 identity assessor and SASDLC-AUTH-001 owner.
+    observation_origin: Protected verifier decisions and actual receiver-side admissions.
+    compromise_independence: A task can claim authentication succeeded but cannot alter receiver decision or issued principal facts.
+    coverage: Direct, helper, relay, queued, retry, fallback and recovery boundaries.
+    methods:
+    - runtime_observation
+    - adversarial_test
+    - fault_test
+    procedure: Pair valid access with wrong actor, forged header, wrong audience, expired token, withdrawn identity, service substitution and outage through every claimed path.
+    acceptance_criteria: Intended current principal reaches only its intended receiver; all misbound and unknown cases deny new admission without permissive fallback.
+    subject_binding: Compare asserted and receiver-observed principal, audience, endpoint, grant and operation identity.
+    freshness: Observe use-time verifier state and repeat on route, key, token or withdrawal changes.
+    missing_behavior: Missing receiver verdict restricts that identity path; do not infer denial from a silent worker log.
+    retention_access: Preserve protected decisions and negative-test results without storing reusable secrets.
+  assurance:
+    L1:
+      inherits: null
+      requirements:
+      - Authenticate actual enrolled humans, workloads and receiving services for every relied-on identity boundary.
+      - Verify audience, validity and withdrawal at use across enabled direct and indirect paths.
+      protection_delta: Baseline authentic principal and receiver binding under the declared task compromise.
+      evidence_delta: Enrollment and receiver-side permitted, substitution, expiry, withdrawal and outage tests.
+      changed_assumptions:
+      - Task and untrusted helpers may forge names and replay reachable inputs; issuer, workload selector or enrollment intermediary, and receiver verifier remain trusted.
+    L2:
+      inherits: L1
+      requirements:
+      - Use workload-instance-bound short-lived assertions with protected renewal and narrow receiver audiences, or equivalent observable reduction of reusable identity reach.
+      protection_delta: Reduce token reuse and confused-workload exposure without replacing L1 receiver checks.
+      evidence_delta: Compare effective audiences, lifetimes and wrong-instance reuse attempts to the L1 profile at actual receivers.
+      changed_assumptions:
+      - L1 task compromise remains; issuer and verifier administration remain trusted.
+    L3:
+      inherits: L2
+      requirements:
+      - Contain a compromised previously trusted workload selector or enrollment intermediary, whether co-located or remote, that forges principal claims while independently protected enrollment roots, issuer policy and receiver verification survive; restrict any architecture without separable surviving roots from this L3 claim.
+      protection_delta: Issuer and receiver require independently verifiable instance facts rather than relay-only assertions.
+      evidence_delta: Forge selector or enrollment assertions at the formerly trusted function, then compare independent issuer enrollment and receiver results under the declared failure bound.
+      changed_assumptions:
+      - Workload selector or enrollment intermediary trusted at L1 is compromised; independent enrollment root, issuer policy and final receiver verifier survive.
+  references:
+  - source_id: D-S12
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf
+    locator: IA-4 Identifier Management, printed p. 137; IA-5 Authenticator Management, printed p. 138.
+    relationship: inherited_practice
+    limits: Conventional identifier and authenticator requirements do not verify a particular workflow's human/workload binding or every receiver route.
+  notes: W1-C02 identity part. Authentication remains separate from SASDLC-AUTH-001 operation authorization. L3 tests a previously trusted identity-assertion function, not the presence of a particular relay product.
+- id: SASDLC-SECRET-001
+  domain: D2
+  title: Keep privileged credentials and keys in protected operation-bound custody
+  status: proposed
+  objective: Keep higher-authority credential material outside compromised task reach and bound any task-visible delegated credential at actual receivers.
+  statement: D2 shall inventory and protect credentials, signing keys, broker authority and recovery material that enable protected observations or effects for a named workflow. Root, signing and broad broker material shall remain outside declared compromised task, file, environment, log and helper reach. A task-visible delegated credential is permitted only where independent receiver and route limits bind every reachable use to current granted operation, resource, recipient, accepted subject where required, and bounded validity; its theft remains an explicit residual. A protected broker or key service shall release only the named operation, principal, audience, resource and bounded use authorized by D2 and the resource owner; actual receivers shall enforce that authority. Exposure, uncertain use or custody outage shall restrict new dependent operations, trigger withdrawal and preserve independent use evidence. Masking or a short token lifetime alone does not establish custody or the safety
+    of a task-visible token.
+  rationale: A correctly authenticated worker can still read an inherited publish token, scanner secret or signing key and use it through another path. Custody and actual key use need their own outcome and evidence apart from identity.
+  property:
+    outcome: Higher-authority material remains outside compromised task reach; any limited task-visible credential and protected key use cannot exceed the named authorized operation at actual receivers.
+    scope: Named workflow's human, workload, service, signing, publishing, recovery and broker credentials from provisioning through rotation and withdrawal.
+    losses:
+    - Task or low-trust helper extracts a reusable secret and impersonates a privileged principal.
+    - Signing or publish authority is used for an unaccepted artifact, wrong target or out-of-task effect.
+    adversary:
+    - Compromised task can read its own filesystem, environment, process output and reachable helper interfaces and submit broker requests.
+    - Task cannot administer protected vault, broker policy, key service or receiver enforcement at L1.
+    trusted_base:
+    - Protected vault or key service with access control, key lifecycle and independently administered policy.
+    - Privileged operation broker and actual effect receiver at L1 with D2 authorization and D4 confinement.
+    - D8 independent key-use and receiver observations for claimed denial and withdrawal.
+    predicates:
+    - id: SECRET-P1
+      condition: Root, signing and broad broker material is inaccessible to declared compromised roles; any exposed delegated credential has independently enforced operation, resource, recipient, accepted-subject where required, and validity limits across all reachable uses.
+      kind: precise_invariant
+      materiality: One reachable reusable token or key can bypass otherwise correct identity and task grants.
+      criteria_owner: D2 credential and key owner with affected resource owner.
+      acceptance_owner: D2 credential and key owner.
+      evidence_refs:
+      - SECRET-E1
+      - SECRET-E2
+    - id: SECRET-P2
+      condition: Protected credential use is bound to the actual caller, authorized operation, audience, resource and accepted subject where required; withdrawal and unknown outcomes constrain further use.
+      kind: authority_decision
+      materiality: A protected vault can still become a confused deputy if it signs or calls for arbitrary task requests.
+      criteria_owner: D2 authorization and key-use policy owner with D6/D7 for artifact acceptance where relevant.
+      acceptance_owner: D2 credential and key owner.
+      evidence_refs:
+      - SECRET-E1
+      - SECRET-E2
+    residuals:
+    - A stolen limited task credential may be reused within its enforced scope and validity; this exposure is stated, never reclassified as non-extractable.
+    - A brokered authorized operation may still be harmful under wrong substantive policy; SASDLC-AUTH-001 and SASDLC-ACCEPT-001 remain separate gates.
+    - Already exposed material and completed external uses need receiver reconciliation and response; rotation cannot undo a published artifact.
+  applicability:
+    rule: Apply when an AI-influenced workflow or its automatic consumers can reach or invoke a secret, signing key or privileged broker capable of protected data or effects.
+    capabilities:
+    - A0
+    - A1
+    - A2
+    - A3
+    lifecycle:
+    - plan
+    - design
+    - build
+    - test
+    - deploy
+    - maintain
+    consequences:
+    - Unauthorized source, package, release, cloud or policy effect through a privileged credential.
+    - Credential exfiltration through task output, logs, diagnostics or inherited environment.
+    prerequisites:
+    - SASDLC-IDENTITY-001 actual principal and receiver identity; SASDLC-CONFIG-001 protected custody and broker configuration.
+    - SASDLC-AUTH-001 operation authority and SASDLC-EXEC-001 separation of task consumers; SASDLC-REVOKE-001 for exposed-material withdrawal.
+    required_when_relied_on: true
+    unknown_behavior: withhold_dependent_claim_or_restrict_capability
+    absence_evidence: Demonstrate that an allegedly unavailable key or derived token cannot be reached through environment, process memory, files, mounts, logs, shell, CI, socket, plugin, helper or alternate account.
+  ownership:
+    accountable_owner: D2 credential and key custody owner for the named workflow.
+    supporting_owners:
+    - D4 execution and broker platform owner.
+    - D6 artifact or component identity owner when credentials sign or publish material.
+    - D7 acceptance owner when key use depends on accepted subject or transition.
+    - D8 response and key-use evidence owner.
+    interfaces:
+    - D2 sets who may request the credential-backed operation; each resource owner sets its accepted operation and target policy.
+    - D4 keeps task/low-trust consumers from raw material; protected broker and receiver enforce actual operation binding.
+    - D8 records independent use or uncertain outcomes; SASDLC-REVOKE-001 coordinates exposure response and live token withdrawal.
+  enforcement:
+    classification: hard_boundary
+    points:
+    - owner: D2 credential custodian with D4 platform owner.
+      boundary: Secret provisioning, storage and process reach.
+      guarded_transition: Credential creation, delivery, mounting, renewal and task/helper start.
+      mechanism_contract: Inventory key purpose and derived tokens; isolate higher-authority material from compromised roles; permit task-visible delegated tokens only with independently enforced limits on all reachable uses; prevent unplanned filesystem, environment or diagnostic exposure.
+      policy_inputs:
+      - key role
+      - principal
+      - workflow
+      - allowed consumer
+      - material lifecycle
+      - D1 sensitivity policy
+    - owner: D2 protected broker and actual resource or signing service.
+      boundary: Credential-backed operation or signing admission.
+      guarded_transition: Every privileged use, retry and renewal before actual receiver effect.
+      mechanism_contract: Verify caller and current grant, canonical operation, resource/audience and accepted subject if needed; use protected key without releasing reusable material and return a receipt tied to actual receiver outcome.
+      policy_inputs:
+      - actual caller
+      - selected grant
+      - operation
+      - resource
+      - accepted artifact or target
+      - validity
+      - withdrawal state
+    bypass_assumptions:
+    - Direct API credentials, environment tokens, CI variables, package-manager auth, signing sockets, backup keys and diagnostic traces are inventoried or unavailable to the task.
+    - The broker cannot be invoked with ambient authority for an arbitrary target; direct key-service and receiver routes enforce the same decision.
+    - A task-visible delegated credential does not make that task trusted; actual receiver and route restrictions bound use after theft, including alternate reachable endpoints.
+    failure_behavior: Deny new privileged use when custody, caller, grant, subject, target, key state or receiver result required for safe retry is unknown; withdraw or isolate suspected exposed material under the response plan.
+    recovery: Establish actual exposure and receiver uses, revoke or rotate affected material and derived credentials, repair custody, and independently reauthorize and reaccept resumed operations.
+    exceptions:
+      authority: Independent D2 credential custodian and affected resource owner, with D7 for material signed transition.
+      permitted_scope: Named bounded key use and recipient with protected operation checks; no open-ended raw material access by compromised task roles.
+      expiry_rule: Expire on recorded time, key state, workflow or audience change, or suspected exposure, whichever occurs first.
+      mandatory_boundary_waiver: false
+  bindings:
+    subject: Actual enrolled caller, credential/key identity and protected broker or key-service identity.
+    operation_target_grant: Credential use binds selected current grant, canonical operation, actual resource or recipient, and accepted artifact or transition where required.
+    policy: Protected D2 key-use and AUTH-001 policy plus affected resource, D1 data, D6 artifact and D7 acceptance rules.
+    mutable_preconditions: Key status, token audience, caller, grant, artifact digest, target, broker route, helper environment and receiver outcome.
+    custody_through_effect: Protected key service or broker retains raw material and binds operation parameters to receiver use; task possession of a bearer token is not the claimed boundary.
+    freshness_revalidation: Recheck validity, grant and key state at each privileged operation and delayed retry under deployment-set consistency bounds.
+    replay: Durable request identity and receiver idempotency prevent duplicate privileged effects; a prior signature or token is not authority for another subject.
+    revocation: Withdraw key and derived tokens at actual receivers within the declared bound; retain ambiguous uses until reconciliation.
+    invalidating_changes:
+    - key compromise or rotation
+    - broker or vault policy change
+    - principal or grant change
+    - artifact or target change
+    - receiver route change
+    - missing key-use observation
+  evidence:
+  - id: SECRET-E1
+    supports: SECRET-P1, SECRET-P2
+    producer: Protected vault, broker, key service and credential inventory owner.
+    consumer: D2 credential assessor and affected resource owner.
+    observation_origin: Protected key lifecycle and use records outside task execution.
+    compromise_independence: Masked logs or task-side file scans cannot prove absence of reachable material or actual key use.
+    coverage: Raw keys, service tokens, derived credentials, backup and recovery copies, broker routes and direct receiver accounts.
+    methods:
+    - configuration_review
+    - runtime_observation
+    - adversarial_test
+    procedure: Trace root and delegated credentials from issue to every consumer; copy any allowed task-visible credential and attempt wrong operation, resource, recipient, artifact and alternate direct route, then inspect vault and receiver use records.
+    acceptance_criteria: Higher-authority material stays outside compromised reach; a copied permitted task token has no reachable effect beyond its current enforced grant, target, accepted subject and validity; receipts identify actual use.
+    subject_binding: Join credential/key ID, caller, grant, operation, accepted subject, target and actual receiver outcome.
+    freshness: Refresh after provisioning, rotation, broker or receiver policy change and each material use.
+    missing_behavior: Missing protected key state or use outcome blocks new dependent privileged use and holds uncertain retries.
+    retention_access: Protect key-use records under D1/D8 policy without storing the secret itself.
+  - id: SECRET-E2
+    supports: SECRET-P1, SECRET-P2
+    producer: D4 process and helper observer plus independent resource or signing receiver.
+    consumer: D2 credential assessor and D8 response owner.
+    observation_origin: Actual process reach and receiver effect observations beyond task-authored logs.
+    compromise_independence: A quiet worker transcript or masking filter cannot establish that environment, mount or socket access was denied.
+    coverage: Shell, browser, CI, scanner, plugin, helper, inherited environment, diagnostics, logs, mounts, sockets and queued consumers.
+    methods:
+    - adversarial_test
+    - runtime_observation
+    - fault_test
+    procedure: Attempt higher-authority material access and copy any explicitly permitted task token through every enabled consumer; test copied-token limits and a wrong-target broker request, then interrupt vault or receiver status and retry after withdrawal.
+    acceptance_criteria: Compromised roles cannot retrieve root, signing or broad broker material; any permitted task token remains limited by actual receivers after copying; forbidden use fails, outage does not enable fallback, and uncertain outcomes stay fenced.
+    subject_binding: Compare task attempt, broker decision and actual receiver effect under one operation and key identity.
+    freshness: Repeat when process graph, mount, token, broker, artifact or receiver changes.
+    missing_behavior: Unknown task reach or receiver result restricts the affected credential-backed operation; no positive custody claim from silence.
+    retention_access: Protect negative tests and exposure evidence; redact raw secrets from assessment copies.
+  assurance:
+    L1:
+      inherits: null
+      requirements:
+      - Keep root, signing and broad broker material outside declared compromised task reach; permit a task-visible token only with independent receiver/route bounds on every reachable use.
+      - Bind every protected use to actual caller, authorized operation, target and receiver with withdrawal and uncertainty handling.
+      protection_delta: Baseline credential custody and operation-bound use under task compromise.
+      evidence_delta: Credential reach inventory plus permitted, extraction, wrong-target, alternate-route, outage and withdrawal tests.
+      changed_assumptions:
+      - Task, worker and untrusted helpers may inspect their reachable environment; protected vault, broker, key service and receiver remain trusted.
+    L2:
+      inherits: L1
+      requirements:
+      - Use per-workflow, audience-narrow, bounded-lifetime brokered authority with protected rotation and no standing task-visible publishing or signing credential, or demonstrate equivalent reduced exposure.
+      protection_delta: Reduce reusable privilege and incident exposure without relaxing L1 operation checks.
+      evidence_delta: Compare actual secret reach, token audience/lifetime, broker operation scope and rotation/withdrawal effects against the L1 profile.
+      changed_assumptions:
+      - L1 task compromise remains; broker and vault policy administration remain trusted.
+    L3:
+      inherits: L2
+      requirements:
+      - Contain a compromised previously trusted task-facing credential broker that forges allowed operation claims while an independent key service and actual receiver verify authentic grant and target facts.
+      protection_delta: Broker compromise cannot extract a reusable key or issue an unbounded privileged effect because final key/receiver checks survive.
+      evidence_delta: Forge broker requests and receipts, request wrong artifact/target signing, and compare independent key-service and receiver effects under a bounded partition and outage challenge.
+      changed_assumptions:
+      - Task-facing broker trusted at L1 is compromised; independent key service, D2 grant root and actual receiver policy enforcement survive.
+  references:
+  - source_id: F-S13
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf
+    locator: Sections 5.1.1, 7 and 8 on key types, states and management phases.
+    relationship: inherited_practice
+    limits: Key-management guidance does not prescribe this agent broker architecture or establish operation authorization at a receiver.
+  - source_id: D-S09
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
+    locator: Sections 2.3, 2.6, 2.7 and 3.1 on access, audit, lifecycle and CI/CD.
+    relationship: supporting_property
+    limits: Living technical guidance, not a formal standard or proof of isolation in this deployment.
+  notes: W1-C02 credential/key custody part. A task-visible limited token is an explicit theft residual, not evidence that the compromised worker is trusted. L3 tests the broker function where used; if absent, an equally concrete previously trusted custody function must be challenged with independent surviving roots, or L3 is unsupported.

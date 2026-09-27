@@ -295,3 +295,49 @@ controls:
   - D8 governs event evidence and custody; each protected enforcer and receiver produces its own decision/effect observation.
   shared_evidence:
   - Origin-authenticated enforcer events join independent receiver effects or explicit unknown status.
+- id: SASDLC-IDENTITY-001
+  primary_family: W1-C02
+  additional_families: []
+  classification: MIXED
+  dependencies:
+  - control: SASDLC-CONFIG-001
+    kind: prerequisite
+    when: Issuer, enrollment, audience and receiver expectations are configured for the named workflow.
+  - control: SASDLC-SECRET-001
+    kind: supporting
+    when: Credential exposure could enable impersonation; protected authenticator handling is still required here.
+  - control: SASDLC-EVID-001
+    kind: prerequisite
+    when: Protected issuer and receiver-use observations are mandatory to the identity claim.
+  shared_enforcement:
+  - D2 receiver verification provides actual principal facts to SASDLC-AUTH-001, which decides operations separately.
+  - D4 binds workload instances and queued consumers; D5 confirms actual receiver endpoint and audience.
+  shared_evidence:
+  - Protected issuer enrollment and receiver authentication decisions join SASDLC-AUTH-001 grant and effect records.
+- id: SASDLC-SECRET-001
+  primary_family: W1-C02
+  additional_families: []
+  classification: CONVENTIONAL
+  dependencies:
+  - control: SASDLC-IDENTITY-001
+    kind: prerequisite
+    when: Protected key and broker use relies on actual caller and receiver identities.
+  - control: SASDLC-CONFIG-001
+    kind: prerequisite
+    when: Key, vault, broker and receiver settings govern enabled privileged paths.
+  - control: SASDLC-AUTH-001
+    kind: prerequisite
+    when: A credential-backed operation needs current task grant and resolved target authority.
+  - control: SASDLC-EXEC-001
+    kind: prerequisite
+    when: Task or helper process reach must exclude reusable credential material.
+  - control: SASDLC-REVOKE-001
+    kind: supporting
+    when: Exposure or uncertain use triggers effective withdrawal and restoration.
+  - control: SASDLC-EVID-001
+    kind: prerequisite
+    when: Protected key-service or actual receiver use evidence is required.
+  shared_enforcement:
+  - D2 owns privileged material and broker policy; D4 confines task reach; actual key service and receiver enforce operation-bound use.
+  shared_evidence:
+  - Key-service use receipts and receiver effects are joined to SASDLC-AUTH-001 and SASDLC-EVID-001 operation identity.
