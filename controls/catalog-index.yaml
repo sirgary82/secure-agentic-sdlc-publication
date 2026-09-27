@@ -431,3 +431,72 @@ controls:
   - D7 independently accepts source and release subject/target; SASDLC-SUPPLY-001 separately binds component admission to runtime loaded material.
   shared_evidence:
   - Protected build-control-plane provenance joins actual material inputs, output digest, transfer and release-consumer receipt.
+- id: SASDLC-VERIFY-001
+  primary_family: W1-C12
+  additional_families:
+  - W1-C05
+  - W1-C13
+  classification: CONVENTIONAL
+  dependencies:
+  - control: SASDLC-CONFIG-001
+    kind: prerequisite
+    when: Actual workflow and protected requirement/test settings define the assessed subject.
+  - control: SASDLC-ASSURE-001
+    kind: supporting
+    when: The joined scope and threat/loss record feeds coverage selection; completed verification later feeds the joined case.
+  - control: SASDLC-ACCEPT-001
+    kind: prerequisite
+    when: A material source, workflow, artifact or effect transition consumes verification results.
+  - control: SASDLC-EVID-001
+    kind: prerequisite
+    when: Protected test execution, result, finding and actual-subject evidence is required.
+  - control: SASDLC-EXEC-001
+    kind: prerequisite
+    when: Verification executes hostile samples, scanners or other tools.
+  - control: SASDLC-SUPPLY-001
+    kind: prerequisite
+    when: An admitted verifier tool/component is relied on.
+  shared_enforcement:
+  - D7 coverage gate checks authoritative scoped requirements and named threats before positive verification; ACCEPT-001 separately protects selected predicates and veto.
+  shared_evidence:
+  - Protected requirement-to-method-to-actual-result/finding links feed ACCEPT-001 and ASSURE-001 for the same subject and version.
+- id: SASDLC-VULN-001
+  primary_family: W1-C15
+  additional_families:
+  - W1-C10
+  classification: MIXED
+  dependencies:
+  - control: SASDLC-CONFIG-001
+    kind: prerequisite
+    when: Effective workflow inventory and routes determine affected scope.
+  - control: SASDLC-ASSURE-001
+    kind: prerequisite
+    when: A report affects a relied-on claim or its invalidating facts.
+  - control: SASDLC-SUPPLY-001
+    kind: prerequisite
+    when: A report affects an admitted or actually loaded component.
+  - control: SASDLC-EVID-001
+    kind: prerequisite
+    when: Protected affected-scope, actual fix and receiver evidence is required.
+  - control: SASDLC-REVOKE-001
+    kind: prerequisite
+    when: Urgent effective cessation or trusted restoration is required.
+  - control: SASDLC-ACCEPT-001
+    kind: prerequisite
+    when: A material fix or changed composition resumes or expands use.
+  - control: SASDLC-VERIFY-001
+    kind: prerequisite
+    when: A relevant fix must be verified against the affected requirement or threat.
+  - control: SASDLC-EXEC-001
+    kind: prerequisite
+    when: Affected executable routes, loaded workers or queued consumers must be contained.
+  - control: SASDLC-AUTH-001
+    kind: prerequisite
+    when: Affected grant or resource-operation authority must be changed.
+  - control: SASDLC-EGRESS-001
+    kind: prerequisite
+    when: Affected release or actual-recipient route must be constrained.
+  shared_enforcement:
+  - D8 coordinates report scope, deadline and closure; D6 owns admission, D4 loaded/route state, D2 grants, D5 recipients and D7 reacceptance.
+  shared_evidence:
+  - Credible report, actual loaded/route facts, interim decisions, fix or withdrawal observations and D7 verdict join under one affected-scope record.

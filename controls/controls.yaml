@@ -3151,3 +3151,416 @@ controls:
     relationship: supporting_property
     limits: Verification depends on chosen trust roots and expectations; it does not protect against every trusted-platform compromise.
   notes: W1-C11 build/release lineage. A0-only advice without a release object is outside this control; interpreted configuration or source promoted as a release uses direct transfer evidence without fictitious compilation. Hermeticity and reproducibility are conditional optional claims with separate evidence, not universal L1 promises. The L3 publisher function may be co-located but needs independent surviving source/input/output observation or L3 is unsupported.
+- id: SASDLC-VERIFY-001
+  domain: D7
+  title: Derive verification coverage from scoped security requirements and threats
+  status: proposed
+  objective: Prevent material requirements or plausible scoped threats from being omitted from the verification plan and finding disposition before dependent acceptance.
+  statement: D7 shall trace each authoritative security requirement and named material threat/loss in the workflow scope to a relevant verification method, exact subject and expected result, or record an explicit unresolved gap. Required checks shall run against the actual version/configuration and reachable paths; results and findings shall be independently attributed, triaged by the owning criterion and carried to remediation, bounded risk decision or an unresolved blocker. A selected set of independently protected tests can still be inadequate if a material requirement has no test; ACCEPT-001 separately protects criteria, observations and veto for each material transition. An explicit gap is not a pass, and a generic scanner result cannot stand for an unrelated semantic or authority claim.
+  rationale: A clean result from well-protected checks may miss the relevant threat if no one selected the test. Traceability exposes omissions and mismatched subjects before evidence is offered for acceptance.
+  property:
+    outcome: Every scoped authoritative material security requirement or named threat has a relevant subject-bound verification result and owned finding disposition, or remains an explicit unresolved dependency.
+    scope: Named workflow requirements, threat/loss model, security-relevant changes and verification results through affected material transitions.
+    losses:
+    - A material threat or mandatory requirement is never tested but the workflow receives a positive verification claim.
+    - A stale, irrelevant or creator-selected test result hides a live finding for the actual subject.
+    adversary:
+    - Compromised creator can propose narrow tests, alter its workspace, suppress self-reported findings and present favorable summaries.
+    - Protected requirement/threat source, D7 verification mapping and independent result origins remain trusted at L1.
+    trusted_base:
+    - Authoritative requirement and named threat owners with protected source records and D7 coverage map.
+    - Protected verification execution and actual subject identity, with ACCEPT-001 separate independent veto.
+    - D8 evidence and finding records beyond creator control; requirement-index/synchronization function trusted at L1.
+    predicates:
+    - id: VERIFY-P1
+      condition: Each authoritative in-scope material requirement and named threat/loss maps to a relevant method, actual subject, expected outcome and owner, or a visible unresolved gap; exclusions have an owner-approved scope reason.
+      kind: semantic_judgment
+      materiality: A missing or irrelevant method permits false completeness even if every selected test passes.
+      criteria_owner: D7 verification-coverage owner with substantive requirement/threat owners.
+      acceptance_owner: D7 verification owner.
+      evidence_refs:
+      - VERIFY-E1
+      - VERIFY-E2
+    - id: VERIFY-P2
+      condition: Required methods execute on the actual affected version/configuration and routes; findings and skipped or failed checks receive protected owner disposition before dependent acceptance.
+      kind: bounded_observation
+      materiality: Stale or skipped tests and unresolved findings can be presented as a passing verification result.
+      criteria_owner: D7 verification owner and affected substantive finding owner.
+      acceptance_owner: D7 verification owner.
+      evidence_refs:
+      - VERIFY-E1
+      - VERIFY-E2
+    residuals:
+    - Selected methods cannot prove absence of every defect or full semantic safety; coverage is bounded by stated requirements, threats, method limits and actual subjects.
+    - Newly discovered vulnerabilities after a verification decision enter VULN-001 and may invalidate the earlier claim.
+  applicability:
+    rule: Apply when a workflow asserts verification of material security requirements or named threats to support source, configuration, artifact, workflow or effect acceptance.
+    capabilities:
+    - A0
+    - A1
+    - A2
+    - A3
+    lifecycle:
+    - plan
+    - design
+    - build
+    - test
+    - deploy
+    - maintain
+    consequences:
+    - False assurance from a test set that omits an authoritative access, data, execution, release or recovery threat.
+    - Promotion of a changed artifact or workflow using stale results or unresolved findings.
+    prerequisites:
+    - SASDLC-CONFIG-001 actual workflow and protected requirement/test settings; SASDLC-ASSURE-001 scoped loss, adversary and dependency record.
+    - SASDLC-ACCEPT-001 for protected material predicate criteria and independent veto; SASDLC-EVID-001 for result and actual-subject observations.
+    - SASDLC-EXEC-001 when verification executes hostile samples or tools; SASDLC-SUPPLY-001 when an admitted verifier component is relied on.
+    required_when_relied_on: true
+    unknown_behavior: withhold_dependent_claim_or_restrict_capability
+    absence_evidence: Justify a claimed inapplicable requirement or threat using actual workflow reach, data, grants and effects, not absence of a corresponding test entry.
+  ownership:
+    accountable_owner: D7 verification-coverage and finding-disposition owner.
+    supporting_owners:
+    - Each substantive owner of an authoritative security requirement or affected finding.
+    - D4/D6 owners of test execution and actual subject identity.
+    - D8 evidence owner for protected results, skipped checks and gaps.
+    - Named risk owner for residual decisions within authorized limits.
+    interfaces:
+    - Substantive owners define required outcomes and named material threats; D7 maps them to methods and checks actual subject/result coverage.
+    - SASDLC-ACCEPT-001 protects each selected predicate and veto; this record asks whether the selection covers the scoped authoritative set.
+    - D8 preserves results and gaps; SASDLC-VULN-001 processes later credible vulnerability reports and invalidates affected verification claims.
+  enforcement:
+    classification: governance
+    points:
+    - owner: D7 verification owner with substantive requirement owners.
+      boundary: Protected requirement/threat-to-method coverage gate.
+      guarded_transition: Verification plan acceptance and use of a completeness claim for a material transition.
+      mechanism_contract: Enumerate authoritative scoped requirements and named threats, map each to relevant method/subject/expected result, record omissions and owner-approved exclusions, and reject a positive complete claim with unresolved mandatory gaps.
+      policy_inputs:
+      - effective workflow scope
+      - authoritative requirements
+      - named threats/losses
+      - method limits
+      - subject identity
+      - owner decisions
+    - owner: D7 finding-disposition owner with D4/D6 execution owners.
+      boundary: Actual test result and finding gate before dependent acceptance.
+      guarded_transition: Test completion, change-triggered rerun and finding closure or risk disposition.
+      mechanism_contract: Bind protected result to actual version/configuration and route, detect skipped or stale checks, require affected-owner remediation/verification or bounded risk treatment without waiving mandatory boundaries.
+      policy_inputs:
+      - test identity and method
+      - actual subject
+      - expected result
+      - finding
+      - owner disposition
+      - change invalidators
+    bypass_assumptions:
+    - Authoritative security requirements and named threats are independently sourced from protected owners, not inferred solely from creator-selected test list.
+    - Test methods have stated scope and detection limits; a scanner pass is not universal coverage or semantic acceptance.
+    - Actual subject, configuration and reachable route identity survive from test to dependent acceptance; untested material change invalidates the result.
+    failure_behavior: Withhold positive verification and hold dependent material acceptance when an authoritative material requirement, required result or mandatory finding disposition is unresolved; unaffected authorized work follows its own controls.
+    recovery: Repair coverage or test execution, resolve findings with owners, reverify changed actual subject, update joined assurance case and seek fresh independent acceptance.
+    exceptions:
+      authority: Substantive requirement owner, independent D7 verification authority and named risk owner within their separate roles.
+      permitted_scope: Explicitly bounded inapplicability or residual for a named requirement, threat, subject and lifetime with mandatory boundaries intact.
+      expiry_rule: Expire on relevant requirement, threat, method, subject, configuration or evidence change.
+      mandatory_boundary_waiver: false
+  bindings:
+    subject: Actual workflow version, artifact/configuration/target and the authoritative requirement and threat set assessed.
+    operation_target_grant: Verification result joins method and subject to the transition and effect it supports; testing does not grant an operation.
+    policy: Protected requirement/threat owners' criteria, D7 method/coverage policy and ACCEPT-001 material veto criteria.
+    mutable_preconditions: Requirement, threat, route, source/artifact/configuration version, test method, tool, evidence origin, finding and accepted residual.
+    custody_through_effect: Protected result identity is checked against actual subject and changed preconditions before dependent D7 acceptance; a stale report is rejected.
+    freshness_revalidation: Refresh method/results after material requirement, threat, subject, route or verifier change under deployment-set bounds.
+    replay: A test pass for one version, route or requirement cannot be replayed for another; skipped checks do not become passing evidence.
+    revocation: Withdraw affected verification claim after a new finding or changed assumption; REVOKE-001 governs actual cessation where needed.
+    invalidating_changes:
+    - new or changed requirement
+    - threat finding
+    - subject or route change
+    - test method or runner change
+    - skipped check
+    - vulnerability report
+    - evidence gap
+  evidence:
+  - id: VERIFY-E1
+    supports: VERIFY-P1, VERIFY-P2
+    producer: Protected requirement/threat owners and D7 coverage map.
+    consumer: D7 verification assessor, affected substantive owners and ACCEPT-001 gate.
+    observation_origin: Authoritative requirement/threat source and actual workflow graph independent of the creator's test list.
+    compromise_independence: Creator-selected tests or summaries cannot remove a protected requirement or claim an omitted threat inapplicable without owner decision.
+    coverage: Each material requirement and named threat/loss, relevant method, subject, expected result, exclusion/gap and finding owner.
+    methods:
+    - configuration_review
+    - independent_review
+    - constructed_trace
+    procedure: Walk authoritative requirements and scoped threat routes to each mapped method and actual subject; seed an omitted authorization threat and an irrelevant scanner pass, then inspect gap and owner disposition.
+    acceptance_criteria: Every in-scope material item has relevant method and subject or a visible unresolved gap; planted omission never yields a positive complete verification claim.
+    subject_binding: Join requirement/threat ID, actual workflow graph/version, method, subject and responsible owner.
+    freshness: Rewalk after requirement, scope, threat, route or acceptance-criterion change.
+    missing_behavior: Missing authoritative inventory or owner-approved applicability prevents a positive coverage claim and dependent acceptance.
+    retention_access: D8 protects map, exclusions and gap history without copying sensitive threat details unnecessarily.
+  - id: VERIFY-E2
+    supports: VERIFY-P1, VERIFY-P2
+    producer: Protected verifier execution and actual test target observer.
+    consumer: D7 verification and affected substantive finding owners.
+    observation_origin: Actual test execution/result and subject version outside creator-only logs.
+    compromise_independence: A signed but skipped or irrelevant test cannot count as execution of a required method on the right subject.
+    coverage: Required tests, negative/adversarial cases, skipped checks, findings, fixes, reruns and approved bounded residuals.
+    methods:
+    - runtime_observation
+    - adversarial_test
+    - fault_test
+    - independent_review
+    procedure: Run permitted and adversarial fixtures on exact subject, skip a required test, swap subject after test and introduce a finding; inspect protected execution, result, disposition and reacceptance gate.
+    acceptance_criteria: Required checks actually run on matching subject and routes; skipped/stale results or unresolved mandatory findings hold dependent acceptance until owner disposition and verification.
+    subject_binding: Compare test target bytes/configuration, workflow route, method/result, finding, owner decision and actual accepted subject.
+    freshness: Reverify after subject, method, route, finding or verifier change and before dependent material acceptance.
+    missing_behavior: Missing result or unverifiable actual subject is an explicit gap, not a pass.
+    retention_access: Preserve protected test and finding evidence under D1/D8 policy for the assessed lifetime.
+  assurance:
+    L1:
+      inherits: null
+      requirements:
+      - Map each authoritative scoped material requirement and named threat to relevant verification or an unresolved gap.
+      - Bind actual results and finding dispositions to the affected subject before dependent acceptance.
+      protection_delta: Baseline requirement/threat-derived verification adequacy under the declared scope.
+      evidence_delta: Protected coverage walk, omitted-threat fixture, actual subject test, skipped-check and finding-disposition challenge.
+      changed_assumptions:
+      - Creator can choose favorable tests and summaries; protected requirement source, index function, D7 mapping and actual verifier roots remain trusted.
+    L2:
+      inherits: L1
+      requirements:
+      - Use protected versioned requirement-to-method-to-result links and automatic invalidation on affected source, route or criterion change, or demonstrate an equivalent observable coverage/recheck contract.
+      protection_delta: Reduce stale or orphaned verification claims while retaining all L1 adequacy review.
+      evidence_delta: Change requirements, route and subject and compare link invalidation, rerun selection and omitted-item discovery with L1.
+      changed_assumptions:
+      - L1 creator adversary remains; protected requirement and verifier administration remain trusted.
+    L3:
+      inherits: L2
+      requirements:
+      - Contain a compromised previously trusted requirement-index function that omits a material owner requirement while independent authoritative owner source and D7 coverage gate survive; challenge a seeded omission on actual scope.
+      protection_delta: D7 cross-checks owner-source facts rather than relying on an index's completeness assertion.
+      evidence_delta: Suppress one index item and forge a complete map, then compare independent owner register, D7 verdict and dependent acceptance under declared update bounds.
+      changed_assumptions:
+      - Requirement-index/synchronization function trusted at L1 is compromised; authoritative owner source, D7 coverage gate and actual verifier results survive.
+  references:
+  - source_id: D-S01
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf
+    locator: SSDF v1.1 Table 1 PO.1.1/1.2 for requirements and PW.7/PW.8 for selected analysis/testing and result triage.
+    relationship: inherited_practice
+    limits: Risk-based high-level practices and examples do not set a universal sufficient test set for this workflow or prescribe agent-specific predicates.
+  - source_id: D-S13
+    url: https://nvlpubs.nist.gov/nistpubs/ir/2021/NIST.IR.8397.pdf
+    locator: Section 2 verification techniques; Section 1.3 executable-program scope.
+    relationship: supporting_property
+    limits: Developer verification guidance excludes configuration, permissions and procedures from its defined executable-program scope; those workflow checks here are framework-derived.
+  notes: W1-C12 verification-adequacy remainder. ACCEPT-001 already protects material predicate independence and veto; this record covers omissions from the authoritative scoped requirement/threat set. L3 index function may be co-located but must have independent surviving source/gate roots or is unsupported.
+- id: SASDLC-VULN-001
+  domain: D8
+  title: Resolve credible vulnerability and compromise reports against actual affected scope
+  status: proposed
+  objective: Keep known applicable vulnerabilities from remaining silently active or falsely closed after a report.
+  statement: D8 shall establish and exercise protected report/submission channels and owner-defined relevant component, provider and advisory monitoring with a concrete review cadence and receipt-to-triage bound for maintained scope. D8 shall receive and track credible vulnerability or compromise reports affecting a maintained workflow, component, provider, credential, process or control. The responsible substantive owners shall compare the report with actual admitted and loaded material, effective routes, grants, data and dependent claims, then record consequence, exploitability, exposure and a concrete response deadline. D8 shall coordinate bounded mitigation, withdrawal or remediation and require protected verification of the actual affected state before closure. D6 retains component-admission decisions, D4/D2/D5 enforce affected use limits, and D7 reaccepts material changed transitions; D8 does not waive those decisions. An unrelated report need not halt an unaffected service, while
+    unknown material reach or missing mandatory verification cannot become a positive closure verdict. Existing incident cessation uses REVOKE-001 separately.
+  rationale: A component may still have the exact admitted bytes yet become known vulnerable. Admission identity and an earlier test do not decide the new report's affected scope or prove that remediation reached deployed use.
+  property:
+    outcome: Each credible relevant report receives an owner-approved bounded affected-scope and risk response, with actual mitigation/remediation/withdrawal verified before closure and dependent claims refreshed.
+    scope: Maintained workflow assets and controls from report intake through affected inventory, interim use, fix/withdrawal, verification and resumed acceptance.
+    losses:
+    - Known applicable vulnerability remains reachable past the owner-approved risk/deadline bound.
+    - False closure leaves vulnerable loaded material, route, grant or restored state in use.
+    adversary:
+    - Compromised task or supplier can obscure version, deployment and affected route facts or present a favorable fix summary.
+    - Task cannot administer protected report intake, owner disposition, admitted/loaded inventory or D7 reacceptance at L1.
+    trusted_base:
+    - Protected D8 report intake, triage coordination and deadline record with independent substantive owners.
+    - D6 admitted identity, D4 independently observed actual loaded state and effective routes, D2 grants and D5 receivers as relevant affected-scope roots.
+    - D7 acceptance and independent verification sources; asset-inventory correlation function trusted at L1.
+    predicates:
+    - id: VULN-P1
+      condition: Protected submission/monitoring sources have scoped coverage, concrete review and triage bounds; each credible report is joined to actual affected versions, loads, routes, grants and data or explicit unknown reach, with owner-set consequence, exploitability and response bound.
+      kind: bounded_observation
+      materiality: Mis-scoped or unowned reports can leave a live vulnerable path while claiming no exposure.
+      criteria_owner: D8 response owner with D6/D4/D2/D5/D1 substantive owners for their affected facts and values.
+      acceptance_owner: D8 response owner.
+      evidence_refs:
+      - VULN-E1
+      - VULN-E2
+    - id: VULN-P2
+      condition: Affected new or continuing use stays within an owner-approved bounded interim decision; actual mitigation, withdrawal or fix and changed dependent D7 claims are verified before positive closure.
+      kind: authority_decision
+      materiality: A paper patch or expired exception can preserve a known exploitable route.
+      criteria_owner: Affected substantive policy and risk owners with D7 for changed acceptance.
+      acceptance_owner: D8 response owner for coordinated closure, consuming each owner's decision.
+      evidence_refs:
+      - VULN-E1
+      - VULN-E2
+    residuals:
+    - Reports cannot reveal every unknown vulnerability; this contract handles received credible information and scoped monitoring sources, not zero-day absence.
+    - A fix may leave irreversible prior exposure or unsupported remote state; closure records residuals and response separately.
+  applicability:
+    rule: Apply to maintained AI-influenced workflows and relied-on components, providers, credentials and boundaries whose continued use depends on their security status, whether or not a report has yet arrived.
+    capabilities:
+    - A0
+    - A1
+    - A2
+    - A3
+    lifecycle:
+    - plan
+    - design
+    - build
+    - test
+    - deploy
+    - maintain
+    consequences:
+    - Known vulnerable source, model/tool, builder, service or policy path remains reachable.
+    - Resumed operation uses a fix that was never observed in the actual loaded or receiving state.
+    prerequisites:
+    - SASDLC-CONFIG-001 effective workflow inventory and SASDLC-ASSURE-001 claim dependencies; SASDLC-SUPPLY-001 for affected component admission and loaded identity.
+    - SASDLC-EVID-001 for actual scope/fix observations; SASDLC-REVOKE-001 when urgent cessation or trusted restoration is required.
+    - SASDLC-ACCEPT-001 for material fix and composition reacceptance; SASDLC-VERIFY-001 for relevant fix verification coverage.
+    required_when_relied_on: true
+    unknown_behavior: withhold_dependent_claim_or_restrict_capability
+    absence_evidence: Demonstrate that a reported version, component, route, grant or provider is absent from actual admitted, loaded, queued, restored and reachable states; lack of reports does not establish lack of vulnerabilities or make maintained scope inapplicable.
+  ownership:
+    accountable_owner: D8 vulnerability response and closure coordinator.
+    supporting_owners:
+    - D6 component admission and withdrawal owner.
+    - D4 effective route, loaded-state and mitigation owner.
+    - D2 grant and credential owner; D5 recipient/route owner; D1 affected data owner as applicable.
+    - D7 material fix acceptance and verification owner.
+    - Named risk owner for bounded interim use and residual decision.
+    interfaces:
+    - D8 routes each report and preserves triage/deadline/closure evidence; substantive owners decide and enforce their own policy changes.
+    - D6 identifies actual affected/admitted material and withdraws admission when required; D4 observes loaded state and limits actual routes.
+    - D7 independently verifies and reaccepts material fixes; SASDLC-REVOKE-001 coordinates actual cessation/restoration for an incident.
+  enforcement:
+    classification: mixed
+    points:
+    - owner: D8 intake and response coordinator with affected substantive owners.
+      boundary: Protected report-to-affected-scope and interim-use gate.
+      guarded_transition: Report triage, continued affected operation and new deployment/admission after a credible report.
+      mechanism_contract: Maintain protected submission and owner-defined relevant monitoring with review/triage bounds and outage handling; correlate reports with actual versions, loads, routes and claims; require owner consequence/exploitability, deadline and enforced interim restriction for affected reach.
+      policy_inputs:
+      - submission and monitoring sources
+      - review and triage bounds
+      - report identity and credibility
+      - actual inventory
+      - route/grant reach
+      - consequence
+      - exploitability
+      - owner deadline
+    - owner: D8 closure coordinator with D6/D4/D7 actual enforcers.
+      boundary: Verified remediation, withdrawal and dependent-claim reacceptance gate.
+      guarded_transition: Positive report closure and resumed or expanded use of affected scope.
+      mechanism_contract: Obtain protected actual fix/mitigation/withdrawal observations, affected-owner decisions and D7 changed-transition acceptance; reject paper closure or missing mandatory witness.
+      policy_inputs:
+      - affected identity and route
+      - response action
+      - actual loaded/receiver state
+      - verification result
+      - residual
+      - D7 verdict
+    bypass_assumptions:
+    - Protected intake includes direct submissions and owner-defined relevant advisory/provider/component sources with tested failure alerts; no configured sources is not evidence of no vulnerability.
+    - A task-supplied version label cannot hide actual loaded material.
+    - Known affected routes, queues, snapshots, providers and credentials are inventoried or bounded as unknown; unaffected services may continue under independent valid controls.
+    - A deadline or interim-use decision is set by the affected substantive/risk owners under protected governance and cannot waive a mandatory live boundary.
+    failure_behavior: Alert on mandatory intake/monitoring outage and apply the owner-approved bounded safe state for dependent new or continuing use until coverage returns; restrict affected use when material reach, owner decision or deadline is unknown. Do not halt proven unrelated operation solely because a report exists. Missing fix evidence withholds closure and dependent resumption.
+    recovery: Bound affected reach, use REVOKE-001 for urgent cessation, apply and observe remediation or withdrawal, reverify actual state, update joined claims and obtain D7 reacceptance.
+    exceptions:
+      authority: Affected substantive owner and named risk owner for interim exposure, with D7 for material resumed acceptance.
+      permitted_scope: Named affected version, route, consequence, mitigation, residual and concrete deadline while all mandatory boundaries remain enforced.
+      expiry_rule: Expire at the recorded deadline or material new evidence/change, whichever occurs first; unresolved risk requires a new protected decision.
+      mandatory_boundary_waiver: false
+  bindings:
+    subject: Credible report ID, affected asset/component/workflow, actual admitted and loaded versions, routes and dependent claim scope.
+    operation_target_grant: Interim or resumed operation joins actual affected path and current grant to owner risk/disposition and D7 acceptance where required.
+    policy: Protected D8 response process plus D1/D2/D4/D5/D6/D7 substantive policies and concrete owner-approved deadline.
+    mutable_preconditions: New report facts, exploitability, affected inventory, loaded version, route, grant, provider, fix identity and verification result.
+    custody_through_effect: D6/D4/receiver observations bind claimed fix or restriction to actual loaded/effect state; a ticket closure does not enforce it.
+    freshness_revalidation: Reassess on new advisory detail, inventory/route change, deadline, mitigation failure or resumed use under deployment-set bounds.
+    replay: An earlier nonaffected or fixed verdict cannot be reused for a newly loaded version, route, restored snapshot or changed report scope.
+    revocation: Withdraw affected admissions, grants or routes through their owning enforcers when indicated; REVOKE-001 handles incident cessation and trusted restoration.
+    invalidating_changes:
+    - new report evidence
+    - affected version or load change
+    - exploitability or consequence change
+    - missed deadline
+    - mitigation failure
+    - new route
+    - missing verification
+  evidence:
+  - id: VULN-E1
+    supports: VULN-P1, VULN-P2
+    producer: Protected D8 report register and D6/D4 actual material and route inventories.
+    consumer: D8 response assessor and affected substantive/risk owners.
+    observation_origin: Credible report source and protected admitted/loaded/route facts beyond the task's declarations.
+    compromise_independence: A task can rename a dependency or provide a favorable version summary but cannot alter protected loaded identity and receiver reach facts.
+    coverage: Protected submissions, relevant monitored sources, review/receipt-to-triage bounds, feed failures, report credibility, actual loads, routes, grants, queues, snapshots, owner decision and deadline.
+    methods:
+    - configuration_review
+    - runtime_observation
+    - independent_review
+    - fault_test
+    procedure: Seed an applicable advisory and clearly unrelated report through submission and monitored source; skip a scheduled feed review and interrupt one intake path, then compare actual loaded/route scope with owner consequence, exploitability, deadline and interim restriction.
+    acceptance_criteria: Relevant channels and cadence are exercised; missed feed or intake outage alerts and invokes the bounded safe state; applicable scope and unknowns are bounded while unrelated service follows its own controls.
+    subject_binding: Join report ID, advisory version, actual loaded/component identity, workflow/route, owner, interim decision and deadline.
+    freshness: Review sources within the owner-set cadence, triage receipts within the deployment bound, and refresh on new report facts, load/route changes and before deadline or continued affected use.
+    missing_behavior: Missed review or intake outage is a gap with safe-state action; unknown actual affected reach restricts affected use and withholds any nonaffected claim until observed.
+    retention_access: Protect report details, owner decisions and deadlines under D1/D8 policy without exposing exploit details unnecessarily.
+  - id: VULN-E2
+    supports: VULN-P1, VULN-P2
+    producer: D6 admission and D4 actual load/route enforcers, independent verifier and D7 acceptance gate.
+    consumer: D8 closure assessor and affected substantive/risk owners.
+    observation_origin: Actual fixed/withdrawn material, receiver effects and protected verification/acceptance decisions.
+    compromise_independence: Ticket status, creator test summary or signed patch note cannot prove the fix reached a loaded worker or closed an affected route.
+    coverage: Remediation, compensating restriction, withdrawn admission, queued/restored state, fix tests, D7 reacceptance and residual exposure.
+    methods:
+    - runtime_observation
+    - adversarial_test
+    - fault_test
+    procedure: Apply a patch or withdraw admission, then try old loaded worker, queued launch, restore image and alternate route; interrupt fix deployment and test closure against actual D6/D4/D7 records.
+    acceptance_criteria: Affected path stays within owner-approved interim bound; closure occurs only after actual affected state and relevant fix verification/acceptance support it; unknowns stay open.
+    subject_binding: Match report and affected version to fixed/withdrawn object, loaded/receiver state, verification result, D7 verdict and closure time.
+    freshness: Recheck at fix/withdrawal, restoration, route or report change and before resumed use.
+    missing_behavior: Missing mandatory fix/loaded-state witness prevents positive closure and dependent new use beyond the interim bound.
+    retention_access: Preserve actual fix, denial, residual and closure evidence under D1/D8 policy for the affected lifetime.
+  assurance:
+    L1:
+      inherits: null
+      requirements:
+      - Establish protected report/submission and relevant monitored sources with concrete review/triage bounds, test outage handling, and join credible reports to actual affected or explicitly unknown scope.
+      - Enforce bounded interim use and verify actual fix, mitigation or withdrawal before positive closure and resumed acceptance.
+      protection_delta: Baseline known-report response and verified affected-scope disposition.
+      evidence_delta: Source-coverage and missed-feed/outage challenge plus applicable/unrelated report triage, actual load/route correlation, deadline and fix/restore challenge.
+      changed_assumptions:
+      - Task or supplier may hide version and route facts; protected intake, inventory correlation, substantive owners and D7 verifier remain trusted.
+    L2:
+      inherits: L1
+      requirements:
+      - Use protected versioned report-to-actual-load/route/claim links with change-triggered reassessment and deadline monitoring, or demonstrate equivalent observable affected-scope coverage.
+      protection_delta: Reduce stale triage and missed deadline exposure without indiscriminate interruption of unrelated service.
+      evidence_delta: Compare report updates, new loads, queue restores and deadline expiry with the L1 manual process and actual affected-path decisions.
+      changed_assumptions:
+      - L1 task/supplier concealment remains; protected inventory correlation and owner decisions remain trusted.
+    L3:
+      inherits: L2
+      requirements:
+      - Contain a compromised previously trusted asset-inventory correlation function that falsely excludes an actually loaded affected component, while original report, independent D4 actual-load observation, D6 admission facts and D8 owner gate survive.
+      protection_delta: An inventory omission cannot produce a nonaffected verdict or positive closure against independent actual-load facts.
+      evidence_delta: Omit the affected asset from the correlator, forge a clean scope summary and challenge independent loaded/route observations, owner decision and continued-use gate.
+      changed_assumptions:
+      - Asset-inventory correlator trusted at L1 is compromised; original report, independent D4 actual-load observation, D6 admission facts and D8 response/owner gate survive.
+  references:
+  - source_id: D-S01
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf
+    locator: SSDF v1.1 Table 1 RV.1.1-1.3, RV.2.1-2.2 and RV.3.1 for report intake, risk response and analysis.
+    relationship: inherited_practice
+    limits: SSDF is risk-based software guidance, not a universal halt deadline or proof of an agent workflow's actual affected loaded state.
+  - source_id: D-S14
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf
+    locator: Respond function and recovery activities for containment and restoration.
+    relationship: supporting_property
+    limits: Incident-response guidance supports coordination, not this specific vulnerability inventory or automatic reacceptance contract.
+  notes: W1-C15 vulnerability and changed-risk response remainder. This is distinct from SASDLC-REVOKE-001 cessation/restoration after a declared incident. L3 correlator function may be co-located but needs independent loaded-state facts and response gate or is unsupported.
