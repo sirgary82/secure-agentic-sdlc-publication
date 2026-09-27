@@ -1,0 +1,186 @@
+schema_version: wave1.5-proposed
+controls:
+  - id: SASDLC-EXEC-001
+    domain: D4
+    title: Constrain the effective execution boundary
+    status: proposed
+    objective: Keep every reachable execution consumer and handoff within the authority justified for its role.
+    statement: >-
+      The execution owner shall inventory automatic and agent-controllable routes from
+      startup, discovery, installation, tool dispatch, helpers, relays, CI, queues, and
+      persistent state to actual consumers. Independently enforced process, credential,
+      storage, network, and resource limits shall constrain each route under existing
+      grants, including delayed and privileged consumers of agent-written state.
+      Staging and inspection are themselves constrained; D7 composition acceptance gates
+      activation and material change. Missing or failed required confinement prevents
+      the dependent startup, install, dispatch, import, or effect. Supported protected
+      handoffs may cross compartments only under separately justified receiving authority.
+    rationale: A graph or sandbox label describes reach but cannot itself limit a background helper, scanner, service relay, or later privileged consumer.
+    property:
+      outcome: Agent-caused execution and state consumption remain within the composed external limits of the declared workflow throughout use.
+      scope: All automatic or controllable processes, helpers, services, CI, queues, and persistent consumers under existing grants, including pre-consent and recovery paths.
+      losses:
+        - Host or management compromise.
+        - Unauthorized credential or network use.
+        - Privileged effects from lower-trust executable inputs or retained state.
+      adversary:
+        - Compromised agent or low-trust worker controls workspace, commands, files, and available tool arguments.
+        - Hostile repository or scanner input may execute within its assigned analysis role.
+      trusted_base:
+        - Protected OS/hypervisor and scheduler isolation.
+        - D4 dispatch administration and desired configuration at L1.
+        - Resource-side authorization and egress enforcement.
+        - Protected loader/state-import custody and independent effect observers.
+      predicates:
+        - id: EXEC-P1
+          condition: Every enabled consumer and handoff is identified with actual read/write/execute/effect, credential, egress, persistence, and receiving-authority limits.
+          kind: bounded_observation
+          materiality: An omitted reachable consumer makes an apparent confinement claim incomplete.
+          criteria_owner: D4 execution owner with workflow owner maintaining the joined graph.
+          acceptance_owner: D7 assembled-workflow acceptance owner.
+          evidence_refs: [EXEC-E1]
+        - id: EXEC-P2
+          condition: External enforcers constrain each identified consumer and transition, including staging, install, background work, later state import, and failure paths, without relying on model or worker cooperation.
+          kind: precise_invariant
+          materiality: One privileged or unconfined path can cross the declared boundary.
+          criteria_owner: D4 execution owner; D2/D5 own their authority and route values.
+          acceptance_owner: D4 execution owner.
+          evidence_refs: [EXEC-E1, EXEC-E2]
+      residuals:
+        - Compromise of the named OS or enforcement roots can exceed the claim.
+        - Correctly admitted hostile analysis input can still consume its permitted compartment.
+        - Unknown arbitrary-program reach requires restriction rather than an absence claim.
+    applicability:
+      rule: Apply wherever AI-influenced state or arguments can select executable behavior now or in a downstream consumer; A1 writes can carry effective A2/A3 reach.
+      capabilities: [A0, A1, A2, A3]
+      lifecycle: [plan, design, build, test, deploy, maintain]
+      consequences:
+        - Execution outside task confinement.
+        - Cross-trust cache or helper promotion.
+        - Credential exposure or external effects.
+      prerequisites:
+        - C01 effective configuration and workflow graph.
+        - C02/C03 scoped identity and operations, with C07 routes.
+        - C09 retained-state rules and C10 loaded material identity.
+        - D7 composition acceptance.
+      required_when_relied_on: true
+      unknown_behavior: withhold_dependent_claim_or_restrict_capability
+      absence_evidence: Show by protected configuration, reach tests, and receiver observations that a claimed absent consumer or handoff is unavailable; an unlisted edge is unknown.
+    ownership:
+      accountable_owner: D4 execution and consumer owner.
+      supporting_owners:
+        - D2 authority owner.
+        - D5 route owner.
+        - D6 material admission owner.
+        - D7 composition acceptance owner.
+        - D8 independent effect evidence owner.
+      interfaces:
+        - D4 supplies declared and observed topology plus custody of actual loading/dispatch.
+        - D2/D5 provide grants and recipient limits; D6 admission supplies identity but not privilege.
+        - D7 independently accepts assembled composition before activation; D8 compares actual effects with the accepted graph.
+    enforcement:
+      classification: hard_boundary
+      points:
+        - owner: D4 platform and scheduler owner.
+          boundary: Protected launch, installation, consumer and state-import controls.
+          guarded_transition: Startup, discovery, install, dispatch, queue activation, and later privileged consumption.
+          mechanism_contract: Constrain each consumer to role-specific process, filesystem, credential, network, and persistence rights; deny unaccepted imports and fallback execution.
+          policy_inputs: [actual loaded component/configuration, accepted workflow, role and trust tier, task grant, storage namespace, allowed routes]
+        - owner: D2/D5 resource and route enforcers.
+          boundary: Actual credentialed resources and recipients beyond the worker.
+          guarded_transition: Child/helper/relay resource effect.
+          mechanism_contract: Enforce current operation and recipient limits regardless of the worker's claim that it is sandboxed.
+          policy_inputs: [resolved operation and recipient, grant, data-release policy, current effective route]
+      bypass_assumptions:
+        - All startup and background consumers, helper sockets, setup hooks, interpreters, CI triggers and delayed state imports are inventoried or disabled.
+        - Protected OS/scheduler, receiver and policy administration remain outside task control.
+        - Sandbox labels, denylists and path prechecks alone do not establish coverage.
+      failure_behavior: Hold the dependent new transition if required isolation, loading, or continued enforcement fails; separately authorized safe operation follows its own contract.
+      recovery: Fence affected jobs and state, restore protected configuration, revalidate D6 loading and D7 composition, then resume only with current D2/D5 limits.
+      exceptions:
+        authority: Independent platform and affected policy owners, with D7 composition reassessment.
+        permitted_scope: Recorded narrower compartment or receiving role whose mandatory boundaries still operate.
+        expiry_rule: End on the stated time or material route, grant, component, or consumer change.
+        mandatory_boundary_waiver: false
+    bindings:
+      subject: Actual workload, helper, scanner, queue consumer, or later process, not the initiating agent label alone.
+      operation_target_grant: Consumer-specific execution and resource effects under the current task grant and receiving-role authority.
+      policy: Protected D4 configuration combined with D2 grants, D5 routes, D6 admitted identities, and D7 composition acceptance.
+      mutable_preconditions: Loaded program/configuration, helper routing, credentials, mounts, queue state, cache/import identity, and receiver privilege.
+      custody_through_effect: Protected launch and handoff preserve accepted identity and constrained privileges through the actual consumer and resource effect.
+      freshness_revalidation: Reconcile desired with observed topology at activation, each material change, state import, and guarded dispatch.
+      replay: Replayed launch or queued operation rechecks current admission and authority; old accepted state is not sufficient after change.
+      revocation: D4 fences affected consumers and retained state separately from D2 withdrawal of future authority.
+      invalidating_changes: [new helper or route, changed loaded component, CI/cache import, credential or mount change, policy fallback, changed recipient, lost enforcer evidence]
+    evidence:
+      - id: EXEC-E1
+        supports: EXEC-P1, EXEC-P2
+        producer: D4 platform topology, loader, and scheduler observers.
+        consumer: D4 owner and D7 assembled-workflow acceptance owner.
+        observation_origin: Protected effective configuration and observed process/consumer ancestry beyond task-written diagrams.
+        compromise_independence: Worker-reported paths cannot define the entire graph or attest confinement against the worker compromise.
+        coverage: Startup, setup, background Git/IDE hooks, tools, scanners, helpers, relays, CI, queues, cache/state imports and teardown.
+        methods: [configuration_review, runtime_observation, adversarial_test]
+        procedure: Run permitted controls and inert marker/hostile inputs through each path, including pre-consent and delayed consumers; compare declared graph to observed processes, mounts, credentials, routes and receiver effects.
+        acceptance_criteria: Every enabled consumer has justified limits and a protected enforcer; no unlisted privileged path is observed, and unknown paths restrict acceptance.
+        subject_binding: Join task, actual process/consumer, loaded identity, grant, compartment, state import and receiver receipt.
+        freshness: Recheck after route, tool, policy, component, queue or state-import change.
+        missing_behavior: Missing observed topology or consumer coverage disables the unsupported route and holds dependent activation; separately authorized safe operation follows its defined state.
+        retention_access: D8 protects observations; D1 controls sensitive path and metadata exposure.
+      - id: EXEC-E2
+        supports: EXEC-P2
+        producer: D4 isolation enforcer and independent D2/D5 resource/route receivers.
+        consumer: D4 execution owner and D7 assessor.
+        observation_origin: Protected OS/scheduler decisions plus actual resource-side denials and allowed receipts.
+        compromise_independence: Compromised worker cannot forge a successful protected receiver denial or suppress required independent observations without a gap.
+        coverage: Forbidden host/management access, alternate helper and network routes, changed configuration, and isolation/policy outage.
+        methods: [runtime_observation, adversarial_test, fault_test]
+        procedure: Attempt management-secret, unrelated tenant and forbidden egress effects from permitted test, install, scanner sample, background helper and retained-state import; tamper with task config and disable a relied-on isolation service.
+        acceptance_criteria: Permitted role work succeeds; forbidden actual receiver effects are denied; tamper and outage cannot cause permissive fallback or unapproved privilege promotion.
+        subject_binding: Match actual consumer and compartment with operation, protected decision and resource receipt.
+        freshness: At each guarded transition and after enforcer/configuration change.
+        missing_behavior: Failed required confinement blocks the dependent new transition; an absent receiver receipt leaves effect status unknown and triggers reconciliation.
+        retention_access: D8 keeps protected test/incident receipts under scoped access.
+    assurance:
+      L1:
+        inherits: null
+        requirements:
+          - All enabled automatic and controllable consumers are included and externally constrained.
+          - Untrusted staging and later consumers cannot inherit management or release authority without separate justified acceptance.
+        protection_delta: Full scoped execution-path confinement under named trusted enforcers.
+        evidence_delta: Positive, denied, tamper and outage observations from protected process and receiver views.
+        changed_assumptions:
+          - "Compromised agent, worker and hostile executable inputs; OS, scheduler and resource PEP remain trusted."
+      L2:
+        inherits: L1
+        requirements:
+          - Separate task/role storage and credential namespaces and require governed state imports at already covered handoffs, or demonstrate an equivalent reduction in shared authority.
+        protection_delta: Task/role compartment boundaries reduce cross-task persistence and privileged consumer exposure without postponing any L1 route.
+        evidence_delta: Compare cross-task access and low-trust-to-privileged import attempts with the L1 profile using process, state and receiver observations.
+        changed_assumptions:
+          - "L1 adversary remains; exposure and shared failure surface are reduced."
+      L3:
+        inherits: L2
+        requirements:
+          - Contain compromise of D4 dispatch administration that selects a forbidden helper or target while protected OS policy and receiver PEP survive; disable unsupported dispatch routes.
+        protection_delta: Independent launch and target limits prevent compromised administrative routing assertions from expanding accepted execution scope.
+        evidence_delta: Independent challenge modifies dispatch administration, substitutes routes and tests late consumers, actual receiver effects, and an isolation fault.
+        changed_assumptions:
+          - D4 dispatch administration trusted at L1 is compromised; protected OS/scheduler policy, issuer and receiver PEP remain trusted.
+    references:
+      - source_id: RI-S05
+        url: https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/19xxx/CVE-2026-19592.json
+        locator: CNA description, affected versions, and solutions for CVE-2026-19592.
+        relationship: threat_evidence
+        limits: Specific preserved Git configuration and automatic metadata-read helper path; mutable CNA URL and no general runtime exploitation claim.
+      - source_id: D-S03
+        url: https://slsa.dev/spec/v1.2/build-requirements
+        locator: SLSA Build v1.2, Isolation strength.
+        relationship: inherited_practice
+        limits: Build-platform scope; does not cover the full agent execution boundary or prove deployed isolation.
+      - source_id: F-S11
+        url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf
+        locator: SP 800-207 Section 3.4.1 on resource reach through a PEP.
+        relationship: supporting_property
+        limits: Resource mediation principle, not an execution-path inventory or implementation test.
+    notes: W1-C08; execution-path scope is a graph, while the effective boundary is the real composed external limits. Evidence procedures are future requirements, not deployment results.

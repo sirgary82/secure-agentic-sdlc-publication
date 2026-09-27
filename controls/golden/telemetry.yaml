@@ -1,0 +1,182 @@
+schema_version: wave1.5-proposed
+controls:
+  - id: SASDLC-EVID-001
+    domain: D8
+    title: Preserve trustworthy decision and actual-effect evidence
+    status: proposed
+    objective: Distinguish requested action, protected authorization and independently observed actual effect, including unknown outcomes.
+    statement: >-
+      D8 shall define required event, coverage, retention and access policy for the
+      named workflow. Each enforcing service shall produce its own protected decision
+      or effect observation, joined by task, grant, operation, actual subject/target,
+      policy, and outcome. Required evidence shall distinguish request, authorization,
+      receiver-observed effect, denial, partial effect and unknown status; executor
+      narratives or signed false reports do not establish actual effects. A receipt
+      for one effect never proves another predicate such as required local test
+      execution; that predicate needs its own surviving observer or bound independent
+      rerun. Where a
+      transition requires durable decision/effect evidence, protect its pre-effect
+      event or receipt contract before admitting the new effect. Missing mandatory
+      evidence blocks that dependent new transition. A missing post-effect receipt
+      cannot undo the effect: retain reservations, stop blind retries and reconcile
+      with the receiver. Separately authorized safe operation follows its defined
+      state. Monitoring alone is detective, not a preventive effect boundary.
+    rationale: Protected storage can faithfully retain a false witness statement, while missing or alternate-route events hide actual effects and make acceptance or recovery unsound.
+    property:
+      outcome: Required evidence gives a scoped, attributable and independently checkable account of requested, authorized and actual effects, with gaps and unknowns explicit.
+      scope: Named workflow and all relied-on administrative, sensitive-data, execution, delegation, acceptance and consequential-effect transitions through teardown/recovery.
+      losses:
+        - False acceptance or response based on forged, missing or misleading effect records.
+        - Silent unauthorized effects or duplicate retries during unknown receiver outcomes.
+        - Disclosure from excessive or uncontrolled telemetry content.
+      adversary:
+        - Compromised task/worker can lie about commands, outputs and results and try to omit or flood its own logs.
+        - Protected enforcer/receiver sensors and D8 evidence custody remain trusted at L1.
+      trusted_base:
+        - D8 evidence policy and protected storage/access controls.
+        - Protected policy/issuer, scheduler and actual resource enforcers as event producers for their own decisions.
+        - Independent receiver observation and trusted ordering/time source where the claim requires them.
+      predicates:
+        - id: EVID-P1
+          condition: Every required request and protected decision joins to an actual observer of that specific effect or explicit unknown/partial status with authentic subject, grant, policy, target and operation identity; an unrelated receipt cannot prove a local test ran.
+          kind: bounded_observation
+          materiality: A signed worker claim or unjoined receipt can mask an effect or attribute it to the wrong authorization.
+          criteria_owner: D8 evidence-policy owner, consuming each enforcer's event contract.
+          acceptance_owner: D8 evidence-policy owner; D7 separately decides sufficiency for acceptance.
+          evidence_refs: [EVID-E1, EVID-E2]
+        - id: EVID-P2
+          condition: Required observers, coverage, freshness, access and outage rules survive the declared compromise; missing mandatory pre-effect evidence blocks only its dependent new transition and uncertain post-effect outcomes remain unresolved until receiver reconciliation.
+          kind: precise_invariant
+          materiality: A gap can turn an unknown completed effect into an apparent denial or authorize unsafe retry/refund.
+          criteria_owner: D8 evidence-policy owner with each enforcer for its own event production.
+          acceptance_owner: D8 evidence-policy owner.
+          evidence_refs: [EVID-E1, EVID-E2]
+      residuals:
+        - A receiver receipt arrives after effect and cannot prevent or undo a completed disclosure or commitment.
+        - Coverage remains bounded by named observers/routes; a compromised trusted receiver or common evidence root may defeat the claim.
+    applicability:
+      rule: Apply whenever a workflow claim, acceptance, budget, revocation or response relies on evidence of a protected decision or actual effect; include sensitive A0 observation.
+      capabilities: [A0, A1, A2, A3]
+      lifecycle: [plan, design, build, test, deploy, maintain]
+      consequences:
+        - False assurance, repeated effect, failed revocation or untraceable data disclosure.
+        - Leakage of secrets or private context through logs and exported evidence.
+      prerequisites:
+        - C01/C16 named scope and material predicate inventory; stable actor/grant/operation/target IDs.
+        - Protected event producers at C03/C04/C08/C13 effect boundaries and D1 retention/disclosure policy.
+        - Independent receiving observer and defined uncertain-outcome/reconciliation behavior.
+      required_when_relied_on: true
+      unknown_behavior: withhold_dependent_claim_or_restrict_capability
+      absence_evidence: Show from actual route and effect inventory that a claimed absent transition cannot occur; lack of log entries alone proves neither absence nor denial.
+    ownership:
+      accountable_owner: D8 evidence-policy and custody owner.
+      supporting_owners:
+        - D2/D4/D5/D6 actual decision and effect enforcers producing their own events.
+        - D7 evidence-sufficiency and acceptance owner.
+        - D1 data retention and release owner for telemetry content.
+        - D8 response owner as separate consumer of cessation evidence.
+      interfaces:
+        - Each enforcer emits requested/authorized/actual or denial facts from its own protected boundary; D8 joins and preserves them without inventing truth.
+        - D7 decides whether evidence supports each material predicate; D8 custody alone cannot approve a change.
+        - D8 response owner uses gaps and receiver receipts to reconcile unknown work; D4 budget holds ambiguous reservations.
+    enforcement:
+      classification: mixed
+      points:
+        - owner: D8 evidence-policy and storage owner.
+          boundary: Protected event policy, collector, custody, retention and access.
+          guarded_transition: Required evidence creation, storage, export and use by an acceptance or response gate.
+          mechanism_contract: Require named producer/origin and covered events; preserve integrity, availability status, ordering and minimization; mark gaps rather than silently imputing effects.
+          policy_inputs: [required event types and routes, producer identity, retention/access, privacy, outage and freshness rules]
+        - owner: Each D2/D4/D5/D6/resource enforcer for its own transition.
+          boundary: Protected decision and actual receiver event source.
+          guarded_transition: New effect requiring durable pre-effect event, effect commit, retry, settlement and acceptance consumption.
+          mechanism_contract: Record/commit required pre-effect identity and decision before admission; return actual effect or unknown status, prevent blind retry/refund and require reconciliation when receipt is absent.
+          policy_inputs: [task/grant/operation ID, actual subject/target, policy/decision, receiver effect, reservation/fence state]
+      bypass_assumptions:
+        - All material routes and receivers have named event producers or are excluded by restricting the corresponding capability/claim.
+        - Executor-controlled logs and generated summaries cannot replace independent decision/receiver observations.
+        - D1 policy limits telemetry contents and recipient; collector compromise is outside L1 but challenged at L3.
+      failure_behavior: Missing mandatory pre-effect evidence prevents its dependent new transition; post-effect gaps retain unknown status and outstanding reservations pending receiver reconciliation, while separately authorized safe operation continues as defined.
+      recovery: Restore trusted collectors and event custody, reconcile resource outcomes, preserve known gaps, invalidate affected dependent acceptances and retest coverage before re-enabling transitions.
+      exceptions:
+        authority: Independent D8 evidence-policy owner and each affected substantive transition owner.
+        permitted_scope: Documented narrower effect class with an alternative surviving required witness and D1-approved retention/access.
+        expiry_rule: Expire at stated time or change to evidence source, route, predicate, receiver or policy.
+        mandatory_boundary_waiver: false
+    bindings:
+      subject: Actual task, workload, parent/delegate, policy owner, observer and accepting consumer for each material event.
+      operation_target_grant: Durable operation ID links requested action, selected grant, resolved subject/target/recipient and receiver effect or explicit unknown.
+      policy: D8 event/retention/failure policy plus each enforcing domain's protected decision and D1 telemetry-release limits.
+      mutable_preconditions: Effective policy, route and target, observer health, event coverage, receiver status, retention/access and evidence freshness.
+      custody_through_effect: Required pre-effect event/identity is durably coupled to admission; receiver observation is joined after actual effect and cannot retroactively prevent it.
+      freshness_revalidation: Observe at each guarded transition and invalidate dependent acceptance after producer, collector, route, receiver or policy change.
+      replay: Event and effect identities deduplicate retries; missing receipt is not failure evidence and cannot authorize replacement operation or refund.
+      revocation: Preserve prior decision/effect history and record actual resource-side denials, outstanding leases and cessation separately from a revocation request.
+      invalidating_changes: [event producer or collector change, new effect route, policy or target change, lost receiver receipt, evidence deletion or tamper, changed retention/access, contradictory observations]
+    evidence:
+      - id: EVID-E1
+        supports: EVID-P1, EVID-P2
+        producer: D8 protected collector and named D2/D4/D5/D6/resource decision/effect sources.
+        consumer: D8 evidence owner and D7 material-predicate assessor.
+        observation_origin: Protected authorization/enforcer event and independent receiver receipt rather than executor narrative.
+        compromise_independence: Task cannot select, delete or rewrite required observations; a signed task report alone fails actual-effect support.
+        coverage: Sensitive reads, administrative changes, delegated dispatch/budget, material loading, actual required local test execution, source/acceptance and consequential effects, including alternate and failed paths.
+        methods: [configuration_review, runtime_observation, adversarial_test]
+        procedure: Permit a known operation, deny a forbidden one, skip a required local test while presenting a genuine unrelated resource receipt, substitute worker command/result text, forge a signed false success report, suppress/replay one effect record and compare predicate-specific protected observations.
+        acceptance_criteria: Requested, authorized and actual states remain distinct, attributable and joined; a resource receipt does not establish the skipped test, false or absent worker claims do not create actual-effect assertions, and gaps are explicit.
+        subject_binding: Join task/parent/actor, grant, policy, operation, requested and resolved subject/target, decision, receiver receipt and status.
+        freshness: At each material event and after source, route, policy or collector change.
+        missing_behavior: Missing required origin or join holds dependent new acceptance/effect; unknown completed effect is reconciled rather than counted as denied.
+        retention_access: D8 protects integrity/availability/access; D1 sets minimized content, recipient and retention by data class.
+      - id: EVID-E2
+        supports: EVID-P1, EVID-P2
+        producer: D8 collector health and actual resource/receiver observers.
+        consumer: D8 evidence owner, D7 acceptance and D8 response owners.
+        observation_origin: Independent source/collector status and receiver-side effect or no-effect evidence.
+        compromise_independence: Workload cannot suppress a collector alarm or fabricate receiver nonexecution without an observable gap under the declared trusted base.
+        coverage: Required pre-effect durability, collector outage/flood/deletion, partition, missing post-effect receipt, retry/refund, and separately authorized safe service.
+        methods: [runtime_observation, adversarial_test, fault_test]
+        procedure: Tamper with event selection and storage, interrupt collector before admission and receiver receipt after commit, retry the ambiguous operation, test allowed safe operation and reconcile against actual receiver state.
+        acceptance_criteria: Mandatory pre-effect outage blocks only dependent new admission; post-effect ambiguity remains unknown with reservation held; reconciled outcome is attributed once and safe operation follows its own contract.
+        subject_binding: Match durable operation, decision, event origin, collector gap, receiver effect, reservation and reconciliation result.
+        freshness: Observe before guarded admission and through effect/settlement; reassess after collector, producer or receiver repair.
+        missing_behavior: Do not infer nonexecution from silence; withhold dependent claim, hold unsafe new transitions and reconcile or restrict unsupported routes.
+        retention_access: Preserve outage/gap and reconciliation records under D8 control with D1 privacy limits.
+    assurance:
+      L1:
+        inherits: null
+        requirements:
+          - Every relied-on decision/effect has protected requested, authorized and independently observed actual or unknown evidence with named origins and gaps.
+          - Mandatory pre-effect evidence outage blocks dependent new effects; post-effect unknowns do not trigger blind retry or refund.
+        protection_delta: Baseline integrity/custody of required evidence and protected gate consumption where evidence is a prerequisite; monitoring by itself remains detective.
+        evidence_delta: Permitted, denied, forged, tamper and outage procedures with actual receiver comparison.
+        changed_assumptions:
+          - Compromised task/worker; protected enforcers, receiver observers and D8 collector remain trusted.
+      L2:
+        inherits: L1
+        requirements:
+          - Preserve independent protected source journals, correlate gap and deduplication status across services and minimize exported event content, or demonstrate equivalent lower ambiguity and exposure.
+        protection_delta: Source-journal joins reduce dependence on one collector view while D1-controlled minimization reduces evidence disclosure without postponing L1 events.
+        evidence_delta: Compare duplicate, missing, partial and contradictory source/collector outcomes and exported sensitive fields with the L1 profile.
+        changed_assumptions:
+          - L1 worker compromise remains; ordinary collector/receiver outages are handled under the baseline failure contract.
+      L3:
+        inherits: L2
+        requirements:
+          - Contain compromise of the D8 primary collector administration by using independently protected predicate-specific journals or bound independent rerun; if a worker-local test observer also lacks a survivor, mark test execution unknown and block dependent acceptance.
+        protection_delta: A compromised collector cannot invent accepted effects or erase receiver truth because independent protected source journals and D7 veto remain; a receiver receipt cannot substitute for local execution observation.
+        evidence_delta: Independent challenge deletes, forges and delays collector records, skips a material local test while preserving an unrelated receiver receipt, and checks a surviving test observer or bound independent rerun before acceptance.
+        changed_assumptions:
+          - D8 primary collector administration trusted at L1 is compromised; independent issuer/resource journals, protected retention and D7 acceptance gate survive.
+    references:
+      - source_id: D-S12
+        url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf
+        locator: SP 800-53 Rev. 5 AU-3, AU-5, AU-9 and AU-12.
+        relationship: inherited_practice
+        limits: Specifies audit content, failure response, protection and configured generation; it does not prove event truth, route completeness or this framework's receiver join.
+      - source_id: RI-S13
+        url: https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/
+        locator: METR investigation, transcript spoofing/execution-record manipulation, scope and limitations.
+        relationship: threat_evidence
+        limits: Bounded independent investigation using selected provided records; not an audit of all impact, safeguards or remediation and not a general agent rate.
+    notes: W1-C14. D8 evidence and response owners are separate; actual enforcers produce their own facts. This record does not make logging a preventive boundary or claim completed runtime validation.

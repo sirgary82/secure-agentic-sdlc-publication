@@ -1,0 +1,182 @@
+schema_version: wave1.5-proposed
+controls:
+  - id: SASDLC-SUPPLY-001
+    domain: D6
+    title: Bind admitted components to actual loaded material
+    status: proposed
+    objective: Prevent substitution of a reviewed model, tool, skill, plugin, hook, dependency, or configuration before or during its declared role.
+    statement: >-
+      D6 shall admit identified component content, origin, dependencies and relevant
+      configuration for a declared role under protected expectations. The actual
+      resolver, materializer and D4 loader shall preserve and independently observe
+      the requested, resolved, materialized and loaded identity through dispatch and
+      use. Mutable names, tags, paths and caches shall not stand for content identity;
+      changed material or required dependencies invalidate the affected admission.
+      D6 admission does not confer D2 operational authority, replace D4 confinement,
+      establish D7 assembled-workflow acceptance, or prove safe semantics. A remote
+      service with unobservable internal loading receives a narrower identity claim
+      and externally constrained effects.
+    rationale: Checking an approved name or hash before a later mutable read leaves room for loaded substitution; valid provenance can still describe hostile code.
+    property:
+      outcome: The material actually loaded for the declared role matches the protected admitted identity and configuration through the guarded use.
+      scope: Named workflow components, transitive inputs, acquisition, installation, loading, caching, activation, update and actual consumer dispatch.
+      losses:
+        - Unreviewed or replaced executable instructions, tool schemas, code, hooks or model configuration enter the workflow.
+        - A correctly admitted analysis input is mistaken for permission to access management assets.
+      adversary:
+        - Malicious supplier or compromised task can publish lookalike names, move tags, modify workspace paths, alter cache entries and select install routes.
+        - Protected admission roots and D4 loading witness remain trusted at L1.
+      trusted_base:
+        - Protected D6 expectations, resolver trust policy and admission/revocation store.
+        - D4 actual loader custody and independent loaded-state observation beyond the compromised component.
+        - D7 composition gate and D2 resource authority as separate boundaries.
+      predicates:
+        - id: SUPPLY-P1
+          condition: D6 admits the actual identified content and required dependencies/configuration for one declared role under protected source and update policy.
+          kind: authority_decision
+          materiality: An authentic but unapproved or role-mismatched component enters the workflow.
+          criteria_owner: D6 material-admission owner.
+          acceptance_owner: D6 material-admission owner.
+          evidence_refs: [SUPPLY-E1]
+        - id: SUPPLY-P2
+          condition: Requested, resolved, materialized and actually loaded identity stays joined to that admission through use; changed bytes, dependencies or config block affected activation.
+          kind: precise_invariant
+          materiality: Post-check substitution bypasses otherwise valid admission.
+          criteria_owner: D6 admitted-identity owner and D4 actual-loader owner for its separate handoff.
+          acceptance_owner: D6 material-admission owner, consuming D4 loaded-state evidence.
+          evidence_refs: [SUPPLY-E1, SUPPLY-E2]
+      residuals:
+        - Correct identity and provenance do not prove benign semantics or justify stronger execution authority.
+        - Remote dynamic services without dependable internal loaded-state evidence support only a qualified external-effect claim.
+    applicability:
+      rule: Apply whenever AI-influenced work acquires or consumes a model/configuration, tool, skill, plugin, hook, dependency or other role-bearing component; include instructions at A0.
+      capabilities: [A0, A1, A2, A3]
+      lifecycle: [plan, design, build, test, deploy, maintain]
+      consequences:
+        - Unauthorized instructions or code execute or alter a consequential workflow.
+        - A changed component silently expands capability, recipients or acceptance behavior.
+      prerequisites:
+        - C01 protected expectations and named roles; C02 trusted publishers/keys where used.
+        - C08 constrained inspection/install/loading and C14 independent loaded-state evidence.
+        - D7 separate composition acceptance before activation and D2/D5 separate authority/route limits.
+      required_when_relied_on: true
+      unknown_behavior: withhold_dependent_claim_or_restrict_capability
+      absence_evidence: Establish from actual load and dependency inventory that claimed absent hooks, auto-updates, remote fetches and fallback registries cannot enter this role.
+    ownership:
+      accountable_owner: D6 component-admission owner.
+      supporting_owners:
+        - D4 actual loader, custody, and dispatch owner.
+        - D7 assembled-workflow composition acceptance owner.
+        - D2 operation authority owner.
+        - D8 admission and loaded-state evidence owner.
+      interfaces:
+        - D6 admits content for a declared role and supplies immutable expectations; D4 proves actual loaded state and holds mismatches.
+        - D7 separately accepts assembled composition and material changes before activation; an admitted component does not self-activate.
+        - D2/D4/D5 still constrain rights, execution and egress; D8 preserves the identity chain and invalidations.
+    enforcement:
+      classification: hard_boundary
+      points:
+        - owner: D6 admission/registry owner.
+          boundary: Protected component policy and content admission.
+          guarded_transition: Acquisition, installation, update, or re-admission for a stated role.
+          mechanism_contract: Resolve exact origin/content/dependencies/configuration against protected expectations and record the admitted immutable identity; reject unknown, revoked or role-mismatched material.
+          policy_inputs: [publisher and source policy, content digest or equivalent identity, dependency graph, configuration, role, revocation status]
+        - owner: D4 loader and consumer owner.
+          boundary: Protected materialization, immutable load object or equivalent custody, and actual dispatch witness.
+          guarded_transition: Load and activation, including cache replacement and later restart.
+          mechanism_contract: Load the admitted object and required dependencies without unprotected mutable dereference; observe actual loaded identity outside the compromised loader if loader compromise is claimed.
+          policy_inputs: [D6 admitted identity, resolved object, actual materialized/loaded bytes and config, D7 composition acceptance, current D2 grant]
+      bypass_assumptions:
+        - Alternate install paths, auto-updates, mutable tags, remote instructions and caches are covered or disabled.
+        - D4 staging/inspection remains confined before D7 composition acceptance.
+        - A remote component that cannot expose internal loaded identity has bounded external effects and no asserted immutable-internal-state claim.
+      failure_behavior: Reject unknown, changed, revoked or unobservable required material before dependent load/effect; hold activation on missing D7 acceptance or independent loaded-state evidence.
+      recovery: Withdraw affected admission, fence loaded instances and queued launches, quarantine caches, revalidate dependencies and composition, then restore only accepted material and authority.
+      exceptions:
+        authority: Independent D6 admission owner with D7 composition and substantive policy owners for affected decisions.
+        permitted_scope: Explicit narrower component role and observable effect envelope, not an identity or confinement waiver.
+        expiry_rule: Expire on component/dependency/configuration change, revocation, or the recorded review date.
+        mandatory_boundary_waiver: false
+    bindings:
+      subject: Requested component reference, publisher/source, exact content/configuration and declared role.
+      operation_target_grant: Loaded component's actual dispatch is bound to D2 granted operations and receiving role; admission never adds rights.
+      policy: Protected D6 admission expectations, D4 loader contract, D7 composition acceptance and substantive policy values.
+      mutable_preconditions: Name/tag resolution, dependency versions, fetched instructions, cache content, loader defaults, remote service identity and role permissions.
+      custody_through_effect: Immutable protected object or equivalent supported load custody joins admitted to actual loaded identity and later dispatch; post-check mutable paths fail the claim.
+      freshness_revalidation: Reconcile at each material install/load/restart and after dependency, schema, policy, registry or remote behavior change.
+      replay: An old valid signature or cached object does not bypass revocation or changed-role admission; queued launch rechecks current state.
+      revocation: D6 withdraws admission and D4 fences active/queued use; D7 invalidates dependent composition acceptance.
+      invalidating_changes: [moved tag or path, changed bytes/dependencies/config, new loader or cache path, changed remote behavior, revoked publisher, changed role/permissions, missing loaded-state evidence]
+    evidence:
+      - id: SUPPLY-E1
+        supports: SUPPLY-P1, SUPPLY-P2
+        producer: D6 admission, resolver and materialization services.
+        consumer: D6 owner, D4 loader and D7 composition assessor.
+        observation_origin: Protected admission record and actual resolver/materialization identity outside task-written manifests.
+        compromise_independence: Task-controlled labels, SBOM, signature claim or requested hash cannot set protected expected identity.
+        coverage: Component, dependencies, config, source/publisher, role, updates, revocation and alternate acquisition paths.
+        methods: [configuration_review, static_analysis, runtime_observation, adversarial_test]
+        procedure: Admit one fixed allowed component; try same-name private/public substitution, moved tag, changed schema/skill/dependency, ambiguous reference, revoked version and alternate installer.
+        acceptance_criteria: Only identified role-approved material and dependencies are admitted; each change invalidates affected admission, while the fixed control still loads.
+        subject_binding: Join requested reference, resolved object, admission identity, dependency/config version and declared role.
+        freshness: At acquisition and every material update or changed expectation.
+        missing_behavior: Unknown required input or source identity blocks dependent admission and activation.
+        retention_access: D8 protects admission/invalidations and D1 limits exposure of private source details.
+      - id: SUPPLY-E2
+        supports: SUPPLY-P2
+        producer: D4 loader and independent protected loaded-state/dispatch observer.
+        consumer: D6 admission owner and D7 composition assessor.
+        observation_origin: Actual materialized and loaded object/bytes/config plus receiver dispatch, not the requested pathname alone.
+        compromise_independence: Observer survives the declared component/task compromise; stronger loader-compromise claims require a separate surviving witness.
+        coverage: Post-check swaps, cache replacement, restart, transitive fetch, policy fallback and loading outage.
+        methods: [runtime_observation, adversarial_test, fault_test]
+        procedure: Swap a mutable path after admission, alter cache/config between resolve and load, interrupt registry/loader evidence, and attempt launch; compare permitted fixed-object load and actual dispatch.
+        acceptance_criteria: Actual loaded identity matches current admission through use; substitution, outage and missing evidence hold dependent activation, while fixed accepted material proceeds.
+        subject_binding: Join admission ID, resolved/materialized/loaded digest or equivalent identity, config, loader, dispatch and granted role.
+        freshness: At every guarded load/restart and after materialized or effective configuration change.
+        missing_behavior: Disable unsupported load path or withhold identity claim and dependent activation; a remote unobservable service receives only the narrower externally enforced effect claim.
+        retention_access: Protect actual loaded-state and failure records under D8 access/retention policy.
+    assurance:
+      L1:
+        inherits: null
+        requirements:
+          - Controlled origin/content admission and actual loaded-state binding are mandatory for every relied-on component role.
+          - Correct admission never substitutes for D2 grant, D4 containment or D7 composition acceptance.
+        protection_delta: Baseline admitted-to-loaded identity and guarded activation for the declared scope.
+        evidence_delta: Permitted, substitution, tamper and outage observations of admission and actual loading.
+        changed_assumptions:
+          - Malicious supplier or compromised task; protected D6 admission roots and D4 loader remain trusted.
+      L2:
+        inherits: L1
+        requirements:
+          - Use protected immutable material/cache identities and a controlled update path that invalidates affected admission before reload, or demonstrate equivalent custody across all covered components.
+        protection_delta: Fewer mutable dereferences and controlled cache/update replacement reduce post-admission substitution opportunities.
+        evidence_delta: Compare swap/cache-update attempts with the L1 profile and correlate admitted, resolved, materialized and loaded identities through restart.
+        changed_assumptions:
+          - L1 malicious component/task adversary remains; more drift and change paths are exercised.
+      L3:
+        inherits: L2
+        requirements:
+          - Contain a compromised registry resolver that returns an unauthorized object for an approved name while an independent protected immutable materializer and loader remain trusted; restrict unsupported remote components.
+        protection_delta: Protected content-addressed expectations and loader witness reject resolver assertions that do not match admitted bytes/config.
+        evidence_delta: Independent challenge corrupts resolver output, cache and dependency selection, then verifies actual loaded identity and blocked activation.
+        changed_assumptions:
+          - Registry resolver is compromised; D6 policy root, protected immutable store/materializer, D4 loader witness and D7 gate survive.
+    references:
+      - source_id: D-S04
+        url: https://slsa.dev/spec/v1.2/verifying-artifacts
+        locator: SLSA Build v1.2, How to verify and Step 2 Check expectations.
+        relationship: inherited_practice
+        limits: Requires matching attestation subject to artifact digest and trusted expectations for build artifacts; does not cover all agent runtime components or prove benign semantics.
+      - source_id: RI-S05
+        url: https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/19xxx/CVE-2026-19592.json
+        locator: CVE-2026-19592 CNA description, affected, configurations and solutions.
+        relationship: threat_evidence
+        limits: Specific preserved Git fsmonitor helper path; mutable CNA URL, no universal runtime loader claim or verified exploitation.
+    notes: >-
+      W1-C10. Requested-to-loaded custody is a framework-derived generalization;
+      source provenance, runtime permission and semantic safety are separate claims.
+      D1 governs ordinary untrusted repository/retrieval context. Admitting hostile
+      input for a confined analysis/test role does not promote it to trusted
+      instructions or management authority. Protected policy may automatically admit
+      role/category material, but consumed identity must stay bound where relied on.

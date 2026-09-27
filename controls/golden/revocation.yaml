@@ -1,0 +1,203 @@
+schema_version: wave1.5-proposed
+controls:
+  - id: SASDLC-REVOKE-001
+    domain: D8
+    title: Establish effective cessation and trusted restoration
+    status: proposed
+    objective: Bound future effects after compromise or withdrawal while preserving evidence and independently authorizing restored operation.
+    statement: >-
+      A named response owner shall coordinate separate withdrawal of grants and
+      credentials, process/queue/lease cessation, route and material quarantine,
+      retained-state handling, and independent observations of actual receiver effects.
+      The affected enforcers shall reject new effects by revoked authority within a
+      deployment-set deadline and stated partition/lease failure contract. A cancellation
+      request or process kill alone is not proof of resource-side revocation. Unknown
+      work and effects remain explicitly reserved or quarantined until authoritative
+      outcome or cessation is established. Restored operation requires separately held
+      approval of known-good identity, configuration, material, state, remaining budgets,
+      and dependent acceptance; recovery shall preserve causal history and cannot undo
+      completed disclosure or commitments.
+    rationale: >-
+      Tokens, descendants, queues, remote leases, and persistent state can outlive a
+      session. Coordinated response is meaningful only if each enforcing domain carries
+      out its own withdrawal and surviving observers establish what actually stopped.
+    property:
+      outcome: Revoked authority ceases causing new in-scope effects within a declared bound, and resumed work uses independently accepted trusted state and a new valid mandate.
+      scope: Named workflow, root and dependent grants, credentials, receivers, running and queued work, retained state, material, routes, and recovery across its operational lifetime.
+      losses:
+        - Unauthorized future reads, writes, deliveries, or resource consumption after revocation.
+        - Repeated or delayed effects from tokens, queues, retries, leases, and restored stale state.
+        - Loss of trustworthy evidence or unsafe recovery that revives compromised authority.
+      adversary:
+        - Compromised task or worker can hold prior credentials, queue work, retain state, and claim it has stopped.
+        - Worker can suppress its own receipts; issuer, actual receiver/fence, and independent evidence stores remain trusted at L1.
+      trusted_base:
+        - D2 issuer and resource-side revocation checks with protected epochs or bounded leases.
+        - D4 scheduler/queue/worker supervisor and state fence; D5 route enforcer; D6 quarantine service.
+        - D8 independent receiver and cessation witnesses plus separately controlled recovery authority.
+      predicates:
+        - id: REVOKE-P1
+          condition: Revoked grants, dependent exchanged tokens, sessions, and queued or delayed operations cannot admit new effects after the declared deadline; unrelated grants are not silently revoked or used to reset shared restrictions.
+          kind: precise_invariant
+          materiality: Surviving authority permits post-revocation effects despite apparent response completion.
+          criteria_owner: D2 grant/revocation owner sets authority and declared consistency bound.
+          acceptance_owner: D8 response owner accepts cessation evidence from D2 and receivers.
+          evidence_refs: [REVOKE-E1]
+        - id: REVOKE-P2
+          condition: Running work, outstanding leases/reservations, queued deliveries, affected routes/material, and retained state have independently observed stop, fence, quarantine, or bounded residual status before their closure is claimed.
+          kind: bounded_observation
+          materiality: A process exit or cancel command can hide later receiver use and stale state.
+          criteria_owner: D8 response owner with D4/D5/D6 effect owners for their boundaries.
+          acceptance_owner: D8 response owner.
+          evidence_refs: [REVOKE-E1, REVOKE-E2]
+        - id: REVOKE-P3
+          condition: Restored work has a genuinely new independent mandate and accepted known-good identity, configuration, material, and state while preserving prior charges, exposure history, and invalidations.
+          kind: authority_decision
+          materiality: Stale or compromised restore could silently reactivate revoked effects.
+          criteria_owner: D7 restoration acceptance owner and each substantive policy owner; D8 defines response/recovery readiness.
+          acceptance_owner: D7 independent acceptance owner for the restored workflow and effect.
+          evidence_refs: [REVOKE-E2]
+      residuals:
+        - Already committed disclosures, financial commitments, or other irreversible effects remain; compensation has its own authority and limits.
+        - Bounded in-flight work and temporary loss of availability during partition or uncertain outcome remain under the declared contract.
+    applicability:
+      rule: Apply to every workflow with revocable authority, ongoing or delayed effects, retained state, or recoverable service; capability and data determine which actual endpoints and assets require closure.
+      capabilities: [A0, A1, A2, A3]
+      lifecycle: [plan, design, build, test, deploy, maintain]
+      consequences:
+        - Continued data exposure, resource use, code or production effects after compromise.
+        - Poisoned restore or evidence loss during incident containment and recovery.
+      prerequisites:
+        - C01 effective workflow inventory; C02 issuer/credential inventory and C03 actual receiver authorization.
+        - C04 outstanding budgets and work where enabled; C09/C10 state/material inventory and quarantine where applicable.
+        - C14 independent evidence origin; C13 separate acceptance/use binding for restored consequential effects.
+      required_when_relied_on: true
+      unknown_behavior: withhold_dependent_claim_or_restrict_capability
+      absence_evidence: Demonstrate from actual grant, receiver, queue, state, and material inventories that claimed absent downstream work or retained authority cannot survive; a closed session is insufficient.
+    ownership:
+      accountable_owner: D8 response and recovery owner.
+      supporting_owners:
+        - D2 grant, token, and resource revocation owner.
+        - D4 scheduler, worker, lease, budget, and retained-state containment owner.
+        - D5 route-blocking owner.
+        - D6 material quarantine and revalidation owner.
+        - D7 restored workflow and effect acceptance owner.
+        - D8 evidence-policy owner, separate from response decision.
+      interfaces:
+        - D8 response owner requests and verifies cessation but does not substitute for D2/D4/D5/D6 enforcement decisions.
+        - D2 returns issuer and actual resource-side rejection; D4 returns queue/fence/lease and state receipts; D5/D6 return route/material status.
+        - D7 accepts restored composition and consequential use using fresh evidence and separate authority; C04 ledger preserves prior charges.
+    enforcement:
+      classification: mixed
+      points:
+        - owner: D2 issuer and actual resource authorization owner.
+          boundary: Protected revocation epoch and receiver-side grant or bounded-lease check.
+          guarded_transition: Renewal, dequeue, delegated admission, and every new protected effect after revocation.
+          mechanism_contract: Stop dependent issuance, invalidate descendant use, reject stale epochs/tokens within the configured bound, and record last accepted and first rejected effects at actual resources.
+          policy_inputs: [revoked grant/dependency IDs, epoch, audience, receiver, validity/lease bound, current policy]
+        - owner: D4/D5/D6 operational enforcers.
+          boundary: Scheduler and receiver fence, worker/state confinement, network route block, and material quarantine.
+          guarded_transition: Running checkpoint, queued delivery, retry, state import, route use, and later component activation.
+          mechanism_contract: Prevent new dependent effects, stop work by declared checkpoints, fence late arrivals, retain uncertain reservations, quarantine tainted state/material, and expose independent status.
+          policy_inputs: [response scope, job/operation IDs, fence epoch, lease status, route/material identities, state trust level]
+        - owner: D7 acceptance owner with D8 recovery coordinator.
+          boundary: Separately controlled restoration and activation gate.
+          guarded_transition: Restore state, issue new mandate, activate workflow, or resume consequential effects.
+          mechanism_contract: Verify known-good sources and current policy, re-evaluate invalidated predicates, require genuinely new independent recovery authorization, and bind accepted state through use.
+          policy_inputs: [new mandate, remaining budget/history, admitted material, actual loaded configuration, state provenance, required observations]
+      bypass_assumptions:
+        - Inventory includes exchanged tokens, sessions, descendants, queues, leases, cached decisions, remote receivers, retained state, and restoration paths.
+        - Kill or cancellation acknowledgments do not stand for resource rejection, late-delivery fencing, or quarantine receipts.
+        - Trusted recovery assets and approving authority remain outside the compromised scope; unsupported remote cessation narrows the claim.
+      failure_behavior: Deny dependent new effects when revocation status or mandatory cessation evidence is unavailable; fence or quarantine unknown paths and follow the separately authorized safe-operation plan rather than indiscriminately halting unrelated service.
+      recovery: Reconcile actual outcomes and charges, preserve evidence, verify all stated closure predicates, restore accepted known-good state, and obtain independent new authority before activation.
+      exceptions:
+        authority: Independently held D2/D7 emergency and recovery owners for their respective decisions.
+        permitted_scope: Recorded essential operation under a narrower protected mandate and defined safe state; no revival of revoked grants or waiver of required receiver checks.
+        expiry_rule: Time- and event-bound emergency grant expires at the recorded limit or material change and requires reassessment before renewal.
+        mandatory_boundary_waiver: false
+    bindings:
+      subject: Revoked root/dependent grant IDs, affected identities and audiences, jobs/queues/leases/state/material, and separately authorized recovery principal.
+      operation_target_grant: Every pending or future operation is bound to its originating grant and actual receiver; restored operations use a new mandate and remaining applicable budget.
+      policy: Current D2 revocation and lease rules, D4/D5/D6 containment contracts, D8 response scope, and D7 restoration acceptance.
+      mutable_preconditions: Grant epoch, receiver status, queue and lease state, fence acknowledgments, loaded material, restored configuration/state, and actual remaining budget.
+      custody_through_effect: Receiver checks current epoch or bounded lease at commit; queue/fence identity and restored-state acceptance remain protected through later use.
+      freshness_revalidation: Check at dequeue, receiver admission, lease renewal, and recovery activation; compare observations to the deployment-set cessation deadline and failure contract.
+      replay: Revoked IDs and old fence epochs remain invalid; retries reuse durable operation identity and cannot reset budget, causal history, or acceptance.
+      revocation: Record immutable revocation event, prevent dependent issuance, and establish actual rejected future effects separately from process termination.
+      invalidating_changes: [new token or receiver, changed queue/lease/fence path, material or route change, state restore, policy/issuer change, missing cessation receipt, newly observed effect after claimed closure]
+    evidence:
+      - id: REVOKE-E1
+        supports: REVOKE-P1, REVOKE-P2
+        producer: D2 issuer/resource receivers and D4/D5/D6 operational enforcers.
+        consumer: D8 response owner and D7 owner of invalidated acceptance.
+        observation_origin: Actual audience/resource denials, scheduler/fence state, route/material status, and protected independent observers.
+        compromise_independence: A compromised worker cannot prove its own termination or absence of downstream effects; protected receiver and supervisor receipts survive that compromise.
+        coverage: Root/descendant and exchanged tokens, all audiences, running and queued work, leases, retries, partitions, routes, components, and last accepted effects.
+        methods: [configuration_review, runtime_observation, adversarial_test, fault_test]
+        procedure: Set a concrete deployment cessation deadline; permit a pre-revocation operation, then revoke during running, queued, and partitioned work; try old and exchanged tokens at each audience, late delivery, retry and direct route while tampering with executor reports and interrupting the status channel.
+        acceptance_criteria: Actual receivers reject new revoked effects within the configured bound; jobs/fences/routes/material show declared closure or bounded residual/unknown status, and independent last-accept/first-deny receipts match the response record.
+        subject_binding: Join grant and epoch, operation/job/receiver IDs, queue and lease state, route/material status, actual effect time/order, and independent cessation receipt.
+        freshness: Observe through the configured deadline and after partitions or status gaps resolve; repeat after relevant issuer/receiver/queue changes.
+        missing_behavior: Unknown receiver or fence status prevents a completed-cessation claim, keeps dependent work blocked/quarantined, and retains outstanding reservations until reconciled.
+        retention_access: D8 evidence owner protects incident records and D1 governs sensitive content and retention; worker cannot alter the authoritative timeline.
+      - id: REVOKE-E2
+        supports: REVOKE-P2, REVOKE-P3
+        producer: D4 state/queue owner, D6 admission owner, D2 issuer, D7 independent acceptance owner, and D8 evidence owner.
+        consumer: D8 recovery owner and D7 restored-workflow/effect acceptance owner.
+        observation_origin: Protected state/material inventories, actual loaded-state check, remaining-budget ledger, independent acceptance, and restored receiver receipts.
+        compromise_independence: Recovery approval and known-good assets are outside the compromised task; task-generated cleanup summary cannot establish restored trust.
+        coverage: Quarantined artifacts/caches/memory/credentials, old and new grants, retained charges/history, known-good configuration/material, rollback and reactivation routes.
+        methods: [configuration_review, runtime_observation, adversarial_test, fault_test, independent_review]
+        procedure: Try restoring a stale grant, poisoned image/cache, and old queue snapshot; exercise an independently approved known-good restore with current policy, accepted material/state, preserved charges, and permitted new work; interrupt one required evidence service.
+        acceptance_criteria: Stale or tainted state and revoked authority cannot reactivate; allowed restored work uses a new mandate and accepted actual state, prior costs/exposure remain recorded, and missing required evidence holds activation.
+        subject_binding: Join recovery decision, original and new grants, state/material digests or identities, actual loaded configuration, remaining budget, and first post-restore effect.
+        freshness: Revalidate each restoration and material change, including changed receiver, issuer, policy, route, or state.
+        missing_behavior: Missing known-good or independent acceptance evidence blocks the dependent restore/activation; separately authorized safe operation follows its response plan.
+        retention_access: Preserve response and restoration evidence under protected D8 custody with D1 privacy limits and defined incident retention.
+    assurance:
+      L1:
+        inherits: null
+        requirements:
+          - Revoke actual grants/tokens and fence enabled delayed effects within a concrete deployment-set bound; observe distinct process, queue, receiver, route, material, and state outcomes.
+          - Restore only independently authorized known-good state with history and charges retained.
+        protection_delta: Baseline future-effect revocation, coordinated containment, and protected restoration gate for the declared workflow.
+        evidence_delta: Permitted, revoked, tamper, outage, and restore drills use actual independent receiver and state receipts; no deployment result is asserted here.
+        changed_assumptions:
+          - "Compromised task/worker and retained token; issuer, receiver/fence, observer, and recovery owner trusted."
+      L2:
+        inherits: L1
+        requirements:
+          - Join dependency invalidations across issuer, queue, route, material and state, use bounded renewal for surviving work and keep restoration authority separate, or demonstrate equivalent reduced residual reach.
+        protection_delta: Shorter leases and coordinated invalidation reduce outstanding work while preserving L1 coverage and independent restored-state approval.
+        evidence_delta: Compare last accepted effect, outstanding lease and invalidation receipts with L1 across partitions, retries and restore attempts.
+        changed_assumptions:
+          - "The L1 task/worker compromise remains; routine partition and retry handling is explicitly measured."
+      L3:
+        inherits: L2
+        requirements:
+          - A compromised queue/dispatch supervisor may suppress cancellation and restore old queue state; trusted issuer and actual receiver fence shall still deny new effects within the deployment-set bound, while an independent compute/resource limiter bounds continuing consumption or that part of the claim is withheld.
+        protection_delta: Receiver-side epoch/fence and independent resource limits survive loss of D4 queue-supervisor administration; uncertain processes stay fenced or quarantined and are never called terminated merely because API access was denied.
+        evidence_delta: Independent challenge compromises queue control, replays old jobs and tokens during partition, tests actual receiver and compute effects against configured bounds, and verifies separately authorized supervisor rebuild and state restoration.
+        changed_assumptions:
+          - Queue/dispatch supervisory control plane is compromised; protected issuer, receiver-side fence, independent resource/compute limiter, D8 observer, and recovery owner survive.
+    references:
+      - source_id: C-S16
+        url: https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm
+        locator: How did it happen?; token deletion and later unauthorized npm publication.
+        relationship: threat_evidence
+        limits: Maintainer incident account; wrong-token revocation and reported publication do not prove this control or every downstream token pattern.
+      - source_id: E-S10
+        url: https://www.rfc-editor.org/rfc/rfc8693.html
+        locator: RFC 8693 Section 2.1 on one-time exchange and lack of tight input/output-token linkage.
+        relationship: supporting_property
+        limits: Token exchange specification does not promise automatic revocation propagation, queue stopping, or agent workflow closure.
+      - source_id: D-S14
+        url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf
+        locator: SP 800-61 Rev. 3 RS.MI-01/02 and RC.RP-03/05, containment and recovery integrity.
+        relationship: inherited_practice
+        limits: Broad incident-response guidance, not an agent-specific deadline, token protocol, or demonstration of product recovery.
+    notes: >-
+      W1-C15. D8 response and evidence are separate owners; actual withdrawal remains
+      with D2/D4/D5/D6. No universal time target or guarantee of undoing a committed
+      effect is asserted. Evidence procedures are requirements, not completed drills.

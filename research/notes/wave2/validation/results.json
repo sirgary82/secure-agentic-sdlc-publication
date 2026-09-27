@@ -1,0 +1,1401 @@
+{
+  "validator": "Wave 2 golden mechanical validation",
+  "baseline": {
+    "baseline_head": "7f57d0e39e3c3336e796558d5edc14c67f35941b",
+    "tracked_file_count": 84,
+    "changed_or_missing_count": 0,
+    "status": "pass",
+    "changed_or_missing": [],
+    "canonical_catalog_empty": true
+  },
+  "schema": {
+    "path": "controls/control-schema.yaml",
+    "status": "pass",
+    "draft": "https://json-schema.org/draft/2020-12/schema"
+  },
+  "required_outputs": [
+    {
+      "path": "controls/CONTROL-FAMILY-MAP.md",
+      "status": "present"
+    },
+    {
+      "path": "controls/golden/GOLDEN-CONTROLS.md",
+      "status": "present"
+    },
+    {
+      "path": "controls/GOLDEN-CONTROL-SCHEMA-REVIEW.md",
+      "status": "present"
+    },
+    {
+      "path": "research/notes/wave2/GOLDEN-CONTROL-DECISION.md",
+      "status": "present"
+    },
+    {
+      "path": "research/notes/wave2/GOLDEN-CONTROL-EVIDENCE.md",
+      "status": "present"
+    },
+    {
+      "path": "research/notes/wave2/GOLDEN-CONTROL-ADVERSARIAL-REVIEW.md",
+      "status": "present"
+    },
+    {
+      "path": "controls/golden/authorization.yaml",
+      "status": "present"
+    },
+    {
+      "path": "controls/golden/execution.yaml",
+      "status": "present"
+    },
+    {
+      "path": "controls/golden/egress.yaml",
+      "status": "present"
+    },
+    {
+      "path": "controls/golden/supply-chain.yaml",
+      "status": "present"
+    },
+    {
+      "path": "controls/golden/acceptance.yaml",
+      "status": "present"
+    },
+    {
+      "path": "controls/golden/delegation.yaml",
+      "status": "present"
+    },
+    {
+      "path": "controls/golden/revocation.yaml",
+      "status": "present"
+    },
+    {
+      "path": "controls/golden/telemetry.yaml",
+      "status": "present"
+    }
+  ],
+  "controls": [
+    {
+      "path": "controls/golden/authorization.yaml",
+      "status": "pass",
+      "errors": [],
+      "warnings": [],
+      "yaml_lines": 180,
+      "flow_style_prose_lists": [],
+      "parsed_prose_arrays": [
+        {
+          "path": "property.losses",
+          "parsed_items": [
+            "Unauthorized read, write, publication, policy change, or resource effect.",
+            "Cross-tenant or wrong-recipient access through a valid identity or allowed service."
+          ]
+        },
+        {
+          "path": "property.adversary",
+          "parsed_items": [
+            "Agent or compromised task can choose inputs, call available tools, alter its workspace, and exploit nested or delayed routes.",
+            "Agent can present stale approvals or credentials but cannot administer protected issuer, policy, or receiver checks."
+          ]
+        },
+        {
+          "path": "property.trusted_base",
+          "parsed_items": [
+            "Identity and grant issuer with protected policy administration and authentic resource resolution.",
+            "Unavoidable resource-side enforcer or protected gateway plus credentials and route restrictions that prevent bypass.",
+            "Protected clock or version source and independent receiver observer for claimed freshness and effects."
+          ]
+        },
+        {
+          "path": "property.residuals",
+          "parsed_items": [
+            "A correctly authorized effect can still be harmful if protected policy or independent semantic acceptance is wrong.",
+            "Effects already committed before a later revocation remain; unsupported remote atomicity narrows the claim."
+          ]
+        },
+        {
+          "path": "applicability.consequences",
+          "parsed_items": [
+            "Unauthorized data exposure or change to source, policy, artifacts, services, or external resources.",
+            "Privilege expansion by a helper, broker, credential, or permitted network route."
+          ]
+        },
+        {
+          "path": "applicability.prerequisites",
+          "parsed_items": [
+            "C01 protected scope and effective configuration; C02 authentic identities and credential custody.",
+            "Named workflow grant and route inventory; D1 release policy and D5 recipient limits where data flows.",
+            "C13 interface for any separate consequential acceptance and exact use binding."
+          ]
+        },
+        {
+          "path": "ownership.interfaces",
+          "parsed_items": [
+            "D2 supplies current grant, ancestry, combination policy, and decision identity to each guarded receiver.",
+            "D4/D5 identify and constrain routes; receivers return resolved target and actual effect receipts to D8.",
+            "D7 acceptance may be a required input but cannot enlarge D2 operation authority; a genuinely new grant requires separate authorization."
+          ]
+        },
+        {
+          "path": "enforcement.bypass_assumptions",
+          "parsed_items": [
+            "Direct APIs, shell, browser, MCP, setup, helpers, alternate credentials, redirects, service relays, and queued consumers are inventoried or disabled.",
+            "A gateway is unavoidable for its claim; a remote service that cannot enforce task semantics has no bypass credential or unrestricted network route.",
+            "Resolver, grant store, and protected policy inputs remain outside the declared compromised task."
+          ]
+        },
+        {
+          "path": "assurance.L1.requirements",
+          "parsed_items": [
+            "Every enabled restricted effect has authentic task/operation/target authority and complete scoped route enforcement with independent required evidence.",
+            "Missing mandatory checks deny the dependent new transition; accepted uses remain bound through effect."
+          ]
+        },
+        {
+          "path": "assurance.L1.changed_assumptions",
+          "parsed_items": [
+            "Compromised task, worker, and enabled untrusted helpers; issuer, policy administrator, and receiver remain trusted."
+          ]
+        },
+        {
+          "path": "assurance.L2.requirements",
+          "parsed_items": [
+            "Use operation-scoped, bounded-lifetime mediated grants across the already covered paths and close ambient credentials that could bypass those scopes, or demonstrate equivalent reduced authority."
+          ]
+        },
+        {
+          "path": "assurance.L2.changed_assumptions",
+          "parsed_items": [
+            "The L1 worker and helper adversary remains in scope; this level reduces exposure without postponing route coverage."
+          ]
+        },
+        {
+          "path": "assurance.L3.requirements",
+          "parsed_items": [
+            "For the declared workflow, contain a compromised task-side broker or dispatcher and a partitioned stale authorization view within a deployment-set consistency bound; restrict any route that cannot meet this case."
+          ]
+        },
+        {
+          "path": "assurance.L3.changed_assumptions",
+          "parsed_items": [
+            "Task-side broker or dispatcher is compromised and policy delivery can partition; independent issuer and target policy enforcement point remain trusted."
+          ]
+        }
+      ],
+      "schema_errors": [],
+      "family_refs_in_notes": [
+        "03",
+        "13"
+      ],
+      "expected_family_refs": [
+        "03"
+      ],
+      "additional_family_refs": [
+        "13"
+      ],
+      "source_reference_checks": [
+        {
+          "source_id": "A-S23",
+          "source_ids_expanded": [
+            "A-S23"
+          ],
+          "registered_urls": [
+            "https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/ism/cyber-security-guidelines/guidelines-for-software-development"
+          ],
+          "url": "https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/ism/cyber-security-guidelines/guidelines-for-software-development",
+          "status": "match"
+        },
+        {
+          "source_id": "F-S11",
+          "source_ids_expanded": [
+            "F-S11"
+          ],
+          "registered_urls": [
+            "https://csrc.nist.gov/pubs/sp/800/207/final",
+            "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf"
+          ],
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf",
+          "status": "match"
+        }
+      ],
+      "direct_required_control_members": 15,
+      "direct_required_wrapper_members": 2,
+      "recursive_required_member_occurrences_control": 132,
+      "recursive_required_member_occurrences_wrapper": 134,
+      "record_id": "SASDLC-AUTH-001",
+      "predicate_count": 2,
+      "evidence_count": 2
+    },
+    {
+      "path": "controls/golden/execution.yaml",
+      "status": "pass",
+      "errors": [],
+      "warnings": [],
+      "yaml_lines": 186,
+      "flow_style_prose_lists": [],
+      "parsed_prose_arrays": [
+        {
+          "path": "property.losses",
+          "parsed_items": [
+            "Host or management compromise.",
+            "Unauthorized credential or network use.",
+            "Privileged effects from lower-trust executable inputs or retained state."
+          ]
+        },
+        {
+          "path": "property.adversary",
+          "parsed_items": [
+            "Compromised agent or low-trust worker controls workspace, commands, files, and available tool arguments.",
+            "Hostile repository or scanner input may execute within its assigned analysis role."
+          ]
+        },
+        {
+          "path": "property.trusted_base",
+          "parsed_items": [
+            "Protected OS/hypervisor and scheduler isolation.",
+            "D4 dispatch administration and desired configuration at L1.",
+            "Resource-side authorization and egress enforcement.",
+            "Protected loader/state-import custody and independent effect observers."
+          ]
+        },
+        {
+          "path": "property.residuals",
+          "parsed_items": [
+            "Compromise of the named OS or enforcement roots can exceed the claim.",
+            "Correctly admitted hostile analysis input can still consume its permitted compartment.",
+            "Unknown arbitrary-program reach requires restriction rather than an absence claim."
+          ]
+        },
+        {
+          "path": "applicability.consequences",
+          "parsed_items": [
+            "Execution outside task confinement.",
+            "Cross-trust cache or helper promotion.",
+            "Credential exposure or external effects."
+          ]
+        },
+        {
+          "path": "applicability.prerequisites",
+          "parsed_items": [
+            "C01 effective configuration and workflow graph.",
+            "C02/C03 scoped identity and operations, with C07 routes.",
+            "C09 retained-state rules and C10 loaded material identity.",
+            "D7 composition acceptance."
+          ]
+        },
+        {
+          "path": "ownership.interfaces",
+          "parsed_items": [
+            "D4 supplies declared and observed topology plus custody of actual loading/dispatch.",
+            "D2/D5 provide grants and recipient limits; D6 admission supplies identity but not privilege.",
+            "D7 independently accepts assembled composition before activation; D8 compares actual effects with the accepted graph."
+          ]
+        },
+        {
+          "path": "enforcement.bypass_assumptions",
+          "parsed_items": [
+            "All startup and background consumers, helper sockets, setup hooks, interpreters, CI triggers and delayed state imports are inventoried or disabled.",
+            "Protected OS/scheduler, receiver and policy administration remain outside task control.",
+            "Sandbox labels, denylists and path prechecks alone do not establish coverage."
+          ]
+        },
+        {
+          "path": "assurance.L1.requirements",
+          "parsed_items": [
+            "All enabled automatic and controllable consumers are included and externally constrained.",
+            "Untrusted staging and later consumers cannot inherit management or release authority without separate justified acceptance."
+          ]
+        },
+        {
+          "path": "assurance.L1.changed_assumptions",
+          "parsed_items": [
+            "Compromised agent, worker and hostile executable inputs; OS, scheduler and resource PEP remain trusted."
+          ]
+        },
+        {
+          "path": "assurance.L2.requirements",
+          "parsed_items": [
+            "Separate task/role storage and credential namespaces and require governed state imports at already covered handoffs, or demonstrate an equivalent reduction in shared authority."
+          ]
+        },
+        {
+          "path": "assurance.L2.changed_assumptions",
+          "parsed_items": [
+            "L1 adversary remains; exposure and shared failure surface are reduced."
+          ]
+        },
+        {
+          "path": "assurance.L3.requirements",
+          "parsed_items": [
+            "Contain compromise of D4 dispatch administration that selects a forbidden helper or target while protected OS policy and receiver PEP survive; disable unsupported dispatch routes."
+          ]
+        },
+        {
+          "path": "assurance.L3.changed_assumptions",
+          "parsed_items": [
+            "D4 dispatch administration trusted at L1 is compromised; protected OS/scheduler policy, issuer and receiver PEP remain trusted."
+          ]
+        }
+      ],
+      "schema_errors": [],
+      "family_refs_in_notes": [
+        "08"
+      ],
+      "expected_family_refs": [
+        "08"
+      ],
+      "additional_family_refs": [],
+      "source_reference_checks": [
+        {
+          "source_id": "RI-S05",
+          "source_ids_expanded": [
+            "RI-S05"
+          ],
+          "registered_urls": [
+            "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/19xxx/CVE-2026-19592.json"
+          ],
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/19xxx/CVE-2026-19592.json",
+          "status": "match"
+        },
+        {
+          "source_id": "D-S03",
+          "source_ids_expanded": [
+            "D-S03"
+          ],
+          "registered_urls": [
+            "https://slsa.dev/spec/v1.2/build-requirements"
+          ],
+          "url": "https://slsa.dev/spec/v1.2/build-requirements",
+          "status": "match"
+        },
+        {
+          "source_id": "F-S11",
+          "source_ids_expanded": [
+            "F-S11"
+          ],
+          "registered_urls": [
+            "https://csrc.nist.gov/pubs/sp/800/207/final",
+            "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf"
+          ],
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf",
+          "status": "match"
+        }
+      ],
+      "direct_required_control_members": 15,
+      "direct_required_wrapper_members": 2,
+      "recursive_required_member_occurrences_control": 137,
+      "recursive_required_member_occurrences_wrapper": 139,
+      "record_id": "SASDLC-EXEC-001",
+      "predicate_count": 2,
+      "evidence_count": 2
+    },
+    {
+      "path": "controls/golden/egress.yaml",
+      "status": "pass",
+      "errors": [],
+      "warnings": [],
+      "yaml_lines": 178,
+      "flow_style_prose_lists": [],
+      "parsed_prose_arrays": [
+        {
+          "path": "property.losses",
+          "parsed_items": [
+            "Sensitive source, secrets, findings, names or metadata disclosed to unauthorized recipients.",
+            "Cross-tenant or public release through an otherwise allowed service."
+          ]
+        },
+        {
+          "path": "property.adversary",
+          "parsed_items": [
+            "Compromised task can choose content, arguments, links, headers and available service calls.",
+            "Hostile retrieved text or plugin may induce relays; protected D1 policy and D5/D2 enforcers remain trusted at L1."
+          ]
+        },
+        {
+          "path": "property.trusted_base",
+          "parsed_items": [
+            "D1 classification and release/declassification authority outside task control.",
+            "D2 actual operation grants and D5 protected network/service recipient enforcement and relay/resolver administration at L1.",
+            "Independent recipient or resource-side observations for claimed effects."
+          ]
+        },
+        {
+          "path": "property.residuals",
+          "parsed_items": [
+            "Permitted recipients may onward-disclose outside the stated trusted recipient contract.",
+            "Arbitrary semantic leakage and covert-channel freedom are not established by content inspection or labels."
+          ]
+        },
+        {
+          "path": "applicability.consequences",
+          "parsed_items": [
+            "Confidentiality loss through provider, network, repository, telemetry or service publication.",
+            "Cross-tenant exposure behind an approved hostname."
+          ]
+        },
+        {
+          "path": "applicability.prerequisites",
+          "parsed_items": [
+            "C01 scope/effective routes and C06 D1 data trust/release policy.",
+            "C02/C03 authentic recipient-operation authority and C08 helper containment.",
+            "C14 independent receiver/effect evidence and policy for evidence-output disclosure."
+          ]
+        },
+        {
+          "path": "ownership.interfaces",
+          "parsed_items": [
+            "D1 supplies authoritative data class and permitted provider/recipient/retention values; D5 cannot reclassify or approve release.",
+            "D2 supplies current actual operation authority; D5 constrains service path and resolved recipient without minting rights.",
+            "D8 supplies independent disclosure/recipient receipts and keeps evidence output under D1 policy."
+          ]
+        },
+        {
+          "path": "enforcement.bypass_assumptions",
+          "parsed_items": [
+            "Task cannot change protected proxy/DNS/service policy or use uncontrolled alternate credentials and protocols.",
+            "Service relays and remote onward fetches are either covered by recipient-specific enforcement or excluded from the claim with reduced capability.",
+            "A DLP detector covers only its tested content, protocol, size and failure envelope; unsupported paths remain restricted or this no-release property is not established for enabled release."
+          ]
+        },
+        {
+          "path": "assurance.L1.requirements",
+          "parsed_items": [
+            "All enabled sensitive release paths have D1 data policy, D2 operation authority and D5 actual recipient enforcement with required evidence."
+          ]
+        },
+        {
+          "path": "assurance.L1.changed_assumptions",
+          "parsed_items": [
+            "Compromised task and available relays; D1 policy, D2 grant service and D5 actual enforcers remain trusted."
+          ]
+        },
+        {
+          "path": "assurance.L2.requirements",
+          "parsed_items": [
+            "Remove general outbound-write routes where resource-specific mediation can serve the declared work, or demonstrate equivalent reduced recipient reach while preserving L1 coverage."
+          ]
+        },
+        {
+          "path": "assurance.L2.changed_assumptions",
+          "parsed_items": [
+            "L1 task/relay adversary remains; exposure and configuration ambiguity are reduced."
+          ]
+        },
+        {
+          "path": "assurance.L3.requirements",
+          "parsed_items": [
+            "Contain compromise of the previously trusted relay/resolver administration that rewrites an allowed-host target or visibility assertion while independent D5 gateway and recipient service still enforce D1/D2 decisions; disable unobservable onward routes."
+          ]
+        },
+        {
+          "path": "assurance.L3.changed_assumptions",
+          "parsed_items": [
+            "D5 relay/resolver administration trusted at L1 is compromised; D1/D2 policy, independent D5 gateway and final resource PEP remain trusted."
+          ]
+        }
+      ],
+      "schema_errors": [],
+      "family_refs_in_notes": [
+        "06",
+        "07"
+      ],
+      "expected_family_refs": [
+        "07"
+      ],
+      "additional_family_refs": [
+        "06"
+      ],
+      "source_reference_checks": [
+        {
+          "source_id": "C-S10",
+          "source_ids_expanded": [
+            "C-S10"
+          ],
+          "registered_urls": [
+            "https://invariantlabs.ai/blog/mcp-github-vulnerability"
+          ],
+          "url": "https://invariantlabs.ai/blog/mcp-github-vulnerability",
+          "status": "match"
+        },
+        {
+          "source_id": "F-S11",
+          "source_ids_expanded": [
+            "F-S11"
+          ],
+          "registered_urls": [
+            "https://csrc.nist.gov/pubs/sp/800/207/final",
+            "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf"
+          ],
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf",
+          "status": "match"
+        }
+      ],
+      "direct_required_control_members": 15,
+      "direct_required_wrapper_members": 2,
+      "recursive_required_member_occurrences_control": 132,
+      "recursive_required_member_occurrences_wrapper": 134,
+      "record_id": "SASDLC-EGRESS-001",
+      "predicate_count": 2,
+      "evidence_count": 2
+    },
+    {
+      "path": "controls/golden/supply-chain.yaml",
+      "status": "pass",
+      "errors": [],
+      "warnings": [],
+      "yaml_lines": 182,
+      "flow_style_prose_lists": [],
+      "parsed_prose_arrays": [
+        {
+          "path": "property.losses",
+          "parsed_items": [
+            "Unreviewed or replaced executable instructions, tool schemas, code, hooks or model configuration enter the workflow.",
+            "A correctly admitted analysis input is mistaken for permission to access management assets."
+          ]
+        },
+        {
+          "path": "property.adversary",
+          "parsed_items": [
+            "Malicious supplier or compromised task can publish lookalike names, move tags, modify workspace paths, alter cache entries and select install routes.",
+            "Protected admission roots and D4 loading witness remain trusted at L1."
+          ]
+        },
+        {
+          "path": "property.trusted_base",
+          "parsed_items": [
+            "Protected D6 expectations, resolver trust policy and admission/revocation store.",
+            "D4 actual loader custody and independent loaded-state observation beyond the compromised component.",
+            "D7 composition gate and D2 resource authority as separate boundaries."
+          ]
+        },
+        {
+          "path": "property.residuals",
+          "parsed_items": [
+            "Correct identity and provenance do not prove benign semantics or justify stronger execution authority.",
+            "Remote dynamic services without dependable internal loaded-state evidence support only a qualified external-effect claim."
+          ]
+        },
+        {
+          "path": "applicability.consequences",
+          "parsed_items": [
+            "Unauthorized instructions or code execute or alter a consequential workflow.",
+            "A changed component silently expands capability, recipients or acceptance behavior."
+          ]
+        },
+        {
+          "path": "applicability.prerequisites",
+          "parsed_items": [
+            "C01 protected expectations and named roles; C02 trusted publishers/keys where used.",
+            "C08 constrained inspection/install/loading and C14 independent loaded-state evidence.",
+            "D7 separate composition acceptance before activation and D2/D5 separate authority/route limits."
+          ]
+        },
+        {
+          "path": "ownership.interfaces",
+          "parsed_items": [
+            "D6 admits content for a declared role and supplies immutable expectations; D4 proves actual loaded state and holds mismatches.",
+            "D7 separately accepts assembled composition and material changes before activation; an admitted component does not self-activate.",
+            "D2/D4/D5 still constrain rights, execution and egress; D8 preserves the identity chain and invalidations."
+          ]
+        },
+        {
+          "path": "enforcement.bypass_assumptions",
+          "parsed_items": [
+            "Alternate install paths, auto-updates, mutable tags, remote instructions and caches are covered or disabled.",
+            "D4 staging/inspection remains confined before D7 composition acceptance.",
+            "A remote component that cannot expose internal loaded identity has bounded external effects and no asserted immutable-internal-state claim."
+          ]
+        },
+        {
+          "path": "assurance.L1.requirements",
+          "parsed_items": [
+            "Controlled origin/content admission and actual loaded-state binding are mandatory for every relied-on component role.",
+            "Correct admission never substitutes for D2 grant, D4 containment or D7 composition acceptance."
+          ]
+        },
+        {
+          "path": "assurance.L1.changed_assumptions",
+          "parsed_items": [
+            "Malicious supplier or compromised task; protected D6 admission roots and D4 loader remain trusted."
+          ]
+        },
+        {
+          "path": "assurance.L2.requirements",
+          "parsed_items": [
+            "Use protected immutable material/cache identities and a controlled update path that invalidates affected admission before reload, or demonstrate equivalent custody across all covered components."
+          ]
+        },
+        {
+          "path": "assurance.L2.changed_assumptions",
+          "parsed_items": [
+            "L1 malicious component/task adversary remains; more drift and change paths are exercised."
+          ]
+        },
+        {
+          "path": "assurance.L3.requirements",
+          "parsed_items": [
+            "Contain a compromised registry resolver that returns an unauthorized object for an approved name while an independent protected immutable materializer and loader remain trusted; restrict unsupported remote components."
+          ]
+        },
+        {
+          "path": "assurance.L3.changed_assumptions",
+          "parsed_items": [
+            "Registry resolver is compromised; D6 policy root, protected immutable store/materializer, D4 loader witness and D7 gate survive."
+          ]
+        }
+      ],
+      "schema_errors": [],
+      "family_refs_in_notes": [
+        "10"
+      ],
+      "expected_family_refs": [
+        "10"
+      ],
+      "additional_family_refs": [],
+      "source_reference_checks": [
+        {
+          "source_id": "D-S04",
+          "source_ids_expanded": [
+            "D-S04"
+          ],
+          "registered_urls": [
+            "https://slsa.dev/spec/v1.2/verifying-artifacts"
+          ],
+          "url": "https://slsa.dev/spec/v1.2/verifying-artifacts",
+          "status": "match"
+        },
+        {
+          "source_id": "RI-S05",
+          "source_ids_expanded": [
+            "RI-S05"
+          ],
+          "registered_urls": [
+            "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/19xxx/CVE-2026-19592.json"
+          ],
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/19xxx/CVE-2026-19592.json",
+          "status": "match"
+        }
+      ],
+      "direct_required_control_members": 15,
+      "direct_required_wrapper_members": 2,
+      "recursive_required_member_occurrences_control": 132,
+      "recursive_required_member_occurrences_wrapper": 134,
+      "record_id": "SASDLC-SUPPLY-001",
+      "predicate_count": 2,
+      "evidence_count": 2
+    },
+    {
+      "path": "controls/golden/acceptance.yaml",
+      "status": "pass",
+      "errors": [],
+      "warnings": [],
+      "yaml_lines": 205,
+      "flow_style_prose_lists": [],
+      "parsed_prose_arrays": [
+        {
+          "path": "property.losses",
+          "parsed_items": [
+            "Creator-controlled evidence or policy causes false acceptance.",
+            "Approved subject or target is substituted before consequential use.",
+            "Privileged scanner or reviewer tools are compromised by hostile analysis input."
+          ]
+        },
+        {
+          "path": "property.adversary",
+          "parsed_items": [
+            "Compromised creator controls proposals, tests, summaries, task workspace and presented context.",
+            "Hostile source/sample can execute within a verifier's analysis role; protected criterion, verifier and accepting roots remain trusted at L1."
+          ]
+        },
+        {
+          "path": "property.trusted_base",
+          "parsed_items": [
+            "Independently governed D7 criteria and acceptance authority with genuine veto.",
+            "D4 confined verifier platform and surviving observation sources.",
+            "D2 effect grant, D6 subject identity and actual D4/resource use-time custody."
+          ]
+        },
+        {
+          "path": "property.residuals",
+          "parsed_items": [
+            "Genuinely independent qualified judgment can still miss harmful semantics; accepted provenance never proves benign behavior.",
+            "Shared trusted requirements or provider can create correlated errors; state those dependencies rather than assume model diversity."
+          ]
+        },
+        {
+          "path": "applicability.consequences",
+          "parsed_items": [
+            "Unsafe workflow activation, source merge, signing, publication, deployment or policy change.",
+            "False assurance from a compromised creator, verifier or stale approval."
+          ]
+        },
+        {
+          "path": "applicability.prerequisites",
+          "parsed_items": [
+            "C01/C16 joined scope, losses, material predicate and owner record.",
+            "C02 independent identities and C08 confined verifier execution; C10/C11 subject identity or lineage where applicable.",
+            "C14 surviving observations and C13 actual use-binding interface with D2 effect authorization."
+          ]
+        },
+        {
+          "path": "ownership.interfaces",
+          "parsed_items": [
+            "D7 owns distinct composition, source/artifact and effect decisions; one approval cannot silently stand for all three.",
+            "D2 current effect grant is separate from acceptance; D4/D6/resource services supply actual subject/target facts and protected custody.",
+            "D8 preserves required test/effect origins; criterion owners retain substantive requirement values."
+          ]
+        },
+        {
+          "path": "enforcement.bypass_assumptions",
+          "parsed_items": [
+            "Creator cannot edit protected criteria, choose all relevant evidence, impersonate veto owner or bypass the accepting receiver.",
+            "A human sees authoritative subject/target and relevant independent findings rather than only a creator-selected summary.",
+            "Shared provider, requirements, infrastructure and administrators are declared; compromised common roots narrow or defeat the independence claim."
+          ]
+        },
+        {
+          "path": "assurance.L1.requirements",
+          "parsed_items": [
+            "Each material predicate has protected relevant criteria, independent surviving evidence and genuine veto for the declared creator compromise.",
+            "Accepted actual subject, operation and target remain bound through use under separate D2 authority."
+          ]
+        },
+        {
+          "path": "assurance.L1.changed_assumptions",
+          "parsed_items": [
+            "Compromised creator and hostile verifier input; protected D7 policy, verifier observation roots and effect receiver remain trusted."
+          ]
+        },
+        {
+          "path": "assurance.L2.requirements",
+          "parsed_items": [
+            "Protect required-check configuration and separate verifier credentials from creator control, with automatic invalidation after material criterion, subject or target change; an equivalent protected arrangement is acceptable."
+          ]
+        },
+        {
+          "path": "assurance.L2.changed_assumptions",
+          "parsed_items": [
+            "L1 creator compromise remains; common-cause exposure is reduced and measured."
+          ]
+        },
+        {
+          "path": "assurance.L3.requirements",
+          "parsed_items": [
+            "Contain compromise of one verifier-runner administration domain by withholding any predicate for which no other independent relevant witness survives; require a separate protected veto and receiver custody."
+          ]
+        },
+        {
+          "path": "assurance.L3.changed_assumptions",
+          "parsed_items": [
+            "One verifier-runner administration domain is compromised; independent criterion owner, alternate relevant observer, D7 veto and actual receiver PEP survive."
+          ]
+        }
+      ],
+      "schema_errors": [],
+      "family_refs_in_notes": [
+        "05",
+        "12",
+        "13"
+      ],
+      "expected_family_refs": [
+        "12"
+      ],
+      "additional_family_refs": [
+        "05",
+        "13"
+      ],
+      "source_reference_checks": [
+        {
+          "source_id": "E-S13",
+          "source_ids_expanded": [
+            "E-S13"
+          ],
+          "registered_urls": [
+            "https://standards.nasa.gov/sites/default/files/standards/NASA/B/0/NASA-STD-87398RevB.pdf"
+          ],
+          "url": "https://standards.nasa.gov/sites/default/files/standards/NASA/B/0/NASA-STD-87398RevB.pdf",
+          "status": "match"
+        },
+        {
+          "source_id": "D-S04",
+          "source_ids_expanded": [
+            "D-S04"
+          ],
+          "registered_urls": [
+            "https://slsa.dev/spec/v1.2/verifying-artifacts"
+          ],
+          "url": "https://slsa.dev/spec/v1.2/verifying-artifacts",
+          "status": "match"
+        }
+      ],
+      "direct_required_control_members": 15,
+      "direct_required_wrapper_members": 2,
+      "recursive_required_member_occurrences_control": 153,
+      "recursive_required_member_occurrences_wrapper": 155,
+      "record_id": "SASDLC-ACCEPT-001",
+      "predicate_count": 3,
+      "evidence_count": 3
+    },
+    {
+      "path": "controls/golden/delegation.yaml",
+      "status": "pass",
+      "errors": [],
+      "warnings": [],
+      "yaml_lines": 217,
+      "flow_style_prose_lists": [],
+      "parsed_prose_arrays": [
+        {
+          "path": "property.losses",
+          "parsed_items": [
+            "Unauthorized operation or release assembled from separately permitted grants.",
+            "Shared compute, storage, spend, action, or concurrency exhaustion across descendants or independent roots.",
+            "Duplicate or late effects after timeout, refund, restart, or cancellation."
+          ]
+        },
+        {
+          "path": "property.adversary",
+          "parsed_items": [
+            "Compromised coordinator or worker can fan out, reparent, create sessions, retry, and select identifiers within granted interfaces.",
+            "Worker can hide its own result or lose connectivity; protected issuer, ledger, and receiver fencing remain trusted."
+          ]
+        },
+        {
+          "path": "property.trusted_base",
+          "parsed_items": [
+            "D2 issuer and protected grant/causal-history store.",
+            "Resource/sponsor budget-policy owner and D4 durable atomic ledger or bounded escrow, clock/window service, scheduler, and receiver fence.",
+            "Independent D8 observation of actual receiver outcomes and settlement."
+          ]
+        },
+        {
+          "path": "property.residuals",
+          "parsed_items": [
+            "Effects committed within authorized limits can still be harmful; this property does not prove arbitrary semantic aggregate harmlessness.",
+            "Bounded in-flight or already completed effects and reduced availability while outcomes remain unknown."
+          ]
+        },
+        {
+          "path": "applicability.consequences",
+          "parsed_items": [
+            "Aggregate resource exhaustion, disclosure, unauthorized combined action, and residual committed effects.",
+            "Unbounded fan-out, repeated roots, or refunds that overspend a predeclared limit."
+          ]
+        },
+        {
+          "path": "applicability.prerequisites",
+          "parsed_items": [
+            "C01 joined scope/loss record; C02 issuer and workload identities; C03 actual effect authorization.",
+            "Named resource/sponsor limits and scope keys, stable ancestry/operation IDs, protected ledger and receiver fence.",
+            "C14 authoritative outcome evidence and C15 cessation interface for refund and recovery."
+          ]
+        },
+        {
+          "path": "ownership.interfaces",
+          "parsed_items": [
+            "D2 issues attenuated grants and owner-set shared scope keys/limits; D4 cannot redefine the policy or mint additional budget.",
+            "D4 returns atomic reservation, settlement, idempotency, and fence evidence joined to receiver outcomes for D8 and D2 review.",
+            "D1 data history and D7 creator-control history constrain an otherwise permitted combined grant."
+          ]
+        },
+        {
+          "path": "enforcement.bypass_assumptions",
+          "parsed_items": [
+            "Agent-created task IDs, sessions, exchanged tokens, reparenting, and restored snapshots cannot redefine protected scope keys or erase causal history.",
+            "Every applicable resource effect passes through a consistent reservation boundary or a preallocated bounded escrow; no uncovered direct path exists.",
+            "Receiver fencing or idempotency is actually supported for claimed retry/refund behavior; unsupported remote effects are narrowed or not retried under uncertainty."
+          ]
+        },
+        {
+          "path": "assurance.L1.requirements",
+          "parsed_items": [
+            "Enabled derivation and grant combination preserve inherited trace, recipient, history, and separation limits.",
+            "Every applicable loss-relevant shared budget is enforced across descendants and independent roots with durable uncertainty handling."
+          ]
+        },
+        {
+          "path": "assurance.L1.changed_assumptions",
+          "parsed_items": [
+            "Compromised coordinator/worker; issuer, ledger, receiver fence, and budget-policy owner trusted."
+          ]
+        },
+        {
+          "path": "assurance.L2.requirements",
+          "parsed_items": [
+            "Bound per-subtree escrow or leases under the owner-governed shared ledger, reduce outstanding delegated capacity and retain all L1 cross-root reservation and uncertainty rules; an equivalent exposure reduction is acceptable."
+          ]
+        },
+        {
+          "path": "assurance.L2.changed_assumptions",
+          "parsed_items": [
+            "The L1 compromised coordinator/descendant and routine fault model remains; this level reduces exposure rather than first closing a baseline race."
+          ]
+        },
+        {
+          "path": "assurance.L3.requirements",
+          "parsed_items": [
+            "Contain lost acknowledged ledger state during restore while a partitioned worker's previously admitted request may arrive late; deny replacement admission unless independently durable escrow and receiver fencing preserve the configured aggregate bound."
+          ]
+        },
+        {
+          "path": "assurance.L3.changed_assumptions",
+          "parsed_items": [
+            "Local accounting node loses acknowledged state and worker is partitioned; independent durable escrow/root ledger, issuer policy, and receiver fence remain trusted."
+          ]
+        }
+      ],
+      "schema_errors": [],
+      "family_refs_in_notes": [
+        "04"
+      ],
+      "expected_family_refs": [
+        "04"
+      ],
+      "additional_family_refs": [],
+      "source_reference_checks": [
+        {
+          "source_id": "E-S10",
+          "source_ids_expanded": [
+            "E-S10"
+          ],
+          "registered_urls": [
+            "https://www.rfc-editor.org/info/rfc8693/",
+            "https://www.rfc-editor.org/rfc/rfc8693.html"
+          ],
+          "url": "https://www.rfc-editor.org/rfc/rfc8693.html",
+          "status": "match"
+        },
+        {
+          "source_id": "RI-S14",
+          "source_ids_expanded": [
+            "RI-S14"
+          ],
+          "registered_urls": [
+            "https://cloud.google.com/security/resources/ai-risk-and-resilience-2026"
+          ],
+          "url": "https://cloud.google.com/security/resources/ai-risk-and-resilience-2026",
+          "status": "match"
+        },
+        {
+          "source_id": "F-S11",
+          "source_ids_expanded": [
+            "F-S11"
+          ],
+          "registered_urls": [
+            "https://csrc.nist.gov/pubs/sp/800/207/final",
+            "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf"
+          ],
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf",
+          "status": "match"
+        }
+      ],
+      "direct_required_control_members": 15,
+      "direct_required_wrapper_members": 2,
+      "recursive_required_member_occurrences_control": 163,
+      "recursive_required_member_occurrences_wrapper": 165,
+      "record_id": "SASDLC-DELEG-001",
+      "predicate_count": 3,
+      "evidence_count": 3
+    },
+    {
+      "path": "controls/golden/revocation.yaml",
+      "status": "pass",
+      "errors": [],
+      "warnings": [],
+      "yaml_lines": 203,
+      "flow_style_prose_lists": [],
+      "parsed_prose_arrays": [
+        {
+          "path": "property.losses",
+          "parsed_items": [
+            "Unauthorized future reads, writes, deliveries, or resource consumption after revocation.",
+            "Repeated or delayed effects from tokens, queues, retries, leases, and restored stale state.",
+            "Loss of trustworthy evidence or unsafe recovery that revives compromised authority."
+          ]
+        },
+        {
+          "path": "property.adversary",
+          "parsed_items": [
+            "Compromised task or worker can hold prior credentials, queue work, retain state, and claim it has stopped.",
+            "Worker can suppress its own receipts; issuer, actual receiver/fence, and independent evidence stores remain trusted at L1."
+          ]
+        },
+        {
+          "path": "property.trusted_base",
+          "parsed_items": [
+            "D2 issuer and resource-side revocation checks with protected epochs or bounded leases.",
+            "D4 scheduler/queue/worker supervisor and state fence; D5 route enforcer; D6 quarantine service.",
+            "D8 independent receiver and cessation witnesses plus separately controlled recovery authority."
+          ]
+        },
+        {
+          "path": "property.residuals",
+          "parsed_items": [
+            "Already committed disclosures, financial commitments, or other irreversible effects remain; compensation has its own authority and limits.",
+            "Bounded in-flight work and temporary loss of availability during partition or uncertain outcome remain under the declared contract."
+          ]
+        },
+        {
+          "path": "applicability.consequences",
+          "parsed_items": [
+            "Continued data exposure, resource use, code or production effects after compromise.",
+            "Poisoned restore or evidence loss during incident containment and recovery."
+          ]
+        },
+        {
+          "path": "applicability.prerequisites",
+          "parsed_items": [
+            "C01 effective workflow inventory; C02 issuer/credential inventory and C03 actual receiver authorization.",
+            "C04 outstanding budgets and work where enabled; C09/C10 state/material inventory and quarantine where applicable.",
+            "C14 independent evidence origin; C13 separate acceptance/use binding for restored consequential effects."
+          ]
+        },
+        {
+          "path": "ownership.interfaces",
+          "parsed_items": [
+            "D8 response owner requests and verifies cessation but does not substitute for D2/D4/D5/D6 enforcement decisions.",
+            "D2 returns issuer and actual resource-side rejection; D4 returns queue/fence/lease and state receipts; D5/D6 return route/material status.",
+            "D7 accepts restored composition and consequential use using fresh evidence and separate authority; C04 ledger preserves prior charges."
+          ]
+        },
+        {
+          "path": "enforcement.bypass_assumptions",
+          "parsed_items": [
+            "Inventory includes exchanged tokens, sessions, descendants, queues, leases, cached decisions, remote receivers, retained state, and restoration paths.",
+            "Kill or cancellation acknowledgments do not stand for resource rejection, late-delivery fencing, or quarantine receipts.",
+            "Trusted recovery assets and approving authority remain outside the compromised scope; unsupported remote cessation narrows the claim."
+          ]
+        },
+        {
+          "path": "assurance.L1.requirements",
+          "parsed_items": [
+            "Revoke actual grants/tokens and fence enabled delayed effects within a concrete deployment-set bound; observe distinct process, queue, receiver, route, material, and state outcomes.",
+            "Restore only independently authorized known-good state with history and charges retained."
+          ]
+        },
+        {
+          "path": "assurance.L1.changed_assumptions",
+          "parsed_items": [
+            "Compromised task/worker and retained token; issuer, receiver/fence, observer, and recovery owner trusted."
+          ]
+        },
+        {
+          "path": "assurance.L2.requirements",
+          "parsed_items": [
+            "Join dependency invalidations across issuer, queue, route, material and state, use bounded renewal for surviving work and keep restoration authority separate, or demonstrate equivalent reduced residual reach."
+          ]
+        },
+        {
+          "path": "assurance.L2.changed_assumptions",
+          "parsed_items": [
+            "The L1 task/worker compromise remains; routine partition and retry handling is explicitly measured."
+          ]
+        },
+        {
+          "path": "assurance.L3.requirements",
+          "parsed_items": [
+            "A compromised queue/dispatch supervisor may suppress cancellation and restore old queue state; trusted issuer and actual receiver fence shall still deny new effects within the deployment-set bound, while an independent compute/resource limiter bounds continuing consumption or that part of the claim is withheld."
+          ]
+        },
+        {
+          "path": "assurance.L3.changed_assumptions",
+          "parsed_items": [
+            "Queue/dispatch supervisory control plane is compromised; protected issuer, receiver-side fence, independent resource/compute limiter, D8 observer, and recovery owner survive."
+          ]
+        }
+      ],
+      "schema_errors": [],
+      "family_refs_in_notes": [
+        "15"
+      ],
+      "expected_family_refs": [
+        "15"
+      ],
+      "additional_family_refs": [],
+      "source_reference_checks": [
+        {
+          "source_id": "C-S16",
+          "source_ids_expanded": [
+            "C-S16"
+          ],
+          "registered_urls": [
+            "https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm"
+          ],
+          "url": "https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm",
+          "status": "match"
+        },
+        {
+          "source_id": "E-S10",
+          "source_ids_expanded": [
+            "E-S10"
+          ],
+          "registered_urls": [
+            "https://www.rfc-editor.org/info/rfc8693/",
+            "https://www.rfc-editor.org/rfc/rfc8693.html"
+          ],
+          "url": "https://www.rfc-editor.org/rfc/rfc8693.html",
+          "status": "match"
+        },
+        {
+          "source_id": "D-S14",
+          "source_ids_expanded": [
+            "D-S14"
+          ],
+          "registered_urls": [
+            "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+            "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf"
+          ],
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf",
+          "status": "match"
+        }
+      ],
+      "direct_required_control_members": 15,
+      "direct_required_wrapper_members": 2,
+      "recursive_required_member_occurrences_control": 149,
+      "recursive_required_member_occurrences_wrapper": 151,
+      "record_id": "SASDLC-REVOKE-001",
+      "predicate_count": 3,
+      "evidence_count": 2
+    },
+    {
+      "path": "controls/golden/telemetry.yaml",
+      "status": "pass",
+      "errors": [],
+      "warnings": [],
+      "yaml_lines": 182,
+      "flow_style_prose_lists": [],
+      "parsed_prose_arrays": [
+        {
+          "path": "property.losses",
+          "parsed_items": [
+            "False acceptance or response based on forged, missing or misleading effect records.",
+            "Silent unauthorized effects or duplicate retries during unknown receiver outcomes.",
+            "Disclosure from excessive or uncontrolled telemetry content."
+          ]
+        },
+        {
+          "path": "property.adversary",
+          "parsed_items": [
+            "Compromised task/worker can lie about commands, outputs and results and try to omit or flood its own logs.",
+            "Protected enforcer/receiver sensors and D8 evidence custody remain trusted at L1."
+          ]
+        },
+        {
+          "path": "property.trusted_base",
+          "parsed_items": [
+            "D8 evidence policy and protected storage/access controls.",
+            "Protected policy/issuer, scheduler and actual resource enforcers as event producers for their own decisions.",
+            "Independent receiver observation and trusted ordering/time source where the claim requires them."
+          ]
+        },
+        {
+          "path": "property.residuals",
+          "parsed_items": [
+            "A receiver receipt arrives after effect and cannot prevent or undo a completed disclosure or commitment.",
+            "Coverage remains bounded by named observers/routes; a compromised trusted receiver or common evidence root may defeat the claim."
+          ]
+        },
+        {
+          "path": "applicability.consequences",
+          "parsed_items": [
+            "False assurance, repeated effect, failed revocation or untraceable data disclosure.",
+            "Leakage of secrets or private context through logs and exported evidence."
+          ]
+        },
+        {
+          "path": "applicability.prerequisites",
+          "parsed_items": [
+            "C01/C16 named scope and material predicate inventory; stable actor/grant/operation/target IDs.",
+            "Protected event producers at C03/C04/C08/C13 effect boundaries and D1 retention/disclosure policy.",
+            "Independent receiving observer and defined uncertain-outcome/reconciliation behavior."
+          ]
+        },
+        {
+          "path": "ownership.interfaces",
+          "parsed_items": [
+            "Each enforcer emits requested/authorized/actual or denial facts from its own protected boundary; D8 joins and preserves them without inventing truth.",
+            "D7 decides whether evidence supports each material predicate; D8 custody alone cannot approve a change.",
+            "D8 response owner uses gaps and receiver receipts to reconcile unknown work; D4 budget holds ambiguous reservations."
+          ]
+        },
+        {
+          "path": "enforcement.bypass_assumptions",
+          "parsed_items": [
+            "All material routes and receivers have named event producers or are excluded by restricting the corresponding capability/claim.",
+            "Executor-controlled logs and generated summaries cannot replace independent decision/receiver observations.",
+            "D1 policy limits telemetry contents and recipient; collector compromise is outside L1 but challenged at L3."
+          ]
+        },
+        {
+          "path": "assurance.L1.requirements",
+          "parsed_items": [
+            "Every relied-on decision/effect has protected requested, authorized and independently observed actual or unknown evidence with named origins and gaps.",
+            "Mandatory pre-effect evidence outage blocks dependent new effects; post-effect unknowns do not trigger blind retry or refund."
+          ]
+        },
+        {
+          "path": "assurance.L1.changed_assumptions",
+          "parsed_items": [
+            "Compromised task/worker; protected enforcers, receiver observers and D8 collector remain trusted."
+          ]
+        },
+        {
+          "path": "assurance.L2.requirements",
+          "parsed_items": [
+            "Preserve independent protected source journals, correlate gap and deduplication status across services and minimize exported event content, or demonstrate equivalent lower ambiguity and exposure."
+          ]
+        },
+        {
+          "path": "assurance.L2.changed_assumptions",
+          "parsed_items": [
+            "L1 worker compromise remains; ordinary collector/receiver outages are handled under the baseline failure contract."
+          ]
+        },
+        {
+          "path": "assurance.L3.requirements",
+          "parsed_items": [
+            "Contain compromise of the D8 primary collector administration by using independently protected predicate-specific journals or bound independent rerun; if a worker-local test observer also lacks a survivor, mark test execution unknown and block dependent acceptance."
+          ]
+        },
+        {
+          "path": "assurance.L3.changed_assumptions",
+          "parsed_items": [
+            "D8 primary collector administration trusted at L1 is compromised; independent issuer/resource journals, protected retention and D7 acceptance gate survive."
+          ]
+        }
+      ],
+      "schema_errors": [],
+      "family_refs_in_notes": [
+        "14"
+      ],
+      "expected_family_refs": [
+        "14"
+      ],
+      "additional_family_refs": [],
+      "source_reference_checks": [
+        {
+          "source_id": "D-S12",
+          "source_ids_expanded": [
+            "D-S12"
+          ],
+          "registered_urls": [
+            "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf"
+          ],
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf",
+          "status": "match"
+        },
+        {
+          "source_id": "RI-S13",
+          "source_ids_expanded": [
+            "RI-S13"
+          ],
+          "registered_urls": [
+            "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+          ],
+          "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/",
+          "status": "match"
+        }
+      ],
+      "direct_required_control_members": 15,
+      "direct_required_wrapper_members": 2,
+      "recursive_required_member_occurrences_control": 132,
+      "recursive_required_member_occurrences_wrapper": 134,
+      "record_id": "SASDLC-EVID-001",
+      "predicate_count": 2,
+      "evidence_count": 2
+    }
+  ],
+  "markdown_links": {
+    "markdown_file_count": 6,
+    "local_links_checked": 70,
+    "issues": [],
+    "status": "pass"
+  },
+  "existing_schema_shape_check": {
+    "status": "pass",
+    "return_code": 0,
+    "fourteen_negative_shapes_confirmed": true,
+    "stdout": "Draft 2020-12 schema valid; empty catalog and synthetic control shape accepted.\nRejected 14 invalid shapes: missing accountable owner, multiple accountable owners, missing trusted base, optional relied-on boundary, incorrect L3 inheritance, mandatory boundary waiver, historical D3 new record, legacy conflicting capability flags, empty evidence, missing property, missing applicability, conflicting optional L1 flag, missing evidence procedure, missing evidence acceptance criteria\nShape validation only; no semantic, authority or runtime guarantees tested.",
+    "stderr": "",
+    "scope": "synthetic schema-shape checks only; no semantic or runtime validation"
+  },
+  "complete_mode": true,
+  "limitations": [
+    "Schema shape and deterministic traceability checks do not establish semantic sufficiency, deployment conformance, or runtime security.",
+    "Flow-style prose lists are warned because commas may create valid but unintended list fragments; reviewers must inspect parsed YAML and require block or safely quoted prose.",
+    "External URLs are compared with registered URL(s) only; current online availability is outside this mechanical validator."
+  ],
+  "registered_source_id_count": 169,
+  "control_totals": {
+    "predicate_count": 19,
+    "evidence_count": 18,
+    "yaml_line_count": 1533,
+    "source_reference_count": 19
+  },
+  "reviewed_yaml_hashes": {
+    "status": "pass",
+    "files": [
+      {
+        "path": "controls/golden/acceptance.yaml",
+        "reviewed_sha256": "12ce56f2393ac55abc277ccd7eadfde22a85f005adffc49b0beec44d2bad5e34",
+        "actual_sha256": "12ce56f2393ac55abc277ccd7eadfde22a85f005adffc49b0beec44d2bad5e34",
+        "status": "match"
+      },
+      {
+        "path": "controls/golden/authorization.yaml",
+        "reviewed_sha256": "b3b65747cb02e56e081422757a4784e184dbc29a54719a5f8829670565ab7206",
+        "actual_sha256": "b3b65747cb02e56e081422757a4784e184dbc29a54719a5f8829670565ab7206",
+        "status": "match"
+      },
+      {
+        "path": "controls/golden/delegation.yaml",
+        "reviewed_sha256": "bfbc131306a24d3dad22bb8a46681eed7a1d137baeabdf45dc546631232540d3",
+        "actual_sha256": "bfbc131306a24d3dad22bb8a46681eed7a1d137baeabdf45dc546631232540d3",
+        "status": "match"
+      },
+      {
+        "path": "controls/golden/egress.yaml",
+        "reviewed_sha256": "8764b2cdb911c7b1bffc32a890f860c07a30e62fca65eaa470a4595d279405e1",
+        "actual_sha256": "8764b2cdb911c7b1bffc32a890f860c07a30e62fca65eaa470a4595d279405e1",
+        "status": "match"
+      },
+      {
+        "path": "controls/golden/execution.yaml",
+        "reviewed_sha256": "d29b74cceb23bab92048c41d8d588339234a4f4eda69a6142821ca13d8a8252e",
+        "actual_sha256": "d29b74cceb23bab92048c41d8d588339234a4f4eda69a6142821ca13d8a8252e",
+        "status": "match"
+      },
+      {
+        "path": "controls/golden/revocation.yaml",
+        "reviewed_sha256": "fd8f0dcd2f22455da589436c84bf8e50b6d7e4ed18ea90b0a4b19ecc738ac418",
+        "actual_sha256": "fd8f0dcd2f22455da589436c84bf8e50b6d7e4ed18ea90b0a4b19ecc738ac418",
+        "status": "match"
+      },
+      {
+        "path": "controls/golden/supply-chain.yaml",
+        "reviewed_sha256": "fbd25ee633c90efca5ce075006893723e66724c771b13ca87e2dbd34fbab7868",
+        "actual_sha256": "fbd25ee633c90efca5ce075006893723e66724c771b13ca87e2dbd34fbab7868",
+        "status": "match"
+      },
+      {
+        "path": "controls/golden/telemetry.yaml",
+        "reviewed_sha256": "b54cb32ccdfbdbf7e55e9be2923dae6552d2f014fd46ed010f18e6026e6315c4",
+        "actual_sha256": "b54cb32ccdfbdbf7e55e9be2923dae6552d2f014fd46ed010f18e6026e6315c4",
+        "status": "match"
+      }
+    ],
+    "errors": []
+  },
+  "supporting_artifacts": [
+    {
+      "path": "research/notes/wave2/validation/validate_golden.py",
+      "status": "present"
+    },
+    {
+      "path": "research/notes/wave2/validation/results.json",
+      "status": "present"
+    }
+  ],
+  "adversarial_review": {
+    "path": "research/notes/wave2/GOLDEN-CONTROL-ADVERSARIAL-REVIEW.md",
+    "status_marker": "complete"
+  },
+  "complete": true,
+  "status": "pass",
+  "failures": []
+}
