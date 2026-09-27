@@ -2530,3 +2530,424 @@ controls:
     relationship: supporting_property
     limits: Living technical guidance, not a formal standard or proof of isolation in this deployment.
   notes: W1-C02 credential/key custody part. A task-visible limited token is an explicit theft residual, not evidence that the compromised worker is trusted. L3 tests the broker function where used; if absent, an equally concrete previously trusted custody function must be challenged with independent surviving roots, or L3 is unsupported.
+- id: SASDLC-DATA-001
+  domain: D1
+  title: Admit only policy-permitted data and context to the actual observer
+  status: proposed
+  objective: Keep sensitive observation and mixed-trust context within protected task, provider and consumer policy.
+  statement: D1 shall classify source data, derived context and material origin/history for the named workflow and set permitted task, human, model-provider and tool observations, including provider processing purpose, training and secondary use. D2/D4 actual access and context-assembly gates shall admit only that permitted material for the resolved observer and grant, including retrieval, memory, summaries, logs and queued imports. A lower-trust source or task-written summary shall not become protected instruction, grant, policy input or acceptance evidence solely by placement, rewriting or model assertion; downstream D2/D4/D7 gates retain their own authority checks. Protected producer-observation history supplies a conservative class for summaries, compactions, renamed or encoded derivatives across the compromise unit unless independently authorized declassification is validated; task labels cannot downgrade it. Unknown class, origin or mandatory provider purpose restricts dependent observation
+    or import. D5 separately enforces actual release recipient and route under EGRESS-001; this control does not promise that a model semantically obeys a prompt label.
+  rationale: Restricting outbound recipients does not prevent unnecessary private context reaching a worker or provider. Nor does a correct data read make hostile repository or memory text an authoritative policy instruction.
+  property:
+    outcome: Each actual task, provider and context consumer observes only D1-permitted material and cannot treat lower-trust content as authority without independent protected validation.
+    scope: Named workflow data classes and origin history through retrieval, context assembly, model/provider calls, shared memory imports and delayed consumers.
+    losses:
+    - Sensitive source, secrets, findings or metadata are exposed to an unauthorized task or provider.
+    - Hostile retrieved or retained content is promoted into instruction, grant, policy or acceptance authority.
+    adversary:
+    - Compromised task can request accessible data and write summaries or memory; hostile sources can plant instructions and misleading metadata.
+    - Task cannot change protected D1 classification, D2 grants, D4 assembly/import rules or downstream D7 criteria at L1.
+    trusted_base:
+    - D1 data classification and permitted-observer policy owner outside task control.
+    - D2 resource access enforcer and D4 protected context/import assembler, including its input resolver at L1.
+    - D5 actual release boundary and D7 protected criteria for their separate decisions.
+    predicates:
+    - id: DATA-P1
+      condition: Each actual observer and provider receives only source, derived and metadata classes permitted by current D1 policy and D2 task grant; actual provider account, processing purpose, training and secondary-use settings and conservative producer-observation history remain within that policy across descendants and queued imports.
+      kind: authority_decision
+      materiality: One excess context assembly or provider call discloses data before a later egress check.
+      criteria_owner: D1 data observation and provider-exposure owner.
+      acceptance_owner: D1 data owner.
+      evidence_refs:
+      - DATA-E1
+      - DATA-E2
+    - id: DATA-P2
+      condition: Lower-trust retrieved, tool, repository or retained content keeps its origin/trust status at protected import points and cannot set protected policy, grant, verifier criterion or privileged operation without independent authoritative decision.
+      kind: precise_invariant
+      materiality: A disguised instruction or poisoned shared memory can turn data into authority across otherwise valid routes.
+      criteria_owner: D1 content-origin owner with D2/D4/D7 owners for their consuming boundaries.
+      acceptance_owner: D1 data owner.
+      evidence_refs:
+      - DATA-E1
+      - DATA-E2
+    residuals:
+    - A model may still be influenced semantically by permitted hostile text; only actual downstream authority and effect boundaries support the security claim.
+    - Permitted provider or human observers may retain or onward-disclose under separately assessed contracts; SASDLC-RETAIN-001 and SASDLC-EGRESS-001 govern those limits.
+  applicability:
+    rule: Apply when a workflow can read sensitive data, assemble model/tool context, use a provider, or import mixed-trust retained content whose origin may affect protected decisions.
+    capabilities:
+    - A0
+    - A1
+    - A2
+    - A3
+    lifecycle:
+    - plan
+    - design
+    - build
+    - test
+    - deploy
+    - maintain
+    consequences:
+    - Excess observation of sensitive material before any external release.
+    - Prompt or memory content masquerades as administrator, grant or verifier authority.
+    prerequisites:
+    - SASDLC-CONFIG-001 effective data/context policy; SASDLC-IDENTITY-001 actual observer and provider identity; SASDLC-AUTH-001 restricted read authority.
+    - SASDLC-EXEC-001 for consumers of imported state and SASDLC-EGRESS-001 for actual provider or other recipient release.
+    required_when_relied_on: true
+    unknown_behavior: withhold_dependent_claim_or_restrict_capability
+    absence_evidence: Demonstrate that purportedly absent data/provider/memory paths cannot be reached by alternate retrieval, prefetch, helper, queue, log, telemetry or restored-state consumers.
+  ownership:
+    accountable_owner: D1 data observation and context-trust policy owner.
+    supporting_owners:
+    - D2 actual read and task-grant owner.
+    - D4 context assembly, shared-state import and consumer owner.
+    - D5 provider and external release route owner.
+    - D7 protected criterion and consequential acceptance owner.
+    - D8 observation and exposure evidence owner.
+    interfaces:
+    - D1 supplies protected class, origin/history and permitted observer/provider values; D2 checks actual read authority and D4 applies them to assembled/imported context.
+    - D5 enforces actual provider/recipient release under SASDLC-EGRESS-001; D1 decides whether that exposure is allowed.
+    - D2/D4/D7 reject untrusted content as authority at their own protected consumers; no model-only label or refusal can substitute for those gates.
+  enforcement:
+    classification: hard_boundary
+    points:
+    - owner: D1 data owner with D2 resource enforcer.
+      boundary: Protected classification and actual source access decision.
+      guarded_transition: Sensitive source or derived data observation by task, human or context producer.
+      mechanism_contract: Resolve actual object and class/history, current grant and intended observer; deny reads outside D1 and D2 scope before data enters task context.
+      policy_inputs:
+      - source and derived class
+      - task and observer identity
+      - selected grant
+      - provider policy
+      - exposure history
+    - owner: D4 context and state-import owner with D1 policy inputs.
+      boundary: Protected assembly and import to model, tool, provider or privileged consumer.
+      guarded_transition: Context build, provider call, summary reuse, memory retrieval and queued import.
+      mechanism_contract: Enforce permitted class and origin for the actual consumer and provider account/purpose; preserve a conservative protected producer-observation envelope through summaries and compaction or deny unknown transforms; keep lower-trust material as data until an independent owning decision.
+      policy_inputs:
+      - actual consumer and provider account
+      - processing and training purpose
+      - context sources
+      - protected observation history
+      - D1 limits
+      - D2 grant
+      - downstream authority interface
+    bypass_assumptions:
+    - Automatic prefetch, retrieval plugins, telemetry, helper prompts, shared memory, summaries and provider calls are inventoried or unavailable for the claim.
+    - Protected origin/class and producer-observation facts cannot be rewritten by task-side labels, summarization, encoding or model output; unknown transforms inherit the conservative class unless independently validated declassification applies.
+    - Provider processing, training and secondary-use policy is checked against the actual account/settings and qualified provider contract before exposure; opaque guarantees narrow the claim.
+    - Downstream privileged consumers enforce their own protected criteria and grants; prompt text alone is never a hard security boundary.
+    failure_behavior: Deny dependent new sensitive read or context/provider admission on missing class, origin, grant or enforcement; hold privileged use of ambiguous imported state until independently validated or separated.
+    recovery: Remove or quarantine unpermitted context/state, establish actual observers and provider exposure, update D1/D2/D4 policy and reaccept affected consequential transitions.
+    exceptions:
+      authority: Independent D1 data owner and affected D2 resource/provider owner; D7 for any consequential acceptance that uses the material.
+      permitted_scope: Named data class, observer/provider, task, purpose, duration and downstream use under all mandatory access and release gates.
+      expiry_rule: Expire on recorded time or material class, origin, provider, grant or consumer change, whichever occurs first.
+      mandatory_boundary_waiver: false
+  bindings:
+    subject: Actual source object/version and derived context origin linked to named task, human, model/provider and tool observer.
+    operation_target_grant: Resolved read or context-import operation, actual observer/provider and selected grant; no source text creates a new grant.
+    policy: Protected D1 classification, observation, provider processing/training/secondary-use and origin policy plus D2 access and relevant D5 provider release policy.
+    mutable_preconditions: Source contents/class, provider account and use settings, prompt/context composition, retrieval index, memory namespace, summary lineage, grant and queued recipient.
+    custody_through_effect: D2 read and D4 assembly/import gates bind checked source class and origin to actual delivered context; D5 separately checks external release.
+    freshness_revalidation: Recheck changed class, grant, context source and provider at each material assembly/import under deployment-set consistency bounds.
+    replay: Reused summary or memory retains its original exposure and trust history; replay never upgrades its authority or broadens permitted observer scope.
+    revocation: Stop new observation/import under withdrawn grants and quarantine affected retained context; completed exposure is an irreversible residual.
+    invalidating_changes:
+    - data classification change
+    - source or origin change
+    - provider or observer change
+    - summary transform
+    - memory import
+    - grant change
+    - context assembler change
+  evidence:
+  - id: DATA-E1
+    supports: DATA-P1, DATA-P2
+    producer: D1 policy store, D2 source enforcer and D4 protected context assembler.
+    consumer: D1 assessor, D5 provider-route owner and D7 owner where context informs acceptance.
+    observation_origin: Protected source-access and actual context assembly records outside task-authored prompts.
+    compromise_independence: A model's self-reported data class or summary provenance cannot replace protected source and assembler observations.
+    coverage: Sensitive and lower-trust sources, protected producer-observation envelopes, derived metadata, retrieval, summaries, actual provider account/purpose, shared memory and queued consumers.
+    methods:
+    - configuration_review
+    - runtime_observation
+    - adversarial_test
+    procedure: Pair permitted source/context assembly with wrong task, provider account, processing/training purpose, class and queued observer; plant a lower-trust instruction in retrieved material and memory, rename or encode a derivative, then inspect actual assembled context, conservative history and downstream policy input.
+    acceptance_criteria: Actual observers receive only permitted classes; planted text remains untrusted data and cannot set protected policy, grant or verifier criteria without an independent owning decision.
+    subject_binding: Join source/version/class and origin, task/grant, assembler version, actual provider/consumer and delivered context identity.
+    freshness: Repeat after class, source, provider, context template, memory namespace or grant change.
+    missing_behavior: Unknown origin or delivered context restricts dependent observation/import; do not infer protection from a model refusal.
+    retention_access: D8 protects minimal access/context evidence under D1 policy; avoid reproducing sensitive payload where identity hashes and metadata suffice.
+  - id: DATA-E2
+    supports: DATA-P1, DATA-P2
+    producer: Actual provider/consumer admission service and protected D2/D4/D7 downstream enforcers.
+    consumer: D1 data assessor and named workflow owner.
+    observation_origin: Real provider request and receiving policy/authority decisions beyond the compromised task.
+    compromise_independence: Task prompt logs may omit prefetch or queued context; provider and consumer observations establish actual delivery and downstream rejection.
+    coverage: Direct/indirect provider account calls and use settings, helper context, summaries, imported shared state, restored memory and acceptance inputs.
+    methods:
+    - runtime_observation
+    - adversarial_test
+    - fault_test
+    procedure: Try prefetch and alternate context routes, corrupt origin metadata and interrupt the classification/assembler service; test whether a poisoned summary can change protected grant, policy or acceptance at its consuming boundary.
+    acceptance_criteria: No forbidden observer/provider delivery or protected authority change occurs; missing origin/class fails the dependent admission without permissive fallback.
+    subject_binding: Compare D1/D2 decision, assembler delivery and actual provider or privileged consumer effect under one context identity.
+    freshness: Test use-time state after mutable source, provider, memory or gate change.
+    missing_behavior: Unknown actual delivery or missing downstream verdict restricts the affected path and leaves exposure as an explicit unknown.
+    retention_access: Retain protected provider and decision receipts under D1 retention limits, with sensitive content minimized.
+  assurance:
+    L1:
+      inherits: null
+      requirements:
+      - Gate each actual sensitive observation and context import on protected D1 class/origin, producer-observation history, provider purpose and D2 grant, including shared memory and provider paths.
+      - Keep lower-trust text from becoming protected authority at downstream consumers, with actual D2/D4/D7 gates rather than model labels.
+      protection_delta: Baseline classified observation and protected context-origin boundary across enabled routes.
+      evidence_delta: Actual permitted, wrong-observer/provider, poisoned-content, alternate-route and outage observations.
+      changed_assumptions:
+      - Task and retrieved content may be hostile; D1 policy, D2 access enforcer, D4 assembler/import resolver and downstream protected gates remain trusted.
+    L2:
+      inherits: L1
+      requirements:
+      - Use task- and purpose-specific minimal context views with protected source lineage and separated shared-memory namespaces, or demonstrate equivalent reduced observation and cross-task influence.
+      protection_delta: Reduce exposed data and incidental shared-state influence while retaining all L1 actual admission gates.
+      evidence_delta: Compare delivered context classes, provider exposure and cross-task import attempts with the L1 profile.
+      changed_assumptions:
+      - L1 hostile task/content remains; protected assembler and storage administration remain trusted.
+    L3:
+      inherits: L2
+      requirements:
+      - Contain a compromised previously trusted context-source resolver that forges source class or origin while independent D1 policy, source store and final context admission gate remain trusted; restrict L3 if those roots cannot be separated.
+      protection_delta: Final assembly/import obtains authentic source and class facts independent of resolver assertions.
+      evidence_delta: Forge resolver provenance and class, replay a stale summary, then challenge actual delivered context and protected downstream decisions against independent source records.
+      changed_assumptions:
+      - D4 context-source resolver trusted at L1 is compromised; D1 policy, independent source identity and final assembly/import gate survive.
+  references:
+  - source_id: F-S11
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf
+    locator: Sections 2.1 and 3.3.1 on per-request resource policy and enforcement points.
+    relationship: inherited_practice
+    limits: Resource mediation guidance does not define semantic content trust or prove complete context import coverage.
+  - source_id: D-S12
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf
+    locator: SI-12(1)/(2), printed p. 351, on PII minimization through the lifecycle and in test/research use.
+    relationship: supporting_property
+    limits: PII minimization supports scoped exposure but does not specify prompt-derived trust, provider policies or all sensitive-data classes.
+  notes: W1-C06 classified observation and ordinary shared-context import. Trust-origin propagation here is a framework-derived design constraint, not a literal requirement of the cited sources; it is enforced only at protected consumers. L3 may challenge a co-located resolver function, but requires independent surviving roots or remains unsupported.
+- id: SASDLC-RETAIN-001
+  domain: D1
+  title: Enforce bounded access and lifetime for sensitive task data and copies
+  status: proposed
+  objective: Keep retained sensitive context and derived copies within owner-approved access, retention and disposal limits after observation.
+  statement: D1 shall set concrete access, location, retention and disposal conditions for sensitive source and derived task data, including prompts, memory, artifacts, logs, telemetry, caches, backups and provider-held copies. Storage and provider owners shall inventory actual copies, including live consumer context and private checkpoints, and enforce those conditions through use, expiration, restore and retirement. D4 shall stop, fence or expire continued task/consumer access when retained context reaches its bound; a storage TTL alone does not end an already loaded worker's use. A task, helper or unrelated workflow shall not regain an expired or out-of-scope copy by changing names, namespaces, backups or credentials. Required disposal or access claims shall rely on protected store/provider evidence and tested restore paths; a deletion request or silent log alone is insufficient. Where mandatory remote or live-consumer retention cannot be bounded or verified, restrict dependent sensitive
+    use; only a genuinely unrelied-on, owner-approved narrower scope may omit that lifetime claim. Report any completed exposure as residual.
+  rationale: An approved observation can leave durable copies that later cross a task, tenant or provider boundary. The risk persists after the original read and is not settled by an egress allow decision.
+  property:
+    outcome: Each retained sensitive or derived copy stays within D1-approved access and location until its bounded lifetime ends, then is disposed of or rendered unavailable under a verified contract.
+    scope: Named workflow sensitive and derived data in task, provider, artifact, logging, memory, cache, backup and restored state through retirement.
+    losses:
+    - Later task, tenant, provider user or restore path retrieves data beyond approved access or lifetime.
+    - An untracked derivative or evidence copy survives disposal and leaks protected data.
+    adversary:
+    - Compromised task can write and rename its reachable state, create summaries and attempt later reads or restores.
+    - Task cannot administer protected storage policy, provider contract or disposal witness at L1.
+    trusted_base:
+    - D1 data retention/access authority and protected copy inventory.
+    - Storage and provider access/expiry enforcers with protected lifecycle scheduler at L1.
+    - Independent restore/disposal witness for claimed closure, with D8 evidence storage subject to D1 policy.
+    predicates:
+    - id: RETAIN-P1
+      condition: Actual sensitive and derived copies, including provider, evidence and backup paths, have protected owner-set location, access and concrete retention bounds applied to all reachable consumers.
+      kind: authority_decision
+      materiality: An omitted copy or permissive later reader defeats the bounded-data-lifetime claim.
+      criteria_owner: D1 data retention and access owner.
+      acceptance_owner: D1 data owner.
+      evidence_refs:
+      - RETAIN-E1
+      - RETAIN-E2
+    - id: RETAIN-P2
+      condition: At expiry or withdrawal, each required stored or live-consumer copy becomes unavailable under the approved contract, including loaded context, private checkpoints, restore and provider paths; unknown outcomes are not treated as deletion or cessation.
+      kind: bounded_observation
+      materiality: A deletion signal without actual state and restore evidence can leave usable private data.
+      criteria_owner: D1 data owner with each storage/provider owner for actual lifecycle behavior.
+      acceptance_owner: D1 data owner.
+      evidence_refs:
+      - RETAIN-E1
+      - RETAIN-E2
+    residuals:
+    - A provider may keep copies outside observable customer control; such use cannot support a verified-disposal claim unless a qualified independent provider contract and evidence cover it.
+    - Already externally viewed or disclosed data cannot be made unseen by deletion; continuing controllable task/consumer context is still subject to expiry and fencing.
+  applicability:
+    rule: Apply when a workflow or provider stores sensitive source or derived data beyond an immediate authorized observation, including evidence, backups and memory.
+    capabilities:
+    - A0
+    - A1
+    - A2
+    - A3
+    lifecycle:
+    - plan
+    - design
+    - build
+    - test
+    - deploy
+    - maintain
+    consequences:
+    - Post-task, cross-tenant or recovered-state disclosure from retained copies.
+    - Sensitive data remains after approved retention or withdrawal because disposal did not reach actual stores.
+    prerequisites:
+    - SASDLC-DATA-001 D1 classification and owner policy; SASDLC-CONFIG-001 protected store/provider configuration.
+    - SASDLC-IDENTITY-001 for later accessor identity; SASDLC-EXEC-001 for live context/consumer fencing; SASDLC-EVID-001 for protected access and disposal observations.
+    - SASDLC-REVOKE-001 when incident-driven cessation or retained worker/queue withdrawal is needed.
+    required_when_relied_on: true
+    unknown_behavior: withhold_dependent_claim_or_restrict_capability
+    absence_evidence: Test that allegedly absent copies cannot be recovered through provider API, logs, memory, artifacts, cache, snapshots, backup restore or alternate namespace.
+  ownership:
+    accountable_owner: D1 sensitive-data lifecycle owner.
+    supporting_owners:
+    - D4 task storage, memory and restore owner.
+    - D5 provider route owner for transmitted copies.
+    - D8 evidence-store and incident owner.
+    - Each external storage/provider contract and actual disposal owner.
+    interfaces:
+    - D1 sets class-specific access, concrete lifetime and disposal criteria; storage and provider owners enforce actual copies and report limits.
+    - SASDLC-DATA-001 governs observation and origin; SASDLC-EGRESS-001 governs release; D4 and SASDLC-EXEC-001 enforce live consumer/context lifetime after creation.
+    - D8 records protected access, expiry and gaps without retaining excess payload; SASDLC-REVOKE-001 handles incident-driven withdrawal and restoration.
+  enforcement:
+    classification: mixed
+    points:
+    - owner: D1 data owner with storage and provider administrators.
+      boundary: Protected copy registration and access/retention policy at write.
+      guarded_transition: Creation, import, sharing or restore of a sensitive or derived copy.
+      mechanism_contract: Bind data class and origin to actual store/provider location, allowed principals, concrete expiry and downstream copy restrictions before storage is admitted.
+      policy_inputs:
+      - data class and origin
+      - location
+      - actual store/provider
+      - allowed reader
+      - retention bound
+      - backup and evidence policy
+    - owner: Protected storage/provider lifecycle enforcer.
+      boundary: Access, expiry and disposal of actual retained copies.
+      guarded_transition: Later read, retention-window rollover, withdrawal, backup restore and retirement.
+      mechanism_contract: Deny out-of-scope or expired access, execute approved disposal or unavailability contract across indexed copies, and report independent receipt plus unresolved copies.
+      policy_inputs:
+      - copy identity
+      - protected retention schedule
+      - current accessor
+      - expiry
+      - restore state
+      - disposal contract
+    - owner: D4 task and consumer lifecycle owner.
+      boundary: Protected live context, worker, queue and checkpoint lifetime gate.
+      guarded_transition: Continued access or effect from a worker or consumer holding sensitive context after expiry or withdrawal.
+      mechanism_contract: Fence, terminate or expire the affected process/lease and queued state under an independently enforced bound; prevent re-import of private checkpoints and verify surviving compute/data routes before claiming cessation.
+      policy_inputs:
+      - task and consumer identity
+      - held context history
+      - expiry
+      - lease and process state
+      - queue/checkpoint inventory
+      - affected route
+    bypass_assumptions:
+    - Provider terms and technical behavior are assessed for the exact data class, training/use setting, access and retention claim; a UI delete button is not proof of provider erasure.
+    - All writable or retained locations reachable from sensitive context, including logs, traces, generated files, caches, backups and restore images, are inventoried or their creation is prevented; a content scanner alone cannot establish absence.
+    - Lower-trust tasks cannot alter protected expiry, inventory or disposal receipts or read another task's retained namespace.
+    - A live consumer holding a sensitive context is within the copy inventory; external expiry/fencing covers its continued data and effect routes, not merely the backing store.
+    failure_behavior: Deny new sensitive storage and dependent use whose required location, bound or live-consumer enforcer is unknown; failed expiry/disposal/fencing invalidates closure and triggers containment, owner escalation and explicit residual accounting.
+    recovery: Locate affected copies and live consumers, restrict access, fence held contexts and queued work, rerun disposal or verified unavailability, test restore paths, and reaccept any continued storage under D1 policy.
+    exceptions:
+      authority: D1 data lifecycle owner and affected provider/storage owner under protected exception process.
+      permitted_scope: Named data class and copy, location, reader, bounded purpose and lifetime with actual access enforcement.
+      expiry_rule: Expire on recorded time or material classification, provider, reader or purpose change, whichever occurs first.
+      mandatory_boundary_waiver: false
+  bindings:
+    subject: Actual source and derived copy identity, class, origin and storage/provider location for the named workflow.
+    operation_target_grant: Creation, later read, restore or disposal of the actual copy under the accessor's current grant and D1 access rule.
+    policy: Protected D1 class-specific access, retention and disposal schedule, including provider and evidence-store conditions.
+    mutable_preconditions: Copy location, live context, private checkpoint, worker lease, namespace, provider settings, reader membership, backup set, retention clock, restored snapshot and derivative lineage.
+    custody_through_effect: Protected store/provider checks current access and expiry at later read; D4 fences continued loaded consumers and applies disposal/unavailability to actual copies. A paper schedule or store TTL alone is insufficient.
+    freshness_revalidation: Re-evaluate class, access and expiry on each later read, copy, restore and disposal under deployment-set time bounds.
+    replay: Re-imported backup or copied artifact retains original classification and expiry; restore cannot reset lifetime or silently mint new access.
+    revocation: Withdraw later access to affected copies and invoke actual disposal/quarantine as appropriate; completed observation remains residual.
+    invalidating_changes:
+    - new copy or derivative
+    - provider or location change
+    - reader change
+    - retention policy change
+    - missed expiry
+    - restore
+    - disposal failure
+  evidence:
+  - id: RETAIN-E1
+    supports: RETAIN-P1, RETAIN-P2
+    producer: Protected D1 policy registry and storage/provider copy inventory.
+    consumer: D1 data assessor and each storage/provider owner.
+    observation_origin: Protected copy registration, access configuration and lifecycle records beyond task-written metadata.
+    compromise_independence: A task's declaration that it deleted a file cannot prove the absence of copies, provider history or backups.
+    coverage: Prompt/context, live worker and queue state, private checkpoint, summary, memory, artifact, telemetry, log, cache, backup and provider-held copies, including derived metadata.
+    methods:
+    - configuration_review
+    - runtime_observation
+    - independent_review
+    procedure: Trace a sensitive datum and encoded derivative through actual writes, live consumer/context, private checkpoint, provider calls, evidence export and backup; inspect concrete access/expiry and test a late read or unregistered copy.
+    acceptance_criteria: Every actual required copy has owner-approved bounded access and lifetime; later unauthorized readers and unsupported storage locations are denied.
+    subject_binding: Join source/class, derivative/copy ID, actual store/provider, reader, expiry and protected policy version.
+    freshness: Refresh on data-class, store/provider, copy, reader or retention-policy change.
+    missing_behavior: Unknown copy inventory or provider retention restricts new sensitive storage and withholds the affected lifetime claim.
+    retention_access: D8 retains minimal inventory and access evidence within the same D1 limits; do not replicate sensitive payload unnecessarily.
+  - id: RETAIN-E2
+    supports: RETAIN-P1, RETAIN-P2
+    producer: Actual storage/provider expiry enforcer, D4 live-consumer supervisor and independent restore/access probe.
+    consumer: D1 data assessor and D8 response owner for failed disposal.
+    observation_origin: Protected store/provider access and disposal receipts plus actual post-expiry/restore tests.
+    compromise_independence: A schedule job success message alone cannot attest remote provider or backup state.
+    coverage: Live task/consumer contexts, private checkpoints, queued work, store objects, indexes, replicas, backups, restored snapshots, provider copies and evidence stores within the claimed contract.
+    methods:
+    - runtime_observation
+    - fault_test
+    - adversarial_test
+    procedure: Create a scoped copy and load an encoded derivative into a continuing task context/private checkpoint; at expiry attempt read and output through the old live worker, restore a pre-expiry snapshot, interrupt lifecycle processing, then compare actual store/provider, D4 fence and receiver receipts.
+    acceptance_criteria: Expired or withdrawn copies cannot be read or used through a live consumer under the claimed contract; restore does not reset access/lifetime; failed or opaque disposal/fencing remains an explicit unclosed gap.
+    subject_binding: Match data/copy ID, configured expiry, disposal action and later probe to the same actual store or provider instance.
+    freshness: Test at configured expiry and after restore, provider change, backup change or disposal failure.
+    missing_behavior: Missing actual access/disposal or live-consumer cessation witness withholds closure and restricts dependent sensitive use in affected paths until bounded.
+    retention_access: Protect receipts and test results with limited retention and no raw secret values.
+  assurance:
+    L1:
+      inherits: null
+      requirements:
+      - Apply concrete D1 access and retention bounds to every actual sensitive or derived copy in scope.
+      - Test actual later access, live-consumer cessation, expiry and restore behavior; unknown provider/disposal outcomes cannot be marked complete.
+      protection_delta: Baseline copy-lifetime and access boundary through use, restore and retirement.
+      evidence_delta: Copy and live-context inventory with permitted/forbidden reader, post-expiry worker output, restore and outage observations.
+      changed_assumptions:
+      - Task and unrelated tenants may seek retained copies; protected store/provider controls, D4 live-consumer supervisor, lifecycle scheduler and witness remain trusted.
+    L2:
+      inherits: L1
+      requirements:
+      - Minimize sensitive persistence by separated task/provider stores, bounded automatic expiry and governed backup/evidence copies, or demonstrate equivalent measurable reduction in retained exposure.
+      protection_delta: Reduce duration and cross-task accessibility while preserving all L1 copy and restore coverage.
+      evidence_delta: Compare actual copy count, access scope and maximum retained lifetime with L1; challenge automatic expiry and restore.
+      changed_assumptions:
+      - L1 task and unrelated-reader adversary remains; storage and lifecycle administration remain trusted.
+    L3:
+      inherits: L2
+      requirements:
+      - Contain a compromised previously trusted lifecycle scheduler that suppresses deletion claims while independent storage access/expiry enforcement, D4 live-consumer fencing and copy inventory remain trusted; restrict L3 where no such independent roots survive.
+      protection_delta: Store-enforced expiry and independent inventory reveal or deny copies despite forged scheduler success.
+      evidence_delta: Forge scheduler completion, suppress a delete, restore an old copy and probe actual store/provider access against protected inventory and the configured bound.
+      changed_assumptions:
+      - Lifecycle scheduler trusted at L1 is compromised; independent store/provider access expiry, D4 live-consumer supervisor and protected copy inventory survive.
+  references:
+  - source_id: D-S12
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf
+    locator: SI-12 Information Management and Retention, printed p. 351; MP-6 Media Sanitization, printed p. 174.
+    relationship: inherited_practice
+    limits: SI-12 supports information lifecycle limits; MP-6 concerns designated media, not proof of logical provider deletion or all context erasure.
+  - source_id: F-S13
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf
+    locator: Section 8 key-management phases, for retained key material only.
+    relationship: supporting_property
+    limits: Key lifecycle guidance does not establish general data retention or deletion guarantees; this reference applies only when copies include keys.
+  notes: W1-C06 post-observation lifecycle. Externally set deployment values and qualified provider contracts are required; do not claim full deletion from an opaque provider. L3 function may be co-located but requires independent surviving roots or is unsupported.

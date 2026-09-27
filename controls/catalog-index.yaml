@@ -341,3 +341,63 @@ controls:
   - D2 owns privileged material and broker policy; D4 confines task reach; actual key service and receiver enforce operation-bound use.
   shared_evidence:
   - Key-service use receipts and receiver effects are joined to SASDLC-AUTH-001 and SASDLC-EVID-001 operation identity.
+- id: SASDLC-DATA-001
+  primary_family: W1-C06
+  additional_families:
+  - W1-C09
+  classification: MIXED
+  dependencies:
+  - control: SASDLC-CONFIG-001
+    kind: prerequisite
+    when: Data, provider and context-import policy must be protected in the effective workflow.
+  - control: SASDLC-IDENTITY-001
+    kind: prerequisite
+    when: Task and provider observation relies on actual principal identity.
+  - control: SASDLC-AUTH-001
+    kind: prerequisite
+    when: Restricted source read and actual observer require current task authority.
+  - control: SASDLC-EXEC-001
+    kind: prerequisite
+    when: An imported state consumer or helper can execute or cause effects.
+  - control: SASDLC-EGRESS-001
+    kind: prerequisite
+    when: Provider or other external observation crosses an actual release route.
+  - control: SASDLC-ACCEPT-001
+    kind: prerequisite
+    when: Imported context is offered as material acceptance evidence or consequential authority.
+  - control: SASDLC-EVID-001
+    kind: prerequisite
+    when: Protected source, assembly and actual observer evidence is required.
+  shared_enforcement:
+  - D1 sets protected classification and origin; D2 checks read authority and D4 gates actual context/import delivery.
+  - D5 enforces external recipient routes; D2/D4/D7 reject task-origin content as privileged authority at their own consumers.
+  shared_evidence:
+  - Protected source and context-assembly joins connect to actual provider/consumer receipts under SASDLC-EVID-001.
+- id: SASDLC-RETAIN-001
+  primary_family: W1-C06
+  additional_families:
+  - W1-C09
+  classification: CONVENTIONAL
+  dependencies:
+  - control: SASDLC-DATA-001
+    kind: prerequisite
+    when: Sensitive and derived copies require D1 classification and owner policy.
+  - control: SASDLC-CONFIG-001
+    kind: prerequisite
+    when: Store/provider and lifecycle settings govern actual copy access.
+  - control: SASDLC-IDENTITY-001
+    kind: prerequisite
+    when: Later accessor identity determines read permission.
+  - control: SASDLC-EVID-001
+    kind: prerequisite
+    when: Protected access, expiry and disposal observations support closure.
+  - control: SASDLC-EXEC-001
+    kind: prerequisite
+    when: Live task/consumer context or private checkpoint access must be fenced at expiry.
+  - control: SASDLC-REVOKE-001
+    kind: prerequisite
+    when: Incident-driven quarantine or restoration affects retained copies and workers.
+  shared_enforcement:
+  - D1 sets owner-approved access and lifetime; D4/storage/provider owners apply it to actual copies and restore paths.
+  shared_evidence:
+  - Copy inventory, actual access, expiry and restore receipts are retained by D8 under the same D1 policy.
