@@ -1,0 +1,45 @@
+{
+  "status": "pass",
+  "mode": "strict",
+  "catalog": "controls/controls.yaml",
+  "index": "controls/catalog-index.yaml",
+  "counts": {
+    "catalog_controls": 17,
+    "index_controls": 17,
+    "golden_records": 8,
+    "families_covered": 16,
+    "dependencies": 135,
+    "source_references": 36,
+    "predicates": 37,
+    "evidence": 36
+  },
+  "golden_sha256": {
+    "acceptance.yaml": "12ce56f2393ac55abc277ccd7eadfde22a85f005adffc49b0beec44d2bad5e34",
+    "authorization.yaml": "b3b65747cb02e56e081422757a4784e184dbc29a54719a5f8829670565ab7206",
+    "delegation.yaml": "bfbc131306a24d3dad22bb8a46681eed7a1d137baeabdf45dc546631232540d3",
+    "egress.yaml": "8764b2cdb911c7b1bffc32a890f860c07a30e62fca65eaa470a4595d279405e1",
+    "execution.yaml": "d29b74cceb23bab92048c41d8d588339234a4f4eda69a6142821ca13d8a8252e",
+    "revocation.yaml": "fd8f0dcd2f22455da589436c84bf8e50b6d7e4ed18ea90b0a4b19ecc738ac418",
+    "supply-chain.yaml": "fbd25ee633c90efca5ce075006893723e66724c771b13ca87e2dbd34fbab7868",
+    "telemetry.yaml": "b54cb32ccdfbdbf7e55e9be2923dae6552d2f014fd46ed010f18e6026e6315c4"
+  },
+  "pending": [],
+  "required_outputs_missing": [],
+  "local_markdown_link_issues": [],
+  "preservation": {
+    "status": "skipped",
+    "checks": [],
+    "errors": []
+  },
+  "warnings": [],
+  "issues": [],
+  "wave3_context": {
+    "command": "python controls/validation/validate_catalog.py --require-complete --skip-baseline --results /tmp/wave3-existing-catalog-validation.json",
+    "reason_for_baseline_flag": "Historical validator pins pre-freeze status text. Wave 3 separately verifies approved normative bytes and the metadata-only freeze snapshot. This flag does not waive preservation.",
+    "unit_tests": {
+      "command": "python -m unittest discover -s controls/validation -p 'test_*.py' -v",
+      "count": 12,
+      "result": "PASS"
+    }
+  }
+}
