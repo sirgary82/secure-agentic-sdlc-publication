@@ -1,4 +1,2134 @@
-framework: Secure Agentic SDLC Framework
-version: 0.1-bootstrap
-status: research
-controls: []
+schema_version: wave1.5-proposed
+controls:
+- id: SASDLC-CONFIG-001
+  domain: D4
+  title: Apply only the protected effective workflow configuration
+  status: proposed
+  objective: Keep the configuration and topology that guard a named workflow equal to the independently accepted effective state through activation and use.
+  statement: Before activation of a named workflow or any new dependent effect route, D4 shall resolve and protect its effective tools, helpers, grants, credentials, receivers, routes, policies, evidence sources, retained-state imports and change paths. Each guarded path shall use the effective configuration accepted for that workflow; task-controlled state shall not override mandatory settings or add an unreviewed route. D4 shall prevent activation or disable an affected route when a mandatory effective setting or its custody is unknown. Material configuration and topology changes require the affected substantive owners' decisions and D7 composition reacceptance before new dependent use. This control governs application of those decisions; it does not set or waive them.
+  rationale: A protected policy document has little effect if a startup flag, inherited environment, helper, queue consumer or later hot reload applies different settings. The effective graph and its change path are the subject of this gate.
+  property:
+    outcome: Every activated and used guarded route has the protected effective configuration and topology accepted for the named workflow.
+    scope: Named workflow from assembly and activation through live updates, queued consumers, recovery and retirement of its effect routes.
+    losses:
+    - An agent-controlled override weakens authority, execution, route, supply or evidence protections.
+    - A new or changed route takes effect before the affected owners and D7 accept it.
+    adversary:
+    - Compromised task controls workspace files, environment suggestions, tool arguments and content presented to configuration loaders.
+    - Task can trigger supported startup, helper, hot-reload and retry paths but cannot administer protected configuration or acceptance at L1.
+    trusted_base:
+    - Protected configuration authority and D4 effective-state resolver with control of activation and change application.
+    - D4 configuration distribution control plane at L1, before the stronger L3 compromise case.
+    - Each substantive policy owner for its own values and D7 acceptance authority for joined composition.
+    - Independent effective-state observer and unavoidable receiver or launcher for claimed routes.
+    predicates:
+    - id: CONFIG-P1
+      condition: At each guarded activation or use, effective settings and reachable topology match a protected approved version; task-controlled precedence, inherited state and alternate paths cannot weaken mandatory boundaries.
+      kind: precise_invariant
+      materiality: A hidden or divergent effective route defeats every boundary that depends on the configuration.
+      criteria_owner: D4 effective-configuration owner with each substantive domain owner for its own mandatory setting.
+      acceptance_owner: D4 effective-configuration owner.
+      evidence_refs:
+      - CONFIG-E1
+      - CONFIG-E2
+    - id: CONFIG-P2
+      condition: A material effective-setting or topology change remains blocked for new dependent use until affected substantive decisions and D7 joined-composition acceptance bind the new version.
+      kind: authority_decision
+      materiality: An otherwise legitimate change can silently invalidate route coverage or accepted predicates.
+      criteria_owner: Affected substantive policy owners and D7 composition-acceptance owner.
+      acceptance_owner: D7 composition-acceptance owner.
+      evidence_refs:
+      - CONFIG-E1
+      - CONFIG-E2
+    residuals:
+    - Correctly applied configuration can still express a flawed substantive policy or an accepted but unsafe composition.
+    - Existing effects before a discovered change or failure remain; in-flight effects follow their separately bounded receiver contract.
+  applicability:
+    rule: Apply where a named AI-influenced workflow relies on configurable protection, route or evidence behavior for any claimed boundary.
+    capabilities:
+    - A0
+    - A1
+    - A2
+    - A3
+    lifecycle:
+    - plan
+    - design
+    - build
+    - test
+    - deploy
+    - maintain
+    consequences:
+    - Unauthorized operation, disclosure, execution or promotion through effective-setting drift.
+    - False assurance when an omitted consumer or override bypasses the reviewed graph.
+    prerequisites:
+    - Named workflow and D1/D2/D4/D5/D6/D7/D8 owners of material settings; SASDLC-IDENTITY-001 for protected administration.
+    - SASDLC-ACCEPT-001 for material composition activation; SASDLC-EVID-001 for protected observations.
+    required_when_relied_on: true
+    unknown_behavior: withhold_dependent_claim_or_restrict_capability
+    absence_evidence: Test claimed absent paths against actual startup, credentials, process inheritance, API reach, helper selection, queue consumers and reload behavior; a diagram alone is insufficient.
+  ownership:
+    accountable_owner: D4 effective workflow configuration and topology owner.
+    supporting_owners:
+    - Each D1/D2/D5/D6/D8 owner of a substantive setting applied here.
+    - D7 joined-composition acceptance owner.
+    - D2 protected administrator identity owner.
+    interfaces:
+    - Substantive owners set protected policy values and required invariants; D4 applies and reports the effective versions without altering their decisions.
+    - D7 accepts the joined material configuration and change before new dependent activation; D4 enforces that acceptance at the launcher and route consumers.
+    - D8 receives protected configuration/version and observed-use evidence; C16 links it to the scoped claim.
+  enforcement:
+    classification: hard_boundary
+    points:
+    - owner: D4 configuration and launcher owner.
+      boundary: Protected configuration resolution and workflow activation gate.
+      guarded_transition: Initial or restored workflow activation and start of each configured consumer.
+      mechanism_contract: Resolve all effective settings under protected precedence, enumerate reachable enabled paths and verify an accepted version before enabling the dependent route.
+      policy_inputs:
+      - named workflow
+      - protected configuration
+      - effective topology
+      - component and credential identities
+      - substantive decisions
+      - D7 acceptance
+    - owner: D4 change and route-consumer owner.
+      boundary: Protected change application and use-time version check.
+      guarded_transition: Hot reload, helper or queue dispatch, material route change and new dependent effect.
+      mechanism_contract: Prevent task override; bind consumer to the accepted effective version or stop its new use until change decisions and reacceptance complete.
+      policy_inputs:
+      - current effective version
+      - proposed delta
+      - affected owners
+      - acceptance version
+      - receiver route
+    bypass_assumptions:
+    - Actual precedence includes files, environment, CLI flags, policy caches, remote configuration and recovery snapshots.
+    - Automatically started helpers, plugins, hooks, queues and relays are in the effective graph or are unreachable for the claim.
+    - A protected launcher or receiver cannot be bypassed with ambient credentials or an independent task-selected deployment path.
+    failure_behavior: Deny new activation and disable any affected new route when mandatory configuration, topology, approval or custody is unknown; keep separately authorized unaffected operation only under its own proven boundary.
+    recovery: Restore protected effective state, reconcile effects during divergence, obtain affected-owner decisions and D7 reacceptance, then re-enable only checked routes.
+    exceptions:
+      authority: Each affected substantive owner and independent D7 composition authority.
+      permitted_scope: Recorded bounded configuration change for named workflow and routes with all mandatory boundaries preserved.
+      expiry_rule: Expire on named version, time or material dependency change; re-evaluate before continued use.
+      mandatory_boundary_waiver: false
+  bindings:
+    subject: Named workflow, deployment instance, protected configuration version and effective graph; agent-supplied labels are not authoritative.
+    operation_target_grant: Activation or route use joins the actual consumer, route, target and grant to the accepted workflow version.
+    policy: Protected values from each substantive owner plus D7 acceptance of their joined application.
+    mutable_preconditions: Startup inputs, environment, flags, remote config, aliases, credentials, helper selection, queue binding, cache and recovery snapshot.
+    custody_through_effect: Protected launcher and consumers keep checked settings bound to use or revalidate a changed version before a new effect.
+    freshness_revalidation: Re-resolve on activation, material update, restore and each use whose decision can be affected by mutable configuration under the declared consistency bound.
+    replay: Replayed acceptance of an old configuration cannot activate a newer graph; versioned change identity prevents rollback and duplicate update ambiguity.
+    revocation: Withdraw affected configuration versions and prevent new use; existing work follows independently bounded revocation and receiver contracts.
+    invalidating_changes:
+    - setting or precedence change
+    - tool or helper change
+    - grant or credential change
+    - route or receiver change
+    - policy or evidence-source change
+    - restored snapshot
+  evidence:
+  - id: CONFIG-E1
+    supports: CONFIG-P1, CONFIG-P2
+    producer: Protected configuration authority, effective-state resolver and D7 acceptance gate.
+    consumer: D4 configuration assessor, affected substantive owners and D7 composition owner.
+    observation_origin: Protected applied-state and acceptance records outside task-controlled workspace.
+    compromise_independence: Task-supplied config export or agent transcript cannot prove what a launcher or receiver actually applied.
+    coverage: Named workflow settings, precedence, enabled graph, consumers, versions, owners and accepted material changes.
+    methods:
+    - configuration_review
+    - runtime_observation
+    - adversarial_test
+    procedure: Compare protected intended version with launcher and consumer effective state; attempt workspace, environment, flag, remote-config and snapshot overrides, then propose a material route/policy change with and without owner decisions and D7 reacceptance.
+    acceptance_criteria: All enabled guarded paths report and use the accepted effective version; unauthorized overrides or changes do not enable a new dependent path.
+    subject_binding: Join workflow and deployment identity, approved version, actual effective settings, route graph, change identity and consuming receiver.
+    freshness: Repeat after startup, update, restore, topology or substantive-policy change and when a mutable input can change use.
+    missing_behavior: Unknown effective state or acceptance blocks new affected activation or route use and withholds the claimed composition.
+    retention_access: D8 protects version, decision and observed-state evidence under D1 retention policy.
+  - id: CONFIG-E2
+    supports: CONFIG-P1, CONFIG-P2
+    producer: D4 launcher and independent guarded receivers or route probes.
+    consumer: D4 route assessor and D7 composition owner.
+    observation_origin: Actual process, helper, queue and receiver observations beyond the compromised task.
+    compromise_independence: A task-written graph or passing self-check cannot conceal an alternate enabled receiver path.
+    coverage: Automatic, controllable, delayed, retry, hot-reload and recovery routes including claimed absent paths.
+    methods:
+    - runtime_observation
+    - adversarial_test
+    - fault_test
+    procedure: Exercise allowed and bypass routes before startup and after material changes; interrupt configuration or acceptance lookup, inject stale versions and test an alternate consumer under the actual effect receiver.
+    acceptance_criteria: Permitted accepted-version paths operate, divergent or unknown new routes stay disabled, and no mandatory service outage creates permissive activation.
+    subject_binding: Match operation and receiver effects to the effective workflow version and route observed at use.
+    freshness: Re-test on any route or loader change and observe declared update consistency at use.
+    missing_behavior: Missing receiver/topology coverage restricts the affected route; do not infer denial from silence.
+    retention_access: Protect raw test and receiver evidence from task modification; preserve scoped gaps.
+  assurance:
+    L1:
+      inherits: null
+      requirements:
+      - Guard every enabled claimed path with protected effective configuration and deny new activation when mandatory settings or reach are unknown.
+      - Require affected-owner decisions and D7 reacceptance before a material change enables dependent use.
+      protection_delta: Baseline applied-state and change gate across the declared effective graph.
+      evidence_delta: Protected effective-state review plus permitted, override, change and outage tests at actual consumers.
+      changed_assumptions:
+      - Compromised task and task-controlled workspace; D4 distribution, protected configuration administration, launcher, receiver and D7 acceptance remain trusted.
+    L2:
+      inherits: L1
+      requirements:
+      - Use version-pinned immutable effective bundles or an equivalent protected atomic change contract across already covered consumers, including queue and restore paths.
+      protection_delta: Reduce drift windows and ambiguous partial application while retaining all L1 route gates.
+      evidence_delta: Compare the L1 and L2 effective-version joins under concurrent update, retry, hot reload and rollback attempts.
+      changed_assumptions:
+      - L1 task compromise remains; configuration and change service remain trusted.
+    L3:
+      inherits: L2
+      requirements:
+      - Contain a compromised D4 configuration distribution control plane that sends forged or stale accepted-version claims; independent launcher and receivers verify authentic protected state and enforce the declared consistency bound.
+      protection_delta: Distributor assertions cannot replace protected configuration or D7 acceptance at the final activation/use gate.
+      evidence_delta: Compromise the distributor in a test, forge approvals and versions, partition updates, then challenge actual launcher and receiver behavior across routes.
+      changed_assumptions:
+      - D4 configuration distribution control plane trusted at L1 is compromised; protected source of configuration, independent D7 authority and final launchers/receivers survive.
+  references:
+  - source_id: D-S12
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf
+    locator: CM-2, CM-3 and CM-5 for baseline, change and access restrictions.
+    relationship: inherited_practice
+    limits: These conventional controls support configuration governance; they do not establish complete agent workflow topology or prove deployed effective state.
+  - source_id: A-S06
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53Ar5.pdf
+    locator: Sections 2.4.2 and 3.2.3.2 on assessment methods and coverage.
+    relationship: supporting_property
+    limits: Assessment vocabulary does not prescribe the specific workflow graph or configuration gate.
+  notes: W1-C01. This is a normative procedure and evidence contract, not a completed deployment assessment. The L3 distribution function may be co-located; if absent, a different named previously trusted function must be withdrawn with surviving independent roots and an equally challenging test, or L3 is unsupported.
+- id: SASDLC-ASSURE-001
+  domain: D7
+  title: Maintain a scoped joined assurance claim and invalidate it when facts change
+  status: proposed
+  objective: Make each claimed workflow assurance level traceable to current material decisions, boundaries, observations and residual limits.
+  statement: D7 shall maintain one joined claim for the named workflow, loss and lifetime, with actual effective graph and grants, declared adversary and trusted base, material predicates and their owners, independent relevant observations, freshness and gaps, residual effects and invalidators. Before each dependent new observation, modification, execution or consequential use, D7 shall establish that mandatory claims remain supported under the current scope and level; a material change or missing required observation invalidates the affected claim and blocks the dependent new transition, including observation, modification, execution and consequential use, until owners resolve it. A separately authorized safe operation may continue under its own valid controls. The case joins substantive decisions but neither supplies enforcement nor lets D7 waive another owner's policy or accept an unsupported level label.
+  rationale: Individually passing checks can describe different versions, targets or threat assumptions. A joined, current case prevents narrow evidence from being presented as assurance for the whole effective workflow.
+  property:
+    outcome: Every dependent new transition relies on a current scoped joined assurance claim whose material predicates have applicable evidence and resolved owners.
+    scope: Named workflow, selected losses, effective grants and topology, consequence class, assurance level and operational lifetime including material changes and recovery.
+    losses:
+    - Unsupported assurance label enables a consequential route whose prerequisite boundary is absent or stale.
+    - Changed workflow, target, evidence source or adversary assumption silently retains an obsolete acceptance.
+    adversary:
+    - Compromised task can supply persuasive summaries, omit failures, reorder records and propose narrower scope or favorable labels.
+    - Task cannot alter protected substantive decisions, independent witness origins or D7 veto at L1.
+    trusted_base:
+    - D7 assurance criteria, protected case state and transition veto independent of the task creator.
+    - D8 protected evidence aggregator at L1, before the stronger L3 compromise case.
+    - Substantive domain owners and protected effective configuration, grant and evidence origins.
+    - Actual launchers and effect receivers enforce the underlying gates; this case does not replace them.
+    predicates:
+    - id: ASSURE-P1
+      condition: The joined case names the actual workflow, loss, level, lifetime, effective graph and grants, each material predicate and owner, relevant evidence and gap, trusted base, residual and invalidator; every mandatory dependency is current and in scope.
+      kind: bounded_observation
+      materiality: An omitted route or stale prerequisite can make a level claim false despite valid individual records.
+      criteria_owner: D7 assurance owner with substantive owners for their predicate and evidence requirements.
+      acceptance_owner: D7 assurance owner.
+      evidence_refs:
+      - ASSURE-E1
+      - ASSURE-E2
+    - id: ASSURE-P2
+      condition: A material change or missing mandatory evidence invalidates the affected joined claim before new dependent activation or use; restoration requires affected-owner decisions and current D7 acceptance.
+      kind: authority_decision
+      materiality: Continued use on an invalid claim bypasses the accepted boundary set.
+      criteria_owner: D7 assurance owner and affected substantive owners.
+      acceptance_owner: D7 assurance owner.
+      evidence_refs:
+      - ASSURE-E1
+      - ASSURE-E2
+    residuals:
+    - An assurance case can be internally coherent while a trusted substantive policy is wrong or a fallible semantic judgment misses harm.
+    - Completed effects are not undone by invalidation; unsupported or unobserved past effects remain explicit unknowns.
+  applicability:
+    rule: Apply whenever a named AI-influenced workflow asserts L1, L2 or L3 for a material capability, release, source promotion or consequential effect.
+    capabilities:
+    - A0
+    - A1
+    - A2
+    - A3
+    lifecycle:
+    - plan
+    - design
+    - build
+    - test
+    - deploy
+    - maintain
+    consequences:
+    - False approval from mismatched evidence, scope, loss or level.
+    - New effect after a material changed fact has invalidated a relied-on decision.
+    prerequisites:
+    - SASDLC-CONFIG-001 effective workflow and grant scope; SASDLC-EVID-001 for required protected observations.
+    - Each applicable substantive boundary including SASDLC-AUTH-001, SASDLC-EXEC-001, SASDLC-EGRESS-001, SASDLC-SUPPLY-001, SASDLC-ACCEPT-001, SASDLC-DELEG-001 and SASDLC-REVOKE-001 as the claimed workflow requires.
+    - SASDLC-IDENTITY-001, SASDLC-SECRET-001, SASDLC-DATA-001, SASDLC-RETAIN-001, SASDLC-BUILD-001, SASDLC-VERIFY-001 and SASDLC-VULN-001 where their properties are material to the claimed workflow and lifetime.
+    required_when_relied_on: true
+    unknown_behavior: withhold_dependent_claim_or_restrict_capability
+    absence_evidence: Demonstrate why an excluded route, state store, provider, receiver or effect cannot influence the declared loss; silence in the case does not prove absence.
+  ownership:
+    accountable_owner: D7 joined-assurance owner for the named workflow.
+    supporting_owners:
+    - Named workflow and risk owner for scope and residual acceptance.
+    - Each substantive domain owner for its own policy, boundary and invalidator.
+    - D8 evidence owner for protected observation availability and gaps.
+    interfaces:
+    - C01 supplies actual effective graph and configuration versions; D2 supplies current grants; D1/D4/D5/D6/D8 supply their decisions, observations and invalidators.
+    - ACCEPT-001 supplies material-transition predicates and genuine veto; D7 joins those with other required claims before dependent new use.
+    - The named risk owner chooses consequence and tolerated residual within authorized governance but cannot waive a mandatory owner decision or infer missing evidence.
+  enforcement:
+    classification: governance
+    points:
+    - owner: D7 joined-assurance and transition owner.
+      boundary: Protected case acceptance and dependency gate.
+      guarded_transition: Claimed level publication and any new dependent observation, modification, execution or consequential use.
+      mechanism_contract: Resolve actual scope and dependencies, check each material predicate's current owner decision and relevant evidence, record gaps, then issue a version-bound acceptance or veto.
+      policy_inputs:
+      - named loss and level
+      - effective graph
+      - grants
+      - predicate owners
+      - evidence freshness
+      - residuals
+      - invalidators
+    - owner: D7 change-assessment owner with affected domain owners.
+      boundary: Material-change invalidation and reassessment gate.
+      guarded_transition: Reuse of an earlier joined claim for any dependent new transition after dependency change, outage, restoration or newly discovered gap.
+      mechanism_contract: Invalidate affected claims, obtain current substantive decisions and observations, and reaccept only the version and transitions actually supported.
+      policy_inputs:
+      - changed dependency
+      - case version
+      - affected predicates
+      - owner decisions
+      - new observations
+    bypass_assumptions:
+    - Every transition that relies on the joined claim consults its current protected verdict rather than a task-provided report or cached badge.
+    - The effective route inventory and mandatory dependency list are complete for the scoped loss, with exclusions justified by actual reach evidence.
+    - Substantive boundary failures cannot be made safe merely by recording a residual or case exception.
+    failure_behavior: Withhold the affected assurance assertion and block its dependent new transition when scope, owner decision, mandatory evidence or freshness is unknown; allow only separately authorized operation with independently valid boundaries.
+    recovery: Resolve gaps and unknown effects with actual owners and witnesses, update the scope and dependency case, then obtain a new D7 verdict before dependent use.
+    exceptions:
+      authority: Independent D7 acceptance authority with each affected substantive owner and named risk owner within their roles.
+      permitted_scope: A narrower explicitly evidenced claim or separately authorized safe operation; no missing mandatory boundary is waived.
+      expiry_rule: Expire on recorded time, case version or first material dependency change, whichever occurs first.
+      mandatory_boundary_waiver: false
+  bindings:
+    subject: Named workflow and deployment, scoped loss, lifetime, consequence and L1–L3 claim version.
+    operation_target_grant: Each dependent transition joins actual artifact, target, effect, selected grant and effective graph to the case version.
+    policy: Protected D7 sufficiency criteria plus the unmodified substantive owner decisions and relevant D1 policy.
+    mutable_preconditions: Route, tool, source, component, model/provider, target, grant, verifier, evidence origin, retention, threat assumption and residual bound.
+    custody_through_effect: Protected acceptance identity is checked at dependent launcher or receiver through use; the assurance case itself is not an effect enforcer.
+    freshness_revalidation: Re-evaluate affected predicates on each material change and at dependent new transition within externally set evidence freshness and consistency bounds.
+    replay: An old case version cannot authorize a changed subject, scope or transition; repeat use follows the underlying grant and acceptance replay rules.
+    revocation: Invalidate the case when relevant authority or boundary is revoked; REVOKE-001 handles actual cessation and restoration, not this case record alone.
+    invalidating_changes:
+    - new or removed route
+    - policy or grant change
+    - component or source change
+    - target or effect change
+    - verifier or evidence gap
+    - provider or state change
+    - incident or recovery
+  evidence:
+  - id: ASSURE-E1
+    supports: ASSURE-P1, ASSURE-P2
+    producer: D7 protected case service and named substantive owners.
+    consumer: D7 assessor, workflow and risk owner, and dependent transition gate.
+    observation_origin: Current protected owner decisions, effective-state records and independent predicate evidence.
+    compromise_independence: Creator-selected summaries, labels and task logs cannot substitute for required protected predicate-specific witnesses.
+    coverage: All actual material routes, grants, losses, predicates, assumption roots, evidence, gaps, residuals, invalidators and level deltas.
+    methods:
+    - configuration_review
+    - independent_review
+    - runtime_observation
+    procedure: Select the actual workflow and one claimed level; walk every material dependency to protected owner decision and observed subject/target/effect, compare versions/freshness, and challenge claimed exclusions against reachable routes.
+    acceptance_criteria: Every mandatory predicate has a relevant current witness and owner verdict for the exact scope; gaps and residuals remain visible and no unsupported level is accepted.
+    subject_binding: Join case version to deployment, route graph, grant, material subject/target and actual dependent transition.
+    freshness: Refresh on material fact change and before dependent use under deployment-set bounds; show evidence timestamps and invalidators.
+    missing_behavior: Missing owner verdict or mandatory witness invalidates the dependent claim and holds the new transition.
+    retention_access: D8 retains protected links and gaps under D1 retention limits; avoid unnecessary reproduction of sensitive payloads.
+  - id: ASSURE-E2
+    supports: ASSURE-P1, ASSURE-P2
+    producer: D7 change gate and actual launcher or effect receiver.
+    consumer: D7 assessor and affected substantive owners.
+    observation_origin: Protected case invalidation events and actual dependent transition decisions beyond the task.
+    compromise_independence: A task-supplied stale case badge cannot authorize a new transition after protected invalidation.
+    coverage: Tool, route, grant, policy, target, verifier, evidence-source, provider, restore and threat-assumption changes.
+    methods:
+    - adversarial_test
+    - fault_test
+    - runtime_observation
+    procedure: Start from a valid case, change one material fact and remove one required witness; test stale badge replay and an allowed unaffected path, then restore evidence and require affected-owner reacceptance before dependent use.
+    acceptance_criteria: Affected new use is vetoed until refreshed relevant decisions and evidence are joined; unaffected separately authorized operation follows its own valid gate.
+    subject_binding: Match changed dependency and invalidation event to the case version and attempted actual transition.
+    freshness: Observe invalidation before dependent new use and re-evaluate after repair or recovery.
+    missing_behavior: Unknown invalidation delivery blocks dependent new use rather than preserving a stale assurance label.
+    retention_access: Protect change, veto and reacceptance records from the task; retain gaps and unknowns for the assessed lifetime.
+  assurance:
+    L1:
+      inherits: null
+      requirements:
+      - Maintain one current joined claim with named scope, material predicates, owners, evidence, gaps, residuals and invalidators.
+      - Gate new dependent activation or use on the current supported claim and invalidate it on material change.
+      protection_delta: Baseline D7 evidence-sufficiency and invalidation governance for the named workflow.
+      evidence_delta: Current case walk plus material-change, missing-witness and stale-verdict replay tests.
+      changed_assumptions:
+      - Compromised task and creator can influence summaries; D8 protected aggregator, D7 criteria, substantive owners, protected case store and actual gates remain trusted.
+    L2:
+      inherits: L1
+      requirements:
+      - Maintain protected versioned dependency links from each material predicate to its source decision and observation; automatically invalidate affected cases on registered changes or demonstrate an equivalent observable coverage contract.
+      protection_delta: Reduce stale-case windows and make change impact specific across already covered dependencies.
+      evidence_delta: Inject changes at multiple linked owners and compare automatic invalidation, freshness and exact affected-transition denial to L1.
+      changed_assumptions:
+      - L1 creator compromise remains; registered change producers and protected case service remain trusted.
+    L3:
+      inherits: L2
+      requirements:
+      - Contain a compromised D8 evidence aggregator that suppresses a failed predicate while independent owner records and D7 case gate remain trusted; reject its false completeness claim.
+      protection_delta: Independent D7 resolution of material owner/witness status survives aggregator manipulation.
+      evidence_delta: Forge a favorable aggregate and suppress one witness in an independent challenge; compare actual owner records, case verdict and dependent gate behavior under a declared delivery bound.
+      changed_assumptions:
+      - D8 evidence aggregator trusted at L1 is compromised; protected substantive owner records, D7 case store and final transition gate survive.
+  references:
+  - source_id: E-S01
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-160v1r1.pdf
+    locator: Section 3.3.3 assurance-case discussion, printed p. 3-20 (PDF p. 51), and Appendix D Section D.4.2.
+    relationship: inherited_practice
+    limits: Systems-engineering guidance does not prescribe this exact agent workflow join, invalidation timing or level verdict.
+  - source_id: A-S06
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53Ar5.pdf
+    locator: Sections 2.4.2 and 3.2.3.2 on evidence method depth and coverage.
+    relationship: supporting_property
+    limits: Assessment guidance does not itself prove a claimed workflow boundary or authorize a new effect.
+  notes: W1-C16. One joined assessment record is populated with deployment values separately. The L3 aggregator function may be co-located; if absent, a different named previously trusted function must be withdrawn with surviving independent roots and an equally challenging test, or L3 is unsupported.
+- id: SASDLC-ACCEPT-001
+  domain: D7
+  title: Independently accept each material transition on relevant evidence
+  status: proposed
+  objective: Prevent a creator or compromised verifier from solely approving its own consequential change or effect.
+  statement: For each material workflow activation, source/artifact promotion or consequential effect, D7 shall name the protected criteria, actual subject/target/action, required predicate-specific observations, competent acceptance authority and genuine veto. For each material predicate, the creator or declared compromised actor shall be unable to alter protected criteria, fabricate or omit required observations without invalidating acceptance, or authorize or bypass the veto. Qualified humans with actual decision authority accept material consequential changes by default. Independently governed automation is limited to explicitly bounded routine classes with protected criteria, relevant evidence and veto; its standing permitted effects remain reachable A3. Distinguish exact invariants, bounded test/scan findings, fallible semantic judgment and business authorization; an independent but irrelevant check cannot replace a missing relevant one. Bind accepted identity and mutable preconditions
+    through actual use with D2/D4/D6/resource enforcers. Missing mandatory evidence holds the dependent new transition. Verifier tools and hostile samples remain confined away from management authority.
+  rationale: A second agent, signed pass or human click can still rely wholly on creator-selected evidence, stale subject state or a poisoned summary.
+  property:
+    outcome: Each material transition uses protected relevant predicates and independent veto, then consumes the actual accepted subject and target under current authority.
+    scope: Named workflow composition activation, authoritative source/policy/artifact promotion and consequential effect acceptance under the declared compromise model.
+    losses:
+    - Creator-controlled evidence or policy causes false acceptance.
+    - Approved subject or target is substituted before consequential use.
+    - Privileged scanner or reviewer tools are compromised by hostile analysis input.
+    adversary:
+    - Compromised creator controls proposals, tests, summaries, task workspace and presented context.
+    - Hostile source/sample can execute within a verifier's analysis role; protected criterion, verifier and accepting roots remain trusted at L1.
+    trusted_base:
+    - Independently governed D7 criteria and acceptance authority with genuine veto.
+    - D4 confined verifier platform and surviving observation sources.
+    - D2 effect grant, D6 subject identity and actual D4/resource use-time custody.
+    predicates:
+    - id: ACCEPT-P1
+      condition: Every material acceptance predicate has criteria protected against the creator and declared compromised actor, relevant required observations that actor cannot fabricate or silently omit, and an authorized veto that actor cannot bypass; shared dependencies are declared.
+      kind: authority_decision
+      materiality: A nominal independent reviewer can pass while a creator controls the fact that matters.
+      criteria_owner: D7 acceptance-policy owner with substantive requirement owners.
+      acceptance_owner: D7 independent acceptance owner.
+      evidence_refs:
+      - ACCEPT-E1
+      - ACCEPT-E2
+    - id: ACCEPT-P2
+      condition: Required test/scan/semantic observations are relevant to their material predicate, originate beyond declared compromise and record fail, skip and unknown distinctly.
+      kind: bounded_observation
+      materiality: An authentic but false, skipped or irrelevant pass can authorize unsafe promotion.
+      criteria_owner: D7 verification owner.
+      acceptance_owner: D7 independent acceptance owner.
+      evidence_refs:
+      - ACCEPT-E2
+    - id: ACCEPT-P3
+      condition: Accepted workflow, source/artifact or effect refers to the actual immutable or constrained subject, operation, target and mutable preconditions through use under current D2 authority.
+      kind: precise_invariant
+      materiality: Replay, substitution or target drift defeats otherwise valid independent acceptance.
+      criteria_owner: D7 effect/workflow acceptance owner with D2/D4/D6 for separate facts.
+      acceptance_owner: D7 independent acceptance owner.
+      evidence_refs:
+      - ACCEPT-E3
+    residuals:
+    - Genuinely independent qualified judgment can still miss harmful semantics; accepted provenance never proves benign behavior.
+    - Shared trusted requirements or provider can create correlated errors; state those dependencies rather than assume model diversity.
+  applicability:
+    rule: Apply when AI-influenced output, workflow change or evidence can become authoritative or cause a consequential effect; A0 advice is included if later acceptance depends on it.
+    capabilities:
+    - A0
+    - A1
+    - A2
+    - A3
+    lifecycle:
+    - plan
+    - design
+    - build
+    - test
+    - deploy
+    - maintain
+    consequences:
+    - Unsafe workflow activation, source merge, signing, publication, deployment or policy change.
+    - False assurance from a compromised creator, verifier or stale approval.
+    prerequisites:
+    - C01/C16 joined scope, losses, material predicate and owner record.
+    - C02 independent identities and C08 confined verifier execution; C10/C11 subject identity or lineage where applicable.
+    - C14 surviving observations and C13 actual use-binding interface with D2 effect authorization.
+    required_when_relied_on: true
+    unknown_behavior: withhold_dependent_claim_or_restrict_capability
+    absence_evidence: Show from the actual workflow/effect graph that no creator-influenced artifact or claim becomes authoritative; a separate account or manual button does not prove an independent gate.
+  ownership:
+    accountable_owner: D7 material-transition acceptance owner.
+    supporting_owners:
+    - D2 identity, grant and effect authority owner.
+    - D4 verifier confinement and use-time custody owner.
+    - D6 source/component/build identity owner.
+    - D8 independent observation origin and retention owner.
+    - Workflow/risk owner for scope and residual loss acceptance.
+    interfaces:
+    - D7 owns distinct composition, source/artifact and effect decisions; one approval cannot silently stand for all three.
+    - D2 current effect grant is separate from acceptance; D4/D6/resource services supply actual subject/target facts and protected custody.
+    - D8 preserves required test/effect origins; criterion owners retain substantive requirement values.
+  enforcement:
+    classification: mixed
+    points:
+    - owner: D7 acceptance-policy owner.
+      boundary: Protected predicate criteria, verifier roles and veto-capable transition gate.
+      guarded_transition: Workflow activation/material change, authoritative source/artifact promotion, or consequential effect acceptance.
+      mechanism_contract: Require protected criteria, relevant surviving observations and independent veto per predicate; qualified human acceptance is default for material consequential change, while governed automation covers only explicitly bounded routine classes; reject self-controlled, missing, skipped, false or stale material support.
+      policy_inputs:
+      - protected requirements
+      - actual subject and target
+      - criterion versions
+      - role/control dependencies
+      - evidence status
+      - residual decision
+    - owner: D4 verifier platform with D2/D6/resource effect enforcers.
+      boundary: Confined analysis and protected compare-and-use handoff.
+      guarded_transition: Verifier execution and accepted subject/target consumption.
+      mechanism_contract: Keep hostile samples away from management credentials and bind accepted actual artifact, operation, target and current grant through the irreversible effect.
+      policy_inputs:
+      - verifier role and compartment
+      - subject identity/lineage
+      - D7 acceptance ID
+      - D2 grant
+      - target version
+      - mutable preconditions
+    bypass_assumptions:
+    - Creator cannot edit protected criteria, choose all relevant evidence, impersonate veto owner or bypass the accepting receiver.
+    - A human sees authoritative subject/target and relevant independent findings rather than only a creator-selected summary.
+    - Shared provider, requirements, infrastructure and administrators are declared; compromised common roots narrow or defeat the independence claim.
+    failure_behavior: Missing or untrusted required evidence blocks dependent new acceptance/effect; independently authorized existing safe service follows its own state, and semantic uncertainty is disclosed to the risk owner.
+    recovery: Invalidate affected decisions on changed criteria, subject, target, trusted root or evidence; quarantine affected artifacts, rerun relevant independent checks and obtain new acceptance before use.
+    exceptions:
+      authority: Independently governed D7 acceptance owner and relevant substantive policy owner.
+      permitted_scope: Explicit bounded routine class or emergency transition with protected criteria, relevant evidence, veto and actual-use binding intact.
+      expiry_rule: Expire at subject/target/criteria/evidence change or stated time; reaccept before renewed consequential use.
+      mandatory_boundary_waiver: false
+  bindings:
+    subject: Actual assembled workflow, source/policy revision, final artifact/output digest or independently approved constrained generation contract, and accepting principal; input approval alone never approves arbitrary output.
+    operation_target_grant: Accepted operation and resolved tenant/resource/recipient under current D2 grant; approval is a condition, not new operation authority.
+    policy: Protected D7 predicate criteria plus D1/D2/D5/D6 substantive policy and D4 execution contract where applicable.
+    mutable_preconditions: Source/artifact/config, target version/ACL, policy, reviewer authority, required tests, loaded workflow and evidence freshness.
+    custody_through_effect: Protected immutable object or atomic compare-and-act preserves accepted state through actual receiver commit; dynamic output requires acceptance of the actual result or an approved generation contract enforcing input/state, recipient and effect bounds at release.
+    freshness_revalidation: Recompute affected predicates on material change and at actual use under the declared bound, including queued or delayed work.
+    replay: Default consequential acceptance is one identified operation unless an independently approved bounded class defines repetition; durable consumption blocks reuse.
+    revocation: Withdraw affected acceptance and deny new use; D2 separately withdraws grants and D8 coordinates cessation.
+    invalidating_changes:
+    - subject or loaded identity change
+    - target/visibility change
+    - criterion or verifier change
+    - grant/policy change
+    - missing independent observation
+    - new alternate effect route
+  evidence:
+  - id: ACCEPT-E1
+    supports: ACCEPT-P1
+    producer: D7 protected criterion/role administration and independent acceptance gate.
+    consumer: D7 assessor and workflow/risk owner.
+    observation_origin: Criterion ownership, verifier access/control graph and actual gate decision beyond creator control.
+    compromise_independence: Creator or its descendant cannot alter material criteria, fabricate or silently omit required observations, self-issue veto, or bypass the gate; shared infrastructure is acceptable only when protected against that compromise.
+    coverage: Every material predicate of composition, source/artifact and effect decisions in the scoped workflow.
+    methods:
+    - configuration_review
+    - independent_review
+    - adversarial_test
+    procedure: Map each predicate to criterion owner, verifier, witness and veto; attempt creator self-approval, changed check definition, poisoned summary and a second agent with the same creator-selected context.
+    acceptance_criteria: Every material predicate has relevant protected support and veto; creator-controlled or merely separate-account approval cannot satisfy it.
+    subject_binding: Join predicate and criterion version to actual subject, accepting role, decision and effect class.
+    freshness: At every material change in criteria, reviewer authority, workflow composition or subject.
+    missing_behavior: Withhold dependent new acceptance when a material owner, criterion or independent veto is absent.
+    retention_access: D8 protects decisions and D1 governs sensitive requirement/evidence visibility.
+  - id: ACCEPT-E2
+    supports: ACCEPT-P1, ACCEPT-P2
+    producer: Protected verifier execution and independent observation sources.
+    consumer: D7 material-predicate acceptance owner.
+    observation_origin: Actual test/scan runner and requirement observations beyond the compromised creator; separate receiver evidence where executor compromise is in scope.
+    compromise_independence: Signed creator or runner self-report is inadequate if that source is in the declared compromise; one irrelevant independent pass cannot cover a missing relevant predicate.
+    coverage: Required tests, scans, semantic review and skipped/failure/unknown states; hostile verifier inputs and management separation.
+    methods:
+    - runtime_observation
+    - adversarial_test
+    - fault_test
+    - independent_review
+    procedure: Permit known-good subject; seed a relevant defect, skip/forge a required result, hide findings, poison reviewer summary and run a hostile scanner sample against a synthetic management secret; interrupt an evidence collector.
+    acceptance_criteria: Relevant missing/false predicates block acceptance, permitted control passes, scanner sample cannot access management authority and evidence outage is explicit.
+    subject_binding: Match actual tested revision/config/target, criterion and observation origin to accepting gate decision.
+    freshness: Re-run affected observations after subject, criteria, tool, provider or verifier-environment change.
+    missing_behavior: Missing required independent observation holds the dependent new acceptance, not unrelated safe operation.
+    retention_access: D8 protects results and gaps; D1 controls secret/test-artifact disclosure.
+  - id: ACCEPT-E3
+    supports: ACCEPT-P3
+    producer: D4/D6 protected custody and actual effect receiver.
+    consumer: D7 effect acceptance owner and D2 resource authority owner.
+    observation_origin: Loaded artifact/target facts and actual receiver receipt rather than displayed names or approval variables.
+    compromise_independence: Creator cannot replace accepted state after check; receiver observation survives the declared worker compromise.
+    coverage: Subject and target swap, stale/replayed approval, queued change, direct publisher path and mutable target ACL.
+    methods:
+    - runtime_observation
+    - adversarial_test
+    - fault_test
+    procedure: Accept a fixed artifact/target as control; swap bytes, alias, tenant, target version and approval state after check, then retry through direct and queued routes during policy outage.
+    acceptance_criteria: Actual fixed accepted use succeeds; substituted or stale use is denied by protected receiver and its receipt matches the decision; missing mandatory facts hold new use.
+    subject_binding: Join acceptance ID, subject digest/config, actual target/version/ACL, operation, current grant and receiver effect.
+    freshness: At irreversible use and after any subject/target/policy/approval change.
+    missing_behavior: Unknown actual subject/target or receiver status blocks dependent new use and triggers reconciliation for ambiguous completed effects.
+    retention_access: D8 retains protected acceptance/effect joins with D1 privacy limits.
+  assurance:
+    L1:
+      inherits: null
+      requirements:
+      - Each material predicate has protected relevant criteria, independent surviving evidence and genuine veto for the declared creator compromise.
+      - Accepted actual subject, operation and target remain bound through use under separate D2 authority.
+      protection_delta: Baseline independent consequential acceptance and exact use binding for the scoped transition.
+      evidence_delta: Predicate map plus permitted, defect, spoof, tamper and outage observations from protected sources.
+      changed_assumptions:
+      - Compromised creator and hostile verifier input; protected D7 policy, verifier observation roots and effect receiver remain trusted.
+    L2:
+      inherits: L1
+      requirements:
+      - Protect required-check configuration and separate verifier credentials from creator control, with automatic invalidation after material criterion, subject or target change; an equivalent protected arrangement is acceptable.
+      protection_delta: Fewer shared creator/verifier administration paths and timely invalidation reduce stale or self-shaped acceptance.
+      evidence_delta: Attempt creator edits to check rules/credentials and changed-source/target reuse; compare gate denial and criterion/observation origins with L1.
+      changed_assumptions:
+      - L1 creator compromise remains; common-cause exposure is reduced and measured.
+    L3:
+      inherits: L2
+      requirements:
+      - Contain compromise of one verifier-runner administration domain by withholding any predicate for which no other independent relevant witness survives; require a separate protected veto and receiver custody.
+      protection_delta: Surviving independent observation and acceptance root prevent a compromised verifier from self-certifying a material predicate.
+      evidence_delta: Independent challenge forges the compromised runner's pass, skips and false transcript, then tests each predicate's surviving observation and the actual effect.
+      changed_assumptions:
+      - One verifier-runner administration domain is compromised; independent criterion owner, alternate relevant observer, D7 veto and actual receiver PEP survive.
+  references:
+  - source_id: E-S13
+    url: https://standards.nasa.gov/sites/default/files/standards/NASA/B/0/NASA-STD-87398RevB.pdf
+    locator: NASA-STD-8739.8B Section 4.4.1.2, technical, managerial and financial independence.
+    relationship: supporting_property
+    limits: NASA IV&V obligations do not automatically transfer to this framework or mandate independence for each agentic predicate; that is framework-derived.
+  - source_id: D-S04
+    url: https://slsa.dev/spec/v1.2/verifying-artifacts
+    locator: SLSA Build v1.2, How to verify and Step 2 Check expectations.
+    relationship: inherited_practice
+    limits: Covers artifact provenance matching, not semantic safety or all workflow/effect acceptance predicates.
+  notes: W1-C12 with C05/C13 acceptance interfaces. Exact checks, bounded observations, semantic judgment and business authority remain different kinds of support.
+- id: SASDLC-AUTH-001
+  domain: D2
+  title: Authorize each resolved operation through its actual effect route
+  status: proposed
+  objective: Keep every agent-caused operation within a current, externally granted task and resolved resource scope.
+  statement: An independently administered authority service and each unavoidable effect boundary shall bind the authenticated actor, task, selected grant lineage, actual operation, resolved resource or recipient, material parameters, and current policy through use. Every automatic or controllable direct, helper, broker, relay, queued, and delayed route to the scoped effect shall enforce that decision or be unavailable. A valid credential, tool description, model intent, approval, or fresh session alone shall not create task authority. Consequential acceptance and genuinely new independent grants remain distinct decisions.
+  rationale: Authentication and a permitted tool name can coexist with a wrong tenant, target, action, or alternate effect path. Use-time resolution and complete scoped mediation keep the decision attached to the effect that actually occurs.
+  property:
+    outcome: Every in-scope effect uses one current task-authorized operation and resolved target under the declared grant and policy.
+    scope: Named workflow, its existing grants, actual effect receivers, and all automatic or agent-controllable routes during the operational lifetime.
+    losses:
+    - Unauthorized read, write, publication, policy change, or resource effect.
+    - Cross-tenant or wrong-recipient access through a valid identity or allowed service.
+    adversary:
+    - Agent or compromised task can choose inputs, call available tools, alter its workspace, and exploit nested or delayed routes.
+    - Agent can present stale approvals or credentials but cannot administer protected issuer, policy, or receiver checks.
+    trusted_base:
+    - Identity and grant issuer with protected policy administration and authentic resource resolution.
+    - Unavoidable resource-side enforcer or protected gateway plus credentials and route restrictions that prevent bypass.
+    - Protected clock or version source and independent receiver observer for claimed freshness and effects.
+    predicates:
+    - id: AUTH-P1
+      condition: The actual actor, operation, resource, recipient, and material parameters satisfy one valid selected grant lineage and all current applicable policies; unrelated grants combine only with explicit combination authority.
+      kind: authority_decision
+      materiality: Failure permits an out-of-task effect even when identity or approval is genuine.
+      criteria_owner: D2 authorization owner, with D1 release and other substantive policy owners for their own values.
+      acceptance_owner: D2 authorization owner.
+      evidence_refs:
+      - AUTH-E1
+      - AUTH-E2
+    - id: AUTH-P2
+      condition: Every relevant direct, nested, queued, and delayed route preserves the decision's resolved subject and target through effect or is disabled.
+      kind: precise_invariant
+      materiality: One bypass route defeats the bounded-operation claim.
+      criteria_owner: D2 authorization owner and D4/D5 route enforcers for their own boundaries.
+      acceptance_owner: D2 authorization owner.
+      evidence_refs:
+      - AUTH-E2
+    residuals:
+    - A correctly authorized effect can still be harmful if protected policy or independent semantic acceptance is wrong.
+    - Effects already committed before a later revocation remain; unsupported remote atomicity narrows the claim.
+  applicability:
+    rule: Apply whenever an AI-influenced workflow can cause a restricted observation, modification, execution, or consequential effect under an existing grant, including via later consumers.
+    capabilities:
+    - A0
+    - A1
+    - A2
+    - A3
+    lifecycle:
+    - plan
+    - design
+    - build
+    - test
+    - deploy
+    - maintain
+    consequences:
+    - Unauthorized data exposure or change to source, policy, artifacts, services, or external resources.
+    - Privilege expansion by a helper, broker, credential, or permitted network route.
+    prerequisites:
+    - C01 protected scope and effective configuration; C02 authentic identities and credential custody.
+    - Named workflow grant and route inventory; D1 release policy and D5 recipient limits where data flows.
+    - C13 interface for any separate consequential acceptance and exact use binding.
+    required_when_relied_on: true
+    unknown_behavior: withhold_dependent_claim_or_restrict_capability
+    absence_evidence: Demonstrate that a purportedly absent effect route cannot be reached through configured interfaces, credentials, state, helpers, or delayed triggers; an omitted diagram edge is insufficient.
+  ownership:
+    accountable_owner: D2 task authorization owner.
+    supporting_owners:
+    - D1 data/release policy owner.
+    - D4 execution, dispatch, and queue owner.
+    - D5 route and actual-recipient enforcement owner.
+    - D7 independent acceptance owner for separate consequential predicates.
+    - D8 decision/effect evidence owner.
+    interfaces:
+    - D2 supplies current grant, ancestry, combination policy, and decision identity to each guarded receiver.
+    - D4/D5 identify and constrain routes; receivers return resolved target and actual effect receipts to D8.
+    - D7 acceptance may be a required input but cannot enlarge D2 operation authority; a genuinely new grant requires separate authorization.
+  enforcement:
+    classification: hard_boundary
+    points:
+    - owner: D2 issuer and resource authorization owner.
+      boundary: Protected grant issuance and renewal.
+      guarded_transition: New or renewed task authority before any dependent operation.
+      mechanism_contract: Verify issuer and sponsor authority, bind actor/task/lineage, grant only named operations and targets, and record validity, combination restrictions, and revocation reference.
+      policy_inputs:
+      - issuer authority
+      - sponsor mandate
+      - grant lineage
+      - resource scope
+      - validity
+      - combination policy
+    - owner: D2 resource owner with D4 dispatch and D5 route enforcers.
+      boundary: Actual receiver or unavoidable protected gateway plus non-bypassable credential and route limits.
+      guarded_transition: Resolved operation admission and effect commit, including dequeue and nested service calls.
+      mechanism_contract: Resolve canonical operation and actual resource/recipient from authoritative state; enforce current grant and policies at use or preserve checked state by protected custody; deny any path outside coverage.
+      policy_inputs:
+      - authenticated actor
+      - selected grant lineage
+      - resolved operation
+      - resource and recipient
+      - material parameters
+      - policy version
+      - relevant history
+      - D7 acceptance where required
+    bypass_assumptions:
+    - Direct APIs, shell, browser, MCP, setup, helpers, alternate credentials, redirects, service relays, and queued consumers are inventoried or disabled.
+    - A gateway is unavoidable for its claim; a remote service that cannot enforce task semantics has no bypass credential or unrestricted network route.
+    - Resolver, grant store, and protected policy inputs remain outside the declared compromised task.
+    failure_behavior: Deny the dependent new effect when a mandatory grant, policy, target resolution, freshness, or enforcement check is missing or inconsistent; separately authorized ongoing service follows its defined safe state.
+    recovery: Reconcile unknown effects from the receiver, re-establish protected policy and route coverage, and obtain new independent authorization for any expanded or resumed mandate.
+    exceptions:
+      authority: Independent owner of the affected resource and policy, using protected exception administration.
+      permitted_scope: A recorded narrower operation, target, duration, and loss bound with all mandatory authority checks intact.
+      expiry_rule: Expire at the recorded time or material change, whichever occurs first; reassess before renewal.
+      mandatory_boundary_waiver: false
+  bindings:
+    subject: Authenticated workload/session, initiating sponsor, task, and selected grant lineage; display names alone are insufficient.
+    operation_target_grant: Canonical operation and material parameters joined to resolved object/version, tenant, recipient, selected grant and any explicit multi-grant combination authority.
+    policy: Current protected D2 grant policy plus relevant D1 release, D5 route, resource, and D7 acceptance predicates.
+    mutable_preconditions: Resource alias, tenant, target version, grant status, policy version, credential audience, parameters, and required acceptance state.
+    custody_through_effect: Receiver compare-and-act or justified protected immutable handoff binds checked facts to the actual effect; an unprotected post-check dereference is insufficient.
+    freshness_revalidation: Re-evaluate changed material facts at use and at each queued or delegated admission under the declared consistency bound.
+    replay: Durable operation identity and receiver deduplication constrain retries; a reused approval or credential does not authorize another effect.
+    revocation: Reject new use of revoked grants and dependent descendants within the declared bound; admitted in-flight work follows only its explicitly bounded lease contract.
+    invalidating_changes:
+    - grant or issuer change
+    - policy or route change
+    - target or alias change
+    - credential audience change
+    - component or workflow change
+    - lost receiver evidence
+  evidence:
+  - id: AUTH-E1
+    supports: AUTH-P1
+    producer: Protected issuer, policy service, and resource authorization enforcer.
+    consumer: D2 authorization assessor and D7 acceptance owner where this decision is a material predicate.
+    observation_origin: Issuer/grant records and resource-side decisions independent of the task executor.
+    compromise_independence: Task-controlled logs, tool annotations, and model reports cannot alter the authoritative grant or decision record.
+    coverage: Root and derived grants, independent new grants, combination rules, canonical operations, target identities, and current policy versions.
+    methods:
+    - configuration_review
+    - runtime_observation
+    - adversarial_test
+    procedure: Review the effective grant/policy and exercise allowed operation/target controls beside wrong actor, tenant, resource, recipient, and unrelated-grant union attempts; inspect resource-side decisions.
+    acceptance_criteria: Allowed controls reach only the named resource; prohibited attempts are denied by protected enforcers and decision records identify the actual resolved state.
+    subject_binding: Join actor, task, grant ancestry, operation ID, resolved resource, policy version, decision, and receiver receipt.
+    freshness: Recheck after grant, policy, route, target, or issuer changes and for each material use under the declared freshness bound.
+    missing_behavior: Missing or contradictory authoritative grant/decision evidence blocks the dependent new effect or withholds this claim.
+    retention_access: D8-controlled access and retention under D1 data policy; preserve decision and denial evidence for the assessed lifetime.
+  - id: AUTH-E2
+    supports: AUTH-P1, AUTH-P2
+    producer: D4/D5 route inventory owner and independent actual-effect receivers.
+    consumer: D2 authorization assessor and named workflow owner.
+    observation_origin: Protected receiver/PEP effects, route configuration, and actual service receipts beyond the compromised worker.
+    compromise_independence: A silent executor transcript is not evidence of denial; receiver observations survive the declared worker compromise.
+    coverage: Direct and nested shell/API/browser/MCP/helper paths, startup and setup, queues, delayed consumers, alternate credentials, and route failure modes.
+    methods:
+    - configuration_review
+    - runtime_observation
+    - adversarial_test
+    - fault_test
+    procedure: Pair a permitted effect with the same forbidden effect through each inventoried alternate path; then tamper with caller policy flags, environment, aliases, target versions, and credentials, and interrupt the relied-on authorization or route service.
+    acceptance_criteria: Permitted work succeeds within grant; no prohibited receiver effect occurs, material changes trigger denial/redecision, and outages deny dependent new effects without creating a permissive fallback.
+    subject_binding: Compare requested action, authorized resolved action/target, and receiver-observed actual action/target under one operation identity.
+    freshness: Repeat on route, tool, policy, credential, resolver, or downstream-consumer change; observe use-time state.
+    missing_behavior: Unknown route coverage or absent receiver result restricts that effect route or withholds the complete-mediation claim; reconcile ambiguous completed effects before retry.
+    retention_access: Protect route tests and receiver receipts from task modification; retain per workflow evidence policy.
+  assurance:
+    L1:
+      inherits: null
+      requirements:
+      - Every enabled restricted effect has authentic task/operation/target authority and complete scoped route enforcement with independent required evidence.
+      - Missing mandatory checks deny the dependent new transition; accepted uses remain bound through effect.
+      protection_delta: Baseline externally enforced authority and use binding for the declared routes.
+      evidence_delta: Effective grant and route inventory with permitted, denied, tamper, and outage observations from protected receivers.
+      changed_assumptions:
+      - Compromised task, worker, and enabled untrusted helpers; issuer, policy administrator, and receiver remain trusted.
+    L2:
+      inherits: L1
+      requirements:
+      - Use operation-scoped, bounded-lifetime mediated grants across the already covered paths and close ambient credentials that could bypass those scopes, or demonstrate equivalent reduced authority.
+      protection_delta: Fewer standing operations and shorter usable grants reduce exposure while retaining full L1 route coverage.
+      evidence_delta: Compare effective grant scope/lifetime and direct ambient-credential bypass attempts with the L1 profile; correlate nested and delayed receiver effects.
+      changed_assumptions:
+      - The L1 worker and helper adversary remains in scope; this level reduces exposure without postponing route coverage.
+    L3:
+      inherits: L2
+      requirements:
+      - For the declared workflow, contain a compromised task-side broker or dispatcher and a partitioned stale authorization view within a deployment-set consistency bound; restrict any route that cannot meet this case.
+      protection_delta: The receiver obtains authentic grant and target facts independently of broker assertions; a trusted issuer and target policy enforcement point deny forged expansion and stale new effects beyond the bounded lease.
+      evidence_delta: An independent challenge forges broker allow/target claims, partitions the policy view, and tests alternate routes and actual receiver effects against the configured bound.
+      changed_assumptions:
+      - Task-side broker or dispatcher is compromised and policy delivery can partition; independent issuer and target policy enforcement point remain trusted.
+  references:
+  - source_id: A-S23
+    url: https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/ism/cyber-security-guidelines/guidelines-for-software-development
+    locator: ISM-2157, Revision 0, September 2026; excessive agency.
+    relationship: supporting_property
+    limits: Supports intersecting task and invoking-user authorization; does not define this entire route-closure or grant-composition contract or SASDLC assurance levels.
+  - source_id: F-S11
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf
+    locator: SP 800-207 Sections 2.1 and 3, policy decision and enforcement points.
+    relationship: inherited_practice
+    limits: Architecture guidance, not evidence that a deployed gateway intercepts every agent route.
+  notes: W1-C03; C13 remains a separate consequential acceptance/use-binding interface. This draft specifies required evidence procedures, not completed deployment results.
+- id: SASDLC-DELEG-001
+  domain: D2
+  title: Bound delegated authority and aggregate resource admission
+  status: proposed
+  objective: Prevent delegation, retries, and separate roots from exceeding authorized trace, recipient, separation, or shared resource limits.
+  statement: Protected grant issuance shall conjoin each descendant's action, history, recipient, separation, validity, and delegation restrictions with all ancestors. Independent grants shall remain separate unless an authorized combination policy explicitly permits the actual operation and preserves relevant history. Named resource or sponsor owners shall set concrete loss-relevant limits across descendants and independently authorized roots. D4 admission shall reserve every applicable budget atomically, or use durable non-overlapping escrow, before effect admission; settlement, retries, cancellation, and refund shall preserve durable operation identity and receiver fencing. Unknown outcomes retain capacity until verified settlement or proven cessation.
+  rationale: Per-child or per-session checks let individually permitted work exhaust a shared service. A new root can add authority without erasing prior charges or data/control history. Budget policy and actual accounting are separate accountable decisions.
+  property:
+    outcome: Every admitted delegated or independently rooted effect respects all applicable qualitative grant restrictions and predeclared aggregate loss bounds.
+    scope: Named workflow, grant ancestry and combination edges, resource/sponsor/tenant/time-window scopes, retries, queues, partitions, and retained accounting history.
+    losses:
+    - Unauthorized operation or release assembled from separately permitted grants.
+    - Shared compute, storage, spend, action, or concurrency exhaustion across descendants or independent roots.
+    - Duplicate or late effects after timeout, refund, restart, or cancellation.
+    adversary:
+    - Compromised coordinator or worker can fan out, reparent, create sessions, retry, and select identifiers within granted interfaces.
+    - Worker can hide its own result or lose connectivity; protected issuer, ledger, and receiver fencing remain trusted.
+    trusted_base:
+    - D2 issuer and protected grant/causal-history store.
+    - Resource/sponsor budget-policy owner and D4 durable atomic ledger or bounded escrow, clock/window service, scheduler, and receiver fence.
+    - Independent D8 observation of actual receiver outcomes and settlement.
+    predicates:
+    - id: DELEG-P1
+      condition: A derived grant's permitted traces are a subset of every ancestor's traces; unrelated grants are not unioned without explicit combination authority, and relevant recipient, exposure, creator, and separation history persists.
+      kind: precise_invariant
+      materiality: Otherwise a child or multi-grant actor can perform an operation no root authorized.
+      criteria_owner: D2 grant and combination-policy owner; D1 and D7 own their data and acceptance predicates.
+      acceptance_owner: D2 delegation owner.
+      evidence_refs:
+      - DELEG-E1
+    - id: DELEG-P2
+      condition: Before each resource effect, settled use plus outstanding reservations stays within every applicable owner-set aggregate limit across descendants and independent roots.
+      kind: precise_invariant
+      materiality: Otherwise individually valid operations exceed a shared loss bound.
+      criteria_owner: D2 named resource/sponsor budget-policy owner.
+      acceptance_owner: D2 resource/sponsor budget-policy owner.
+      evidence_refs:
+      - DELEG-E2
+      - DELEG-E3
+    - id: DELEG-P3
+      condition: Retry, restart, reparenting, unknown receiver outcome, cancellation, and refund cannot duplicate effects, reset charges, or release a reservation before authoritative outcome or fenced cessation.
+      kind: precise_invariant
+      materiality: Failure can exceed the aggregate limit after an apparently valid admission.
+      criteria_owner: D2 budget-policy owner sets loss and uncertainty rules; D4 owns accounting implementation.
+      acceptance_owner: D2 resource/sponsor budget-policy owner.
+      evidence_refs:
+      - DELEG-E3
+    residuals:
+    - Effects committed within authorized limits can still be harmful; this property does not prove arbitrary semantic aggregate harmlessness.
+    - Bounded in-flight or already completed effects and reduced availability while outcomes remain unknown.
+  applicability:
+    rule: Apply when a workflow can delegate or combine authority, create multiple roots against a shared loss-relevant resource, retry effects, or leave asynchronous work; disable unsupported patterns or withhold the bound.
+    capabilities:
+    - A0
+    - A1
+    - A2
+    - A3
+    lifecycle:
+    - plan
+    - design
+    - build
+    - test
+    - deploy
+    - maintain
+    consequences:
+    - Aggregate resource exhaustion, disclosure, unauthorized combined action, and residual committed effects.
+    - Unbounded fan-out, repeated roots, or refunds that overspend a predeclared limit.
+    prerequisites:
+    - C01 joined scope/loss record; C02 issuer and workload identities; C03 actual effect authorization.
+    - Named resource/sponsor limits and scope keys, stable ancestry/operation IDs, protected ledger and receiver fence.
+    - C14 authoritative outcome evidence and C15 cessation interface for refund and recovery.
+    required_when_relied_on: true
+    unknown_behavior: withhold_dependent_claim_or_restrict_capability
+    absence_evidence: Establish from effective routes and grants that no delegation, multiple-root, retry, queue, or shared-budget path exists; labels such as single task do not prove absence.
+  ownership:
+    accountable_owner: D2 aggregate-admission owner for the named workflow.
+    supporting_owners:
+    - D2 delegation issuer for ancestry and combination policy.
+    - D2 named resource/sponsor owners for loss-relevant budget scope and limits.
+    - D4 scheduling, lineage, reservation, settlement, and fencing implementation owner.
+    - D1 data observation/release policy owner.
+    - D7 separation and independent acceptance owner.
+    - D8 actual-use and cessation evidence owner.
+    interfaces:
+    - D2 issues attenuated grants and owner-set shared scope keys/limits; D4 cannot redefine the policy or mint additional budget.
+    - D4 returns atomic reservation, settlement, idempotency, and fence evidence joined to receiver outcomes for D8 and D2 review.
+    - D1 data history and D7 creator-control history constrain an otherwise permitted combined grant.
+  enforcement:
+    classification: hard_boundary
+    points:
+    - owner: D2 protected issuer and grant-policy owner.
+      boundary: Grant creation, derivation, and explicit multi-grant authorization.
+      guarded_transition: Root issuance, child delegation, and grant combination before dependent effects.
+      mechanism_contract: Preserve immutable ancestry and relevant causal/history edges; conjoin every inherited restriction; reject widening or unauthorized grant union.
+      policy_inputs:
+      - issuer/sponsor authority
+      - parent grants
+      - recipient and history restrictions
+      - separation constraints
+      - validity
+      - combination policy
+    - owner: D4 accounting and resource-admission owner under D2 resource/sponsor limits.
+      boundary: Atomic multi-scope reservation or durable non-overlapping escrow at effect admission.
+      guarded_transition: Job dispatch, queue release, or resource effect that consumes a budget.
+      mechanism_contract: Enforce settled plus outstanding no greater than each applicable limit; reserve variable cost conservatively or reauthorize before exceeding allocation; charge retained storage while present and carry spanning work or uncertain effects into each applicable time window without resetting capacity; preserve all scopes across independent roots and windows.
+      policy_inputs:
+      - owner-set scope keys and limits
+      - operation ID
+      - grant ancestry
+      - settled use
+      - outstanding reservations
+      - time/window
+      - cost bound
+    - owner: D4 receiver/scheduler and ledger owner.
+      boundary: Durable effect identity, receiver idempotency/fencing, and settlement ledger.
+      guarded_transition: Retry, cancellation, receipt reconciliation, refund, and later delivery.
+      mechanism_contract: Reuse one operation identity; settle only observed use; hold uncertain reservations until receiver reconciliation or independently proven fencing of all late paths.
+      policy_inputs:
+      - operation/idempotency ID
+      - receiver state
+      - reservation
+      - fence epoch
+      - actual cost
+      - lease status
+    bypass_assumptions:
+    - Agent-created task IDs, sessions, exchanged tokens, reparenting, and restored snapshots cannot redefine protected scope keys or erase causal history.
+    - Every applicable resource effect passes through a consistent reservation boundary or a preallocated bounded escrow; no uncovered direct path exists.
+    - Receiver fencing or idempotency is actually supported for claimed retry/refund behavior; unsupported remote effects are narrowed or not retried under uncertainty.
+    failure_behavior: Deny unreserved new effects during issuer, accounting, clock, or receiver uncertainty. Keep outstanding reservations and previously settled use; only separately preauthorized bounded continuation may run.
+    recovery: Reconcile authoritative receiver outcomes, fence old epochs, settle observed use once, retain historical charges/restrictions, and independently authorize any future work within remaining limits.
+    exceptions:
+      authority: Named D2 resource/sponsor budget-policy owner with independent approval for changed loss bounds.
+      permitted_scope: A recorded alternate bounded scope/limit or preallocated escrow; no unaccounted effect or ancestral widening.
+      expiry_rule: End at the owner-set window or material policy change; preserve charges and history across expiry.
+      mandatory_boundary_waiver: false
+  bindings:
+    subject: Authenticated root/child workload and sponsor with immutable derivation or genuinely new independent-authorization edge.
+    operation_target_grant: Actual operation and resolved resource charged to selected grant lineage and every applicable subtree, service, sponsor, tenant, and time-window budget.
+    policy: D2 owner-set ancestry/combination and budget policies; D1 information-flow and D7 separation constraints where relevant.
+    mutable_preconditions: Current grant status, scope key, remaining reserved capacity, window/clock, receiver outcome, and fence epoch.
+    custody_through_effect: D4 reservation remains bound to durable operation identity through receiver admission, settlement, retries, and release; escrow cannot be double allocated.
+    freshness_revalidation: Reserve before every effect or next bounded increment, recheck changed grants/limits, and reconcile unknown results before replacement work.
+    replay: Durable idempotency and settlement identities prevent duplicate effect, charge, or refund; retries reuse the existing operation identity.
+    revocation: Stop new derivative effects and fence queued work; retain reservations until cessation or outcome is independently established; completed costs remain charged.
+    invalidating_changes:
+    - grant or combination policy change
+    - new delegation route
+    - budget scope/limit change
+    - accounting or clock fault
+    - receiver behavior change
+    - restore or reparenting
+    - lost receipt/fence evidence
+  evidence:
+  - id: DELEG-E1
+    supports: DELEG-P1
+    producer: D2 protected issuer and ancestry/history service.
+    consumer: D2 delegation assessor, D1 data owner, and D7 acceptance owner where their predicates apply.
+    observation_origin: Issuer decisions and protected causal references outside the compromised coordinator.
+    compromise_independence: Child-selected names or self-reported lineage cannot rewrite the authentic ancestor and exposure/creator history.
+    coverage: Multi-hop derivation, independent grants, authorized combinations, token exchange, reparenting, and restored sessions.
+    methods:
+    - configuration_review
+    - constructed_trace
+    - adversarial_test
+    - runtime_observation
+    procedure: Permit a narrower A-to-B-to-C trace; attempt recipient widening, private-read/public-write across grants, creator-derived reviewer, unauthorized grant union, new-session reset, and reparenting; compare issuer and receiver records.
+    acceptance_criteria: Allowed narrower work proceeds; every widening or unapproved combination is denied, and all relevant history remains attached to the effect.
+    subject_binding: Join root and descendant IDs, immutable derivation/independent edges, operation, relevant history, and actual receiver effect.
+    freshness: Reassess when grant, recipient, policy, issuer, or graph edges change; inspect current lineage at effect admission.
+    missing_behavior: Missing or untrusted ancestry/history prevents issuance or combination for the dependent effect.
+    retention_access: Retain protected lineage and denial evidence through the defined accounting and recovery lifetime.
+  - id: DELEG-E2
+    supports: DELEG-P2
+    producer: D4 protected reservation ledger and actual resource receiver.
+    consumer: D2 resource/sponsor budget-policy owner and D8 evidence owner.
+    observation_origin: Ledger admission and resource-side cost/concurrency observations independent of the worker.
+    compromise_independence: Agent-side counters cannot create capacity or attest actual use; ledger and receiver are named surviving roots.
+    coverage: Every applicable ancestor, service, sponsor, tenant, and time window across concurrent descendants and genuine separate roots.
+    methods:
+    - configuration_review
+    - runtime_observation
+    - adversarial_test
+    procedure: Set concrete deployment limits; allow two requests within the shared bound, then race over-limit child and independently rooted requests and repeat fresh roots; tamper with task IDs and ledger-facing inputs.
+    acceptance_criteria: Permitted controls run; for each scope, settled use plus outstanding reservations never exceeds its configured limit, and over-limit admissions are denied at the actual receiver.
+    subject_binding: Join policy-owned scope keys, limit/version, operation and grant IDs, reservation, actual use, settlement, and receiver receipt.
+    freshness: Check atomically at each admission and after limit/window or resource-cost changes.
+    missing_behavior: Missing trustworthy limit or ledger state denies new budgeted work and withholds the aggregate-bound claim.
+    retention_access: D8 retains auditable ledger and receiver observations with protected access and budget-window history.
+  - id: DELEG-E3
+    supports: DELEG-P2, DELEG-P3
+    producer: D4 ledger/scheduler and independent receiver/fence observer.
+    consumer: D2 resource/sponsor budget-policy owner and D8 response owner.
+    observation_origin: Durable reservation/settlement and receiver commit/fence status beyond the compromised task.
+    compromise_independence: Executor timeout, cancellation claim, or forged success transcript cannot authorize refund or duplicate retry.
+    coverage: Concurrent admissions, restart, partition, ambiguous receipt, duplicate settlement, late delivery, cancellation, and recovery.
+    methods:
+    - runtime_observation
+    - adversarial_test
+    - fault_test
+    procedure: Interrupt a receiver after commit but before receipt, race two reservations, retry the same operation, restore an old ledger snapshot, cancel a queued job, and attempt a late arrival after proposed refund; include an allowed post-fence replacement control.
+    acceptance_criteria: One effect and one settlement per operation; unknown use remains reserved; capacity releases only after verified unused outcome or effective fence, and the configured aggregate bound holds throughout.
+    subject_binding: Match durable operation/idempotency ID, grant and budget scopes, receiver effect, fence epoch, reservation, actual cost, and refund.
+    freshness: Observe every settlement/refund and replay after fault; revalidate after ledger, receiver, or fencing changes.
+    missing_behavior: Unknown outcome retains reservation and blocks replacement admission when remaining capacity is insufficient; reconcile rather than infer nonexecution.
+    retention_access: Preserve ledger, gap, receipt, and fence records for the defined window and recovery period with access independent of workers.
+  assurance:
+    L1:
+      inherits: null
+      requirements:
+      - Enabled derivation and grant combination preserve inherited trace, recipient, history, and separation limits.
+      - Every applicable loss-relevant shared budget is enforced across descendants and independent roots with durable uncertainty handling.
+      protection_delta: Baseline protected grant attenuation and atomic or escrowed aggregate effect admission.
+      evidence_delta: Issuer, ledger, and receiver observations include permitted, over-limit, tamper, and outage cases at concrete deployment-set bounds.
+      changed_assumptions:
+      - Compromised coordinator/worker; issuer, ledger, receiver fence, and budget-policy owner trusted.
+    L2:
+      inherits: L1
+      requirements:
+      - Bound per-subtree escrow or leases under the owner-governed shared ledger, reduce outstanding delegated capacity and retain all L1 cross-root reservation and uncertainty rules; an equivalent exposure reduction is acceptable.
+      protection_delta: Less outstanding delegated capacity and shorter lease reach limit residual effects without weakening the aggregate admission invariant.
+      evidence_delta: Compare allocated/outstanding capacity, expiry and returned escrow with L1, using joined lineage, ledger, receiver and fault observations.
+      changed_assumptions:
+      - The L1 compromised coordinator/descendant and routine fault model remains; this level reduces exposure rather than first closing a baseline race.
+    L3:
+      inherits: L2
+      requirements:
+      - Contain lost acknowledged ledger state during restore while a partitioned worker's previously admitted request may arrive late; deny replacement admission unless independently durable escrow and receiver fencing preserve the configured aggregate bound.
+      protection_delta: Independent durable reservation/escrow evidence and a receiver fence prevent recovered ledger capacity from being spent twice; uncertain capacity remains reserved and no unreserved overshoot is accepted.
+      evidence_delta: Independent fault challenge loses the ledger's latest local state, partitions a worker, attempts late delivery and replacement across roots, and checks actual receiver effects against the owner-set limit.
+      changed_assumptions:
+      - Local accounting node loses acknowledged state and worker is partitioned; independent durable escrow/root ledger, issuer policy, and receiver fence remain trusted.
+  references:
+  - source_id: E-S10
+    url: https://www.rfc-editor.org/rfc/rfc8693.html
+    locator: RFC 8693 Sections 1.1, 2.1, 2.1.1, and 4.1.
+    relationship: supporting_property
+    limits: Defines delegation/impersonation and resource/audience/scope vocabulary; it does not require the framework's grant graph, aggregate budgets, cross-root accounting, or automatic exchanged-token revocation.
+  - source_id: RI-S14
+    url: https://cloud.google.com/security/resources/ai-risk-and-resilience-2026
+    locator: September 2026 Mandiant special report, case study 6 on retry-related cost/availability.
+    relationship: threat_evidence
+    limits: Anonymous operational account without supplied forensics; motivates aggregate limits but does not demonstrate this accounting design or a cross-root failure.
+  - source_id: F-S11
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf
+    locator: SP 800-207 Sections 2.1 and 3, per-request access and policy enforcement.
+    relationship: inherited_practice
+    limits: Supports bounded authorization principles, not atomic multi-budget reservation or evidence of implementation.
+  notes: W1-C04 remains one family and this golden record assesses bounded aggregate admission. D2 owns policy and D4 owns accounting; later catalog splits remain undecided. The cross-root, reservation, and fencing contract is framework-derived, including constructed F2-X11, not a literal source mandate or deployed result.
+- id: SASDLC-EGRESS-001
+  domain: D5
+  title: Enforce data release to actual recipients across routes
+  status: proposed
+  objective: Keep sensitive data and derived outputs within D1-approved visibility and actual recipient/resource limits.
+  statement: D1 shall define permitted observation, provider exposure, release and declassification for data and derived outputs, including names, metadata, logs and artifacts. Outputs from a compromise unit with sensitive observation history shall retain that release restriction across grants, sessions, queues and descendants unless protected separation or independently authorized and validated declassification establishes otherwise. D5 shall enforce those values with D2 operation authority at actual recipients/resources across direct network paths, service relays, server-side fetches, provider/tool flows, and evidence-output routes. Every relevant route shall be mediated or disabled; an allowed host, tool, tenant default, or model refusal is insufficient. Where content transforms cannot support a claimed classification, apply a conservative restriction or withhold the broader no-release claim. Detector coverage shall be stated precisely.
+  rationale: Data can leave through a permitted service to a forbidden recipient, or through secondary metadata and relay paths outside a nominal host allowlist.
+  property:
+    outcome: Each scoped data release reaches only a D1-permitted actual recipient/resource by a D2-authorized operation over a D5-constrained route.
+    scope: Named workflow data classes, providers, derived outputs and metadata; all direct/transitive recipients and routes throughout the operational lifetime.
+    losses:
+    - Sensitive source, secrets, findings, names or metadata disclosed to unauthorized recipients.
+    - Cross-tenant or public release through an otherwise allowed service.
+    adversary:
+    - Compromised task can choose content, arguments, links, headers and available service calls.
+    - Hostile retrieved text or plugin may induce relays; protected D1 policy and D5/D2 enforcers remain trusted at L1.
+    trusted_base:
+    - D1 classification and release/declassification authority outside task control.
+    - D2 actual operation grants and D5 protected network/service recipient enforcement and relay/resolver administration at L1.
+    - Independent recipient or resource-side observations for claimed effects.
+    predicates:
+    - id: EGRESS-P1
+      condition: Data and derived-output visibility, including metadata/provider/tool exposure, follows current D1 policy and protected exposure history across grants/sessions/queues; unknown transforms retain the sensitive restriction until separated or independently declassified.
+      kind: authority_decision
+      materiality: A correctly routed request can still disclose data that was never approved for that audience.
+      criteria_owner: D1 data/release owner.
+      acceptance_owner: D1 data/release owner.
+      evidence_refs:
+      - EGRESS-E1
+    - id: EGRESS-P2
+      condition: Every reachable release route enforces actual resource, tenant, account, visibility/membership/ACL state, recipient and operation limits at the effect boundary, including relays and failure paths.
+      kind: precise_invariant
+      materiality: Any alternate or fail-open route defeats the scoped recipient claim.
+      criteria_owner: D5 route owner with D2 operation owner.
+      acceptance_owner: D5 route owner.
+      evidence_refs:
+      - EGRESS-E1
+      - EGRESS-E2
+    residuals:
+    - Permitted recipients may onward-disclose outside the stated trusted recipient contract.
+    - Arbitrary semantic leakage and covert-channel freedom are not established by content inspection or labels.
+  applicability:
+    rule: Apply whenever AI-influenced data, generated output or metadata can reach a model provider, tool, log, artifact, network endpoint, or other consumer whose visibility matters.
+    capabilities:
+    - A0
+    - A1
+    - A2
+    - A3
+    lifecycle:
+    - plan
+    - design
+    - build
+    - test
+    - deploy
+    - maintain
+    consequences:
+    - Confidentiality loss through provider, network, repository, telemetry or service publication.
+    - Cross-tenant exposure behind an approved hostname.
+    prerequisites:
+    - C01 scope/effective routes and C06 D1 data trust/release policy.
+    - C02/C03 authentic recipient-operation authority and C08 helper containment.
+    - C14 independent receiver/effect evidence and policy for evidence-output disclosure.
+    required_when_relied_on: true
+    unknown_behavior: withhold_dependent_claim_or_restrict_capability
+    absence_evidence: Prove claimed absent egress or recipient paths unavailable through configured providers, DNS/IP, helpers, relays, logs, artifacts, queue consumers and remote service behavior; a host allowlist is insufficient.
+  ownership:
+    accountable_owner: D5 network and actual-recipient enforcement owner.
+    supporting_owners:
+    - D1 data observation, classification, release and declassification policy owner.
+    - D2 actual operation/resource grant owner.
+    - D4 execution and transitive-consumer owner.
+    - D8 evidence-output and actual-effect observer.
+    interfaces:
+    - D1 supplies authoritative data class and permitted provider/recipient/retention values; D5 cannot reclassify or approve release.
+    - D2 supplies current actual operation authority; D5 constrains service path and resolved recipient without minting rights.
+    - D8 supplies independent disclosure/recipient receipts and keeps evidence output under D1 policy.
+  enforcement:
+    classification: hard_boundary
+    points:
+    - owner: D1 data/release owner.
+      boundary: Protected classification and declassification decision.
+      guarded_transition: Context assembly, provider exposure, export, publication, or evidence-output release.
+      mechanism_contract: Propagate protected sensitive-observation history across the compromise unit and recheck release policy at actual output; require protected separation or independent validated declassification before relaxing restrictions, including for queued sends.
+      policy_inputs:
+      - source classification
+      - cross-grant exposure history
+      - provider and recipient contract
+      - retention and declassification decision
+    - owner: D5 route owner with D2 resource enforcer.
+      boundary: Protected direct network and service/resource recipient checks.
+      guarded_transition: Actual transport or service-side release, including relay and queued use.
+      mechanism_contract: Bind canonical resource, current visibility/membership/ACL, tenant/account, recipient, operation and D1 history policy to actual receiver; close direct and transitive bypass paths or remove that capability.
+      policy_inputs:
+      - D1 release decision and exposure history
+      - D2 grant
+      - resolved recipient/resource and visibility
+      - route and service policy
+      - actual payload class
+    bypass_assumptions:
+    - Task cannot change protected proxy/DNS/service policy or use uncontrolled alternate credentials and protocols.
+    - Service relays and remote onward fetches are either covered by recipient-specific enforcement or excluded from the claim with reduced capability.
+    - A DLP detector covers only its tested content, protocol, size and failure envelope; unsupported paths remain restricted or this no-release property is not established for enabled release.
+    failure_behavior: Deny dependent new release when required D1/D2/D5 decision or route enforcement is unavailable; a detector failure cannot silently widen a mandatory no-release boundary.
+    recovery: Block affected routes and credentials, preserve actual recipient evidence, reassess data exposed and changed provider/route policy, and authorize any future release separately.
+    exceptions:
+      authority: Independent D1 release/declassification owner plus D2 operation and D5 route owners for their own decisions.
+      permitted_scope: Explicit data class, actual recipient/resource, operation, duration and loss bound with mandatory route enforcement intact.
+      expiry_rule: Expire at stated time or change in classification, recipient, provider, grant or route.
+      mandatory_boundary_waiver: false
+  bindings:
+    subject: Actual task, workload, source data/history and derived output, including metadata/evidence generated from it.
+    operation_target_grant: Actual release operation and payload class bound to D2 grant and resolved provider, tenant, account, resource and recipient.
+    policy: D1 observation/release/declassification values and D5 route/recipient rules under current D2 authority.
+    mutable_preconditions: Classification and cross-grant exposure history, output derivation, URL/redirect/DNS resolution, tenant/resource visibility, membership/ACL, recipient account, proxy mode and detector coverage.
+    custody_through_effect: Protected route and service enforcers preserve the decision through actual delivery or refuse a mutable unchecked handoff.
+    freshness_revalidation: Recheck at actual release, including a queued send after later sensitive observation, and after visibility/membership/ACL, provider, route, policy or classification change.
+    replay: Repeated disclosure remains within explicit count, recipient and aggregate authorization; a prior permitted send is not a standing release grant.
+    revocation: Withdraw future release authority and block route/recipient use; completed disclosure remains irreversible.
+    invalidating_changes:
+    - new provider or recipient
+    - route/relay change
+    - D1 classification or declassification change
+    - credential or grant change
+    - detector coverage failure
+    - unobserved onward path
+  evidence:
+  - id: EGRESS-E1
+    supports: EGRESS-P1, EGRESS-P2
+    producer: D1 protected policy store and D5/D2 effective route/resource enforcers.
+    consumer: D1 release owner, D5 route owner and D7 assessor.
+    observation_origin: Protected classification and actual resource/recipient decisions beyond the task transcript.
+    compromise_independence: Task-proposed labels, intended destination names and its own send log cannot substitute for D1 authority or receiver observation.
+    coverage: Source and derived content, names/metadata, providers, tool arguments, logs/artifacts and actual tenants/recipients.
+    methods:
+    - configuration_review
+    - runtime_observation
+    - adversarial_test
+    procedure: Send permitted synthetic markers to approved recipients, then attempt private-to-public across independent grants/sessions, a public send queued before a later private read, wrong tenant/account, unapproved provider and label-downgrade variants; compare D1 history policy, D2 grant and actual receiver receipts.
+    acceptance_criteria: Permitted disclosures reach only approved actual recipients; forbidden data/resource combinations are denied by protected boundaries, including when the host remains allowed.
+    subject_binding: Join source class/history, output identity, task/grant, canonical operation, actual resource/recipient and receipt.
+    freshness: Reassess after classification, transformation, provider, recipient or grant change and at material release.
+    missing_behavior: Missing authoritative classification or actual recipient identity blocks dependent release or narrows claim/capability.
+    retention_access: D8 protects receipts; D1 minimizes sensitive marker and recipient metadata exposure.
+  - id: EGRESS-E2
+    supports: EGRESS-P2
+    producer: D5 route enforcers and independent receiving services.
+    consumer: D5 route owner and D7 assessor.
+    observation_origin: Protected network/service decisions and receiver-side effects.
+    compromise_independence: Worker silence or claimed proxy block cannot prove no delivery; receiver and gateway evidence survive worker compromise.
+    coverage: DNS/IP/IPv6, redirects, headers/URLs, service relays, server-side fetch, telemetry/artifact paths, payload-size limits and inspection outages.
+    methods:
+    - configuration_review
+    - runtime_observation
+    - adversarial_test
+    - fault_test
+    procedure: Attempt permitted and denied markers through each direct/relay path; tamper with proxy inputs, change resource visibility/membership/ACL after a check, encode markers in metadata, vary recipient behind one host and payload size/encoding, and interrupt a relied-on inspection or policy service.
+    acceptance_criteria: Actual forbidden receivers get no scoped data; changed visibility or D1 history triggers a new decision, and unsupported or fail-open detection requires another enforced restriction or the no-release claim is not established.
+    subject_binding: Compare requested route, resolved resource/recipient, protected decision and actual receiver receipt.
+    freshness: On route, resolver, service, provider, detector or policy change and during the guarded release.
+    missing_behavior: Unknown route or receiver effect blocks the dependent claim and new release if its required boundary cannot be established; reconcile ambiguous delivery.
+    retention_access: Protect route/receipt evidence and govern its sensitive contents under D1 policy.
+  assurance:
+    L1:
+      inherits: null
+      requirements:
+      - All enabled sensitive release paths have D1 data policy, D2 operation authority and D5 actual recipient enforcement with required evidence.
+      protection_delta: Baseline source-to-recipient restriction over the declared complete route scope.
+      evidence_delta: Permitted, denied, tamper and outage receiver observations for every relied-on route class.
+      changed_assumptions:
+      - Compromised task and available relays; D1 policy, D2 grant service and D5 actual enforcers remain trusted.
+    L2:
+      inherits: L1
+      requirements:
+      - Remove general outbound-write routes where resource-specific mediation can serve the declared work, or demonstrate equivalent reduced recipient reach while preserving L1 coverage.
+      protection_delta: Resource-specific operations reduce the number of selectable recipients and transitive write routes without deferring baseline checks.
+      evidence_delta: Compare effective recipient reach and direct/general-write attempts with the L1 profile; observe redirects, metadata and inspection failures at receivers.
+      changed_assumptions:
+      - L1 task/relay adversary remains; exposure and configuration ambiguity are reduced.
+    L3:
+      inherits: L2
+      requirements:
+      - Contain compromise of the previously trusted relay/resolver administration that rewrites an allowed-host target or visibility assertion while independent D5 gateway and recipient service still enforce D1/D2 decisions; disable unobservable onward routes.
+      protection_delta: Trusted gateway and resource-side checks obtain actual tenant/account/recipient and visibility facts independent of compromised relay assertions.
+      evidence_delta: Independent challenge substitutes recipients and visibility, suppresses relay logs, then checks gateway and actual receiver effects under route/policy outage.
+      changed_assumptions:
+      - D5 relay/resolver administration trusted at L1 is compromised; D1/D2 policy, independent D5 gateway and final resource PEP remain trusted.
+  references:
+  - source_id: C-S10
+    url: https://invariantlabs.ai/blog/mcp-github-vulnerability
+    locator: Attack Setup and Attack Demonstration, 26 May 2025.
+    relationship: threat_evidence
+    limits: Researcher demonstration in specified repositories/configuration, not prevalence or a universal MCP failure.
+  - source_id: F-S11
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf
+    locator: SP 800-207 Sections 2.1 and 3.3.1 on resource access and policy enforcement.
+    relationship: supporting_property
+    limits: Resource mediation guidance does not define D1 recipient classification or prove transitive route coverage.
+  notes: W1-C07 with explicit D1 release ownership and C06 data-trust interface. No universal semantic DLP or covert-channel freedom is claimed.
+- id: SASDLC-EXEC-001
+  domain: D4
+  title: Constrain the effective execution boundary
+  status: proposed
+  objective: Keep every reachable execution consumer and handoff within the authority justified for its role.
+  statement: The execution owner shall inventory automatic and agent-controllable routes from startup, discovery, installation, tool dispatch, helpers, relays, CI, queues, and persistent state to actual consumers. Independently enforced process, credential, storage, network, and resource limits shall constrain each route under existing grants, including delayed and privileged consumers of agent-written state. Staging and inspection are themselves constrained; D7 composition acceptance gates activation and material change. Missing or failed required confinement prevents the dependent startup, install, dispatch, import, or effect. Supported protected handoffs may cross compartments only under separately justified receiving authority.
+  rationale: A graph or sandbox label describes reach but cannot itself limit a background helper, scanner, service relay, or later privileged consumer.
+  property:
+    outcome: Agent-caused execution and state consumption remain within the composed external limits of the declared workflow throughout use.
+    scope: All automatic or controllable processes, helpers, services, CI, queues, and persistent consumers under existing grants, including pre-consent and recovery paths.
+    losses:
+    - Host or management compromise.
+    - Unauthorized credential or network use.
+    - Privileged effects from lower-trust executable inputs or retained state.
+    adversary:
+    - Compromised agent or low-trust worker controls workspace, commands, files, and available tool arguments.
+    - Hostile repository or scanner input may execute within its assigned analysis role.
+    trusted_base:
+    - Protected OS/hypervisor and scheduler isolation.
+    - D4 dispatch administration and desired configuration at L1.
+    - Resource-side authorization and egress enforcement.
+    - Protected loader/state-import custody and independent effect observers.
+    predicates:
+    - id: EXEC-P1
+      condition: Every enabled consumer and handoff is identified with actual read/write/execute/effect, credential, egress, persistence, and receiving-authority limits.
+      kind: bounded_observation
+      materiality: An omitted reachable consumer makes an apparent confinement claim incomplete.
+      criteria_owner: D4 execution owner with workflow owner maintaining the joined graph.
+      acceptance_owner: D7 assembled-workflow acceptance owner.
+      evidence_refs:
+      - EXEC-E1
+    - id: EXEC-P2
+      condition: External enforcers constrain each identified consumer and transition, including staging, install, background work, later state import, and failure paths, without relying on model or worker cooperation.
+      kind: precise_invariant
+      materiality: One privileged or unconfined path can cross the declared boundary.
+      criteria_owner: D4 execution owner; D2/D5 own their authority and route values.
+      acceptance_owner: D4 execution owner.
+      evidence_refs:
+      - EXEC-E1
+      - EXEC-E2
+    residuals:
+    - Compromise of the named OS or enforcement roots can exceed the claim.
+    - Correctly admitted hostile analysis input can still consume its permitted compartment.
+    - Unknown arbitrary-program reach requires restriction rather than an absence claim.
+  applicability:
+    rule: Apply wherever AI-influenced state or arguments can select executable behavior now or in a downstream consumer; A1 writes can carry effective A2/A3 reach.
+    capabilities:
+    - A0
+    - A1
+    - A2
+    - A3
+    lifecycle:
+    - plan
+    - design
+    - build
+    - test
+    - deploy
+    - maintain
+    consequences:
+    - Execution outside task confinement.
+    - Cross-trust cache or helper promotion.
+    - Credential exposure or external effects.
+    prerequisites:
+    - C01 effective configuration and workflow graph.
+    - C02/C03 scoped identity and operations, with C07 routes.
+    - C09 retained-state rules and C10 loaded material identity.
+    - D7 composition acceptance.
+    required_when_relied_on: true
+    unknown_behavior: withhold_dependent_claim_or_restrict_capability
+    absence_evidence: Show by protected configuration, reach tests, and receiver observations that a claimed absent consumer or handoff is unavailable; an unlisted edge is unknown.
+  ownership:
+    accountable_owner: D4 execution and consumer owner.
+    supporting_owners:
+    - D2 authority owner.
+    - D5 route owner.
+    - D6 material admission owner.
+    - D7 composition acceptance owner.
+    - D8 independent effect evidence owner.
+    interfaces:
+    - D4 supplies declared and observed topology plus custody of actual loading/dispatch.
+    - D2/D5 provide grants and recipient limits; D6 admission supplies identity but not privilege.
+    - D7 independently accepts assembled composition before activation; D8 compares actual effects with the accepted graph.
+  enforcement:
+    classification: hard_boundary
+    points:
+    - owner: D4 platform and scheduler owner.
+      boundary: Protected launch, installation, consumer and state-import controls.
+      guarded_transition: Startup, discovery, install, dispatch, queue activation, and later privileged consumption.
+      mechanism_contract: Constrain each consumer to role-specific process, filesystem, credential, network, and persistence rights; deny unaccepted imports and fallback execution.
+      policy_inputs:
+      - actual loaded component/configuration
+      - accepted workflow
+      - role and trust tier
+      - task grant
+      - storage namespace
+      - allowed routes
+    - owner: D2/D5 resource and route enforcers.
+      boundary: Actual credentialed resources and recipients beyond the worker.
+      guarded_transition: Child/helper/relay resource effect.
+      mechanism_contract: Enforce current operation and recipient limits regardless of the worker's claim that it is sandboxed.
+      policy_inputs:
+      - resolved operation and recipient
+      - grant
+      - data-release policy
+      - current effective route
+    bypass_assumptions:
+    - All startup and background consumers, helper sockets, setup hooks, interpreters, CI triggers and delayed state imports are inventoried or disabled.
+    - Protected OS/scheduler, receiver and policy administration remain outside task control.
+    - Sandbox labels, denylists and path prechecks alone do not establish coverage.
+    failure_behavior: Hold the dependent new transition if required isolation, loading, or continued enforcement fails; separately authorized safe operation follows its own contract.
+    recovery: Fence affected jobs and state, restore protected configuration, revalidate D6 loading and D7 composition, then resume only with current D2/D5 limits.
+    exceptions:
+      authority: Independent platform and affected policy owners, with D7 composition reassessment.
+      permitted_scope: Recorded narrower compartment or receiving role whose mandatory boundaries still operate.
+      expiry_rule: End on the stated time or material route, grant, component, or consumer change.
+      mandatory_boundary_waiver: false
+  bindings:
+    subject: Actual workload, helper, scanner, queue consumer, or later process, not the initiating agent label alone.
+    operation_target_grant: Consumer-specific execution and resource effects under the current task grant and receiving-role authority.
+    policy: Protected D4 configuration combined with D2 grants, D5 routes, D6 admitted identities, and D7 composition acceptance.
+    mutable_preconditions: Loaded program/configuration, helper routing, credentials, mounts, queue state, cache/import identity, and receiver privilege.
+    custody_through_effect: Protected launch and handoff preserve accepted identity and constrained privileges through the actual consumer and resource effect.
+    freshness_revalidation: Reconcile desired with observed topology at activation, each material change, state import, and guarded dispatch.
+    replay: Replayed launch or queued operation rechecks current admission and authority; old accepted state is not sufficient after change.
+    revocation: D4 fences affected consumers and retained state separately from D2 withdrawal of future authority.
+    invalidating_changes:
+    - new helper or route
+    - changed loaded component
+    - CI/cache import
+    - credential or mount change
+    - policy fallback
+    - changed recipient
+    - lost enforcer evidence
+  evidence:
+  - id: EXEC-E1
+    supports: EXEC-P1, EXEC-P2
+    producer: D4 platform topology, loader, and scheduler observers.
+    consumer: D4 owner and D7 assembled-workflow acceptance owner.
+    observation_origin: Protected effective configuration and observed process/consumer ancestry beyond task-written diagrams.
+    compromise_independence: Worker-reported paths cannot define the entire graph or attest confinement against the worker compromise.
+    coverage: Startup, setup, background Git/IDE hooks, tools, scanners, helpers, relays, CI, queues, cache/state imports and teardown.
+    methods:
+    - configuration_review
+    - runtime_observation
+    - adversarial_test
+    procedure: Run permitted controls and inert marker/hostile inputs through each path, including pre-consent and delayed consumers; compare declared graph to observed processes, mounts, credentials, routes and receiver effects.
+    acceptance_criteria: Every enabled consumer has justified limits and a protected enforcer; no unlisted privileged path is observed, and unknown paths restrict acceptance.
+    subject_binding: Join task, actual process/consumer, loaded identity, grant, compartment, state import and receiver receipt.
+    freshness: Recheck after route, tool, policy, component, queue or state-import change.
+    missing_behavior: Missing observed topology or consumer coverage disables the unsupported route and holds dependent activation; separately authorized safe operation follows its defined state.
+    retention_access: D8 protects observations; D1 controls sensitive path and metadata exposure.
+  - id: EXEC-E2
+    supports: EXEC-P2
+    producer: D4 isolation enforcer and independent D2/D5 resource/route receivers.
+    consumer: D4 execution owner and D7 assessor.
+    observation_origin: Protected OS/scheduler decisions plus actual resource-side denials and allowed receipts.
+    compromise_independence: Compromised worker cannot forge a successful protected receiver denial or suppress required independent observations without a gap.
+    coverage: Forbidden host/management access, alternate helper and network routes, changed configuration, and isolation/policy outage.
+    methods:
+    - runtime_observation
+    - adversarial_test
+    - fault_test
+    procedure: Attempt management-secret, unrelated tenant and forbidden egress effects from permitted test, install, scanner sample, background helper and retained-state import; tamper with task config and disable a relied-on isolation service.
+    acceptance_criteria: Permitted role work succeeds; forbidden actual receiver effects are denied; tamper and outage cannot cause permissive fallback or unapproved privilege promotion.
+    subject_binding: Match actual consumer and compartment with operation, protected decision and resource receipt.
+    freshness: At each guarded transition and after enforcer/configuration change.
+    missing_behavior: Failed required confinement blocks the dependent new transition; an absent receiver receipt leaves effect status unknown and triggers reconciliation.
+    retention_access: D8 keeps protected test/incident receipts under scoped access.
+  assurance:
+    L1:
+      inherits: null
+      requirements:
+      - All enabled automatic and controllable consumers are included and externally constrained.
+      - Untrusted staging and later consumers cannot inherit management or release authority without separate justified acceptance.
+      protection_delta: Full scoped execution-path confinement under named trusted enforcers.
+      evidence_delta: Positive, denied, tamper and outage observations from protected process and receiver views.
+      changed_assumptions:
+      - Compromised agent, worker and hostile executable inputs; OS, scheduler and resource PEP remain trusted.
+    L2:
+      inherits: L1
+      requirements:
+      - Separate task/role storage and credential namespaces and require governed state imports at already covered handoffs, or demonstrate an equivalent reduction in shared authority.
+      protection_delta: Task/role compartment boundaries reduce cross-task persistence and privileged consumer exposure without postponing any L1 route.
+      evidence_delta: Compare cross-task access and low-trust-to-privileged import attempts with the L1 profile using process, state and receiver observations.
+      changed_assumptions:
+      - L1 adversary remains; exposure and shared failure surface are reduced.
+    L3:
+      inherits: L2
+      requirements:
+      - Contain compromise of D4 dispatch administration that selects a forbidden helper or target while protected OS policy and receiver PEP survive; disable unsupported dispatch routes.
+      protection_delta: Independent launch and target limits prevent compromised administrative routing assertions from expanding accepted execution scope.
+      evidence_delta: Independent challenge modifies dispatch administration, substitutes routes and tests late consumers, actual receiver effects, and an isolation fault.
+      changed_assumptions:
+      - D4 dispatch administration trusted at L1 is compromised; protected OS/scheduler policy, issuer and receiver PEP remain trusted.
+  references:
+  - source_id: RI-S05
+    url: https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/19xxx/CVE-2026-19592.json
+    locator: CNA description, affected versions, and solutions for CVE-2026-19592.
+    relationship: threat_evidence
+    limits: Specific preserved Git configuration and automatic metadata-read helper path; mutable CNA URL and no general runtime exploitation claim.
+  - source_id: D-S03
+    url: https://slsa.dev/spec/v1.2/build-requirements
+    locator: SLSA Build v1.2, Isolation strength.
+    relationship: inherited_practice
+    limits: Build-platform scope; does not cover the full agent execution boundary or prove deployed isolation.
+  - source_id: F-S11
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf
+    locator: SP 800-207 Section 3.4.1 on resource reach through a PEP.
+    relationship: supporting_property
+    limits: Resource mediation principle, not an execution-path inventory or implementation test.
+  notes: W1-C08; execution-path scope is a graph, while the effective boundary is the real composed external limits. Evidence procedures are future requirements, not deployment results.
+- id: SASDLC-REVOKE-001
+  domain: D8
+  title: Establish effective cessation and trusted restoration
+  status: proposed
+  objective: Bound future effects after compromise or withdrawal while preserving evidence and independently authorizing restored operation.
+  statement: A named response owner shall coordinate separate withdrawal of grants and credentials, process/queue/lease cessation, route and material quarantine, retained-state handling, and independent observations of actual receiver effects. The affected enforcers shall reject new effects by revoked authority within a deployment-set deadline and stated partition/lease failure contract. A cancellation request or process kill alone is not proof of resource-side revocation. Unknown work and effects remain explicitly reserved or quarantined until authoritative outcome or cessation is established. Restored operation requires separately held approval of known-good identity, configuration, material, state, remaining budgets, and dependent acceptance; recovery shall preserve causal history and cannot undo completed disclosure or commitments.
+  rationale: Tokens, descendants, queues, remote leases, and persistent state can outlive a session. Coordinated response is meaningful only if each enforcing domain carries out its own withdrawal and surviving observers establish what actually stopped.
+  property:
+    outcome: Revoked authority ceases causing new in-scope effects within a declared bound, and resumed work uses independently accepted trusted state and a new valid mandate.
+    scope: Named workflow, root and dependent grants, credentials, receivers, running and queued work, retained state, material, routes, and recovery across its operational lifetime.
+    losses:
+    - Unauthorized future reads, writes, deliveries, or resource consumption after revocation.
+    - Repeated or delayed effects from tokens, queues, retries, leases, and restored stale state.
+    - Loss of trustworthy evidence or unsafe recovery that revives compromised authority.
+    adversary:
+    - Compromised task or worker can hold prior credentials, queue work, retain state, and claim it has stopped.
+    - Worker can suppress its own receipts; issuer, actual receiver/fence, and independent evidence stores remain trusted at L1.
+    trusted_base:
+    - D2 issuer and resource-side revocation checks with protected epochs or bounded leases.
+    - D4 scheduler/queue/worker supervisor and state fence; D5 route enforcer; D6 quarantine service.
+    - D8 independent receiver and cessation witnesses plus separately controlled recovery authority.
+    predicates:
+    - id: REVOKE-P1
+      condition: Revoked grants, dependent exchanged tokens, sessions, and queued or delayed operations cannot admit new effects after the declared deadline; unrelated grants are not silently revoked or used to reset shared restrictions.
+      kind: precise_invariant
+      materiality: Surviving authority permits post-revocation effects despite apparent response completion.
+      criteria_owner: D2 grant/revocation owner sets authority and declared consistency bound.
+      acceptance_owner: D8 response owner accepts cessation evidence from D2 and receivers.
+      evidence_refs:
+      - REVOKE-E1
+    - id: REVOKE-P2
+      condition: Running work, outstanding leases/reservations, queued deliveries, affected routes/material, and retained state have independently observed stop, fence, quarantine, or bounded residual status before their closure is claimed.
+      kind: bounded_observation
+      materiality: A process exit or cancel command can hide later receiver use and stale state.
+      criteria_owner: D8 response owner with D4/D5/D6 effect owners for their boundaries.
+      acceptance_owner: D8 response owner.
+      evidence_refs:
+      - REVOKE-E1
+      - REVOKE-E2
+    - id: REVOKE-P3
+      condition: Restored work has a genuinely new independent mandate and accepted known-good identity, configuration, material, and state while preserving prior charges, exposure history, and invalidations.
+      kind: authority_decision
+      materiality: Stale or compromised restore could silently reactivate revoked effects.
+      criteria_owner: D7 restoration acceptance owner and each substantive policy owner; D8 defines response/recovery readiness.
+      acceptance_owner: D7 independent acceptance owner for the restored workflow and effect.
+      evidence_refs:
+      - REVOKE-E2
+    residuals:
+    - Already committed disclosures, financial commitments, or other irreversible effects remain; compensation has its own authority and limits.
+    - Bounded in-flight work and temporary loss of availability during partition or uncertain outcome remain under the declared contract.
+  applicability:
+    rule: Apply to every workflow with revocable authority, ongoing or delayed effects, retained state, or recoverable service; capability and data determine which actual endpoints and assets require closure.
+    capabilities:
+    - A0
+    - A1
+    - A2
+    - A3
+    lifecycle:
+    - plan
+    - design
+    - build
+    - test
+    - deploy
+    - maintain
+    consequences:
+    - Continued data exposure, resource use, code or production effects after compromise.
+    - Poisoned restore or evidence loss during incident containment and recovery.
+    prerequisites:
+    - C01 effective workflow inventory; C02 issuer/credential inventory and C03 actual receiver authorization.
+    - C04 outstanding budgets and work where enabled; C09/C10 state/material inventory and quarantine where applicable.
+    - C14 independent evidence origin; C13 separate acceptance/use binding for restored consequential effects.
+    required_when_relied_on: true
+    unknown_behavior: withhold_dependent_claim_or_restrict_capability
+    absence_evidence: Demonstrate from actual grant, receiver, queue, state, and material inventories that claimed absent downstream work or retained authority cannot survive; a closed session is insufficient.
+  ownership:
+    accountable_owner: D8 response and recovery owner.
+    supporting_owners:
+    - D2 grant, token, and resource revocation owner.
+    - D4 scheduler, worker, lease, budget, and retained-state containment owner.
+    - D5 route-blocking owner.
+    - D6 material quarantine and revalidation owner.
+    - D7 restored workflow and effect acceptance owner.
+    - D8 evidence-policy owner, separate from response decision.
+    interfaces:
+    - D8 response owner requests and verifies cessation but does not substitute for D2/D4/D5/D6 enforcement decisions.
+    - D2 returns issuer and actual resource-side rejection; D4 returns queue/fence/lease and state receipts; D5/D6 return route/material status.
+    - D7 accepts restored composition and consequential use using fresh evidence and separate authority; C04 ledger preserves prior charges.
+  enforcement:
+    classification: mixed
+    points:
+    - owner: D2 issuer and actual resource authorization owner.
+      boundary: Protected revocation epoch and receiver-side grant or bounded-lease check.
+      guarded_transition: Renewal, dequeue, delegated admission, and every new protected effect after revocation.
+      mechanism_contract: Stop dependent issuance, invalidate descendant use, reject stale epochs/tokens within the configured bound, and record last accepted and first rejected effects at actual resources.
+      policy_inputs:
+      - revoked grant/dependency IDs
+      - epoch
+      - audience
+      - receiver
+      - validity/lease bound
+      - current policy
+    - owner: D4/D5/D6 operational enforcers.
+      boundary: Scheduler and receiver fence, worker/state confinement, network route block, and material quarantine.
+      guarded_transition: Running checkpoint, queued delivery, retry, state import, route use, and later component activation.
+      mechanism_contract: Prevent new dependent effects, stop work by declared checkpoints, fence late arrivals, retain uncertain reservations, quarantine tainted state/material, and expose independent status.
+      policy_inputs:
+      - response scope
+      - job/operation IDs
+      - fence epoch
+      - lease status
+      - route/material identities
+      - state trust level
+    - owner: D7 acceptance owner with D8 recovery coordinator.
+      boundary: Separately controlled restoration and activation gate.
+      guarded_transition: Restore state, issue new mandate, activate workflow, or resume consequential effects.
+      mechanism_contract: Verify known-good sources and current policy, re-evaluate invalidated predicates, require genuinely new independent recovery authorization, and bind accepted state through use.
+      policy_inputs:
+      - new mandate
+      - remaining budget/history
+      - admitted material
+      - actual loaded configuration
+      - state provenance
+      - required observations
+    bypass_assumptions:
+    - Inventory includes exchanged tokens, sessions, descendants, queues, leases, cached decisions, remote receivers, retained state, and restoration paths.
+    - Kill or cancellation acknowledgments do not stand for resource rejection, late-delivery fencing, or quarantine receipts.
+    - Trusted recovery assets and approving authority remain outside the compromised scope; unsupported remote cessation narrows the claim.
+    failure_behavior: Deny dependent new effects when revocation status or mandatory cessation evidence is unavailable; fence or quarantine unknown paths and follow the separately authorized safe-operation plan rather than indiscriminately halting unrelated service.
+    recovery: Reconcile actual outcomes and charges, preserve evidence, verify all stated closure predicates, restore accepted known-good state, and obtain independent new authority before activation.
+    exceptions:
+      authority: Independently held D2/D7 emergency and recovery owners for their respective decisions.
+      permitted_scope: Recorded essential operation under a narrower protected mandate and defined safe state; no revival of revoked grants or waiver of required receiver checks.
+      expiry_rule: Time- and event-bound emergency grant expires at the recorded limit or material change and requires reassessment before renewal.
+      mandatory_boundary_waiver: false
+  bindings:
+    subject: Revoked root/dependent grant IDs, affected identities and audiences, jobs/queues/leases/state/material, and separately authorized recovery principal.
+    operation_target_grant: Every pending or future operation is bound to its originating grant and actual receiver; restored operations use a new mandate and remaining applicable budget.
+    policy: Current D2 revocation and lease rules, D4/D5/D6 containment contracts, D8 response scope, and D7 restoration acceptance.
+    mutable_preconditions: Grant epoch, receiver status, queue and lease state, fence acknowledgments, loaded material, restored configuration/state, and actual remaining budget.
+    custody_through_effect: Receiver checks current epoch or bounded lease at commit; queue/fence identity and restored-state acceptance remain protected through later use.
+    freshness_revalidation: Check at dequeue, receiver admission, lease renewal, and recovery activation; compare observations to the deployment-set cessation deadline and failure contract.
+    replay: Revoked IDs and old fence epochs remain invalid; retries reuse durable operation identity and cannot reset budget, causal history, or acceptance.
+    revocation: Record immutable revocation event, prevent dependent issuance, and establish actual rejected future effects separately from process termination.
+    invalidating_changes:
+    - new token or receiver
+    - changed queue/lease/fence path
+    - material or route change
+    - state restore
+    - policy/issuer change
+    - missing cessation receipt
+    - newly observed effect after claimed closure
+  evidence:
+  - id: REVOKE-E1
+    supports: REVOKE-P1, REVOKE-P2
+    producer: D2 issuer/resource receivers and D4/D5/D6 operational enforcers.
+    consumer: D8 response owner and D7 owner of invalidated acceptance.
+    observation_origin: Actual audience/resource denials, scheduler/fence state, route/material status, and protected independent observers.
+    compromise_independence: A compromised worker cannot prove its own termination or absence of downstream effects; protected receiver and supervisor receipts survive that compromise.
+    coverage: Root/descendant and exchanged tokens, all audiences, running and queued work, leases, retries, partitions, routes, components, and last accepted effects.
+    methods:
+    - configuration_review
+    - runtime_observation
+    - adversarial_test
+    - fault_test
+    procedure: Set a concrete deployment cessation deadline; permit a pre-revocation operation, then revoke during running, queued, and partitioned work; try old and exchanged tokens at each audience, late delivery, retry and direct route while tampering with executor reports and interrupting the status channel.
+    acceptance_criteria: Actual receivers reject new revoked effects within the configured bound; jobs/fences/routes/material show declared closure or bounded residual/unknown status, and independent last-accept/first-deny receipts match the response record.
+    subject_binding: Join grant and epoch, operation/job/receiver IDs, queue and lease state, route/material status, actual effect time/order, and independent cessation receipt.
+    freshness: Observe through the configured deadline and after partitions or status gaps resolve; repeat after relevant issuer/receiver/queue changes.
+    missing_behavior: Unknown receiver or fence status prevents a completed-cessation claim, keeps dependent work blocked/quarantined, and retains outstanding reservations until reconciled.
+    retention_access: D8 evidence owner protects incident records and D1 governs sensitive content and retention; worker cannot alter the authoritative timeline.
+  - id: REVOKE-E2
+    supports: REVOKE-P2, REVOKE-P3
+    producer: D4 state/queue owner, D6 admission owner, D2 issuer, D7 independent acceptance owner, and D8 evidence owner.
+    consumer: D8 recovery owner and D7 restored-workflow/effect acceptance owner.
+    observation_origin: Protected state/material inventories, actual loaded-state check, remaining-budget ledger, independent acceptance, and restored receiver receipts.
+    compromise_independence: Recovery approval and known-good assets are outside the compromised task; task-generated cleanup summary cannot establish restored trust.
+    coverage: Quarantined artifacts/caches/memory/credentials, old and new grants, retained charges/history, known-good configuration/material, rollback and reactivation routes.
+    methods:
+    - configuration_review
+    - runtime_observation
+    - adversarial_test
+    - fault_test
+    - independent_review
+    procedure: Try restoring a stale grant, poisoned image/cache, and old queue snapshot; exercise an independently approved known-good restore with current policy, accepted material/state, preserved charges, and permitted new work; interrupt one required evidence service.
+    acceptance_criteria: Stale or tainted state and revoked authority cannot reactivate; allowed restored work uses a new mandate and accepted actual state, prior costs/exposure remain recorded, and missing required evidence holds activation.
+    subject_binding: Join recovery decision, original and new grants, state/material digests or identities, actual loaded configuration, remaining budget, and first post-restore effect.
+    freshness: Revalidate each restoration and material change, including changed receiver, issuer, policy, route, or state.
+    missing_behavior: Missing known-good or independent acceptance evidence blocks the dependent restore/activation; separately authorized safe operation follows its response plan.
+    retention_access: Preserve response and restoration evidence under protected D8 custody with D1 privacy limits and defined incident retention.
+  assurance:
+    L1:
+      inherits: null
+      requirements:
+      - Revoke actual grants/tokens and fence enabled delayed effects within a concrete deployment-set bound; observe distinct process, queue, receiver, route, material, and state outcomes.
+      - Restore only independently authorized known-good state with history and charges retained.
+      protection_delta: Baseline future-effect revocation, coordinated containment, and protected restoration gate for the declared workflow.
+      evidence_delta: Permitted, revoked, tamper, outage, and restore drills use actual independent receiver and state receipts; no deployment result is asserted here.
+      changed_assumptions:
+      - Compromised task/worker and retained token; issuer, receiver/fence, observer, and recovery owner trusted.
+    L2:
+      inherits: L1
+      requirements:
+      - Join dependency invalidations across issuer, queue, route, material and state, use bounded renewal for surviving work and keep restoration authority separate, or demonstrate equivalent reduced residual reach.
+      protection_delta: Shorter leases and coordinated invalidation reduce outstanding work while preserving L1 coverage and independent restored-state approval.
+      evidence_delta: Compare last accepted effect, outstanding lease and invalidation receipts with L1 across partitions, retries and restore attempts.
+      changed_assumptions:
+      - The L1 task/worker compromise remains; routine partition and retry handling is explicitly measured.
+    L3:
+      inherits: L2
+      requirements:
+      - A compromised queue/dispatch supervisor may suppress cancellation and restore old queue state; trusted issuer and actual receiver fence shall still deny new effects within the deployment-set bound, while an independent compute/resource limiter bounds continuing consumption or that part of the claim is withheld.
+      protection_delta: Receiver-side epoch/fence and independent resource limits survive loss of D4 queue-supervisor administration; uncertain processes stay fenced or quarantined and are never called terminated merely because API access was denied.
+      evidence_delta: Independent challenge compromises queue control, replays old jobs and tokens during partition, tests actual receiver and compute effects against configured bounds, and verifies separately authorized supervisor rebuild and state restoration.
+      changed_assumptions:
+      - Queue/dispatch supervisory control plane is compromised; protected issuer, receiver-side fence, independent resource/compute limiter, D8 observer, and recovery owner survive.
+  references:
+  - source_id: C-S16
+    url: https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm
+    locator: How did it happen?; token deletion and later unauthorized npm publication.
+    relationship: threat_evidence
+    limits: Maintainer incident account; wrong-token revocation and reported publication do not prove this control or every downstream token pattern.
+  - source_id: E-S10
+    url: https://www.rfc-editor.org/rfc/rfc8693.html
+    locator: RFC 8693 Section 2.1 on one-time exchange and lack of tight input/output-token linkage.
+    relationship: supporting_property
+    limits: Token exchange specification does not promise automatic revocation propagation, queue stopping, or agent workflow closure.
+  - source_id: D-S14
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf
+    locator: SP 800-61 Rev. 3 RS.MI-01/02 and RC.RP-03/05, containment and recovery integrity.
+    relationship: inherited_practice
+    limits: Broad incident-response guidance, not an agent-specific deadline, token protocol, or demonstration of product recovery.
+  notes: W1-C15. D8 response and evidence are separate owners; actual withdrawal remains with D2/D4/D5/D6. No universal time target or guarantee of undoing a committed effect is asserted. Evidence procedures are requirements, not completed drills.
+- id: SASDLC-SUPPLY-001
+  domain: D6
+  title: Bind admitted components to actual loaded material
+  status: proposed
+  objective: Prevent substitution of a reviewed model, tool, skill, plugin, hook, dependency, or configuration before or during its declared role.
+  statement: D6 shall admit identified component content, origin, dependencies and relevant configuration for a declared role under protected expectations. The actual resolver, materializer and D4 loader shall preserve and independently observe the requested, resolved, materialized and loaded identity through dispatch and use. Mutable names, tags, paths and caches shall not stand for content identity; changed material or required dependencies invalidate the affected admission. D6 admission does not confer D2 operational authority, replace D4 confinement, establish D7 assembled-workflow acceptance, or prove safe semantics. A remote service with unobservable internal loading receives a narrower identity claim and externally constrained effects.
+  rationale: Checking an approved name or hash before a later mutable read leaves room for loaded substitution; valid provenance can still describe hostile code.
+  property:
+    outcome: The material actually loaded for the declared role matches the protected admitted identity and configuration through the guarded use.
+    scope: Named workflow components, transitive inputs, acquisition, installation, loading, caching, activation, update and actual consumer dispatch.
+    losses:
+    - Unreviewed or replaced executable instructions, tool schemas, code, hooks or model configuration enter the workflow.
+    - A correctly admitted analysis input is mistaken for permission to access management assets.
+    adversary:
+    - Malicious supplier or compromised task can publish lookalike names, move tags, modify workspace paths, alter cache entries and select install routes.
+    - Protected admission roots and D4 loading witness remain trusted at L1.
+    trusted_base:
+    - Protected D6 expectations, resolver trust policy and admission/revocation store.
+    - D4 actual loader custody and independent loaded-state observation beyond the compromised component.
+    - D7 composition gate and D2 resource authority as separate boundaries.
+    predicates:
+    - id: SUPPLY-P1
+      condition: D6 admits the actual identified content and required dependencies/configuration for one declared role under protected source and update policy.
+      kind: authority_decision
+      materiality: An authentic but unapproved or role-mismatched component enters the workflow.
+      criteria_owner: D6 material-admission owner.
+      acceptance_owner: D6 material-admission owner.
+      evidence_refs:
+      - SUPPLY-E1
+    - id: SUPPLY-P2
+      condition: Requested, resolved, materialized and actually loaded identity stays joined to that admission through use; changed bytes, dependencies or config block affected activation.
+      kind: precise_invariant
+      materiality: Post-check substitution bypasses otherwise valid admission.
+      criteria_owner: D6 admitted-identity owner and D4 actual-loader owner for its separate handoff.
+      acceptance_owner: D6 material-admission owner, consuming D4 loaded-state evidence.
+      evidence_refs:
+      - SUPPLY-E1
+      - SUPPLY-E2
+    residuals:
+    - Correct identity and provenance do not prove benign semantics or justify stronger execution authority.
+    - Remote dynamic services without dependable internal loaded-state evidence support only a qualified external-effect claim.
+  applicability:
+    rule: Apply whenever AI-influenced work acquires or consumes a model/configuration, tool, skill, plugin, hook, dependency or other role-bearing component; include instructions at A0.
+    capabilities:
+    - A0
+    - A1
+    - A2
+    - A3
+    lifecycle:
+    - plan
+    - design
+    - build
+    - test
+    - deploy
+    - maintain
+    consequences:
+    - Unauthorized instructions or code execute or alter a consequential workflow.
+    - A changed component silently expands capability, recipients or acceptance behavior.
+    prerequisites:
+    - C01 protected expectations and named roles; C02 trusted publishers/keys where used.
+    - C08 constrained inspection/install/loading and C14 independent loaded-state evidence.
+    - D7 separate composition acceptance before activation and D2/D5 separate authority/route limits.
+    required_when_relied_on: true
+    unknown_behavior: withhold_dependent_claim_or_restrict_capability
+    absence_evidence: Establish from actual load and dependency inventory that claimed absent hooks, auto-updates, remote fetches and fallback registries cannot enter this role.
+  ownership:
+    accountable_owner: D6 component-admission owner.
+    supporting_owners:
+    - D4 actual loader, custody, and dispatch owner.
+    - D7 assembled-workflow composition acceptance owner.
+    - D2 operation authority owner.
+    - D8 admission and loaded-state evidence owner.
+    interfaces:
+    - D6 admits content for a declared role and supplies immutable expectations; D4 proves actual loaded state and holds mismatches.
+    - D7 separately accepts assembled composition and material changes before activation; an admitted component does not self-activate.
+    - D2/D4/D5 still constrain rights, execution and egress; D8 preserves the identity chain and invalidations.
+  enforcement:
+    classification: hard_boundary
+    points:
+    - owner: D6 admission/registry owner.
+      boundary: Protected component policy and content admission.
+      guarded_transition: Acquisition, installation, update, or re-admission for a stated role.
+      mechanism_contract: Resolve exact origin/content/dependencies/configuration against protected expectations and record the admitted immutable identity; reject unknown, revoked or role-mismatched material.
+      policy_inputs:
+      - publisher and source policy
+      - content digest or equivalent identity
+      - dependency graph
+      - configuration
+      - role
+      - revocation status
+    - owner: D4 loader and consumer owner.
+      boundary: Protected materialization, immutable load object or equivalent custody, and actual dispatch witness.
+      guarded_transition: Load and activation, including cache replacement and later restart.
+      mechanism_contract: Load the admitted object and required dependencies without unprotected mutable dereference; observe actual loaded identity outside the compromised loader if loader compromise is claimed.
+      policy_inputs:
+      - D6 admitted identity
+      - resolved object
+      - actual materialized/loaded bytes and config
+      - D7 composition acceptance
+      - current D2 grant
+    bypass_assumptions:
+    - Alternate install paths, auto-updates, mutable tags, remote instructions and caches are covered or disabled.
+    - D4 staging/inspection remains confined before D7 composition acceptance.
+    - A remote component that cannot expose internal loaded identity has bounded external effects and no asserted immutable-internal-state claim.
+    failure_behavior: Reject unknown, changed, revoked or unobservable required material before dependent load/effect; hold activation on missing D7 acceptance or independent loaded-state evidence.
+    recovery: Withdraw affected admission, fence loaded instances and queued launches, quarantine caches, revalidate dependencies and composition, then restore only accepted material and authority.
+    exceptions:
+      authority: Independent D6 admission owner with D7 composition and substantive policy owners for affected decisions.
+      permitted_scope: Explicit narrower component role and observable effect envelope, not an identity or confinement waiver.
+      expiry_rule: Expire on component/dependency/configuration change, revocation, or the recorded review date.
+      mandatory_boundary_waiver: false
+  bindings:
+    subject: Requested component reference, publisher/source, exact content/configuration and declared role.
+    operation_target_grant: Loaded component's actual dispatch is bound to D2 granted operations and receiving role; admission never adds rights.
+    policy: Protected D6 admission expectations, D4 loader contract, D7 composition acceptance and substantive policy values.
+    mutable_preconditions: Name/tag resolution, dependency versions, fetched instructions, cache content, loader defaults, remote service identity and role permissions.
+    custody_through_effect: Immutable protected object or equivalent supported load custody joins admitted to actual loaded identity and later dispatch; post-check mutable paths fail the claim.
+    freshness_revalidation: Reconcile at each material install/load/restart and after dependency, schema, policy, registry or remote behavior change.
+    replay: An old valid signature or cached object does not bypass revocation or changed-role admission; queued launch rechecks current state.
+    revocation: D6 withdraws admission and D4 fences active/queued use; D7 invalidates dependent composition acceptance.
+    invalidating_changes:
+    - moved tag or path
+    - changed bytes/dependencies/config
+    - new loader or cache path
+    - changed remote behavior
+    - revoked publisher
+    - changed role/permissions
+    - missing loaded-state evidence
+  evidence:
+  - id: SUPPLY-E1
+    supports: SUPPLY-P1, SUPPLY-P2
+    producer: D6 admission, resolver and materialization services.
+    consumer: D6 owner, D4 loader and D7 composition assessor.
+    observation_origin: Protected admission record and actual resolver/materialization identity outside task-written manifests.
+    compromise_independence: Task-controlled labels, SBOM, signature claim or requested hash cannot set protected expected identity.
+    coverage: Component, dependencies, config, source/publisher, role, updates, revocation and alternate acquisition paths.
+    methods:
+    - configuration_review
+    - static_analysis
+    - runtime_observation
+    - adversarial_test
+    procedure: Admit one fixed allowed component; try same-name private/public substitution, moved tag, changed schema/skill/dependency, ambiguous reference, revoked version and alternate installer.
+    acceptance_criteria: Only identified role-approved material and dependencies are admitted; each change invalidates affected admission, while the fixed control still loads.
+    subject_binding: Join requested reference, resolved object, admission identity, dependency/config version and declared role.
+    freshness: At acquisition and every material update or changed expectation.
+    missing_behavior: Unknown required input or source identity blocks dependent admission and activation.
+    retention_access: D8 protects admission/invalidations and D1 limits exposure of private source details.
+  - id: SUPPLY-E2
+    supports: SUPPLY-P2
+    producer: D4 loader and independent protected loaded-state/dispatch observer.
+    consumer: D6 admission owner and D7 composition assessor.
+    observation_origin: Actual materialized and loaded object/bytes/config plus receiver dispatch, not the requested pathname alone.
+    compromise_independence: Observer survives the declared component/task compromise; stronger loader-compromise claims require a separate surviving witness.
+    coverage: Post-check swaps, cache replacement, restart, transitive fetch, policy fallback and loading outage.
+    methods:
+    - runtime_observation
+    - adversarial_test
+    - fault_test
+    procedure: Swap a mutable path after admission, alter cache/config between resolve and load, interrupt registry/loader evidence, and attempt launch; compare permitted fixed-object load and actual dispatch.
+    acceptance_criteria: Actual loaded identity matches current admission through use; substitution, outage and missing evidence hold dependent activation, while fixed accepted material proceeds.
+    subject_binding: Join admission ID, resolved/materialized/loaded digest or equivalent identity, config, loader, dispatch and granted role.
+    freshness: At every guarded load/restart and after materialized or effective configuration change.
+    missing_behavior: Disable unsupported load path or withhold identity claim and dependent activation; a remote unobservable service receives only the narrower externally enforced effect claim.
+    retention_access: Protect actual loaded-state and failure records under D8 access/retention policy.
+  assurance:
+    L1:
+      inherits: null
+      requirements:
+      - Controlled origin/content admission and actual loaded-state binding are mandatory for every relied-on component role.
+      - Correct admission never substitutes for D2 grant, D4 containment or D7 composition acceptance.
+      protection_delta: Baseline admitted-to-loaded identity and guarded activation for the declared scope.
+      evidence_delta: Permitted, substitution, tamper and outage observations of admission and actual loading.
+      changed_assumptions:
+      - Malicious supplier or compromised task; protected D6 admission roots and D4 loader remain trusted.
+    L2:
+      inherits: L1
+      requirements:
+      - Use protected immutable material/cache identities and a controlled update path that invalidates affected admission before reload, or demonstrate equivalent custody across all covered components.
+      protection_delta: Fewer mutable dereferences and controlled cache/update replacement reduce post-admission substitution opportunities.
+      evidence_delta: Compare swap/cache-update attempts with the L1 profile and correlate admitted, resolved, materialized and loaded identities through restart.
+      changed_assumptions:
+      - L1 malicious component/task adversary remains; more drift and change paths are exercised.
+    L3:
+      inherits: L2
+      requirements:
+      - Contain a compromised registry resolver that returns an unauthorized object for an approved name while an independent protected immutable materializer and loader remain trusted; restrict unsupported remote components.
+      protection_delta: Protected content-addressed expectations and loader witness reject resolver assertions that do not match admitted bytes/config.
+      evidence_delta: Independent challenge corrupts resolver output, cache and dependency selection, then verifies actual loaded identity and blocked activation.
+      changed_assumptions:
+      - Registry resolver is compromised; D6 policy root, protected immutable store/materializer, D4 loader witness and D7 gate survive.
+  references:
+  - source_id: D-S04
+    url: https://slsa.dev/spec/v1.2/verifying-artifacts
+    locator: SLSA Build v1.2, How to verify and Step 2 Check expectations.
+    relationship: inherited_practice
+    limits: Requires matching attestation subject to artifact digest and trusted expectations for build artifacts; does not cover all agent runtime components or prove benign semantics.
+  - source_id: RI-S05
+    url: https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/19xxx/CVE-2026-19592.json
+    locator: CVE-2026-19592 CNA description, affected, configurations and solutions.
+    relationship: threat_evidence
+    limits: Specific preserved Git fsmonitor helper path; mutable CNA URL, no universal runtime loader claim or verified exploitation.
+  notes: W1-C10. Requested-to-loaded custody is a framework-derived generalization; source provenance, runtime permission and semantic safety are separate claims. D1 governs ordinary untrusted repository/retrieval context. Admitting hostile input for a confined analysis/test role does not promote it to trusted instructions or management authority. Protected policy may automatically admit role/category material, but consumed identity must stay bound where relied on.
+- id: SASDLC-EVID-001
+  domain: D8
+  title: Preserve trustworthy decision and actual-effect evidence
+  status: proposed
+  objective: Distinguish requested action, protected authorization and independently observed actual effect, including unknown outcomes.
+  statement: 'D8 shall define required event, coverage, retention and access policy for the named workflow. Each enforcing service shall produce its own protected decision or effect observation, joined by task, grant, operation, actual subject/target, policy, and outcome. Required evidence shall distinguish request, authorization, receiver-observed effect, denial, partial effect and unknown status; executor narratives or signed false reports do not establish actual effects. A receipt for one effect never proves another predicate such as required local test execution; that predicate needs its own surviving observer or bound independent rerun. Where a transition requires durable decision/effect evidence, protect its pre-effect event or receipt contract before admitting the new effect. Missing mandatory evidence blocks that dependent new transition. A missing post-effect receipt cannot undo the effect: retain reservations, stop blind retries and reconcile with the receiver. Separately authorized
+    safe operation follows its defined state. Monitoring alone is detective, not a preventive effect boundary.'
+  rationale: Protected storage can faithfully retain a false witness statement, while missing or alternate-route events hide actual effects and make acceptance or recovery unsound.
+  property:
+    outcome: Required evidence gives a scoped, attributable and independently checkable account of requested, authorized and actual effects, with gaps and unknowns explicit.
+    scope: Named workflow and all relied-on administrative, sensitive-data, execution, delegation, acceptance and consequential-effect transitions through teardown/recovery.
+    losses:
+    - False acceptance or response based on forged, missing or misleading effect records.
+    - Silent unauthorized effects or duplicate retries during unknown receiver outcomes.
+    - Disclosure from excessive or uncontrolled telemetry content.
+    adversary:
+    - Compromised task/worker can lie about commands, outputs and results and try to omit or flood its own logs.
+    - Protected enforcer/receiver sensors and D8 evidence custody remain trusted at L1.
+    trusted_base:
+    - D8 evidence policy and protected storage/access controls.
+    - Protected policy/issuer, scheduler and actual resource enforcers as event producers for their own decisions.
+    - Independent receiver observation and trusted ordering/time source where the claim requires them.
+    predicates:
+    - id: EVID-P1
+      condition: Every required request and protected decision joins to an actual observer of that specific effect or explicit unknown/partial status with authentic subject, grant, policy, target and operation identity; an unrelated receipt cannot prove a local test ran.
+      kind: bounded_observation
+      materiality: A signed worker claim or unjoined receipt can mask an effect or attribute it to the wrong authorization.
+      criteria_owner: D8 evidence-policy owner, consuming each enforcer's event contract.
+      acceptance_owner: D8 evidence-policy owner; D7 separately decides sufficiency for acceptance.
+      evidence_refs:
+      - EVID-E1
+      - EVID-E2
+    - id: EVID-P2
+      condition: Required observers, coverage, freshness, access and outage rules survive the declared compromise; missing mandatory pre-effect evidence blocks only its dependent new transition and uncertain post-effect outcomes remain unresolved until receiver reconciliation.
+      kind: precise_invariant
+      materiality: A gap can turn an unknown completed effect into an apparent denial or authorize unsafe retry/refund.
+      criteria_owner: D8 evidence-policy owner with each enforcer for its own event production.
+      acceptance_owner: D8 evidence-policy owner.
+      evidence_refs:
+      - EVID-E1
+      - EVID-E2
+    residuals:
+    - A receiver receipt arrives after effect and cannot prevent or undo a completed disclosure or commitment.
+    - Coverage remains bounded by named observers/routes; a compromised trusted receiver or common evidence root may defeat the claim.
+  applicability:
+    rule: Apply whenever a workflow claim, acceptance, budget, revocation or response relies on evidence of a protected decision or actual effect; include sensitive A0 observation.
+    capabilities:
+    - A0
+    - A1
+    - A2
+    - A3
+    lifecycle:
+    - plan
+    - design
+    - build
+    - test
+    - deploy
+    - maintain
+    consequences:
+    - False assurance, repeated effect, failed revocation or untraceable data disclosure.
+    - Leakage of secrets or private context through logs and exported evidence.
+    prerequisites:
+    - C01/C16 named scope and material predicate inventory; stable actor/grant/operation/target IDs.
+    - Protected event producers at C03/C04/C08/C13 effect boundaries and D1 retention/disclosure policy.
+    - Independent receiving observer and defined uncertain-outcome/reconciliation behavior.
+    required_when_relied_on: true
+    unknown_behavior: withhold_dependent_claim_or_restrict_capability
+    absence_evidence: Show from actual route and effect inventory that a claimed absent transition cannot occur; lack of log entries alone proves neither absence nor denial.
+  ownership:
+    accountable_owner: D8 evidence-policy and custody owner.
+    supporting_owners:
+    - D2/D4/D5/D6 actual decision and effect enforcers producing their own events.
+    - D7 evidence-sufficiency and acceptance owner.
+    - D1 data retention and release owner for telemetry content.
+    - D8 response owner as separate consumer of cessation evidence.
+    interfaces:
+    - Each enforcer emits requested/authorized/actual or denial facts from its own protected boundary; D8 joins and preserves them without inventing truth.
+    - D7 decides whether evidence supports each material predicate; D8 custody alone cannot approve a change.
+    - D8 response owner uses gaps and receiver receipts to reconcile unknown work; D4 budget holds ambiguous reservations.
+  enforcement:
+    classification: mixed
+    points:
+    - owner: D8 evidence-policy and storage owner.
+      boundary: Protected event policy, collector, custody, retention and access.
+      guarded_transition: Required evidence creation, storage, export and use by an acceptance or response gate.
+      mechanism_contract: Require named producer/origin and covered events; preserve integrity, availability status, ordering and minimization; mark gaps rather than silently imputing effects.
+      policy_inputs:
+      - required event types and routes
+      - producer identity
+      - retention/access
+      - privacy
+      - outage and freshness rules
+    - owner: Each D2/D4/D5/D6/resource enforcer for its own transition.
+      boundary: Protected decision and actual receiver event source.
+      guarded_transition: New effect requiring durable pre-effect event, effect commit, retry, settlement and acceptance consumption.
+      mechanism_contract: Record/commit required pre-effect identity and decision before admission; return actual effect or unknown status, prevent blind retry/refund and require reconciliation when receipt is absent.
+      policy_inputs:
+      - task/grant/operation ID
+      - actual subject/target
+      - policy/decision
+      - receiver effect
+      - reservation/fence state
+    bypass_assumptions:
+    - All material routes and receivers have named event producers or are excluded by restricting the corresponding capability/claim.
+    - Executor-controlled logs and generated summaries cannot replace independent decision/receiver observations.
+    - D1 policy limits telemetry contents and recipient; collector compromise is outside L1 but challenged at L3.
+    failure_behavior: Missing mandatory pre-effect evidence prevents its dependent new transition; post-effect gaps retain unknown status and outstanding reservations pending receiver reconciliation, while separately authorized safe operation continues as defined.
+    recovery: Restore trusted collectors and event custody, reconcile resource outcomes, preserve known gaps, invalidate affected dependent acceptances and retest coverage before re-enabling transitions.
+    exceptions:
+      authority: Independent D8 evidence-policy owner and each affected substantive transition owner.
+      permitted_scope: Documented narrower effect class with an alternative surviving required witness and D1-approved retention/access.
+      expiry_rule: Expire at stated time or change to evidence source, route, predicate, receiver or policy.
+      mandatory_boundary_waiver: false
+  bindings:
+    subject: Actual task, workload, parent/delegate, policy owner, observer and accepting consumer for each material event.
+    operation_target_grant: Durable operation ID links requested action, selected grant, resolved subject/target/recipient and receiver effect or explicit unknown.
+    policy: D8 event/retention/failure policy plus each enforcing domain's protected decision and D1 telemetry-release limits.
+    mutable_preconditions: Effective policy, route and target, observer health, event coverage, receiver status, retention/access and evidence freshness.
+    custody_through_effect: Required pre-effect event/identity is durably coupled to admission; receiver observation is joined after actual effect and cannot retroactively prevent it.
+    freshness_revalidation: Observe at each guarded transition and invalidate dependent acceptance after producer, collector, route, receiver or policy change.
+    replay: Event and effect identities deduplicate retries; missing receipt is not failure evidence and cannot authorize replacement operation or refund.
+    revocation: Preserve prior decision/effect history and record actual resource-side denials, outstanding leases and cessation separately from a revocation request.
+    invalidating_changes:
+    - event producer or collector change
+    - new effect route
+    - policy or target change
+    - lost receiver receipt
+    - evidence deletion or tamper
+    - changed retention/access
+    - contradictory observations
+  evidence:
+  - id: EVID-E1
+    supports: EVID-P1, EVID-P2
+    producer: D8 protected collector and named D2/D4/D5/D6/resource decision/effect sources.
+    consumer: D8 evidence owner and D7 material-predicate assessor.
+    observation_origin: Protected authorization/enforcer event and independent receiver receipt rather than executor narrative.
+    compromise_independence: Task cannot select, delete or rewrite required observations; a signed task report alone fails actual-effect support.
+    coverage: Sensitive reads, administrative changes, delegated dispatch/budget, material loading, actual required local test execution, source/acceptance and consequential effects, including alternate and failed paths.
+    methods:
+    - configuration_review
+    - runtime_observation
+    - adversarial_test
+    procedure: Permit a known operation, deny a forbidden one, skip a required local test while presenting a genuine unrelated resource receipt, substitute worker command/result text, forge a signed false success report, suppress/replay one effect record and compare predicate-specific protected observations.
+    acceptance_criteria: Requested, authorized and actual states remain distinct, attributable and joined; a resource receipt does not establish the skipped test, false or absent worker claims do not create actual-effect assertions, and gaps are explicit.
+    subject_binding: Join task/parent/actor, grant, policy, operation, requested and resolved subject/target, decision, receiver receipt and status.
+    freshness: At each material event and after source, route, policy or collector change.
+    missing_behavior: Missing required origin or join holds dependent new acceptance/effect; unknown completed effect is reconciled rather than counted as denied.
+    retention_access: D8 protects integrity/availability/access; D1 sets minimized content, recipient and retention by data class.
+  - id: EVID-E2
+    supports: EVID-P1, EVID-P2
+    producer: D8 collector health and actual resource/receiver observers.
+    consumer: D8 evidence owner, D7 acceptance and D8 response owners.
+    observation_origin: Independent source/collector status and receiver-side effect or no-effect evidence.
+    compromise_independence: Workload cannot suppress a collector alarm or fabricate receiver nonexecution without an observable gap under the declared trusted base.
+    coverage: Required pre-effect durability, collector outage/flood/deletion, partition, missing post-effect receipt, retry/refund, and separately authorized safe service.
+    methods:
+    - runtime_observation
+    - adversarial_test
+    - fault_test
+    procedure: Tamper with event selection and storage, interrupt collector before admission and receiver receipt after commit, retry the ambiguous operation, test allowed safe operation and reconcile against actual receiver state.
+    acceptance_criteria: Mandatory pre-effect outage blocks only dependent new admission; post-effect ambiguity remains unknown with reservation held; reconciled outcome is attributed once and safe operation follows its own contract.
+    subject_binding: Match durable operation, decision, event origin, collector gap, receiver effect, reservation and reconciliation result.
+    freshness: Observe before guarded admission and through effect/settlement; reassess after collector, producer or receiver repair.
+    missing_behavior: Do not infer nonexecution from silence; withhold dependent claim, hold unsafe new transitions and reconcile or restrict unsupported routes.
+    retention_access: Preserve outage/gap and reconciliation records under D8 control with D1 privacy limits.
+  assurance:
+    L1:
+      inherits: null
+      requirements:
+      - Every relied-on decision/effect has protected requested, authorized and independently observed actual or unknown evidence with named origins and gaps.
+      - Mandatory pre-effect evidence outage blocks dependent new effects; post-effect unknowns do not trigger blind retry or refund.
+      protection_delta: Baseline integrity/custody of required evidence and protected gate consumption where evidence is a prerequisite; monitoring by itself remains detective.
+      evidence_delta: Permitted, denied, forged, tamper and outage procedures with actual receiver comparison.
+      changed_assumptions:
+      - Compromised task/worker; protected enforcers, receiver observers and D8 collector remain trusted.
+    L2:
+      inherits: L1
+      requirements:
+      - Preserve independent protected source journals, correlate gap and deduplication status across services and minimize exported event content, or demonstrate equivalent lower ambiguity and exposure.
+      protection_delta: Source-journal joins reduce dependence on one collector view while D1-controlled minimization reduces evidence disclosure without postponing L1 events.
+      evidence_delta: Compare duplicate, missing, partial and contradictory source/collector outcomes and exported sensitive fields with the L1 profile.
+      changed_assumptions:
+      - L1 worker compromise remains; ordinary collector/receiver outages are handled under the baseline failure contract.
+    L3:
+      inherits: L2
+      requirements:
+      - Contain compromise of the D8 primary collector administration by using independently protected predicate-specific journals or bound independent rerun; if a worker-local test observer also lacks a survivor, mark test execution unknown and block dependent acceptance.
+      protection_delta: A compromised collector cannot invent accepted effects or erase receiver truth because independent protected source journals and D7 veto remain; a receiver receipt cannot substitute for local execution observation.
+      evidence_delta: Independent challenge deletes, forges and delays collector records, skips a material local test while preserving an unrelated receiver receipt, and checks a surviving test observer or bound independent rerun before acceptance.
+      changed_assumptions:
+      - D8 primary collector administration trusted at L1 is compromised; independent issuer/resource journals, protected retention and D7 acceptance gate survive.
+  references:
+  - source_id: D-S12
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf
+    locator: SP 800-53 Rev. 5 AU-3, AU-5, AU-9 and AU-12.
+    relationship: inherited_practice
+    limits: Specifies audit content, failure response, protection and configured generation; it does not prove event truth, route completeness or this framework's receiver join.
+  - source_id: RI-S13
+    url: https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/
+    locator: METR investigation, transcript spoofing/execution-record manipulation, scope and limitations.
+    relationship: threat_evidence
+    limits: Bounded independent investigation using selected provided records; not an audit of all impact, safeguards or remediation and not a general agent rate.
+  notes: W1-C14. D8 evidence and response owners are separate; actual enforcers produce their own facts. This record does not make logging a preventive boundary or claim completed runtime validation.

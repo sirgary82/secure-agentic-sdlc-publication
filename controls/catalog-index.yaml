@@ -1,0 +1,297 @@
+schema_version: wave2-index-1
+controls:
+- id: SASDLC-CONFIG-001
+  primary_family: W1-C01
+  additional_families: []
+  classification: MIXED
+  dependencies:
+  - control: SASDLC-IDENTITY-001
+    kind: prerequisite
+    when: Protected configuration administration uses an authenticated principal.
+  - control: SASDLC-ACCEPT-001
+    kind: prerequisite
+    when: A material workflow composition or change is activated.
+  - control: SASDLC-EVID-001
+    kind: prerequisite
+    when: Effective-state and actual-route observations support the claim.
+  shared_enforcement:
+  - D4 applies effective values from substantive owners and enforces the D7 accepted configuration at activation and affected route use.
+  - D4 route coverage is also used by AUTH-001, EXEC-001, EGRESS-001 and SUPPLY-001 according to the configured workflow.
+  shared_evidence:
+  - Protected effective-version and route observations join D7 acceptance and D8 effect records.
+- id: SASDLC-ASSURE-001
+  primary_family: W1-C16
+  additional_families: []
+  classification: MIXED
+  dependencies:
+  - control: SASDLC-CONFIG-001
+    kind: prerequisite
+    when: The joined claim relies on actual effective workflow topology and settings.
+  - control: SASDLC-EVID-001
+    kind: prerequisite
+    when: Protected observations are mandatory evidence for a material predicate.
+  - control: SASDLC-ACCEPT-001
+    kind: prerequisite
+    when: A material workflow, source, artifact or effect acceptance depends on the joined case.
+  - control: SASDLC-AUTH-001
+    kind: prerequisite
+    when: The scope includes restricted operations or observations.
+  - control: SASDLC-EXEC-001
+    kind: prerequisite
+    when: The scope includes execution or state consumers.
+  - control: SASDLC-EGRESS-001
+    kind: prerequisite
+    when: The scope includes release or external routes.
+  - control: SASDLC-SUPPLY-001
+    kind: prerequisite
+    when: The scope relies on admitted component identity.
+  - control: SASDLC-DELEG-001
+    kind: prerequisite
+    when: The scope includes derived grants or shared budgets.
+  - control: SASDLC-REVOKE-001
+    kind: prerequisite
+    when: The scope includes cessation or restoration claims.
+  - control: SASDLC-IDENTITY-001
+    kind: prerequisite
+    when: The scope relies on actor or receiver identity.
+  - control: SASDLC-SECRET-001
+    kind: prerequisite
+    when: The scope relies on privileged credentials or keys.
+  - control: SASDLC-DATA-001
+    kind: prerequisite
+    when: The scope includes classified observation or context assembly.
+  - control: SASDLC-RETAIN-001
+    kind: prerequisite
+    when: The scope includes sensitive data storage or post-task lifetime.
+  - control: SASDLC-BUILD-001
+    kind: prerequisite
+    when: The scope includes a release output or transfer claim.
+  - control: SASDLC-VERIFY-001
+    kind: prerequisite
+    when: The scope relies on threat and requirement-derived verification adequacy.
+  - control: SASDLC-VULN-001
+    kind: prerequisite
+    when: The assessed lifetime includes known vulnerabilities or compromise findings.
+  shared_enforcement:
+  - D7 controls the joined case verdict and dependent new transition gate; each domain retains its substantive boundary.
+  shared_evidence:
+  - D7 resolves current predicate-specific observations from D8 and actual owner/receiver records; a summary alone is insufficient.
+- id: SASDLC-ACCEPT-001
+  primary_family: W1-C12
+  additional_families:
+  - W1-C05
+  - W1-C13
+  classification: MIXED
+  dependencies:
+  - control: SASDLC-ASSURE-001
+    kind: prerequisite
+    when: Whenever SASDLC-ASSURE-001 applies to this workflow.
+  - control: SASDLC-IDENTITY-001
+    kind: prerequisite
+    when: Where applicable to the workflow.
+  - control: SASDLC-EXEC-001
+    kind: prerequisite
+    when: Where applicable to the workflow.
+  - control: SASDLC-SUPPLY-001
+    kind: prerequisite
+    when: Where applicable to the workflow.
+  - control: SASDLC-BUILD-001
+    kind: prerequisite
+    when: Where applicable to the workflow.
+  - control: SASDLC-EVID-001
+    kind: prerequisite
+    when: Whenever SASDLC-EVID-001 applies to this workflow.
+  shared_enforcement:
+  - D7 owns material criteria and acceptance; protected promotion/use enforcers consume the accepted result.
+  shared_evidence:
+  - Each material predicate joins protected criteria, independent observations, accepting decision, and exact artifact/use binding.
+- id: SASDLC-AUTH-001
+  primary_family: W1-C03
+  additional_families: []
+  classification: MIXED
+  dependencies:
+  - control: SASDLC-ASSURE-001
+    kind: prerequisite
+    when: Whenever SASDLC-ASSURE-001 applies to this workflow.
+  - control: SASDLC-CONFIG-001
+    kind: prerequisite
+    when: Whenever SASDLC-CONFIG-001 applies to this workflow.
+  - control: SASDLC-SECRET-001
+    kind: prerequisite
+    when: Whenever SASDLC-SECRET-001 applies to this workflow.
+  - control: SASDLC-ACCEPT-001
+    kind: prerequisite
+    when: When a separate consequential acceptance is required.
+  shared_enforcement:
+  - D2 receiver-side grant enforcement joins D4/D5 route coverage for actual resolved operations.
+  shared_evidence:
+  - Protected issuer and resource decisions join receiver-observed effect receipts under one operation identity.
+- id: SASDLC-DELEG-001
+  primary_family: W1-C04
+  additional_families: []
+  classification: MIXED
+  dependencies:
+  - control: SASDLC-ASSURE-001
+    kind: prerequisite
+    when: Whenever SASDLC-ASSURE-001 applies to this workflow.
+  - control: SASDLC-IDENTITY-001
+    kind: prerequisite
+    when: Whenever SASDLC-IDENTITY-001 applies to this workflow.
+  - control: SASDLC-AUTH-001
+    kind: prerequisite
+    when: Whenever SASDLC-AUTH-001 applies to this workflow.
+  - control: SASDLC-EVID-001
+    kind: prerequisite
+    when: Whenever SASDLC-EVID-001 applies to this workflow.
+  - control: SASDLC-REVOKE-001
+    kind: prerequisite
+    when: Whenever SASDLC-REVOKE-001 applies to this workflow.
+  shared_enforcement:
+  - D2 conditions new grants on applicable shared limits; D4 accounts reservations and queues; D8 verifies cessation.
+  shared_evidence:
+  - Protected lineage, reservation/debit/settlement, receiver effect, and cancellation outcomes share stable operation identifiers.
+- id: SASDLC-EGRESS-001
+  primary_family: W1-C07
+  additional_families: []
+  classification: MIXED
+  dependencies:
+  - control: SASDLC-ASSURE-001
+    kind: prerequisite
+    when: Whenever SASDLC-ASSURE-001 applies to this workflow.
+  - control: SASDLC-CONFIG-001
+    kind: prerequisite
+    when: Whenever SASDLC-CONFIG-001 applies to this workflow.
+  - control: SASDLC-DATA-001
+    kind: prerequisite
+    when: Whenever SASDLC-DATA-001 applies to this workflow.
+  - control: SASDLC-IDENTITY-001
+    kind: prerequisite
+    when: Whenever SASDLC-IDENTITY-001 applies to this workflow.
+  - control: SASDLC-SECRET-001
+    kind: prerequisite
+    when: Whenever SASDLC-SECRET-001 applies to this workflow.
+  - control: SASDLC-AUTH-001
+    kind: prerequisite
+    when: Whenever SASDLC-AUTH-001 applies to this workflow.
+  - control: SASDLC-EXEC-001
+    kind: prerequisite
+    when: Whenever SASDLC-EXEC-001 applies to this workflow.
+  - control: SASDLC-EVID-001
+    kind: prerequisite
+    when: Whenever SASDLC-EVID-001 applies to this workflow.
+  shared_enforcement:
+  - D5 and resource receivers enforce recipient-bound release; D2 authorizes effect and D8 preserves outcome evidence.
+  shared_evidence:
+  - Protected destination resolution joins release decision and receiver receipt, including explicit unknown outcomes.
+- id: SASDLC-EXEC-001
+  primary_family: W1-C08
+  additional_families:
+  - W1-C09
+  classification: MIXED
+  dependencies:
+  - control: SASDLC-CONFIG-001
+    kind: prerequisite
+    when: Whenever SASDLC-CONFIG-001 applies to this workflow.
+  - control: SASDLC-IDENTITY-001
+    kind: prerequisite
+    when: Whenever SASDLC-IDENTITY-001 applies to this workflow.
+  - control: SASDLC-AUTH-001
+    kind: prerequisite
+    when: Whenever SASDLC-AUTH-001 applies to this workflow.
+  - control: SASDLC-EGRESS-001
+    kind: prerequisite
+    when: Whenever SASDLC-EGRESS-001 applies to this workflow.
+  - control: SASDLC-RETAIN-001
+    kind: prerequisite
+    when: Whenever SASDLC-RETAIN-001 applies to this workflow.
+  - control: SASDLC-SUPPLY-001
+    kind: prerequisite
+    when: Whenever SASDLC-SUPPLY-001 applies to this workflow.
+  shared_enforcement:
+  - D4 constrains live consumers and imported state; D5 closes alternate execution and network routes.
+  shared_evidence:
+  - Route and import tests are checked against protected process, receiver, and state observations.
+- id: SASDLC-REVOKE-001
+  primary_family: W1-C15
+  additional_families: []
+  classification: MIXED
+  dependencies:
+  - control: SASDLC-CONFIG-001
+    kind: prerequisite
+    when: Whenever SASDLC-CONFIG-001 applies to this workflow.
+  - control: SASDLC-IDENTITY-001
+    kind: prerequisite
+    when: Whenever SASDLC-IDENTITY-001 applies to this workflow.
+  - control: SASDLC-SECRET-001
+    kind: prerequisite
+    when: Whenever SASDLC-SECRET-001 applies to this workflow.
+  - control: SASDLC-AUTH-001
+    kind: prerequisite
+    when: Whenever SASDLC-AUTH-001 applies to this workflow.
+  - control: SASDLC-DELEG-001
+    kind: prerequisite
+    when: Where applicable to the workflow.
+  - control: SASDLC-RETAIN-001
+    kind: prerequisite
+    when: Where applicable to the workflow.
+  - control: SASDLC-SUPPLY-001
+    kind: prerequisite
+    when: Where applicable to the workflow.
+  - control: SASDLC-EVID-001
+    kind: prerequisite
+    when: Whenever SASDLC-EVID-001 applies to this workflow.
+  - control: SASDLC-ACCEPT-001
+    kind: prerequisite
+    when: Whenever SASDLC-ACCEPT-001 applies to this workflow.
+  shared_enforcement:
+  - D8 coordinates cessation; D2 revokes grants, D4 stops jobs, D5 removes routes, and D6 quarantines affected material.
+  shared_evidence:
+  - Issuer, receiver, queue, process, and restoration outcomes are joined to the affected grant/material lineage.
+- id: SASDLC-SUPPLY-001
+  primary_family: W1-C10
+  additional_families: []
+  classification: MIXED
+  dependencies:
+  - control: SASDLC-CONFIG-001
+    kind: prerequisite
+    when: When the described key or publisher is used.
+  - control: SASDLC-SECRET-001
+    kind: prerequisite
+    when: When the described key or publisher is used.
+  - control: SASDLC-EXEC-001
+    kind: prerequisite
+    when: Whenever SASDLC-EXEC-001 applies to this workflow.
+  - control: SASDLC-EVID-001
+    kind: prerequisite
+    when: Whenever SASDLC-EVID-001 applies to this workflow.
+  - control: SASDLC-ACCEPT-001
+    kind: prerequisite
+    when: When D7 composition acceptance is required before activation.
+  shared_enforcement:
+  - D6 admits identified material; D4 verifies materialization/loading; D2 separately grants usable execution authority.
+  shared_evidence:
+  - Expected identity joins admission, resolution, materialization, loaded-state observation, and any resulting effect.
+- id: SASDLC-EVID-001
+  primary_family: W1-C14
+  additional_families: []
+  classification: MIXED
+  dependencies:
+  - control: SASDLC-ASSURE-001
+    kind: prerequisite
+    when: Whenever SASDLC-ASSURE-001 applies to this workflow.
+  - control: SASDLC-AUTH-001
+    kind: prerequisite
+    when: Whenever SASDLC-AUTH-001 applies to this workflow.
+  - control: SASDLC-DELEG-001
+    kind: prerequisite
+    when: Whenever SASDLC-DELEG-001 applies to this workflow.
+  - control: SASDLC-EXEC-001
+    kind: prerequisite
+    when: Whenever SASDLC-EXEC-001 applies to this workflow.
+  - control: SASDLC-ACCEPT-001
+    kind: prerequisite
+    when: Whenever SASDLC-ACCEPT-001 applies to this workflow.
+  shared_enforcement:
+  - D8 governs event evidence and custody; each protected enforcer and receiver produces its own decision/effect observation.
+  shared_evidence:
+  - Origin-authenticated enforcer events join independent receiver effects or explicit unknown status.
