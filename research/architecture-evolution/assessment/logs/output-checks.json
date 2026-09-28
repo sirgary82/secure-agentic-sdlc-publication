@@ -1,0 +1,13 @@
+{
+  "source_commit": "8dbb3d66cb292b937f1c824d45258d7e5b66c632",
+  "scope": "Assessment output consistency and input integrity only; two documented probe expectations remain unsafe in current tools.",
+  "status": "PASS",
+  "counts": {
+    "source_files_unchanged": 251,
+    "material_inputs": 202,
+    "findings": 9,
+    "markdown_files_checked": 7,
+    "local_links_checked": 76
+  },
+  "errors": []
+}

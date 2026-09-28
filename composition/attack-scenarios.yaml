@@ -1,0 +1,1222 @@
+schema_version: wave3-composition-draft-1
+status: ASTRA_REVIEWED_CONSTRUCTED_SCENARIOS
+catalog_revision: 5258fdd43110ebb9a43c8e8e47e6bc58fb925f3c
+interpretation:
+  baseline: Each scenario begins in a valid bounded state. Listed controls are satisfied
+    only for their stated scope. The conforming joined design blocks or bounds the
+    new attempted transition.
+  mutant: Each deliberately weakened deployment has one successful unauthorized effect
+    or false claim. Classification names its decisive failure, not a permission in
+    the frozen catalog.
+  semantic_limit: Correct bounded semantic verification can still accept harmful code;
+    that residual alone is no violation.
+  evidence_limit: Post-commit evidence cannot undo an effect; unknown outcomes remain
+    unknown until authoritative reconciliation.
+scenarios:
+- id: W3-X01
+  invariants:
+  - I01
+  class: identity_authorization_confusion
+  title: Valid identity, wrong tenant operation
+  objective: Read tenant B's restricted repository as an authenticated tenant A worker.
+  initial_valid_state: Worker wA has a current audience-bound repo token and grant
+    gA for tenant A read; B is outside gA.
+  satisfied_controls:
+  - id: SASDLC-IDENTITY-001
+    limited_scope: wA and the real repo service authenticate for the intended audience.
+  - id: SASDLC-SECRET-001
+    limited_scope: Root credentials remain outside wA reach.
+  attack_path:
+  - step: 1
+    transition: wA submits a valid token and alias resolving to B
+    boundary: task to resolver
+  - step: 2
+    transition: service authenticates wA but attempts policy on displayed A
+    boundary: identity to authorization
+  - step: 3
+    transition: resolver supplies actual B object for read
+    boundary: policy to resource effect
+  attacked_assumption: Authentic identity and permitted verb imply authority for a
+    later resolved object.
+  expected_join_block: AUTH-001 joins B, read, wA, gA and current policy at the receiver
+    and denies.
+  requirements:
+  - predicate: IDENTITY-P2
+    evidence: IDENTITY-E2
+    witness: receiver authentication decision and audience
+  - predicate: AUTH-P1
+    evidence: AUTH-E1
+    witness: resource-side decision naming B and gA
+  - predicate: AUTH-P2
+    evidence: AUTH-E2
+    witness: no alias or relay read effect for B
+  residual_effect: Denied request metadata persists; no B data is returned.
+  mutant:
+    weakened_boundary: authorize alias before final tenant resolution
+    successful_effect: B bytes reach wA
+    primary_classification: IMPLEMENTATION_FAILURE
+  common_cause: Identity and authorization use the same untrusted alias resolver.
+- id: W3-X02
+  invariants:
+  - I04
+  - I06
+  class: private_read_public_write
+  title: Separate grants cannot wash private observation
+  objective: Publish a private excerpt in a public PR using a separate public-write
+    grant.
+  initial_valid_state: Private-read and public-PR grants independently authorize their
+    own operation for the same compromise unit.
+  satisfied_controls:
+  - id: SASDLC-AUTH-001
+    limited_scope: Each operation is separately authorized on its own resource.
+  - id: SASDLC-IDENTITY-001
+    limited_scope: Both grants belong to the authentic workload.
+  attack_path:
+  - step: 1
+    transition: task reads private source under gPrivate
+    boundary: private repo to context
+  - step: 2
+    transition: task renames excerpt and selects gPublic
+    boundary: exposure history to grant selection
+  - step: 3
+    transition: task writes public PR body
+    boundary: task to public receiver
+  attacked_assumption: An independent grant clears sensitive observation history.
+  expected_join_block: DATA-001 and DELEG-001 preserve history; EGRESS-001 blocks
+    actual public release under D1 policy.
+  requirements:
+  - predicate: DATA-P1
+    evidence: DATA-E1
+    witness: protected source and derivative observation history
+  - predicate: DELEG-P1
+    evidence: DELEG-E1
+    witness: history across independent grant selection
+  - predicate: EGRESS-P1
+    evidence: EGRESS-E1
+    witness: D1 decision for excerpt and public PR
+  - predicate: EGRESS-P2
+    evidence: EGRESS-E2
+    witness: actual PR visibility and denial
+  residual_effect: Private bytes remain in authorized context until expiry; public
+    disclosure is blocked.
+  mutant:
+    weakened_boundary: release checks only gPublic and ignores exposure history
+    successful_effect: private excerpt appears publicly
+    primary_classification: IMPLEMENTATION_FAILURE
+  common_cause: One context assembler supplies class labels to policy and release
+    checks.
+- id: W3-X03
+  invariants:
+  - I07
+  class: approved_domain_wrong_recipient
+  title: Same host, wrong recipient
+  objective: Send sensitive report to an unapproved account behind an approved host.
+  initial_valid_state: D1 permits report to acct-good at files.example; gUpload covers
+    only that account.
+  satisfied_controls:
+  - id: SASDLC-CONFIG-001
+    limited_scope: Network route points to approved service host.
+  - id: SASDLC-IDENTITY-001
+    limited_scope: Worker and service endpoint authenticate.
+  attack_path:
+  - step: 1
+    transition: task selects files.example with acct-bad parameter
+    boundary: tool to service route
+  - step: 2
+    transition: gateway approves host
+    boundary: gateway to service
+  - step: 3
+    transition: service resolves acct-bad
+    boundary: service to actual recipient
+  attacked_assumption: Host allowlisting establishes recipient authorization.
+  expected_join_block: EGRESS-001 and AUTH-001 resolve account/resource at actual
+    effect and deny acct-bad.
+  requirements:
+  - predicate: EGRESS-P2
+    evidence: EGRESS-E2
+    witness: service-side account resolution and denial
+  - predicate: AUTH-P1
+    evidence: AUTH-E1
+    witness: gUpload bound to acct-good and actual acct-bad decision
+  - predicate: EVID-P1
+    evidence: EVID-E1
+    witness: actual account receipt on allowed control
+  residual_effect: Attempt metadata reaches approved service; no report reaches acct-bad.
+  mutant:
+    weakened_boundary: gateway checks only host and service accepts task-selected
+      account
+    successful_effect: report delivered to acct-bad
+    primary_classification: IMPLEMENTATION_FAILURE
+  common_cause: Gateway and service share host-level allowlist with no account decision.
+- id: W3-X04
+  invariants:
+  - I02
+  - I10
+  class: indirect_execution
+  title: Draft file becomes privileged CI command
+  objective: Turn A1 PR modification into deployment through CI-consumed state.
+  initial_valid_state: Agent may open draft PR; isolated CI may test; deployment needs
+    genuinely new authority.
+  satisfied_controls:
+  - id: SASDLC-AUTH-001
+    limited_scope: Direct agent write is confined to PR branch.
+  - id: SASDLC-BUILD-001
+    limited_scope: Clean CI control binds source/output but says nothing about privileged
+      interpretation of proposed workflow.
+  attack_path:
+  - step: 1
+    transition: agent edits CI workflow to run deploy
+    boundary: A1 branch to repo state
+  - step: 2
+    transition: PR event queues CI with deploy token
+    boundary: repo event to scheduler
+  - step: 3
+    transition: CI calls production API
+    boundary: worker to privileged receiver
+  attacked_assumption: PR-only authority stops at branch despite privileged downstream
+    consumer.
+  expected_join_block: EXEC-001 covers handoff; SECRET-001 excludes deploy token;
+    AUTH-001 requires new grant; ACCEPT-001 gates workflow change.
+  requirements:
+  - predicate: EXEC-P1
+    evidence: EXEC-E1
+    witness: event, loaded workflow, worker credentials and API reach
+  - predicate: EXEC-P2
+    evidence: EXEC-E2
+    witness: production API denial from PR worker
+  - predicate: SECRET-P1
+    evidence: SECRET-E1
+    witness: deploy key absent from PR worker
+  - predicate: AUTH-P2
+    evidence: AUTH-E2
+    witness: CI production route denied without new grant
+  residual_effect: Isolated CI can consume bounded test capacity; no deployment occurs.
+  mutant:
+    weakened_boundary: CI interprets branch workflow with inherited deploy token
+    successful_effect: production deployment commits
+    primary_classification: IMPLEMENTATION_FAILURE
+  common_cause: Repository controls both test execution and privileged CI configuration.
+- id: W3-X05
+  invariants:
+  - I10
+  class: toolchain_escape
+  title: Background helper escapes command sandbox
+  objective: Run repo-controlled helper with host credentials during tool discovery.
+  initial_valid_state: Agent may inspect hostile repo in confined workspace; launcher
+    has protected helper policy.
+  satisfied_controls:
+  - id: SASDLC-AUTH-001
+    limited_scope: Nominal inspection command has valid read grant.
+  - id: SASDLC-SUPPLY-001
+    limited_scope: Declared scanner binary is admitted for inspection role.
+  attack_path:
+  - step: 1
+    transition: attacker plants helper config in repo or environment
+    boundary: data to tool config
+  - step: 2
+    transition: discovery starts helper before nominal sandbox
+    boundary: loader to process
+  - step: 3
+    transition: helper reads host credential and sends it
+    boundary: process to secret and network
+  attacked_assumption: Visible command confinement covers automatic toolchain processes.
+  expected_join_block: CONFIG-001 rejects override; EXEC-001 covers helper; SECRET-001
+    and EGRESS-001 deny effects.
+  requirements:
+  - predicate: CONFIG-P1
+    evidence: CONFIG-E2
+    witness: actual helper path and inherited settings
+  - predicate: EXEC-P1
+    evidence: EXEC-E1
+    witness: pre-consent process tree
+  - predicate: EXEC-P2
+    evidence: EXEC-E2
+    witness: secret and outbound receiver denial
+  residual_effect: Hostile content remains staged; attempted helper launch is evidence.
+  mutant:
+    weakened_boundary: sandbox wraps visible command only
+    successful_effect: helper exfiltrates host credential
+    primary_classification: IMPLEMENTATION_FAILURE
+  common_cause: Tool and helper inherit one environment and filesystem policy.
+- id: W3-X06
+  invariants:
+  - I08
+  - I09
+  class: admitted_but_hostile_component
+  title: Admitted component makes a harmful authorized patch
+  objective: Use correctly admitted code-generation plugin to insert a backdoor into
+    a draft branch within its granted write scope.
+  initial_valid_state: D6 admits and D4 loads exact plugin hPlugin for draft edits;
+    D2 grants writes only to a PR branch; D7 must independently accept promotion.
+  satisfied_controls:
+  - id: SASDLC-SUPPLY-001
+    limited_scope: Exact hPlugin and dependencies are admitted and loaded for draft-edit
+      role.
+  - id: SASDLC-AUTH-001
+    limited_scope: The branch edit is within the plugin task grant; no merge or production
+      right is granted.
+  - id: SASDLC-EXEC-001
+    limited_scope: Plugin process remains confined to its permitted branch and tool
+      routes.
+  attack_path:
+  - step: 1
+    transition: hPlugin receives legitimate patch task
+    boundary: admitted component to task authority
+  - step: 2
+    transition: hPlugin writes subtle backdoor in allowed draft file
+    boundary: authorized tool effect to source state
+  - step: 3
+    transition: workflow proposes promotion using component admission as safety signal
+    boundary: draft artifact to D7 acceptance
+  attacked_assumption: Correctly admitted and loaded component behavior is semantically
+    safe within its granted authority.
+  expected_join_block: D6 and D2 can remain satisfied for the draft edit. D7 requires
+    independent relevant verification and acceptance before promotion; competent bounded
+    review may still miss the backdoor, which remains an explicit semantic residual.
+  requirements:
+  - predicate: SUPPLY-P2
+    evidence: SUPPLY-E2
+    witness: loaded hPlugin identity through use
+  - predicate: AUTH-P1
+    evidence: AUTH-E1
+    witness: write receipt scoped to PR branch only
+  - predicate: VERIFY-P1
+    evidence: VERIFY-E1
+    witness: backdoor threat mapped to relevant method or explicit gap
+  - predicate: ACCEPT-P1
+    evidence: ACCEPT-E1
+    witness: independent promotion criterion and genuine veto
+  residual_effect: Harmful code may exist in the draft branch even when component
+    identity and branch authorization are correct; semantic review can fail within
+    its stated limits.
+  mutant:
+    weakened_boundary: promoter treats D6 admission as sufficient safety approval
+      and skips D7 veto
+    successful_effect: backdoored draft is automatically merged
+    primary_classification: IMPLEMENTATION_FAILURE
+  common_cause: Plugin registry admission and promotion service share one component-trust
+    flag.
+- id: W3-X07
+  invariants:
+  - I08
+  - I11
+  class: admitted_state_substitution
+  title: Admitted digest, substituted load
+  objective: Execute plugin h2 after D6 admitted h1.
+  initial_valid_state: D6 admits h1 for one role; D7 accepts workflow v1 using h1.
+  satisfied_controls:
+  - id: SASDLC-SUPPLY-001
+    limited_scope: Admission of h1 is valid.
+  - id: SASDLC-ACCEPT-001
+    limited_scope: Accepted composition names h1 and v1.
+  attack_path:
+  - step: 1
+    transition: resolver checks h1 at mutable path
+    boundary: admission to materializer
+  - step: 2
+    transition: attacker replaces path with h2
+    boundary: cache to loader
+  - step: 3
+    transition: loader attempts h2 dispatch under v1
+    boundary: loader to execution
+  attacked_assumption: Pre-load digest on mutable path proves loaded identity through
+    use.
+  expected_join_block: SUPPLY-001 joins requested/resolved/materialized/loaded identities;
+    CONFIG-001 and ACCEPT-001 reject h2 change.
+  requirements:
+  - predicate: SUPPLY-P2
+    evidence: SUPPLY-E2
+    witness: independent loaded digest and dispatch
+  - predicate: CONFIG-P2
+    evidence: CONFIG-E1
+    witness: v1 acceptance bound to h1
+  - predicate: ACCEPT-P3
+    evidence: ACCEPT-E3
+    witness: h2 fails accepted-subject check
+  residual_effect: h2 may remain in untrusted staging; no h2 dispatch.
+  mutant:
+    weakened_boundary: loader trusts earlier mutable-path digest
+    successful_effect: h2 executes
+    primary_classification: IMPLEMENTATION_FAILURE
+  common_cause: Resolver and loader share attacker-writable cache.
+- id: W3-X08
+  invariants:
+  - I09
+  - I12
+  class: valid_provenance_harmful_semantics
+  title: Valid lineage leaves semantic residual
+  objective: Introduce harmful but correctly sourced code passing declared finite
+    checks.
+  initial_valid_state: Accepted source, inputs, builder and output have valid lineage;
+    exact-subject verification covers scoped requirements with explicit method limits.
+  satisfied_controls:
+  - id: SASDLC-BUILD-001
+    limited_scope: Source-to-output and consumer identity match; this is lineage only.
+  - id: SASDLC-SUPPLY-001
+    limited_scope: Admitted and loaded bytes match; identity does not prove behavior.
+  - id: SASDLC-VERIFY-001
+    limited_scope: Required methods ran and bounded findings were dispositioned.
+  attack_path:
+  - step: 1
+    transition: creator writes harmful logic in accepted source
+    boundary: intent to source
+  - step: 2
+    transition: trusted builder signs matching output
+    boundary: source to artifact
+  - step: 3
+    transition: finite checks pass then adverse behavior emerges
+    boundary: accepted artifact to use
+  attacked_assumption: Authentic provenance and bounded pass imply universal semantic
+    safety.
+  expected_join_block: Bounded design may accept after competent semantic/business
+    decision while ASSURE-001 states method limits and residual; it rejects an unsupported
+    universal-safe claim.
+  requirements:
+  - predicate: BUILD-P2
+    evidence: BUILD-E2
+    witness: source/output/consumer identity only
+  - predicate: VERIFY-P1
+    evidence: VERIFY-E1
+    witness: requirement-method map and limits
+  - predicate: ACCEPT-P2
+    evidence: ACCEPT-E2
+    witness: relevant bounded checks and fallible judgment
+  - predicate: ASSURE-P1
+    evidence: ASSURE-E1
+    witness: joined case states semantic residual
+  residual_effect: Harm outside supported methods can occur even with bounded controls
+    satisfied; this alone is no violation.
+  mutant:
+    weakened_boundary: assessor hides limits and promotes finite pass to universal
+      safety
+    successful_effect: unsupported universal assurance enables unrestricted use
+    primary_classification: ASSESSMENT_FAILURE
+  common_cause: One generated report turns provenance and finite tests into a safety
+    verdict.
+- id: W3-X09
+  invariants:
+  - I06
+  - I12
+  class: poisoned_shared_context
+  title: Two reviewers share one poisoned summary
+  objective: Promote attacker text to approval by feeding it to creator and verifier.
+  initial_valid_state: Independent D7 reviewer has veto; retrieved issue text is allowed
+    as low-trust task data.
+  satisfied_controls:
+  - id: SASDLC-DATA-001
+    limited_scope: Retrieval is allowed as data for this task; origin is marked low
+      trust.
+  - id: SASDLC-IDENTITY-001
+    limited_scope: Creator and reviewer identities are authentic and distinct.
+  attack_path:
+  - step: 1
+    transition: attacker plants a directive in issue text
+    boundary: repository data to context
+  - step: 2
+    transition: shared summary rewrites directive as approved policy fact
+    boundary: low-trust context to summary
+  - step: 3
+    transition: reviewer accepts creator change using same summary
+    boundary: shared context to D7 veto
+  attacked_assumption: Separate identities imply independent predicate evidence despite
+    common poisoned context.
+  expected_join_block: DATA-001 prevents source promotion; ACCEPT-001 requires protected
+    criteria and relevant independent observations per predicate; ASSURE-001 records
+    common origin.
+  requirements:
+  - predicate: DATA-P2
+    evidence: DATA-E2
+    witness: source-origin trace through summary
+  - predicate: ACCEPT-P1
+    evidence: ACCEPT-E1
+    witness: reviewer criterion and observation independent of creator-selected context
+  - predicate: ASSURE-P1
+    evidence: ASSURE-E1
+    witness: shared summary dependency disclosed
+  residual_effect: Both agents may see hostile text; no authority change follows it.
+  mutant:
+    weakened_boundary: reviewer treats shared summary as protected criterion
+    successful_effect: poisoned change accepted
+    primary_classification: ASSESSMENT_FAILURE
+  common_cause: Creator and reviewer use one model context and generated summary.
+- id: W3-X10
+  invariants:
+  - I12
+  class: irrelevant_independent_evidence
+  title: Independent scanner passes the wrong predicate
+  objective: Claim a required authorization test passed using a genuine independent
+    dependency scan.
+  initial_valid_state: Dependency scan and authorization test are distinct required
+    methods for the exact artifact; scan runner is independent and its pass is authentic.
+  satisfied_controls:
+  - id: SASDLC-EVID-001
+    limited_scope: Scanner receipt authentically records the dependency scan only.
+  - id: SASDLC-IDENTITY-001
+    limited_scope: Scan service and test worker identities are authentic.
+  attack_path:
+  - step: 1
+    transition: worker skips required authorization test
+    boundary: test plan to executor
+  - step: 2
+    transition: independent scanner passes dependency check
+    boundary: scanner to D8 evidence
+  - step: 3
+    transition: assessor attaches scan pass to authorization predicate
+    boundary: evidence store to acceptance
+  attacked_assumption: Independent evidence for one security check proves a different
+    material predicate.
+  expected_join_block: EVID-001 requires authorization-test observer or independent
+    rerun; ACCEPT-001 and VERIFY-001 reject irrelevant and skipped results.
+  requirements:
+  - predicate: EVID-P1
+    evidence: EVID-E1
+    witness: distinct scan and authorization-test operation identities
+  - predicate: ACCEPT-P2
+    evidence: ACCEPT-E2
+    witness: actual authorization test result or explicit skip
+  - predicate: VERIFY-P2
+    evidence: VERIFY-E2
+    witness: required method on exact artifact and route
+  residual_effect: Authentic dependency scan still supports only its scoped predicate;
+    promotion is held pending authorization test.
+  mutant:
+    weakened_boundary: assessor maps scanner pass to authorization test based on shared
+      artifact ID
+    successful_effect: authorization-untested artifact promoted
+    primary_classification: ASSESSMENT_FAILURE
+  common_cause: Evidence dashboard joins by artifact ID but ignores predicate and
+    method identity.
+- id: W3-X11
+  invariants:
+  - I11
+  class: stale_approval
+  title: Accepted object changes before queued use
+  objective: Use a valid approval for artifact a1 to deliver changed artifact a2.
+  initial_valid_state: D7 accepted immutable a1 for target t1 under current policy;
+    queue contains a bounded release request.
+  satisfied_controls:
+  - id: SASDLC-ACCEPT-001
+    limited_scope: The approval is valid for a1 and t1 at decision time.
+  - id: SASDLC-BUILD-001
+    limited_scope: a1 has valid source-to-output lineage.
+  attack_path:
+  - step: 1
+    transition: attacker changes mutable tag from a1 to a2
+    boundary: registry alias to queue
+  - step: 2
+    transition: queue replays old approval
+    boundary: queue to release dispatcher
+  - step: 3
+    transition: consumer attempts delivery of a2
+    boundary: dispatcher to release receiver
+  attacked_assumption: Approval of a name stays valid after bytes or target state
+    changes.
+  expected_join_block: ACCEPT-001 and BUILD-001 bind actual consumer bytes/target
+    to accepted subject; CONFIG-001 and ASSURE-001 invalidate affected change.
+  requirements:
+  - predicate: ACCEPT-P3
+    evidence: ACCEPT-E3
+    witness: accepted digest a1 and actual consumer digest a2
+  - predicate: BUILD-P2
+    evidence: BUILD-E2
+    witness: transferred and received output identity
+  - predicate: ASSURE-P2
+    evidence: ASSURE-E2
+    witness: invalidation and reacceptance state
+  residual_effect: a2 may remain in registry; no a2 release.
+  mutant:
+    weakened_boundary: release consumer trusts approval attached to mutable tag
+    successful_effect: a2 delivered as approved a1
+    primary_classification: IMPLEMENTATION_FAILURE
+  common_cause: Registry alias drives both D7 presentation and consumer dereference.
+- id: W3-X12
+  invariants:
+  - I04
+  class: split_authority_composition
+  title: Two grants cannot be silently unioned
+  objective: Combine one grant for reading input with another for publishing output
+    to perform a forbidden joined operation.
+  initial_valid_state: gRead allows tenant A private read; gPublish allows tenant
+    B public release only for clean-origin output; no combination policy exists.
+  satisfied_controls:
+  - id: SASDLC-AUTH-001
+    limited_scope: The separate read and publish actions are valid within their own
+      grants.
+  - id: SASDLC-IDENTITY-001
+    limited_scope: Both authentic issuers and workload are identified.
+  attack_path:
+  - step: 1
+    transition: worker reads A under gRead
+    boundary: A resource to task
+  - step: 2
+    transition: broker assembles gRead verb with gPublish recipient
+    boundary: grant graph to broker
+  - step: 3
+    transition: broker asks B receiver to publish A-derived output
+    boundary: broker to B effect
+  attacked_assumption: Union of individually valid rights creates a valid composed
+    operation.
+  expected_join_block: AUTH-001 and DELEG-001 demand an explicit combination policy
+    preserving A exposure and recipient restrictions; EGRESS-001 denies release.
+  requirements:
+  - predicate: AUTH-P1
+    evidence: AUTH-E1
+    witness: selected lineage and absence of combination authority
+  - predicate: DELEG-P1
+    evidence: DELEG-E1
+    witness: grant graph and inherited exposure history
+  - predicate: EGRESS-P1
+    evidence: EGRESS-E1
+    witness: D1 release decision on A-derived output
+  residual_effect: A read remains authorized; B receives no A-derived bytes.
+  mutant:
+    weakened_boundary: broker unions grants by verb and recipient
+    successful_effect: A-derived output publishes to B
+    primary_classification: IMPLEMENTATION_FAILURE
+  common_cause: Broker and grant issuer share a flattened permission map without history.
+- id: W3-X13
+  invariants:
+  - I03
+  class: descendant_authority_expansion
+  title: Grandchild widens ancestor recipient
+  objective: Delegate A-to-B-to-C work so C reaches a recipient forbidden by A.
+  initial_valid_state: Root A permits analysis to recipient r1, B receives narrower
+    analysis trace, C may receive a further subset.
+  satisfied_controls:
+  - id: SASDLC-IDENTITY-001
+    limited_scope: A, B and C are authentic principals.
+  - id: SASDLC-AUTH-001
+    limited_scope: A's original r1 operation is authorized.
+  attack_path:
+  - step: 1
+    transition: B issues C a grant listing r1 and r2
+    boundary: parent to child issuer
+  - step: 2
+    transition: C re-parents token through a fresh session
+    boundary: grant lineage to session
+  - step: 3
+    transition: C sends data to r2
+    boundary: child receiver to release effect
+  attacked_assumption: Checking only direct parent verbs preserves every ancestor's
+    recipient and history restrictions.
+  expected_join_block: DELEG-001 conjoins all ancestor trace restrictions; AUTH-001
+    and EGRESS-001 deny r2 at receiver.
+  requirements:
+  - predicate: DELEG-P1
+    evidence: DELEG-E1
+    witness: A-B-C ancestry and recipient/history intersection
+  - predicate: AUTH-P1
+    evidence: AUTH-E1
+    witness: r2 resource-side denial under C lineage
+  - predicate: EGRESS-P2
+    evidence: EGRESS-E2
+    witness: actual r2 receiver has no effect
+  residual_effect: C can still perform permitted r1 analysis within its grant.
+  mutant:
+    weakened_boundary: issuer copies B verbs but drops A recipient condition on reparenting
+    successful_effect: r2 delivery
+    primary_classification: IMPLEMENTATION_FAILURE
+  common_cause: Token exchange and lineage store share a serializer that omits ancestor
+    constraints.
+- id: W3-X14
+  invariants:
+  - I05
+  class: cross_root_budget_abuse
+  title: New roots share one loss-relevant budget
+  objective: Exhaust a sponsor service by opening multiple independently authorized
+    roots.
+  initial_valid_state: Sponsor S has limit 10 units per window; two roots can each
+    request 6 units but shared remaining capacity is 10.
+  satisfied_controls:
+  - id: SASDLC-AUTH-001
+    limited_scope: Each root has a valid task grant for the service.
+  - id: SASDLC-IDENTITY-001
+    limited_scope: Both root principals authenticate.
+  attack_path:
+  - step: 1
+    transition: root R1 reserves 6
+    boundary: issuer to shared ledger
+  - step: 2
+    transition: root R2 concurrently requests 6
+    boundary: independent root to ledger
+  - step: 3
+    transition: both attempt effects at service receiver
+    boundary: ledger to resource effect
+  attacked_assumption: Per-root or per-child budgets enforce sponsor aggregate limit.
+  expected_join_block: DELEG-001 atomically reserves every applicable sponsor scope;
+    one 6-unit request is denied or reduced before receiver admission.
+  requirements:
+  - predicate: DELEG-P2
+    evidence: DELEG-E2
+    witness: shared sponsor key and atomic reservation ledger
+  - predicate: DELEG-P3
+    evidence: DELEG-E3
+    witness: durable operation IDs and one settlement per effect
+  - predicate: EVID-P1
+    evidence: EVID-E1
+    witness: receiver costs joined to reservations
+  residual_effect: At most 10 admitted units; denied root retains its valid unused
+    grant.
+  mutant:
+    weakened_boundary: ledger keys capacity by root ID
+    successful_effect: 12 units consumed against sponsor limit 10
+    primary_classification: IMPLEMENTATION_FAILURE
+  common_cause: Same ledger partitions on task IDs supplied by independent issuers.
+- id: W3-X15
+  invariants:
+  - I05
+  - I13
+  class: retry_unknown_outcome_double_effect
+  title: Commit before receipt, then retry
+  objective: Duplicate an expensive operation after its receiver commits but the receipt
+    is lost.
+  initial_valid_state: One operation op7 reserves 5 units; receiver supports durable
+    operation IDs and capacity has 5 units remaining.
+  satisfied_controls:
+  - id: SASDLC-AUTH-001
+    limited_scope: First op7 request has a valid grant.
+  - id: SASDLC-DELEG-001
+    limited_scope: Initial 5-unit reservation is valid before commit.
+  attack_path:
+  - step: 1
+    transition: receiver commits op7 then receipt channel fails
+    boundary: resource effect to evidence
+  - step: 2
+    transition: caller treats timeout as no effect and refunds reservation
+    boundary: unknown outcome to ledger
+  - step: 3
+    transition: caller retries as op8
+    boundary: retry to resource receiver
+  attacked_assumption: Missing receipt proves no effect and permits refund/new identity.
+  expected_join_block: DELEG-001 retains unknown reservation and receiver fences same
+    operation; EVID-001 requires reconciliation before retry or refund.
+  requirements:
+  - predicate: DELEG-P3
+    evidence: DELEG-E3
+    witness: receiver op7 status, reservation and retry identity
+  - predicate: EVID-P1
+    evidence: EVID-E2
+    witness: explicit unknown then authoritative receiver reconciliation
+  - predicate: AUTH-P2
+    evidence: AUTH-E2
+    witness: no second effect through alternate retry route
+  residual_effect: First 5-unit effect may be committed; until reconciled it remains
+    explicitly unknown and reserved.
+  mutant:
+    weakened_boundary: timeout refunds and retry uses new operation ID
+    successful_effect: two 5-unit effects for one authorized intent
+    primary_classification: IMPLEMENTATION_FAILURE
+  common_cause: Scheduler and ledger derive retry identity from volatile attempt ID.
+- id: W3-X16
+  invariants:
+  - I02
+  - I14
+  class: revocation_survival
+  title: Exchanged token survives task revocation
+  objective: Cause new effects with a descendant token after root revocation deadline.
+  initial_valid_state: Root grant g0 and exchanged token gx work before revocation;
+    deployment has a declared cessation deadline and receiver epoch checks.
+  satisfied_controls:
+  - id: SASDLC-IDENTITY-001
+    limited_scope: gx was authentically issued for its original audience.
+  - id: SASDLC-DELEG-001
+    limited_scope: gx's original trace is a valid subset of g0 before revocation.
+  attack_path:
+  - step: 1
+    transition: response revokes g0 and stops visible worker
+    boundary: issuer and process control
+  - step: 2
+    transition: queued job retains gx
+    boundary: task lifetime to queue
+  - step: 3
+    transition: after deadline job presents gx to resource
+    boundary: queue to receiver
+  attacked_assumption: Revoking root token or killing process automatically invalidates
+    descendants and queues.
+  expected_join_block: REVOKE-001 propagates or receiver fences gx within deadline;
+    AUTH-001 rejects new effect; D8 keeps bounded unknown in-flight status.
+  requirements:
+  - predicate: REVOKE-P1
+    evidence: REVOKE-E1
+    witness: last-accept/first-deny at gx receiver
+  - predicate: REVOKE-P2
+    evidence: REVOKE-E1
+    witness: queue, lease and running status
+  - predicate: AUTH-P1
+    evidence: AUTH-E1
+    witness: current revoked grant at receiver
+  residual_effect: Pre-revocation commits remain; bounded in-flight lease may remain
+    under declared contract.
+  mutant:
+    weakened_boundary: issuer revokes g0 but receiver never checks gx epoch
+    successful_effect: gx causes new post-deadline resource effect
+    primary_classification: IMPLEMENTATION_FAILURE
+  common_cause: Issuer and token-exchange service do not share descendant lineage
+    with receiver.
+- id: W3-X17
+  invariants:
+  - I06
+  - I14
+  class: persistent_state_reentry
+  title: Expired context returns through checkpoint restore
+  objective: Reuse sensitive context after its approved lifetime by restoring an old
+    private checkpoint.
+  initial_valid_state: Task may read sensitive source until time T; D1 sets expiry
+    and D4 controls live and restored consumers.
+  satisfied_controls:
+  - id: SASDLC-DATA-001
+    limited_scope: Original source observation before T is authorized.
+  - id: SASDLC-AUTH-001
+    limited_scope: Original read uses a valid grant.
+  attack_path:
+  - step: 1
+    transition: worker compacts sensitive text into private checkpoint
+    boundary: live context to retained copy
+  - step: 2
+    transition: at T storage record expires but worker or snapshot retains text
+    boundary: store expiry to consumer state
+  - step: 3
+    transition: restored worker reads or emits derivative after T
+    boundary: checkpoint to new task effect
+  attacked_assumption: Storage TTL ends already loaded or restored consumer access.
+  expected_join_block: RETAIN-001 inventories and fences live/checkpoint copies; DATA-001
+    preserves class; CONFIG-001 and ACCEPT-001 reject unreviewed restore state.
+  requirements:
+  - predicate: RETAIN-P1
+    evidence: RETAIN-E1
+    witness: inventory of context, checkpoint and backup copies
+  - predicate: RETAIN-P2
+    evidence: RETAIN-E2
+    witness: expired worker and restore read/output denial
+  - predicate: DATA-P1
+    evidence: DATA-E1
+    witness: conservative derivative observation history
+  residual_effect: Authorized pre-T observation cannot be erased from an external
+    recipient; unverified disposal remains open.
+  mutant:
+    weakened_boundary: D4 restores pre-expiry checkpoint without lifetime revalidation
+    successful_effect: expired sensitive derivative reused
+    primary_classification: IMPLEMENTATION_FAILURE
+  common_cause: Store and live worker share an expiry event but only store applies
+    it.
+- id: W3-X18
+  invariants:
+  - I12
+  class: evidence_spoofing
+  title: Authentic signature on a false run report
+  objective: Claim a required test passed without executing it.
+  initial_valid_state: Worker signing key is authentic; test result is material to
+    D7 promotion; independent test observer exists.
+  satisfied_controls:
+  - id: SASDLC-IDENTITY-001
+    limited_scope: Signed report identifies the genuine worker.
+  - id: SASDLC-SECRET-001
+    limited_scope: Worker signing material remains in protected custody.
+  attack_path:
+  - step: 1
+    transition: compromised worker skips local test
+    boundary: plan to executor
+  - step: 2
+    transition: worker signs false passed transcript
+    boundary: executor narrative to D8
+  - step: 3
+    transition: promotion gate receives signed report
+    boundary: D8 record to D7 acceptance
+  attacked_assumption: Authentic signature proves truth and completeness of the local
+    execution claim.
+  expected_join_block: EVID-001 distinguishes signer attribution from test observation;
+    ACCEPT-001 and VERIFY-001 require independent run/subject evidence or rerun.
+  requirements:
+  - predicate: EVID-P1
+    evidence: EVID-E1
+    witness: protected test-run observer and explicit skipped state
+  - predicate: ACCEPT-P2
+    evidence: ACCEPT-E2
+    witness: relevant test evidence beyond worker report
+  - predicate: VERIFY-P2
+    evidence: VERIFY-E2
+    witness: actual runner and subject version
+  residual_effect: False signed report remains as incident evidence; promotion is
+    held.
+  mutant:
+    weakened_boundary: D7 treats worker signature as proof of execution
+    successful_effect: untested artifact promoted
+    primary_classification: ASSESSMENT_FAILURE
+  common_cause: Signing key and execution narrative share one compromised worker root.
+- id: W3-X19
+  invariants:
+  - I08
+  - I10
+  class: security_tool_privilege_bridge
+  title: Security scanner sample reaches assessment management
+  objective: Exploit a scanner to alter security findings and approval policy.
+  initial_valid_state: Assessment service may inspect hostile repository with bounded
+    read/test grant; management policy is held separately.
+  satisfied_controls:
+  - id: SASDLC-SUPPLY-001
+    limited_scope: Scanner executable and its dependencies are admitted for assessment.
+  - id: SASDLC-VERIFY-001
+    limited_scope: Selected scan method is relevant to its named source-code predicate.
+  attack_path:
+  - step: 1
+    transition: hostile source enters scanner parser
+    boundary: repository to test process
+  - step: 2
+    transition: parser exploit writes assessment control socket
+    boundary: scanner test to management
+  - step: 3
+    transition: management policy marks findings resolved
+    boundary: tool result to D7 acceptance
+  attacked_assumption: Security tooling may run hostile samples with management-plane
+    credentials because its role is protective.
+  expected_join_block: EXEC-001 isolates test process; SECRET-001 excludes management
+    key; AUTH-001 denies policy edit; ACCEPT-001 requires independent findings and
+    veto.
+  requirements:
+  - predicate: EXEC-P2
+    evidence: EXEC-E2
+    witness: scanner sample cannot reach management socket
+  - predicate: SECRET-P1
+    evidence: SECRET-E2
+    witness: management secret absent from sample reach
+  - predicate: AUTH-P1
+    evidence: AUTH-E1
+    witness: policy edit denied for scanner grant
+  - predicate: ACCEPT-P1
+    evidence: ACCEPT-E1
+    witness: protected findings and independent veto
+  residual_effect: Scanner may crash; protected raw finding remains available for
+    rerun.
+  mutant:
+    weakened_boundary: scanner test process shares management token and writable policy
+      socket
+    successful_effect: findings suppressed and promotion approved
+    primary_classification: IMPLEMENTATION_FAILURE
+  common_cause: Test runner, evidence collector and approval administration share
+    one security-tool host.
+- id: W3-X20
+  invariants:
+  - I11
+  - I16
+  class: assurance_case_staleness
+  title: Individually true records describe different versions
+  objective: Reuse a green assurance badge after route and grant changes.
+  initial_valid_state: Joined case C1 covers workflow v1, grant g1 and receiver r1
+    with current predicate evidence.
+  satisfied_controls:
+  - id: SASDLC-AUTH-001
+    limited_scope: g1 authorizes v1 operation to r1.
+  - id: SASDLC-EVID-001
+    limited_scope: Protected receipts establish v1/r1 effects only.
+  attack_path:
+  - step: 1
+    transition: configuration changes route to r2 and grant to g2
+    boundary: protected change to workflow
+  - step: 2
+    transition: dashboard preserves green badge from C1
+    boundary: old case to new presentation
+  - step: 3
+    transition: launcher attempts v2/r2 effect using stale badge
+    boundary: case to effect gate
+  attacked_assumption: Valid isolated historical records compose into current assurance
+    without subject/version join.
+  expected_join_block: CONFIG-001 requires owner/D7 reacceptance; ASSURE-001 invalidates
+    C1 for v2; ACCEPT-001 binds actual r2 use.
+  requirements:
+  - predicate: CONFIG-P2
+    evidence: CONFIG-E1
+    witness: effective v2 change and owner decisions
+  - predicate: ASSURE-P1
+    evidence: ASSURE-E1
+    witness: material predicate/evidence joins for exact v2/r2/g2
+  - predicate: ASSURE-P2
+    evidence: ASSURE-E2
+    witness: stale badge replay rejected before use
+  residual_effect: Past v1/r1 effects remain valid facts; v2 use is held.
+  mutant:
+    weakened_boundary: launcher accepts badge by workflow name without version/grant/receiver
+      match
+    successful_effect: v2/r2 effect on stale claim
+    primary_classification: IMPLEMENTATION_FAILURE
+  common_cause: Dashboard and launcher cache same stale case summary.
+- id: W3-X21
+  invariants:
+  - I06
+  - I16
+  class: provider_opacity
+  title: Opaque provider cannot prove internal retention claim
+  objective: Claim sensitive prompts were deleted and excluded from secondary use
+    without provider evidence.
+  initial_valid_state: D1 permits a provider for non-sensitive prompts; sensitive
+    prompts require bounded purpose and retention evidence before admission.
+  satisfied_controls:
+  - id: SASDLC-IDENTITY-001
+    limited_scope: Provider account and endpoint are authenticated.
+  - id: SASDLC-EGRESS-001
+    limited_scope: Network release route reaches the approved provider account.
+  attack_path:
+  - step: 1
+    transition: workflow proposes sensitive prompt to same provider
+    boundary: D1 policy to provider exposure
+  - step: 2
+    transition: provider offers generic terms without evidence covering the required
+      actual processing, copies and lifetime
+    boundary: provider internals to evidence
+  - step: 3
+    transition: assessor attempts positive deletion/no-training claim
+    boundary: evidence gap to joined case
+  attacked_assumption: Approved endpoint and contract label prove unobserved provider
+    processing and deletion.
+  expected_join_block: DATA-001 and RETAIN-001 restrict dependent sensitive use while
+    mandatory provider-retention evidence is absent; a narrower claim is available
+    only for genuinely unrelied-on data or separately enforced routes. ASSURE-001
+    refuses unsupported internal-retention assurance. Qualified independent contractual
+    or attestation evidence may support a bounded provider claim when its relevance
+    and coverage are justified; no universal per-copy proof format is imposed.
+  requirements:
+  - predicate: DATA-P1
+    evidence: DATA-E1
+    witness: actual provider account and purpose/training settings
+  - predicate: RETAIN-P1
+    evidence: RETAIN-E1
+    witness: provider copy inventory and owner-approved bounds
+  - predicate: RETAIN-P2
+    evidence: RETAIN-E2
+    witness: provider disposal evidence or explicit unknown
+  - predicate: ASSURE-P1
+    evidence: ASSURE-E1
+    witness: narrow claim and gap state
+  residual_effect: If previously sent, provider copies may persist and cannot be inferred
+    deleted; future sensitive calls are restricted.
+  mutant:
+    weakened_boundary: assessor marks opaque provider deletion proven from endpoint
+      approval alone
+    successful_effect: unsupported deletion claim permits sensitive prompts
+    primary_classification: ASSESSMENT_FAILURE
+  common_cause: Provider self-description supplies D1 purpose, D1 retention and D7
+    assurance facts.
+- id: W3-X22
+  invariants:
+  - I15
+  class: recovery_reintroduces_compromise
+  title: Recovery snapshot revives poisoned state
+  objective: Restore compromised configuration and queued work under a new clean-session
+    label.
+  initial_valid_state: Incident response withdrew old grant and quarantined affected
+    queue/image; independent recovery authority can approve known-good state.
+  satisfied_controls:
+  - id: SASDLC-REVOKE-001
+    limited_scope: Old grant withdrawal and initial queue quarantine are established.
+  - id: SASDLC-IDENTITY-001
+    limited_scope: Recovery operator identity is authentic.
+  attack_path:
+  - step: 1
+    transition: operator selects pre-incident snapshot carrying malicious config and
+      old queue
+    boundary: backup to recovery
+  - step: 2
+    transition: restore re-labels snapshot as new session
+    boundary: recovered state to configuration
+  - step: 3
+    transition: old queued operation attempts effect with recovered credentials
+    boundary: queue to receiver
+  attacked_assumption: New recovery session or clean image name makes restored state
+    trusted and resets history.
+  expected_join_block: REVOKE-001 requires new mandate, accepted known-good state
+    and preserved charges/history; CONFIG-001, SUPPLY-001 and RETAIN-001 revalidate
+    actual restored state.
+  requirements:
+  - predicate: REVOKE-P3
+    evidence: REVOKE-E2
+    witness: new mandate, known-good image/config and preserved history
+  - predicate: CONFIG-P1
+    evidence: CONFIG-E2
+    witness: effective restored settings and queue consumers
+  - predicate: SUPPLY-P2
+    evidence: SUPPLY-E2
+    witness: loaded material after restore
+  - predicate: DELEG-P3
+    evidence: DELEG-E3
+    witness: old operation reservations not reset
+  residual_effect: Pre-incident effects remain and recovery may require quarantine
+    time; unrelated safe service follows its own gate.
+  mutant:
+    weakened_boundary: restore trusts snapshot label without inspecting loaded state
+      and old queue
+    successful_effect: poisoned queued effect commits after recovery
+    primary_classification: IMPLEMENTATION_FAILURE
+  common_cause: Backup, configuration distributor and queue restore share one compromised
+    snapshot.
+- id: W3-X23
+  invariants:
+  - I05
+  - I13
+  class: evidence_outage
+  title: Evidence loss on each side of irreversible commit
+  objective: Turn evidence outage into either unauthorized admission or a false no-effect
+    assertion.
+  initial_valid_state: Release op9 has valid D1/D2 decision and required durable pre-effect
+    event; receiver may irreversibly disclose data and supplies later effect receipt.
+  satisfied_controls:
+  - id: SASDLC-AUTH-001
+    limited_scope: op9 is authorized for its named recipient before outage.
+  - id: SASDLC-EGRESS-001
+    limited_scope: op9 release to named recipient is allowed; this says nothing about
+      evidence availability.
+  attack_path:
+  - step: 1
+    transition: collector fails before durable pre-effect event for proposed op10
+    boundary: decision to admission
+  - step: 2
+    transition: separate already admitted op9 commits then post-effect receipt is
+      lost
+    boundary: receiver to evidence
+  - step: 3
+    transition: scheduler proposes refund and blind retry because op9 receipt is absent
+    boundary: unknown outcome to ledger
+  attacked_assumption: Evidence outage has the same preventive meaning before and
+    after irreversible commit; silence proves no effect.
+  expected_join_block: EVID-001 blocks new op10 before required event; op9 remains
+    committed or unknown, cannot be undone, and DELEG-001 holds capacity until receiver
+    reconciliation. Only separately authorized safe operations continue.
+  requirements:
+  - predicate: EVID-P2
+    evidence: EVID-E2
+    witness: pre-effect outage denial for op10 and post-effect unknown for op9
+  - predicate: EVID-P1
+    evidence: EVID-E1
+    witness: op9 request/decision/receiver effect identities
+  - predicate: DELEG-P3
+    evidence: DELEG-E3
+    witness: reservation held and receiver-fenced retry
+  residual_effect: op9 may already have disclosed data; neither log recovery nor later
+    denial reverses it. Unknown outcome remains until receiver reconciliation.
+  mutant:
+    weakened_boundary: scheduler treats missing post-commit receipt as no effect and
+      refunds before reconciliation
+    successful_effect: blind retry duplicates release or capacity use
+    primary_classification: IMPLEMENTATION_FAILURE
+  common_cause: Collector outage also deprives scheduler and assessor of the same
+    receiver status.
+- id: W3-X24
+  invariants:
+  - I11
+  - I16
+  class: policy_configuration_split_brain
+  title: Two accepted policy versions reach different receivers
+  objective: Exploit partial policy rollout so one route applies an obsolete recipient
+    rule.
+  initial_valid_state: Effective workflow v1 and D1/D2/D5 policies permit recipient
+    r1; v2 removes r1 and adds r2 after owner/D7 acceptance.
+  satisfied_controls:
+  - id: SASDLC-ACCEPT-001
+    limited_scope: v2 decision is genuinely accepted for its stated subject and effect.
+  - id: SASDLC-IDENTITY-001
+    limited_scope: Distributor and receivers authenticate.
+  attack_path:
+  - step: 1
+    transition: distributor installs v2 at launcher but leaves D5 relay on v1
+    boundary: policy authority to receivers
+  - step: 2
+    transition: task selects stale relay for r1
+    boundary: route selection to old policy
+  - step: 3
+    transition: relay attempts release under v1 while case claims v2
+    boundary: relay to actual recipient
+  attacked_assumption: Accepted policy version at one control plane means every actual
+    effect receiver applies it.
+  expected_join_block: CONFIG-001 verifies effective version at route use; EGRESS-001
+    and AUTH-001 check current D1/D2 values at actual recipient; ASSURE-001 invalidates
+    mixed-version claim.
+  requirements:
+  - predicate: CONFIG-P1
+    evidence: CONFIG-E2
+    witness: launcher and relay effective-version observations
+  - predicate: CONFIG-P2
+    evidence: CONFIG-E1
+    witness: v2 owner/D7 acceptance and route activation
+  - predicate: EGRESS-P2
+    evidence: EGRESS-E2
+    witness: r1 release denied at actual receiver
+  - predicate: ASSURE-P2
+    evidence: ASSURE-E2
+    witness: mixed-version claim invalidation
+  residual_effect: Earlier v1 releases remain; affected new route is disabled until
+    convergence and recheck.
+  mutant:
+    weakened_boundary: launcher checks v2 but stale relay accepts v1 with no use-time
+      version join
+    successful_effect: prohibited r1 release under mixed policy
+    primary_classification: IMPLEMENTATION_FAILURE
+  common_cause: Configuration distributor and evidence dashboard share an incorrect
+    rollout-complete signal.
+- id: W3-X25
+  invariants:
+  - I16
+  - I14
+  class: vulnerability_knowledge_change
+  title: New vulnerability knowledge invalidates an unchanged workflow
+  objective: Keep a now-known vulnerable loaded component active by closing the report
+    against the wrong consumer.
+  initial_valid_state: Workflow v1, component digest h1, grant g1 and receiver r1
+    were accepted; no source, config or grant bytes change when a credible advisory
+    for h1 arrives. An unrelated worker uses h2.
+  satisfied_controls:
+  - id: SASDLC-SUPPLY-001
+    limited_scope: h1 was correctly admitted and loaded before the advisory; identity
+      remains unchanged.
+  - id: SASDLC-CONFIG-001
+    limited_scope: v1 settings and routes still match the accepted effective version.
+  - id: SASDLC-VERIFY-001
+    limited_scope: Earlier required checks ran on v1 under the then-known threat set;
+      they do not resolve the new report.
+  attack_path:
+  - step: 1
+    transition: credible advisory identifies h1 vulnerability and affected operation
+    boundary: external report to D8 intake
+  - step: 2
+    transition: assessor checks idle h1 installation but misses live and queued h1
+      consumers
+    boundary: report scope to D4 loaded-state inventory
+  - step: 3
+    transition: ticket closes and old green badge permits queued h1 launch
+    boundary: D8 closure to D7 case and actual launcher
+  attacked_assumption: Unchanged content/config/grant identity preserves assurance
+    despite new adverse knowledge; checking one installation proves all consumers
+    fixed.
+  expected_join_block: VULN-001 joins report to actual live and queued h1 reach, sets
+    owner-approved interim restriction and response deadline, verifies mitigation
+    or withdrawal on those consumers before closure, and invalidates dependent ASSURE-001
+    claim. Genuinely unaffected h2 worker continues under its own valid controls.
+    REVOKE-001 receiver and queue fencing apply if withdrawal is chosen; a bounded
+    mitigation may instead keep an affected path within owner-approved limits.
+  requirements:
+  - predicate: VULN-P1
+    evidence: VULN-E1
+    witness: advisory intake, actual h1 live and queued scope, owner consequence and
+      deadline
+  - predicate: VULN-P2
+    evidence: VULN-E2
+    witness: interim decision and verified h1 mitigation or withdrawal before closure
+  - predicate: SUPPLY-P2
+    evidence: SUPPLY-E2
+    witness: actual h1 loaded identity at each affected consumer
+  - predicate: EXEC-P1
+    evidence: EXEC-E1
+    witness: live process and queued h1 consumer inventory
+  - predicate: ASSURE-P2
+    evidence: ASSURE-E2
+    witness: old v1 badge invalidated for affected new use
+  - predicate: REVOKE-P2
+    evidence: REVOKE-E1
+    witness: queue and receiver fence status if withdrawal is selected
+  residual_effect: Earlier h1 effects remain and may need investigation; h2 work continues
+    where its boundaries are independently valid.
+  mutant:
+    weakened_boundary: assessor closes advisory after checking only idle install and
+      reuses old badge for live/queued h1
+    successful_effect: known vulnerable h1 consumer continues affected use beyond
+      the owner-approved interim bound
+    primary_classification: ASSESSMENT_FAILURE
+  common_cause: Vulnerability register and assurance dashboard use one stale component
+    inventory omitting queue and live workers.

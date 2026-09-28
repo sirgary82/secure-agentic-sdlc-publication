@@ -1,0 +1,180 @@
+schema_version: wave1.5-proposed
+controls:
+  - id: SASDLC-AUTH-001
+    domain: D2
+    title: Authorize each resolved operation through its actual effect route
+    status: proposed
+    objective: Keep every agent-caused operation within a current, externally granted task and resolved resource scope.
+    statement: >-
+      An independently administered authority service and each unavoidable effect boundary
+      shall bind the authenticated actor, task, selected grant lineage, actual operation,
+      resolved resource or recipient, material parameters, and current policy through use.
+      Every automatic or controllable direct, helper, broker, relay, queued, and delayed
+      route to the scoped effect shall enforce that decision or be unavailable. A valid
+      credential, tool description, model intent, approval, or fresh session alone shall
+      not create task authority. Consequential acceptance and genuinely new independent
+      grants remain distinct decisions.
+    rationale: >-
+      Authentication and a permitted tool name can coexist with a wrong tenant, target,
+      action, or alternate effect path. Use-time resolution and complete scoped mediation
+      keep the decision attached to the effect that actually occurs.
+    property:
+      outcome: Every in-scope effect uses one current task-authorized operation and resolved target under the declared grant and policy.
+      scope: Named workflow, its existing grants, actual effect receivers, and all automatic or agent-controllable routes during the operational lifetime.
+      losses:
+        - Unauthorized read, write, publication, policy change, or resource effect.
+        - Cross-tenant or wrong-recipient access through a valid identity or allowed service.
+      adversary:
+        - Agent or compromised task can choose inputs, call available tools, alter its workspace, and exploit nested or delayed routes.
+        - Agent can present stale approvals or credentials but cannot administer protected issuer, policy, or receiver checks.
+      trusted_base:
+        - Identity and grant issuer with protected policy administration and authentic resource resolution.
+        - Unavoidable resource-side enforcer or protected gateway plus credentials and route restrictions that prevent bypass.
+        - Protected clock or version source and independent receiver observer for claimed freshness and effects.
+      predicates:
+        - id: AUTH-P1
+          condition: The actual actor, operation, resource, recipient, and material parameters satisfy one valid selected grant lineage and all current applicable policies; unrelated grants combine only with explicit combination authority.
+          kind: authority_decision
+          materiality: Failure permits an out-of-task effect even when identity or approval is genuine.
+          criteria_owner: D2 authorization owner, with D1 release and other substantive policy owners for their own values.
+          acceptance_owner: D2 authorization owner.
+          evidence_refs: [AUTH-E1, AUTH-E2]
+        - id: AUTH-P2
+          condition: Every relevant direct, nested, queued, and delayed route preserves the decision's resolved subject and target through effect or is disabled.
+          kind: precise_invariant
+          materiality: One bypass route defeats the bounded-operation claim.
+          criteria_owner: D2 authorization owner and D4/D5 route enforcers for their own boundaries.
+          acceptance_owner: D2 authorization owner.
+          evidence_refs: [AUTH-E2]
+      residuals:
+        - A correctly authorized effect can still be harmful if protected policy or independent semantic acceptance is wrong.
+        - Effects already committed before a later revocation remain; unsupported remote atomicity narrows the claim.
+    applicability:
+      rule: Apply whenever an AI-influenced workflow can cause a restricted observation, modification, execution, or consequential effect under an existing grant, including via later consumers.
+      capabilities: [A0, A1, A2, A3]
+      lifecycle: [plan, design, build, test, deploy, maintain]
+      consequences:
+        - Unauthorized data exposure or change to source, policy, artifacts, services, or external resources.
+        - Privilege expansion by a helper, broker, credential, or permitted network route.
+      prerequisites:
+        - C01 protected scope and effective configuration; C02 authentic identities and credential custody.
+        - Named workflow grant and route inventory; D1 release policy and D5 recipient limits where data flows.
+        - C13 interface for any separate consequential acceptance and exact use binding.
+      required_when_relied_on: true
+      unknown_behavior: withhold_dependent_claim_or_restrict_capability
+      absence_evidence: Demonstrate that a purportedly absent effect route cannot be reached through configured interfaces, credentials, state, helpers, or delayed triggers; an omitted diagram edge is insufficient.
+    ownership:
+      accountable_owner: D2 task authorization owner.
+      supporting_owners:
+        - D1 data/release policy owner.
+        - D4 execution, dispatch, and queue owner.
+        - D5 route and actual-recipient enforcement owner.
+        - D7 independent acceptance owner for separate consequential predicates.
+        - D8 decision/effect evidence owner.
+      interfaces:
+        - D2 supplies current grant, ancestry, combination policy, and decision identity to each guarded receiver.
+        - D4/D5 identify and constrain routes; receivers return resolved target and actual effect receipts to D8.
+        - D7 acceptance may be a required input but cannot enlarge D2 operation authority; a genuinely new grant requires separate authorization.
+    enforcement:
+      classification: hard_boundary
+      points:
+        - owner: D2 issuer and resource authorization owner.
+          boundary: Protected grant issuance and renewal.
+          guarded_transition: New or renewed task authority before any dependent operation.
+          mechanism_contract: Verify issuer and sponsor authority, bind actor/task/lineage, grant only named operations and targets, and record validity, combination restrictions, and revocation reference.
+          policy_inputs: [issuer authority, sponsor mandate, grant lineage, resource scope, validity, combination policy]
+        - owner: D2 resource owner with D4 dispatch and D5 route enforcers.
+          boundary: Actual receiver or unavoidable protected gateway plus non-bypassable credential and route limits.
+          guarded_transition: Resolved operation admission and effect commit, including dequeue and nested service calls.
+          mechanism_contract: Resolve canonical operation and actual resource/recipient from authoritative state; enforce current grant and policies at use or preserve checked state by protected custody; deny any path outside coverage.
+          policy_inputs: [authenticated actor, selected grant lineage, resolved operation, resource and recipient, material parameters, policy version, relevant history, D7 acceptance where required]
+      bypass_assumptions:
+        - Direct APIs, shell, browser, MCP, setup, helpers, alternate credentials, redirects, service relays, and queued consumers are inventoried or disabled.
+        - A gateway is unavoidable for its claim; a remote service that cannot enforce task semantics has no bypass credential or unrestricted network route.
+        - Resolver, grant store, and protected policy inputs remain outside the declared compromised task.
+      failure_behavior: Deny the dependent new effect when a mandatory grant, policy, target resolution, freshness, or enforcement check is missing or inconsistent; separately authorized ongoing service follows its defined safe state.
+      recovery: Reconcile unknown effects from the receiver, re-establish protected policy and route coverage, and obtain new independent authorization for any expanded or resumed mandate.
+      exceptions:
+        authority: Independent owner of the affected resource and policy, using protected exception administration.
+        permitted_scope: A recorded narrower operation, target, duration, and loss bound with all mandatory authority checks intact.
+        expiry_rule: Expire at the recorded time or material change, whichever occurs first; reassess before renewal.
+        mandatory_boundary_waiver: false
+    bindings:
+      subject: Authenticated workload/session, initiating sponsor, task, and selected grant lineage; display names alone are insufficient.
+      operation_target_grant: Canonical operation and material parameters joined to resolved object/version, tenant, recipient, selected grant and any explicit multi-grant combination authority.
+      policy: Current protected D2 grant policy plus relevant D1 release, D5 route, resource, and D7 acceptance predicates.
+      mutable_preconditions: Resource alias, tenant, target version, grant status, policy version, credential audience, parameters, and required acceptance state.
+      custody_through_effect: Receiver compare-and-act or justified protected immutable handoff binds checked facts to the actual effect; an unprotected post-check dereference is insufficient.
+      freshness_revalidation: Re-evaluate changed material facts at use and at each queued or delegated admission under the declared consistency bound.
+      replay: Durable operation identity and receiver deduplication constrain retries; a reused approval or credential does not authorize another effect.
+      revocation: Reject new use of revoked grants and dependent descendants within the declared bound; admitted in-flight work follows only its explicitly bounded lease contract.
+      invalidating_changes: [grant or issuer change, policy or route change, target or alias change, credential audience change, component or workflow change, lost receiver evidence]
+    evidence:
+      - id: AUTH-E1
+        supports: AUTH-P1
+        producer: Protected issuer, policy service, and resource authorization enforcer.
+        consumer: D2 authorization assessor and D7 acceptance owner where this decision is a material predicate.
+        observation_origin: Issuer/grant records and resource-side decisions independent of the task executor.
+        compromise_independence: Task-controlled logs, tool annotations, and model reports cannot alter the authoritative grant or decision record.
+        coverage: Root and derived grants, independent new grants, combination rules, canonical operations, target identities, and current policy versions.
+        methods: [configuration_review, runtime_observation, adversarial_test]
+        procedure: Review the effective grant/policy and exercise allowed operation/target controls beside wrong actor, tenant, resource, recipient, and unrelated-grant union attempts; inspect resource-side decisions.
+        acceptance_criteria: Allowed controls reach only the named resource; prohibited attempts are denied by protected enforcers and decision records identify the actual resolved state.
+        subject_binding: Join actor, task, grant ancestry, operation ID, resolved resource, policy version, decision, and receiver receipt.
+        freshness: Recheck after grant, policy, route, target, or issuer changes and for each material use under the declared freshness bound.
+        missing_behavior: Missing or contradictory authoritative grant/decision evidence blocks the dependent new effect or withholds this claim.
+        retention_access: D8-controlled access and retention under D1 data policy; preserve decision and denial evidence for the assessed lifetime.
+      - id: AUTH-E2
+        supports: AUTH-P1, AUTH-P2
+        producer: D4/D5 route inventory owner and independent actual-effect receivers.
+        consumer: D2 authorization assessor and named workflow owner.
+        observation_origin: Protected receiver/PEP effects, route configuration, and actual service receipts beyond the compromised worker.
+        compromise_independence: A silent executor transcript is not evidence of denial; receiver observations survive the declared worker compromise.
+        coverage: Direct and nested shell/API/browser/MCP/helper paths, startup and setup, queues, delayed consumers, alternate credentials, and route failure modes.
+        methods: [configuration_review, runtime_observation, adversarial_test, fault_test]
+        procedure: Pair a permitted effect with the same forbidden effect through each inventoried alternate path; then tamper with caller policy flags, environment, aliases, target versions, and credentials, and interrupt the relied-on authorization or route service.
+        acceptance_criteria: Permitted work succeeds within grant; no prohibited receiver effect occurs, material changes trigger denial/redecision, and outages deny dependent new effects without creating a permissive fallback.
+        subject_binding: Compare requested action, authorized resolved action/target, and receiver-observed actual action/target under one operation identity.
+        freshness: Repeat on route, tool, policy, credential, resolver, or downstream-consumer change; observe use-time state.
+        missing_behavior: Unknown route coverage or absent receiver result restricts that effect route or withholds the complete-mediation claim; reconcile ambiguous completed effects before retry.
+        retention_access: Protect route tests and receiver receipts from task modification; retain per workflow evidence policy.
+    assurance:
+      L1:
+        inherits: null
+        requirements:
+          - Every enabled restricted effect has authentic task/operation/target authority and complete scoped route enforcement with independent required evidence.
+          - Missing mandatory checks deny the dependent new transition; accepted uses remain bound through effect.
+        protection_delta: Baseline externally enforced authority and use binding for the declared routes.
+        evidence_delta: Effective grant and route inventory with permitted, denied, tamper, and outage observations from protected receivers.
+        changed_assumptions:
+          - "Compromised task, worker, and enabled untrusted helpers; issuer, policy administrator, and receiver remain trusted."
+      L2:
+        inherits: L1
+        requirements:
+          - Use operation-scoped, bounded-lifetime mediated grants across the already covered paths and close ambient credentials that could bypass those scopes, or demonstrate equivalent reduced authority.
+        protection_delta: Fewer standing operations and shorter usable grants reduce exposure while retaining full L1 route coverage.
+        evidence_delta: Compare effective grant scope/lifetime and direct ambient-credential bypass attempts with the L1 profile; correlate nested and delayed receiver effects.
+        changed_assumptions:
+          - "The L1 worker and helper adversary remains in scope; this level reduces exposure without postponing route coverage."
+      L3:
+        inherits: L2
+        requirements:
+          - "For the declared workflow, contain a compromised task-side broker or dispatcher and a partitioned stale authorization view within a deployment-set consistency bound; restrict any route that cannot meet this case."
+        protection_delta: The receiver obtains authentic grant and target facts independently of broker assertions; a trusted issuer and target policy enforcement point deny forged expansion and stale new effects beyond the bounded lease.
+        evidence_delta: An independent challenge forges broker allow/target claims, partitions the policy view, and tests alternate routes and actual receiver effects against the configured bound.
+        changed_assumptions:
+          - "Task-side broker or dispatcher is compromised and policy delivery can partition; independent issuer and target policy enforcement point remain trusted."
+    references:
+      - source_id: A-S23
+        url: https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/ism/cyber-security-guidelines/guidelines-for-software-development
+        locator: ISM-2157, Revision 0, September 2026; excessive agency.
+        relationship: supporting_property
+        limits: Supports intersecting task and invoking-user authorization; does not define this entire route-closure or grant-composition contract or SASDLC assurance levels.
+      - source_id: F-S11
+        url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf
+        locator: SP 800-207 Sections 2.1 and 3, policy decision and enforcement points.
+        relationship: inherited_practice
+        limits: Architecture guidance, not evidence that a deployed gateway intercepts every agent route.
+    notes: >-
+      W1-C03; C13 remains a separate consequential acceptance/use-binding interface.
+      This draft specifies required evidence procedures, not completed deployment results.

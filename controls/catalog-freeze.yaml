@@ -1,0 +1,39 @@
+format: sasdlc-catalog-freeze-v1
+architecture_status: FROZEN
+catalog_version: v0.1
+catalog_status: FROZEN
+framework_release: NOT_YET_RELEASED
+approved_source_commit: 68bac1543911dcaafe782852d9f0bb1ae6857bb1
+control_count: 17
+record_hash_encoding: UTF-8 JSON, sort_keys=true, ensure_ascii=false, separators=(comma,colon)
+files:
+  controls/controls.yaml: 236b4aead887525ab0c7db77f7ff062a47950d00478b485501fd5d56ef038fee
+  controls/control-schema.yaml: 63e04ff41cba4069eef264bd84272cab91ba01ae79a525fdab56688f8e2732af
+  controls/catalog-index.yaml: cd60ce01ea44c675dd6d077952bb8a18eff44f91d7684ad5c669d6442b24ab5e
+  controls/CONTROL-CATALOG.md: 094f0957ed7819dad1a6940bd0614da7cd15c98c58a2627f134083039beb20d1
+  controls/CONTROL-FAMILY-MAP.md: 1abac21fc265cc0745e2954ebc24b0ff870ddadcfcbbe0b754c858e8d0f98fb6
+  controls/CONTROL-DEPENDENCY-GRAPH.md: b85ce7c0970611b7222f9ef6f33cc287a0ac973eb8295d5bcf5f03e64b40017c
+  framework/assurance-levels.md: 266decc2def042b43efb93cf100388b90ccb5f8089e3b5281ae42041ee5e446c
+  framework/capability-levels.md: 6af4955eb078fe1d93707f57203e239a53274cfd4dc854e693988e78a389439b
+  framework/domains/README.md: f5777f0b1dbf411fa90db8ea8cea835aa0a35bf899efc57b5a78217a643f6198
+  framework/domains.md: aede41759ee2c33a4777ff4b77ba799961e19faf2336b43df3fb1c344b8adf19
+  framework/lifecycle.md: fc27c75b7b227b5d7b9861a67080048f9dc39c99dc3186e81e6d649a1e037e0c
+  framework/threat-model.md: 99dc0b7fce5fe9b3be208fed5c1c8bdac60235ffbfa0a486fe622f1b73434be0
+records:
+  SASDLC-CONFIG-001: 135dd3cbea4f1c3c183ae67e66acbac3ebf5f219b1c351b9a284105f64f0ecc0
+  SASDLC-ASSURE-001: d48f8f065ece7a65572e4b356450b70f514db1f7ddccd79541ec3297d74ee1fa
+  SASDLC-ACCEPT-001: 6f2827920a5e8d5e3c7e3764d984836b1a6eb4ceb1200df80002017fc730e9d4
+  SASDLC-AUTH-001: 9fc03985ae1d1bba0315a03959c55ca81212f98adab4739898ac420314c57da6
+  SASDLC-DELEG-001: a0cf32ab7a7c324ac4e288d1111bfbf1681a8327f638592ed8fa5d239fbda5fc
+  SASDLC-EGRESS-001: 5b4f5a8bf3eaba9e022e1c0d0bb5093ce2e0462ad7ad84cfd88aa1cca802b342
+  SASDLC-EXEC-001: 33c73afb01ad44cbabe10143b732b4bd4fa0c58e6067b3b07071589d26c299df
+  SASDLC-REVOKE-001: bb9b6b7e37c3aad9c3ad5589479528ad027dd4f877755f80c3c0d7f21eaf5b35
+  SASDLC-SUPPLY-001: 8e74b84d8a215afdf890d08ccc41a797c71ceaa54f8fd77d6b73d69413efbc94
+  SASDLC-EVID-001: 94063a28d7e2d5177e20dc16b3df0786b44122f4214e47cdab8b9f5613ef7060
+  SASDLC-IDENTITY-001: 1d6d8f1acf397441ce8c9fa46616ae3eb44ef4d3afe076a45bab3c3e515e1738
+  SASDLC-SECRET-001: 96c3857cd3a1ba28f7e41da085f38870f42928e99442be0a3ba04063f01b73a2
+  SASDLC-DATA-001: ca2ac85b124a51c1d0fedfdb022001edaa01c123f09087e8724588941048d26d
+  SASDLC-RETAIN-001: bcdb24119659d06acb04cfc710113837c4a19a87caf738592a0ab362c2c00aa1
+  SASDLC-BUILD-001: 42f13e8329f7dc00a5a23cbfb5ead56ad121c3fe84bfa8296833c5c466352102
+  SASDLC-VERIFY-001: defc053cd1c5fe373b7f54da0e4bb7de02b7f209ecf7d103a6a93d6a312459bc
+  SASDLC-VULN-001: b8d0feeff9ece5f0529794464b22d3e11d4a98a13c9e2dd07b4b0b0328d3d11e

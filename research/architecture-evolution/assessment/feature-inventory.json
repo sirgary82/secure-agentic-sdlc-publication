@@ -1,0 +1,862 @@
+[
+  {
+    "status": "M",
+    "path": "CONTRIBUTING.md",
+    "category": "freeze_status_and_governance"
+  },
+  {
+    "status": "M",
+    "path": "FRAMEWORK.md",
+    "category": "freeze_status_and_governance"
+  },
+  {
+    "status": "M",
+    "path": "README.md",
+    "category": "freeze_status_and_governance"
+  },
+  {
+    "status": "A",
+    "path": "assessment/AGENTIC-ASSESSMENT-FEASIBILITY.md",
+    "category": "assessment_or_validation_implementation"
+  },
+  {
+    "status": "A",
+    "path": "assessment/ASSESSMENT-AGENT-THREAT-MODEL.md",
+    "category": "assessment_or_validation_implementation"
+  },
+  {
+    "status": "A",
+    "path": "assessment/ASSESSMENT-GUIDE.md",
+    "category": "assessment_or_validation_implementation"
+  },
+  {
+    "status": "A",
+    "path": "assessment/ASSESSMENT-MODEL-NOTES.md",
+    "category": "assessment_or_validation_implementation"
+  },
+  {
+    "status": "A",
+    "path": "assessment/README.md",
+    "category": "assessment_or_validation_implementation"
+  },
+  {
+    "status": "A",
+    "path": "assessment/assessment-schema.yaml",
+    "category": "assessment_or_validation_implementation"
+  },
+  {
+    "status": "A",
+    "path": "assessment/examples/build_examples.py",
+    "category": "assessment_or_validation_implementation"
+  },
+  {
+    "status": "A",
+    "path": "assessment/examples/hardened-enterprise-l2-graph-fixture.yaml",
+    "category": "assessment_or_validation_implementation"
+  },
+  {
+    "status": "A",
+    "path": "assessment/examples/hardened-enterprise-l2-identity-fixture.yaml",
+    "category": "assessment_or_validation_implementation"
+  },
+  {
+    "status": "A",
+    "path": "assessment/examples/hardened-enterprise-l2-relay-fixture.yaml",
+    "category": "assessment_or_validation_implementation"
+  },
+  {
+    "status": "A",
+    "path": "assessment/examples/hardened-enterprise-l2.yaml",
+    "category": "assessment_or_validation_implementation"
+  },
+  {
+    "status": "A",
+    "path": "assessment/examples/high-security-product-l3-graph-fixture.yaml",
+    "category": "assessment_or_validation_implementation"
+  },
+  {
+    "status": "A",
+    "path": "assessment/examples/high-security-product-l3-identity-fixture.yaml",
+    "category": "assessment_or_validation_implementation"
+  },
+  {
+    "status": "A",
+    "path": "assessment/examples/high-security-product-l3.yaml",
+    "category": "assessment_or_validation_implementation"
+  },
+  {
+    "status": "A",
+    "path": "assessment/examples/local-isolated-development-graph-fixture.yaml",
+    "category": "assessment_or_validation_implementation"
+  },
+  {
+    "status": "A",
+    "path": "assessment/examples/local-isolated-development-identity-fixture.yaml",
+    "category": "assessment_or_validation_implementation"
+  },
+  {
+    "status": "A",
+    "path": "assessment/examples/local-isolated-development-state-fixture.yaml",
+    "category": "assessment_or_validation_implementation"
+  },
+  {
+    "status": "A",
+    "path": "assessment/examples/local-isolated-development.yaml",
+    "category": "assessment_or_validation_implementation"
+  },
+  {
+    "status": "A",
+    "path": "assessment/examples/standard-enterprise-l1-graph-fixture.yaml",
+    "category": "assessment_or_validation_implementation"
+  },
+  {
+    "status": "A",
+    "path": "assessment/examples/standard-enterprise-l1-identity-fixture.yaml",
+    "category": "assessment_or_validation_implementation"
+  },
+  {
+    "status": "A",
+    "path": "assessment/examples/standard-enterprise-l1.yaml",
+    "category": "assessment_or_validation_implementation"
+  },
+  {
+    "status": "A",
+    "path": "assessment/test_validate_instance.py",
+    "category": "assessment_or_validation_implementation"
+  },
+  {
+    "status": "A",
+    "path": "assessment/validate_instance.py",
+    "category": "assessment_or_validation_implementation"
+  },
+  {
+    "status": "A",
+    "path": "composition/COMMON-CAUSE-FAILURES.md",
+    "category": "composition_profile_or_explanatory_material"
+  },
+  {
+    "status": "A",
+    "path": "composition/CONTROL-COMPOSITION-COVERAGE.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "composition/attack-scenarios.yaml",
+    "category": "composition_profile_or_explanatory_material"
+  },
+  {
+    "status": "A",
+    "path": "composition/attack-scenarios/W3-X01.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "composition/attack-scenarios/W3-X02.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "composition/attack-scenarios/W3-X03.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "composition/attack-scenarios/W3-X04.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "composition/attack-scenarios/W3-X05.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "composition/attack-scenarios/W3-X06.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "composition/attack-scenarios/W3-X07.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "composition/attack-scenarios/W3-X08.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "composition/attack-scenarios/W3-X09.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "composition/attack-scenarios/W3-X10.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "composition/attack-scenarios/W3-X11.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "composition/attack-scenarios/W3-X12.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "composition/attack-scenarios/W3-X13.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "composition/attack-scenarios/W3-X14.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "composition/attack-scenarios/W3-X15.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "composition/attack-scenarios/W3-X16.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "composition/attack-scenarios/W3-X17.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "composition/attack-scenarios/W3-X18.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "composition/attack-scenarios/W3-X19.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "composition/attack-scenarios/W3-X20.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "composition/attack-scenarios/W3-X21.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "composition/attack-scenarios/W3-X22.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "composition/attack-scenarios/W3-X23.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "composition/attack-scenarios/W3-X24.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "composition/attack-scenarios/W3-X25.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "composition/attack-scenarios/render_scenarios.py",
+    "category": "composition_profile_or_explanatory_material"
+  },
+  {
+    "status": "A",
+    "path": "composition/common-cause.yaml",
+    "category": "composition_profile_or_explanatory_material"
+  },
+  {
+    "status": "A",
+    "path": "composition/composition-invariants.md",
+    "category": "composition_profile_or_explanatory_material"
+  },
+  {
+    "status": "A",
+    "path": "composition/control-graph.yaml",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "composition/invariants.yaml",
+    "category": "composition_profile_or_explanatory_material"
+  },
+  {
+    "status": "A",
+    "path": "composition/security-properties.md",
+    "category": "composition_profile_or_explanatory_material"
+  },
+  {
+    "status": "A",
+    "path": "composition/trust-boundaries.md",
+    "category": "composition_profile_or_explanatory_material"
+  },
+  {
+    "status": "A",
+    "path": "composition/validation/extract_control_graph.py",
+    "category": "assessment_or_validation_implementation"
+  },
+  {
+    "status": "A",
+    "path": "composition/validation/finite_models.py",
+    "category": "assessment_or_validation_implementation"
+  },
+  {
+    "status": "A",
+    "path": "composition/validation/render_coverage.py",
+    "category": "assessment_or_validation_implementation"
+  },
+  {
+    "status": "A",
+    "path": "composition/validation/replay_assessment_redteam.py",
+    "category": "assessment_or_validation_implementation"
+  },
+  {
+    "status": "A",
+    "path": "composition/validation/test_finite_models.py",
+    "category": "assessment_or_validation_implementation"
+  },
+  {
+    "status": "A",
+    "path": "composition/validation/test_validate_wave3.py",
+    "category": "assessment_or_validation_implementation"
+  },
+  {
+    "status": "A",
+    "path": "composition/validation/validate_wave3.py",
+    "category": "assessment_or_validation_implementation"
+  },
+  {
+    "status": "A",
+    "path": "composition/validation/verify_phase0_snapshot.py",
+    "category": "assessment_or_validation_implementation"
+  },
+  {
+    "status": "A",
+    "path": "controls/CATALOG-FREEZE.md",
+    "category": "normative_catalog_and_approved_index_or_freeze"
+  },
+  {
+    "status": "A",
+    "path": "controls/CONTROL-CATALOG-SCHEMA-REVIEW.md",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "controls/CONTROL-CATALOG.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "controls/CONTROL-DEPENDENCY-GRAPH.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "controls/CONTROL-FAMILY-MAP.md",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "controls/GOLDEN-CONTROL-SCHEMA-REVIEW.md",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "controls/catalog-freeze.yaml",
+    "category": "normative_catalog_and_approved_index_or_freeze"
+  },
+  {
+    "status": "A",
+    "path": "controls/catalog-index.yaml",
+    "category": "normative_catalog_and_approved_index_or_freeze"
+  },
+  {
+    "status": "M",
+    "path": "controls/controls.yaml",
+    "category": "normative_catalog_and_approved_index_or_freeze"
+  },
+  {
+    "status": "A",
+    "path": "controls/families/W1-C01.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "controls/families/W1-C02.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "controls/families/W1-C03.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "controls/families/W1-C04.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "controls/families/W1-C05.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "controls/families/W1-C06.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "controls/families/W1-C07.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "controls/families/W1-C08.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "controls/families/W1-C09.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "controls/families/W1-C10.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "controls/families/W1-C11.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "controls/families/W1-C12.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "controls/families/W1-C13.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "controls/families/W1-C14.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "controls/families/W1-C15.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "controls/families/W1-C16.md",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "controls/golden/GOLDEN-CONTROLS.md",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "controls/golden/acceptance.yaml",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "controls/golden/authorization.yaml",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "controls/golden/delegation.yaml",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "controls/golden/egress.yaml",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "controls/golden/execution.yaml",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "controls/golden/revocation.yaml",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "controls/golden/supply-chain.yaml",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "controls/golden/telemetry.yaml",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "controls/validation/render_catalog.py",
+    "category": "assessment_or_validation_implementation"
+  },
+  {
+    "status": "A",
+    "path": "controls/validation/render_traceability.py",
+    "category": "assessment_or_validation_implementation"
+  },
+  {
+    "status": "A",
+    "path": "controls/validation/test_validate_catalog.py",
+    "category": "assessment_or_validation_implementation"
+  },
+  {
+    "status": "A",
+    "path": "controls/validation/validate_catalog.py",
+    "category": "assessment_or_validation_implementation"
+  },
+  {
+    "status": "A",
+    "path": "docs/README.md",
+    "category": "composition_profile_or_explanatory_material"
+  },
+  {
+    "status": "A",
+    "path": "docs/explanatory/ANTHROPIC-SDLC-TO-SASDLC.md",
+    "category": "composition_profile_or_explanatory_material"
+  },
+  {
+    "status": "A",
+    "path": "docs/explanatory/CONTROL-MAPPING-INDEX.md",
+    "category": "composition_profile_or_explanatory_material"
+  },
+  {
+    "status": "A",
+    "path": "docs/explanatory/HUMAN-VS-AGENT-CONTROLS.md",
+    "category": "composition_profile_or_explanatory_material"
+  },
+  {
+    "status": "A",
+    "path": "docs/explanatory/README.md",
+    "category": "composition_profile_or_explanatory_material"
+  },
+  {
+    "status": "A",
+    "path": "docs/explanatory/SDLC-TO-SASDLC.md",
+    "category": "composition_profile_or_explanatory_material"
+  },
+  {
+    "status": "A",
+    "path": "docs/explanatory/SOURCES.md",
+    "category": "composition_profile_or_explanatory_material"
+  },
+  {
+    "status": "A",
+    "path": "docs/explanatory/WORKED-WALKTHROUGH.md",
+    "category": "composition_profile_or_explanatory_material"
+  },
+  {
+    "status": "A",
+    "path": "profiles/PROFILE-SELECTION-GUIDE.md",
+    "category": "composition_profile_or_explanatory_material"
+  },
+  {
+    "status": "A",
+    "path": "profiles/hardened-enterprise-l2.md",
+    "category": "composition_profile_or_explanatory_material"
+  },
+  {
+    "status": "A",
+    "path": "profiles/high-security-product-l3.md",
+    "category": "composition_profile_or_explanatory_material"
+  },
+  {
+    "status": "A",
+    "path": "profiles/local-isolated-development.md",
+    "category": "composition_profile_or_explanatory_material"
+  },
+  {
+    "status": "A",
+    "path": "profiles/profile-index.yaml",
+    "category": "generated_view"
+  },
+  {
+    "status": "A",
+    "path": "profiles/render_profile_index.py",
+    "category": "composition_profile_or_explanatory_material"
+  },
+  {
+    "status": "A",
+    "path": "profiles/standard-enterprise-l1.md",
+    "category": "composition_profile_or_explanatory_material"
+  },
+  {
+    "status": "A",
+    "path": "research/change-proposals/control/README.md",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/change-proposals/schema/README.md",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/post-wave3-mapping/BASELINE.md",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/post-wave3-mapping/DECISION.md",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/post-wave3-mapping/VALIDATION.md",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/post-wave3-mapping/baseline-hashes.json",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/post-wave3-mapping/documentation-checks.json",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/post-wave3-mapping/entry-validation.json",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/post-wave3-mapping/final-wave3-integrity.json",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/post-wave3-mapping/source-fingerprints.json",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/post-wave3-mapping/validate_mapping.py",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/wave2/CONTROL-ADVERSARIAL-REVIEW.md",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/wave2/CONTROL-DERIVATION-LOG.md",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/wave2/CONTROL-EVIDENCE-REGISTER.md",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/wave2/CONTROL-TRACEABILITY.md",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/wave2/GOLDEN-CONTROL-ADVERSARIAL-REVIEW.md",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/wave2/GOLDEN-CONTROL-DECISION.md",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/wave2/GOLDEN-CONTROL-EVIDENCE.md",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/wave2/WAVE2-DECISION.md",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/wave2/WAVE2-WORK-PLAN.md",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/wave2/validation/catalog-results.json",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/wave2/validation/catalog_regressions.json",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/wave2/validation/catalog_regressions.py",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/wave2/validation/composition-results.json",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/wave2/validation/render-results.json",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/wave2/validation/results.json",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/wave2/validation/schema-shape-results.json",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/wave2/validation/validate_golden.py",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/wave3/ASSESSMENT-DESIGN.md",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/wave3/ASSESSMENT-MODEL-VALIDATION.md",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/wave3/COMPLETION-AUDIT.md",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/wave3/COMPOSITION-ATTACK-REGISTER.md",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/wave3/COMPOSITION-VALIDATION.md",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/wave3/FINAL-COMPOSITION-RED-TEAM.md",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/wave3/HUMAN-USABILITY-REVIEW.md",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/wave3/INPUT-MANIFEST.json",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/wave3/INSTRUCTION-RECHECK.md",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/wave3/INVENTORY.md",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/wave3/PROFILE-VALIDATION.md",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/wave3/WAVE3-DECISION.md",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/wave3/WAVE3-SPEC.md",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/wave3/WAVE3-WORK-PLAN.md",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/wave3/validation/README.md",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/wave3/validation/assessment-redteam-results.json",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/wave3/validation/existing-catalog-validation.json",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/wave3/validation/finite-model-results.json",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/wave3/validation/phase0-snapshot.json",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/wave3/validation/regression-results.json",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "A",
+    "path": "research/notes/wave3/validation/wave3-validation.json",
+    "category": "research_provenance_or_historical_golden"
+  },
+  {
+    "status": "M",
+    "path": "research/sources.md",
+    "category": "research_provenance_or_historical_golden"
+  }
+]

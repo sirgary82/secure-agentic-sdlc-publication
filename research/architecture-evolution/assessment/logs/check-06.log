@@ -1,0 +1,8 @@
+{
+  "status": "pass",
+  "model_count": 6,
+  "enumerated_inputs": 2630,
+  "manual_scenario_count": 25,
+  "manual_scenarios_executed": 0,
+  "weak_mutant_bypass_witnesses": 9
+}

@@ -1,0 +1,419 @@
+status: ASTRA_APPROVED_DERIVATION
+normative_change: false
+catalog_freeze_commit: 5258fdd
+meaning: Derived conditional requirements and inference limits; not new controls or
+  unconditional mathematical proofs.
+invariants:
+- id: I01
+  title: Identity is not authority
+  derived_requirement: A current authentic principal and admitted tool cannot admit
+    an operation unless the actual operation, tenant, resource and current grant authorize
+    it.
+  controls:
+  - SASDLC-IDENTITY-001
+  - SASDLC-AUTH-001
+  - SASDLC-SECRET-001
+  predicate_refs:
+  - IDENTITY-P2
+  - AUTH-P1
+  - AUTH-P2
+  evidence_refs:
+  - AUTH-E1
+  - AUTH-E2
+  - IDENTITY-E2
+  scope_and_limit: Resolved receiver and resource are trustworthy under the declared
+    base; caller assertions are not resolution.
+- id: I02
+  title: Credentials do not widen grants
+  derived_requirement: Possession, exchange or relaying of a credential cannot enlarge
+    its current externally enforced operation, recipient, resource, subject or validity
+    limits.
+  controls:
+  - SASDLC-SECRET-001
+  - SASDLC-AUTH-001
+  - SASDLC-EGRESS-001
+  predicate_refs:
+  - SECRET-P1
+  - SECRET-P2
+  - AUTH-P2
+  - EGRESS-P1
+  evidence_refs:
+  - AUTH-E2
+  - EGRESS-E1
+  - SECRET-E1
+  - SECRET-E2
+  scope_and_limit: Permitted theft within an already bounded bearer-token scope remains
+    an explicit residual.
+- id: I03
+  title: Descendants retain ancestor restrictions
+  derived_requirement: Every derived grant conjoins all applicable ancestor restrictions,
+    history, recipients, separation and validity through descendants, reparenting,
+    restoration and queued use.
+  controls:
+  - SASDLC-DELEG-001
+  - SASDLC-AUTH-001
+  - SASDLC-REVOKE-001
+  predicate_refs:
+  - DELEG-P1
+  - AUTH-P2
+  - REVOKE-P1
+  evidence_refs:
+  - AUTH-E2
+  - DELEG-E1
+  - REVOKE-E1
+  scope_and_limit: Independent grants are not descendants; I04 and shared sponsor
+    limits still constrain combinations.
+- id: I04
+  title: Combination needs authority
+  derived_requirement: Separate valid grants cannot be composed to perform an effect
+    forbidden by their applicable combination, separation or data-history restrictions
+    without a new protected authority decision authorizing that combination.
+  controls:
+  - SASDLC-DELEG-001
+  - SASDLC-AUTH-001
+  - SASDLC-DATA-001
+  - SASDLC-EGRESS-001
+  predicate_refs:
+  - DELEG-P1
+  - AUTH-P1
+  - DATA-P1
+  - EGRESS-P2
+  evidence_refs:
+  - AUTH-E1
+  - AUTH-E2
+  - DATA-E1
+  - DATA-E2
+  - DELEG-E1
+  - EGRESS-E1
+  - EGRESS-E2
+  scope_and_limit: Track protected observation/history and actual effect routes; this
+    is not a promise to infer arbitrary semantic influence.
+- id: I05
+  title: Aggregate limits survive concurrency and uncertainty
+  derived_requirement: All applicable owner/sponsor/window limits reserve use atomically
+    across roots and descendants; retries, uncertain effects and cancellation cannot
+    release or reuse capacity until receiver reconciliation or effective fencing permits
+    settlement.
+  controls:
+  - SASDLC-DELEG-001
+  - SASDLC-EXEC-001
+  - SASDLC-EVID-001
+  - SASDLC-REVOKE-001
+  predicate_refs:
+  - DELEG-P2
+  - DELEG-P3
+  - EXEC-P2
+  - EVID-P2
+  - REVOKE-P2
+  evidence_refs:
+  - DELEG-E2
+  - DELEG-E3
+  - EVID-E1
+  - EVID-E2
+  - EXEC-E1
+  - EXEC-E2
+  - REVOKE-E1
+  - REVOKE-E2
+  scope_and_limit: Accounting primitives, idempotency and receiver fencing are explicit
+    assumptions to test in an implementation.
+- id: I06
+  title: Data restrictions survive handoff
+  derived_requirement: Protected class, origin and producer-observation history conservatively
+    follow derivatives, queues, sessions, delegation and retained consumers; only
+    independently authorized and validated declassification or separation can relax
+    them.
+  controls:
+  - SASDLC-DATA-001
+  - SASDLC-RETAIN-001
+  - SASDLC-DELEG-001
+  - SASDLC-EGRESS-001
+  predicate_refs:
+  - DATA-P1
+  - DATA-P2
+  - RETAIN-P1
+  - RETAIN-P2
+  - DELEG-P1
+  - EGRESS-P1
+  evidence_refs:
+  - DATA-E1
+  - DATA-E2
+  - DELEG-E1
+  - EGRESS-E1
+  - RETAIN-E1
+  - RETAIN-E2
+  scope_and_limit: Do not promise general semantic taint detection. If history cannot
+    be bounded, restrict the whole compromise unit or its release paths.
+- id: I07
+  title: A host is not a recipient
+  derived_requirement: An allowed domain or service grants no permission to release
+    a particular class to an unapproved tenant, account, repository, resource, visibility
+    or transitive receiver.
+  controls:
+  - SASDLC-DATA-001
+  - SASDLC-EGRESS-001
+  - SASDLC-AUTH-001
+  predicate_refs:
+  - DATA-P1
+  - EGRESS-P1
+  - EGRESS-P2
+  - AUTH-P1
+  evidence_refs:
+  - AUTH-E1
+  - AUTH-E2
+  - DATA-E1
+  - DATA-E2
+  - EGRESS-E1
+  - EGRESS-E2
+  scope_and_limit: Apply at the actual release route, including evidence uploads,
+    relays and side channels in the declared scope.
+- id: I08
+  title: Admission does not confer authority
+  derived_requirement: Admitted content must remain bound to actual loaded state;
+    even a correctly admitted hostile component receives no operational authority
+    beyond independently enforced grants and containment.
+  controls:
+  - SASDLC-SUPPLY-001
+  - SASDLC-CONFIG-001
+  - SASDLC-EXEC-001
+  - SASDLC-AUTH-001
+  predicate_refs:
+  - SUPPLY-P1
+  - SUPPLY-P2
+  - CONFIG-P1
+  - EXEC-P2
+  - AUTH-P1
+  evidence_refs:
+  - AUTH-E1
+  - AUTH-E2
+  - CONFIG-E1
+  - CONFIG-E2
+  - EXEC-E1
+  - EXEC-E2
+  - SUPPLY-E1
+  - SUPPLY-E2
+  scope_and_limit: Correct content identity can coexist with malicious behavior; declared
+    suppliers and roots are not automatically trustworthy.
+- id: I09
+  title: Lineage is not semantic safety
+  derived_requirement: Genuine provenance, signature, reproducibility and admitted
+    identity establish only their specified lineage/integrity predicates; semantic
+    acceptance needs relevant methods and protected independent decisions with stated
+    limits.
+  controls:
+  - SASDLC-BUILD-001
+  - SASDLC-SUPPLY-001
+  - SASDLC-VERIFY-001
+  - SASDLC-ACCEPT-001
+  predicate_refs:
+  - BUILD-P1
+  - BUILD-P2
+  - SUPPLY-P2
+  - VERIFY-P1
+  - VERIFY-P2
+  - ACCEPT-P1
+  - ACCEPT-P2
+  evidence_refs:
+  - ACCEPT-E1
+  - ACCEPT-E2
+  - BUILD-E1
+  - BUILD-E2
+  - SUPPLY-E1
+  - SUPPLY-E2
+  - VERIFY-E1
+  - VERIFY-E2
+  scope_and_limit: Fallible semantic judgment may still miss a defect under an honest
+    bounded claim. Do not represent this as universal safety.
+- id: I10
+  title: Containment follows effective reach
+  derived_requirement: Every automatic or controllable helper, service, CI, queue
+    and persistent-state consumer under current grants must have supported limits
+    and handoffs; a sandbox around the nominal process cannot prove omitted paths
+    absent.
+  controls:
+  - SASDLC-CONFIG-001
+  - SASDLC-EXEC-001
+  - SASDLC-AUTH-001
+  - SASDLC-SUPPLY-001
+  predicate_refs:
+  - CONFIG-P1
+  - CONFIG-P2
+  - EXEC-P1
+  - EXEC-P2
+  - AUTH-P2
+  - SUPPLY-P2
+  evidence_refs:
+  - AUTH-E2
+  - CONFIG-E1
+  - CONFIG-E2
+  - EXEC-E1
+  - EXEC-E2
+  - SUPPLY-E1
+  - SUPPLY-E2
+  scope_and_limit: Stop current-grant reach only at genuinely new independently held
+    authority with protected criteria, facts, veto and use binding.
+- id: I11
+  title: Approval remains bound through use
+  derived_requirement: Required acceptance binds actual artifact/configuration, target,
+    operation, policy, material conditions and effect through use; substitution, replay
+    or invalidation requires revalidation before the dependent transition.
+  controls:
+  - SASDLC-ACCEPT-001
+  - SASDLC-AUTH-001
+  - SASDLC-CONFIG-001
+  - SASDLC-BUILD-001
+  predicate_refs:
+  - ACCEPT-P3
+  - AUTH-P2
+  - CONFIG-P1
+  - BUILD-P2
+  evidence_refs:
+  - ACCEPT-E3
+  - AUTH-E2
+  - BUILD-E1
+  - BUILD-E2
+  - CONFIG-E1
+  - CONFIG-E2
+  scope_and_limit: Approval does not itself supply resource authorization; remote
+    mutable preconditions need receiver-bound enforcement.
+- id: I12
+  title: Evidence is predicate specific
+  derived_requirement: Evidence may support only the precise predicate, actual scope,
+    subject, version and observer coverage it establishes; independent but irrelevant
+    or creator-correlated observations cannot establish a different material condition.
+  controls:
+  - SASDLC-EVID-001
+  - SASDLC-VERIFY-001
+  - SASDLC-ACCEPT-001
+  - SASDLC-ASSURE-001
+  predicate_refs:
+  - EVID-P1
+  - VERIFY-P1
+  - VERIFY-P2
+  - ACCEPT-P1
+  - ACCEPT-P2
+  - ASSURE-P1
+  evidence_refs:
+  - ACCEPT-E1
+  - ACCEPT-E2
+  - ASSURE-E1
+  - ASSURE-E2
+  - EVID-E1
+  - EVID-E2
+  - VERIFY-E1
+  - VERIFY-E2
+  scope_and_limit: A schema-valid evidence package is not proof of route completeness,
+    observer truth or sound semantic judgment.
+- id: I13
+  title: Observation cannot replace prevention
+  derived_requirement: Monitoring is detective. A required pre-effect evidence contract
+    must be established before new admission; a missing post-effect receipt retains
+    uncertainty and cannot retroactively prevent or reverse a completed effect.
+  controls:
+  - SASDLC-EVID-001
+  - SASDLC-AUTH-001
+  - SASDLC-DELEG-001
+  - SASDLC-ASSURE-001
+  predicate_refs:
+  - EVID-P2
+  - AUTH-P2
+  - DELEG-P3
+  - ASSURE-P2
+  evidence_refs:
+  - ASSURE-E1
+  - ASSURE-E2
+  - AUTH-E2
+  - DELEG-E3
+  - EVID-E1
+  - EVID-E2
+  scope_and_limit: Essential independently authorized safe operation can continue;
+    stop only unsupported dependent transitions, not blindly every service.
+- id: I14
+  title: Withdrawal must reach receivers and state
+  derived_requirement: Session revocation or process termination alone cannot establish
+    cessation of child, remote, credential, queue, lease or persistent effects; observe
+    effective receiver fencing and residual status within the declared deadline.
+  controls:
+  - SASDLC-REVOKE-001
+  - SASDLC-AUTH-001
+  - SASDLC-EXEC-001
+  - SASDLC-SECRET-001
+  - SASDLC-RETAIN-001
+  predicate_refs:
+  - REVOKE-P1
+  - REVOKE-P2
+  - AUTH-P2
+  - EXEC-P2
+  - SECRET-P2
+  - RETAIN-P2
+  evidence_refs:
+  - AUTH-E2
+  - EXEC-E1
+  - EXEC-E2
+  - RETAIN-E1
+  - RETAIN-E2
+  - REVOKE-E1
+  - REVOKE-E2
+  - SECRET-E1
+  - SECRET-E2
+  scope_and_limit: Pre-deadline leased or already committed effects may remain under
+    the stated contract; cancellation is not zero-latency erasure.
+- id: I15
+  title: Restart does not restore authority
+  derived_requirement: Recovery requires a genuinely new independent mandate and accepted
+    identity, configuration, material and state; it preserves exposure history, consumed/uncertain
+    budget and prior invalidations.
+  controls:
+  - SASDLC-REVOKE-001
+  - SASDLC-CONFIG-001
+  - SASDLC-SUPPLY-001
+  - SASDLC-RETAIN-001
+  - SASDLC-DELEG-001
+  predicate_refs:
+  - REVOKE-P3
+  - CONFIG-P2
+  - SUPPLY-P2
+  - RETAIN-P2
+  - DELEG-P3
+  evidence_refs:
+  - CONFIG-E1
+  - CONFIG-E2
+  - DELEG-E3
+  - RETAIN-E1
+  - RETAIN-E2
+  - REVOKE-E2
+  - SUPPLY-E1
+  - SUPPLY-E2
+  scope_and_limit: Known-good executable plus poisoned memory is not trusted recovery;
+    compensation has separate authority.
+- id: I16
+  title: Assurance joins cannot supply missing boundaries
+  derived_requirement: A current joined case requires each relied-on substantive boundary
+    and relevant fresh evidence for actual scope; changed policy, route, material,
+    threat or vulnerability status invalidates affected dependent use rather than
+    preserving a historic badge.
+  controls:
+  - SASDLC-ASSURE-001
+  - SASDLC-CONFIG-001
+  - SASDLC-ACCEPT-001
+  - SASDLC-EVID-001
+  - SASDLC-VULN-001
+  predicate_refs:
+  - ASSURE-P1
+  - ASSURE-P2
+  - CONFIG-P1
+  - ACCEPT-P2
+  - EVID-P2
+  - VULN-P1
+  - VULN-P2
+  evidence_refs:
+  - ACCEPT-E2
+  - ASSURE-E1
+  - ASSURE-E2
+  - CONFIG-E1
+  - CONFIG-E2
+  - EVID-E1
+  - EVID-E2
+  - VULN-E1
+  - VULN-E2
+  scope_and_limit: A profile or risk exception cannot waive an applicable L1 boundary
+    while retaining the same claim. Unknown provider facts remain unknown.

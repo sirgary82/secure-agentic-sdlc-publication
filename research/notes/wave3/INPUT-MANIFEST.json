@@ -1,0 +1,337 @@
+{
+  "manifest_version": "wave3-input-manifest-1",
+  "purpose": "Hash-pinned inventory of frozen source inputs for Wave 3 composition graph extraction.",
+  "source_commit": "68bac1543911dcaafe782852d9f0bb1ae6857bb1",
+  "baseline_scope": "Approved frozen framework/catalog source at the start of Wave 3 inventory; no deployment instance or assessment result.",
+  "counts": {
+    "controls": 17,
+    "predicates": 37,
+    "evidence_procedures": 36,
+    "conditional_joins": 135,
+    "join_kinds": {
+      "prerequisite": 122,
+      "supporting": 13
+    }
+  },
+  "join_semantics": "Each index dependency is an ordered conditional relation: dependent control -> referenced control. `when` is retained verbatim. Prerequisite and supporting meanings remain as defined in frozen catalog materials. Relations may be reciprocal/cyclic.",
+  "files": [
+    {
+      "path": "FRAMEWORK.md",
+      "group": "frozen_framework",
+      "sha256": "b7fa7db06dc3b624edbce14d8d73c9e1323e4727be27f4a840052b7da782026d",
+      "bytes": 5907
+    },
+    {
+      "path": "framework/assurance-levels.md",
+      "group": "frozen_framework",
+      "sha256": "266decc2def042b43efb93cf100388b90ccb5f8089e3b5281ae42041ee5e446c",
+      "bytes": 4397
+    },
+    {
+      "path": "framework/capability-levels.md",
+      "group": "frozen_framework",
+      "sha256": "6af4955eb078fe1d93707f57203e239a53274cfd4dc854e693988e78a389439b",
+      "bytes": 4725
+    },
+    {
+      "path": "framework/domains.md",
+      "group": "frozen_framework",
+      "sha256": "aede41759ee2c33a4777ff4b77ba799961e19faf2336b43df3fb1c344b8adf19",
+      "bytes": 5275
+    },
+    {
+      "path": "framework/domains/README.md",
+      "group": "frozen_framework",
+      "sha256": "f5777f0b1dbf411fa90db8ea8cea835aa0a35bf899efc57b5a78217a643f6198",
+      "bytes": 71
+    },
+    {
+      "path": "framework/lifecycle.md",
+      "group": "frozen_framework",
+      "sha256": "fc27c75b7b227b5d7b9861a67080048f9dc39c99dc3186e81e6d649a1e037e0c",
+      "bytes": 2833
+    },
+    {
+      "path": "framework/threat-model.md",
+      "group": "frozen_framework",
+      "sha256": "99dc0b7fce5fe9b3be208fed5c1c8bdac60235ffbfa0a486fe622f1b73434be0",
+      "bytes": 7542
+    },
+    {
+      "path": "controls/CONTROL-CATALOG.md",
+      "group": "normative_catalog",
+      "sha256": "094f0957ed7819dad1a6940bd0614da7cd15c98c58a2627f134083039beb20d1",
+      "bytes": 119844
+    },
+    {
+      "path": "controls/CONTROL-DEPENDENCY-GRAPH.md",
+      "group": "normative_catalog",
+      "sha256": "b85ce7c0970611b7222f9ef6f33cc287a0ac973eb8295d5bcf5f03e64b40017c",
+      "bytes": 54344
+    },
+    {
+      "path": "controls/CONTROL-FAMILY-MAP.md",
+      "group": "normative_catalog",
+      "sha256": "1abac21fc265cc0745e2954ebc24b0ff870ddadcfcbbe0b754c858e8d0f98fb6",
+      "bytes": 28397
+    },
+    {
+      "path": "controls/catalog-index.yaml",
+      "group": "normative_catalog",
+      "sha256": "cd60ce01ea44c675dd6d077952bb8a18eff44f91d7684ad5c669d6442b24ab5e",
+      "bytes": 26947
+    },
+    {
+      "path": "controls/control-schema.yaml",
+      "group": "normative_catalog",
+      "sha256": "63e04ff41cba4069eef264bd84272cab91ba01ae79a525fdab56688f8e2732af",
+      "bytes": 9015
+    },
+    {
+      "path": "controls/controls.yaml",
+      "group": "normative_catalog",
+      "sha256": "236b4aead887525ab0c7db77f7ff062a47950d00478b485501fd5d56ef038fee",
+      "bytes": 295651
+    },
+    {
+      "path": "controls/families/W1-C01.md",
+      "group": "normative_catalog",
+      "sha256": "d85b9174e988cbe0bfadcd3beb664c441c026f1ed6a1e0a0c4c64b44944bdfa1",
+      "bytes": 594
+    },
+    {
+      "path": "controls/families/W1-C02.md",
+      "group": "normative_catalog",
+      "sha256": "a82a4886a03240577aca81bd3846ac1d6bed765b5d5b5b17370037da4dda9532",
+      "bytes": 977
+    },
+    {
+      "path": "controls/families/W1-C03.md",
+      "group": "normative_catalog",
+      "sha256": "027b8b44802339b64b87f46201b86b6d61160fe3e067d8ca19150850a5a0f7f1",
+      "bytes": 599
+    },
+    {
+      "path": "controls/families/W1-C04.md",
+      "group": "normative_catalog",
+      "sha256": "33462c9fd3093e9f863ca18e3f255eb8369e461d34e25c2a46e26f9abed5a1d4",
+      "bytes": 617
+    },
+    {
+      "path": "controls/families/W1-C05.md",
+      "group": "normative_catalog",
+      "sha256": "e09a9f8623b710729158fdfd74371ef42567daf7c9e2f9043b7fae8a0ffade92",
+      "bytes": 1281
+    },
+    {
+      "path": "controls/families/W1-C06.md",
+      "group": "normative_catalog",
+      "sha256": "fc288193c021d12b109250997fbb2d4f958a6c352721c773635973878430fba2",
+      "bytes": 928
+    },
+    {
+      "path": "controls/families/W1-C07.md",
+      "group": "normative_catalog",
+      "sha256": "efab743f153756d73088279cc43bd26644734d6be6ccefc59f8716d7dd1915db",
+      "bytes": 516
+    },
+    {
+      "path": "controls/families/W1-C08.md",
+      "group": "normative_catalog",
+      "sha256": "79cde569e2c81663e6282af5a477720d5a65214827a357af6389528698d85777",
+      "bytes": 491
+    },
+    {
+      "path": "controls/families/W1-C09.md",
+      "group": "normative_catalog",
+      "sha256": "0ddc1f899e3a9a76093369962587dcdd7a3c4566c1020d158c00a9625a1ad1ce",
+      "bytes": 1185
+    },
+    {
+      "path": "controls/families/W1-C10.md",
+      "group": "normative_catalog",
+      "sha256": "38887628233a2af1fb1886c0c9b84eadec8d90db035222b6727503241d04916f",
+      "bytes": 882
+    },
+    {
+      "path": "controls/families/W1-C11.md",
+      "group": "normative_catalog",
+      "sha256": "c18e53246828a5cf86de88fc3bde97e005a3688c47b80a9c8bf05e23a0ce01ff",
+      "bytes": 640
+    },
+    {
+      "path": "controls/families/W1-C12.md",
+      "group": "normative_catalog",
+      "sha256": "6867980db89e8f943d2f00b92b2f40d8b9408d06d252a6d54195d180c17e5d19",
+      "bytes": 864
+    },
+    {
+      "path": "controls/families/W1-C13.md",
+      "group": "normative_catalog",
+      "sha256": "83089668f3f15c3dcb2a18c7b2d3dddd1119d4cf8ff4f64b0ba9f83af41f76b5",
+      "bytes": 1277
+    },
+    {
+      "path": "controls/families/W1-C14.md",
+      "group": "normative_catalog",
+      "sha256": "d0fd4e61c0a440f3ed6ca6bd4d0a25410adc1c2410a4e78596f86fabf7d19d25",
+      "bytes": 538
+    },
+    {
+      "path": "controls/families/W1-C15.md",
+      "group": "normative_catalog",
+      "sha256": "dbfcc43205347ce15ce276a0b4d05440d301f2b7a37da5602c32ac8cfd19b5cc",
+      "bytes": 982
+    },
+    {
+      "path": "controls/families/W1-C16.md",
+      "group": "normative_catalog",
+      "sha256": "37cc78328b7152f21fc11fd5943ffec97c1632f090f8d02f883886a92e7ec6e1",
+      "bytes": 603
+    },
+    {
+      "path": "research/notes/wave2/CONTROL-ADVERSARIAL-REVIEW.md",
+      "group": "wave2_decision_derivation_evidence_adversarial_traceability",
+      "sha256": "93ea7ef96464693615f8bb0f6ea05c1ffd55513768b5a0dfc41280ca81701078",
+      "bytes": 71174
+    },
+    {
+      "path": "research/notes/wave2/CONTROL-DERIVATION-LOG.md",
+      "group": "wave2_decision_derivation_evidence_adversarial_traceability",
+      "sha256": "2140d5abebff9b1a74091d3a13a14f15242aae109276c2ddc5c5ac46b08fe67d",
+      "bytes": 10518
+    },
+    {
+      "path": "research/notes/wave2/CONTROL-EVIDENCE-REGISTER.md",
+      "group": "wave2_decision_derivation_evidence_adversarial_traceability",
+      "sha256": "1b359d7ee2d27700320703ca58f09035656ee290b465aefbea10a795e3139e4a",
+      "bytes": 26423
+    },
+    {
+      "path": "research/notes/wave2/CONTROL-TRACEABILITY.md",
+      "group": "wave2_decision_derivation_evidence_adversarial_traceability",
+      "sha256": "c5d5c09857e50c9d7e8924e9cf38b63dac811f7636533a4416acdc4fbf38373d",
+      "bytes": 16381
+    },
+    {
+      "path": "research/notes/wave2/GOLDEN-CONTROL-ADVERSARIAL-REVIEW.md",
+      "group": "wave2_decision_derivation_evidence_adversarial_traceability",
+      "sha256": "b3c178039fc353dc6d8f58a87f7b3b9d9dcbe6dfb659c5ed0a0d7a2e45c73ff2",
+      "bytes": 47804
+    },
+    {
+      "path": "research/notes/wave2/GOLDEN-CONTROL-EVIDENCE.md",
+      "group": "wave2_decision_derivation_evidence_adversarial_traceability",
+      "sha256": "dfda23bfae5fe147830e79856048e53f611ef0f177a02942fc32d09a71fce874",
+      "bytes": 20190
+    },
+    {
+      "path": "research/notes/wave2/WAVE2-DECISION.md",
+      "group": "wave2_decision_derivation_evidence_adversarial_traceability",
+      "sha256": "202347646480255ec93708bdcbac1339bdf3b5f7ee3214f2e1f60a4f07232921",
+      "bytes": 17273
+    },
+    {
+      "path": "assessment/ASSESSMENT-MODEL-NOTES.md",
+      "group": "assessment_boundary",
+      "sha256": "d241088bb2fa56c3320a22fb4541a9cd5c83482beabc8dd99336b3dccb6ec15c",
+      "bytes": 5204
+    },
+    {
+      "path": "assessment/README.md",
+      "group": "assessment_boundary",
+      "sha256": "795bae3ec68f5756b2ecd7efed2f1bed5e4fa8323032a918c1306d6b6d0bc109",
+      "bytes": 2141
+    },
+    {
+      "path": "research/notes/wave1.5/A-authority-model.md",
+      "group": "wave1_5_architecture_and_relevant_decisions",
+      "sha256": "ea14f84975413c24a1779e2593b0f2f3a5d76041e6a511329532adea56cab536",
+      "bytes": 30908
+    },
+    {
+      "path": "research/notes/wave1.5/ARCHITECTURE-DECISION.md",
+      "group": "wave1_5_architecture_and_relevant_decisions",
+      "sha256": "bc858a1acd366caf86ee44ec2054467c3da7eb920b06789bc1607266e4680c41",
+      "bytes": 22700
+    },
+    {
+      "path": "research/notes/wave1.5/B-acceptance-independence.md",
+      "group": "wave1_5_architecture_and_relevant_decisions",
+      "sha256": "2c6fcc2e691391fe648e9c2a30d4ee4522d2dee4e37a5bab9965abc48a30e81d",
+      "bytes": 29653
+    },
+    {
+      "path": "research/notes/wave1.5/C-effective-execution-boundary.md",
+      "group": "wave1_5_architecture_and_relevant_decisions",
+      "sha256": "e919fd0d45e2b234efcd682bca700063cad006778672e78397438fae2db9a528",
+      "bytes": 29696
+    },
+    {
+      "path": "research/notes/wave1.5/D-assurance-profiles.md",
+      "group": "wave1_5_architecture_and_relevant_decisions",
+      "sha256": "5463235f2fda6733615d98b1457c25689ec793957d6672c89f99f2e8d3db13c4",
+      "bytes": 37612
+    },
+    {
+      "path": "research/notes/wave1.5/E-taxonomy-bakeoff.md",
+      "group": "wave1_5_architecture_and_relevant_decisions",
+      "sha256": "824b585af8ab2104411f5faf02e83b0436fad8dc43cbc211ae948a0b274e637d",
+      "bytes": 31216
+    },
+    {
+      "path": "research/notes/wave1.5/F-adversarial-validation.md",
+      "group": "wave1_5_architecture_and_relevant_decisions",
+      "sha256": "cdf67b518dac23ccce5a1c5591b53161f9ea7b5a31b3feb690f42e805ecc2e62",
+      "bytes": 32899
+    },
+    {
+      "path": "research/notes/wave1.5/control-schema-fragment.yaml",
+      "group": "wave1_5_architecture_and_relevant_decisions",
+      "sha256": "63e04ff41cba4069eef264bd84272cab91ba01ae79a525fdab56688f8e2732af",
+      "bytes": 9015
+    },
+    {
+      "path": "research/notes/wave1.5/proposed-framework/FRAMEWORK.md",
+      "group": "wave1_5_architecture_and_relevant_decisions",
+      "sha256": "ab4827f3c69bda8903f12025ac82e06c82e38e8f9e14242e2f7d81b10753e741",
+      "bytes": 4937
+    },
+    {
+      "path": "research/notes/wave1.5/proposed-framework/controls/control-schema.yaml",
+      "group": "wave1_5_architecture_and_relevant_decisions",
+      "sha256": "63e04ff41cba4069eef264bd84272cab91ba01ae79a525fdab56688f8e2732af",
+      "bytes": 9015
+    },
+    {
+      "path": "research/notes/wave1.5/proposed-framework/framework/assurance-levels.md",
+      "group": "wave1_5_architecture_and_relevant_decisions",
+      "sha256": "787e79a0664243b7ad7acbce062a0de7bc060a0ee5c5389b26901f9f539f79a1",
+      "bytes": 4276
+    },
+    {
+      "path": "research/notes/wave1.5/proposed-framework/framework/capability-levels.md",
+      "group": "wave1_5_architecture_and_relevant_decisions",
+      "sha256": "5b722bd014638435f18d363ad318908abe2a3683478eaa1b4536b4097a1f15a7",
+      "bytes": 4492
+    },
+    {
+      "path": "research/notes/wave1.5/proposed-framework/framework/domains.md",
+      "group": "wave1_5_architecture_and_relevant_decisions",
+      "sha256": "019e958ae1018d1c722a8d46f041a4fd3d51b107dc8477089086bc0beead277f",
+      "bytes": 5168
+    },
+    {
+      "path": "research/notes/wave1.5/proposed-framework/framework/lifecycle.md",
+      "group": "wave1_5_architecture_and_relevant_decisions",
+      "sha256": "6b31dd46d7c087715add64e4953f75aa59e611f983ffbeb1bd5d883800fe4b41",
+      "bytes": 2764
+    },
+    {
+      "path": "research/notes/wave1.5/proposed-framework/framework/threat-model.md",
+      "group": "wave1_5_architecture_and_relevant_decisions",
+      "sha256": "2eefbcc4b3687d50d6f9ef3bae45e073d3e0ce1d462067974ccb5c77651d992f",
+      "bytes": 7225
+    }
+  ]
+}

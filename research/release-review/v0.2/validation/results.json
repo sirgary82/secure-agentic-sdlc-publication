@@ -1,0 +1,226 @@
+{
+  "tested_commit": "1fed951486e9776b3f602f65ef3ba12a9e612051",
+  "tested_tree": "7c2ebb45642cb9004639cb15600a84216025bb2e",
+  "python": "3.12.12 | packaged by conda-forge | (main, Oct 22 2025, 23:25:55) [GCC 14.3.0]",
+  "PyYAML": "6.0.3",
+  "jsonschema": "4.26.0",
+  "mode": "full",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "release-integrity",
+      "result": "PASS",
+      "errors": []
+    },
+    {
+      "name": "unit-controls",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "controls/validation",
+        "-p",
+        "test_*.py"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "log": "unit-controls.log"
+    },
+    {
+      "name": "unit-composition",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "composition/validation",
+        "-p",
+        "test_*.py"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "log": "unit-composition.log"
+    },
+    {
+      "name": "unit-assessment",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "assessment",
+        "-p",
+        "test_*.py"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "log": "unit-assessment.log"
+    },
+    {
+      "name": "catalog",
+      "command": [
+        "python3",
+        "controls/validation/validate_catalog.py",
+        "--require-complete",
+        "--skip-baseline",
+        "--results",
+        "/tmp/sasdlc-v02-final/catalog.json"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "log": "catalog.log"
+    },
+    {
+      "name": "freeze",
+      "command": [
+        "python3",
+        "composition/validation/verify_phase0_snapshot.py"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "log": "freeze.log"
+    },
+    {
+      "name": "finite",
+      "command": [
+        "python3",
+        "composition/validation/finite_models.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "log": "finite.log"
+    },
+    {
+      "name": "replay",
+      "command": [
+        "python3",
+        "composition/validation/replay_assessment_redteam.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "log": "replay.log"
+    },
+    {
+      "name": "graph",
+      "command": [
+        "python3",
+        "composition/validation/extract_control_graph.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "log": "graph.log"
+    },
+    {
+      "name": "scenarios",
+      "command": [
+        "python3",
+        "composition/attack-scenarios/render_scenarios.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "log": "scenarios.log"
+    },
+    {
+      "name": "coverage",
+      "command": [
+        "python3",
+        "composition/validation/render_coverage.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "log": "coverage.log"
+    },
+    {
+      "name": "profiles",
+      "command": [
+        "python3",
+        "profiles/render_profile_index.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "log": "profiles.log"
+    },
+    {
+      "name": "examples",
+      "command": [
+        "python3",
+        "assessment/examples/build_examples.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "log": "examples.log"
+    },
+    {
+      "name": "wave3",
+      "command": [
+        "python3",
+        "composition/validation/validate_wave3.py",
+        "--require-complete",
+        "--output",
+        "/tmp/sasdlc-v02-final/wave3.json"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "log": "wave3.log"
+    },
+    {
+      "name": "catalog-render",
+      "command": [
+        "python3",
+        "controls/validation/render_catalog.py",
+        "--out-dir",
+        "/tmp/sasdlc-release-rsrsuhzx/render"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "log": "catalog-render.log"
+    },
+    {
+      "name": "catalog-render-equality",
+      "result": "PASS",
+      "errors": []
+    },
+    {
+      "name": "mapping-raw",
+      "command": [
+        "python3",
+        "research/notes/post-wave3-mapping/validate_mapping.py"
+      ],
+      "exit_code": 1,
+      "result": "EXPECTED_HISTORICAL_SCOPE_FAILURE",
+      "log": "mapping-raw.log"
+    },
+    {
+      "name": "mapping-current-semantics",
+      "result": "PASS",
+      "errors": [],
+      "condition": "Exact metadata integrity independently checked; no frozen-file exception allowed."
+    },
+    {
+      "name": "traceability-render",
+      "command": [
+        "python3",
+        "controls/validation/render_traceability.py"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "log": "traceability-render.log"
+    },
+    {
+      "name": "traceability-equality",
+      "result": "PASS"
+    }
+  ],
+  "limits": "Structural/synthetic/reference validation only. Known AE-001/002 are not fixed or treated as security passes."
+}

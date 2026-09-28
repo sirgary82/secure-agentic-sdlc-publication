@@ -1,0 +1,97 @@
+{
+  "status": "pass",
+  "date": "2026-09-27",
+  "files_regenerated_and_compared": 18,
+  "checks": [
+    {
+      "path": "controls/CONTROL-CATALOG.md",
+      "identical": true,
+      "sha256": "094f0957ed7819dad1a6940bd0614da7cd15c98c58a2627f134083039beb20d1"
+    },
+    {
+      "path": "controls/families/W1-C01.md",
+      "identical": true,
+      "sha256": "d85b9174e988cbe0bfadcd3beb664c441c026f1ed6a1e0a0c4c64b44944bdfa1"
+    },
+    {
+      "path": "controls/families/W1-C02.md",
+      "identical": true,
+      "sha256": "a82a4886a03240577aca81bd3846ac1d6bed765b5d5b5b17370037da4dda9532"
+    },
+    {
+      "path": "controls/families/W1-C03.md",
+      "identical": true,
+      "sha256": "027b8b44802339b64b87f46201b86b6d61160fe3e067d8ca19150850a5a0f7f1"
+    },
+    {
+      "path": "controls/families/W1-C04.md",
+      "identical": true,
+      "sha256": "33462c9fd3093e9f863ca18e3f255eb8369e461d34e25c2a46e26f9abed5a1d4"
+    },
+    {
+      "path": "controls/families/W1-C05.md",
+      "identical": true,
+      "sha256": "e09a9f8623b710729158fdfd74371ef42567daf7c9e2f9043b7fae8a0ffade92"
+    },
+    {
+      "path": "controls/families/W1-C06.md",
+      "identical": true,
+      "sha256": "fc288193c021d12b109250997fbb2d4f958a6c352721c773635973878430fba2"
+    },
+    {
+      "path": "controls/families/W1-C07.md",
+      "identical": true,
+      "sha256": "efab743f153756d73088279cc43bd26644734d6be6ccefc59f8716d7dd1915db"
+    },
+    {
+      "path": "controls/families/W1-C08.md",
+      "identical": true,
+      "sha256": "79cde569e2c81663e6282af5a477720d5a65214827a357af6389528698d85777"
+    },
+    {
+      "path": "controls/families/W1-C09.md",
+      "identical": true,
+      "sha256": "0ddc1f899e3a9a76093369962587dcdd7a3c4566c1020d158c00a9625a1ad1ce"
+    },
+    {
+      "path": "controls/families/W1-C10.md",
+      "identical": true,
+      "sha256": "38887628233a2af1fb1886c0c9b84eadec8d90db035222b6727503241d04916f"
+    },
+    {
+      "path": "controls/families/W1-C11.md",
+      "identical": true,
+      "sha256": "c18e53246828a5cf86de88fc3bde97e005a3688c47b80a9c8bf05e23a0ce01ff"
+    },
+    {
+      "path": "controls/families/W1-C12.md",
+      "identical": true,
+      "sha256": "6867980db89e8f943d2f00b92b2f40d8b9408d06d252a6d54195d180c17e5d19"
+    },
+    {
+      "path": "controls/families/W1-C13.md",
+      "identical": true,
+      "sha256": "83089668f3f15c3dcb2a18c7b2d3dddd1119d4cf8ff4f64b0ba9f83af41f76b5"
+    },
+    {
+      "path": "controls/families/W1-C14.md",
+      "identical": true,
+      "sha256": "d0fd4e61c0a440f3ed6ca6bd4d0a25410adc1c2410a4e78596f86fabf7d19d25"
+    },
+    {
+      "path": "controls/families/W1-C15.md",
+      "identical": true,
+      "sha256": "dbfcc43205347ce15ce276a0b4d05440d301f2b7a37da5602c32ac8cfd19b5cc"
+    },
+    {
+      "path": "controls/families/W1-C16.md",
+      "identical": true,
+      "sha256": "37cc78328b7152f21fc11fd5943ffec97c1632f090f8d02f883886a92e7ec6e1"
+    },
+    {
+      "path": "research/notes/wave2/CONTROL-TRACEABILITY.md",
+      "identical": true,
+      "sha256": "c5d5c09857e50c9d7e8924e9cf38b63dac811f7636533a4416acdc4fbf38373d"
+    }
+  ]
+}

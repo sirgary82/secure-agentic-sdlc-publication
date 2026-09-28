@@ -1,0 +1,167 @@
+{
+  "scope": "Anonymous official-source response-byte fingerprints; semantic reading used the web retrieval tool. Dynamic HTML hashes identify this fetch, not an immutable product release. No complete copyrighted source copies retained.",
+  "sources": {
+    "ant-intent": {
+      "url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/capture-intent",
+      "resolved_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/capture-intent",
+      "status": 200,
+      "content_type": "text/html",
+      "sha256_response_bytes": "b45cdb180aa8bf08f6493a7f54791c284c8c1f53752540cd07091ce4e3ca062c",
+      "byte_count": 59165,
+      "retrieved_at_utc": "2026-09-28T05:41:38.439018+00:00"
+    },
+    "ant-design": {
+      "url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/requirements-and-design",
+      "resolved_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/requirements-and-design",
+      "status": 200,
+      "content_type": "text/html",
+      "sha256_response_bytes": "78ace0fc60f9be356dbe4458e8b5d16ce0fb3abc37d059536be9c19db69905ed",
+      "byte_count": 59350,
+      "retrieved_at_utc": "2026-09-28T05:41:38.434826+00:00"
+    },
+    "ant-plan": {
+      "url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/plan-mode",
+      "resolved_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/plan-mode",
+      "status": 200,
+      "content_type": "text/html",
+      "sha256_response_bytes": "33ecfb76553c9f60c54eef0a7a36240190532f7606a1a4b84167a57bd5326bcf",
+      "byte_count": 62598,
+      "retrieved_at_utc": "2026-09-28T05:41:38.445014+00:00"
+    },
+    "ant-context": {
+      "url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/claude-md",
+      "resolved_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/claude-md",
+      "status": 200,
+      "content_type": "text/html",
+      "sha256_response_bytes": "9402320dfd6d143634040fe5ac53879de267a16efc0058dcf53a3bfc6124194d",
+      "byte_count": 54711,
+      "retrieved_at_utc": "2026-09-28T05:41:38.448210+00:00"
+    },
+    "ant-skills": {
+      "url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/skills-as-institutional-knowledge",
+      "resolved_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/skills-as-institutional-knowledge",
+      "status": 200,
+      "content_type": "text/html",
+      "sha256_response_bytes": "db6c2299a55556189e5ad199115ed862bda13f10c4e5c864dd1440b2997f8099",
+      "byte_count": 58182,
+      "retrieved_at_utc": "2026-09-28T05:41:38.491838+00:00"
+    },
+    "ant-parallel": {
+      "url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/parallel-sessions-and-subagents",
+      "resolved_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/parallel-sessions-and-subagents",
+      "status": 200,
+      "content_type": "text/html",
+      "sha256_response_bytes": "4bd121bdf146bd333e1d2db9173dab5c2658da8dbd5e623ad2d94052bfa7e7d1",
+      "byte_count": 57671,
+      "retrieved_at_utc": "2026-09-28T05:41:38.490238+00:00"
+    },
+    "ant-feedback": {
+      "url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/give-claude-a-feedback-loop",
+      "resolved_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/give-claude-a-feedback-loop",
+      "status": 200,
+      "content_type": "text/html",
+      "sha256_response_bytes": "d66cc87a7a37c6c0cb3ccd8dfe93a07872e056b188f84adf36f8f65265dc21cd",
+      "byte_count": 58544,
+      "retrieved_at_utc": "2026-09-28T05:41:38.485425+00:00"
+    },
+    "ant-evals": {
+      "url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/continuous-evals-in-ci",
+      "resolved_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/continuous-evals-in-ci",
+      "status": 200,
+      "content_type": "text/html",
+      "sha256_response_bytes": "0e2f6bf1d0ee2032fdde3d2a05df0487013ae17e97464b2818f4003d5e7fcefd",
+      "byte_count": 54924,
+      "retrieved_at_utc": "2026-09-28T05:41:38.487061+00:00"
+    },
+    "ant-review": {
+      "url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/ai-in-the-pr-review-loop",
+      "resolved_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/ai-in-the-pr-review-loop",
+      "status": 200,
+      "content_type": "text/html",
+      "sha256_response_bytes": "c4834ac73af1a7e9906f1782d2f62b46dcc6e86c218b42046d739b8d5e3ef557",
+      "byte_count": 59243,
+      "retrieved_at_utc": "2026-09-28T05:41:38.525054+00:00"
+    },
+    "ant-hooks": {
+      "url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/hooks-as-approval-gates",
+      "resolved_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/hooks-as-approval-gates",
+      "status": 200,
+      "content_type": "text/html",
+      "sha256_response_bytes": "3ba5c3dffb2ada59145c4ef312b1e57a27fff8c1fdaacf3d4158a318a71dfde7",
+      "byte_count": 66486,
+      "retrieved_at_utc": "2026-09-28T05:41:38.524653+00:00"
+    },
+    "ant-delivery": {
+      "url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/ci-cd-integration-and-deployment",
+      "resolved_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/ci-cd-integration-and-deployment",
+      "status": 200,
+      "content_type": "text/html",
+      "sha256_response_bytes": "24e4afb0954da1fc5a1484ca8ad2f2fb6c0f5390e29661693e1d9cbcc6466cfb",
+      "byte_count": 57473,
+      "retrieved_at_utc": "2026-09-28T05:41:38.528263+00:00"
+    },
+    "ant-metrics": {
+      "url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/closing-the-loop-on-metrics",
+      "resolved_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/closing-the-loop-on-metrics",
+      "status": 200,
+      "content_type": "text/html",
+      "sha256_response_bytes": "befd86dc3134ef78199020ac17945cbf5b8bfa4c57fbd1b5fde64a25c77fa070",
+      "byte_count": 63079,
+      "retrieved_at_utc": "2026-09-28T05:41:38.533723+00:00"
+    },
+    "anthropic-article": {
+      "url": "https://claude.com/blog/the-ai-native-sdlc-playbook",
+      "resolved_url": "https://claude.com/blog/the-ai-native-sdlc-playbook",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "sha256_response_bytes": "5ce6bd168670b5c9cd6800321ba3aa3fe62222b25cb94d11c02622ced4021bbe",
+      "byte_count": 642848,
+      "retrieved_at_utc": "2026-09-28T05:41:38.582546+00:00"
+    },
+    "anthropic-course": {
+      "url": "https://academy.claude.com/courses/ai-native-sdlc-playbook",
+      "resolved_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook",
+      "status": 200,
+      "content_type": "text/html",
+      "sha256_response_bytes": "3af6d365b3f01373c915d93e891a5cc71166fa8a3bc1de938ab0d6dc44cd46c9",
+      "byte_count": 52238,
+      "retrieved_at_utc": "2026-09-28T05:41:38.563329+00:00"
+    },
+    "anthropic-security": {
+      "url": "https://claude.com/blog/how-anthropic-secures-its-ai-native-software-development-lifecycle",
+      "resolved_url": "https://claude.com/blog/how-anthropic-secures-its-ai-native-software-development-lifecycle",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "sha256_response_bytes": "07075bc3ad7f0357d6f5453134e3206fa0b07b2675f74cc7e8f2db6864d20c4b",
+      "byte_count": 577954,
+      "retrieved_at_utc": "2026-09-28T05:41:38.583427+00:00"
+    },
+    "claude-settings": {
+      "url": "https://code.claude.com/docs/en/settings",
+      "resolved_url": "https://code.claude.com/docs/en/settings",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "sha256_response_bytes": "b8d4e5844e56f0626f71d69336dec3b1d9483967f4c085b03238e7a9325b4e21",
+      "byte_count": 676395,
+      "retrieved_at_utc": "2026-09-28T05:41:38.607798+00:00"
+    },
+    "nist-ssdf": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf",
+      "resolved_url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf",
+      "status": 200,
+      "content_type": "application/pdf",
+      "sha256_response_bytes": "617746e553a9e2da49bfbd4eef0dfc3094758a39b869314e4173ac36605cde22",
+      "byte_count": 739891,
+      "retrieved_at_utc": "2026-09-28T05:41:39.373528+00:00"
+    },
+    "nist-project": {
+      "url": "https://csrc.nist.gov/projects/ssdf",
+      "resolved_url": "https://csrc.nist.gov/projects/ssdf",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "sha256_response_bytes": "dc5fa5d63b48bfbf08b26ec32c0c1e6258cbc682340ccf6d34c5d3c640980128",
+      "byte_count": 58206,
+      "retrieved_at_utc": "2026-09-28T05:41:38.985689+00:00"
+    }
+  }
+}

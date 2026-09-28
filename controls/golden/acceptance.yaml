@@ -1,0 +1,205 @@
+schema_version: wave1.5-proposed
+controls:
+  - id: SASDLC-ACCEPT-001
+    domain: D7
+    title: Independently accept each material transition on relevant evidence
+    status: proposed
+    objective: Prevent a creator or compromised verifier from solely approving its own consequential change or effect.
+    statement: >-
+      For each material workflow activation, source/artifact promotion or consequential
+      effect, D7 shall name the protected criteria, actual subject/target/action,
+      required predicate-specific observations, competent acceptance authority and
+      genuine veto. For each material predicate, the creator or declared compromised
+      actor shall be unable to alter protected criteria, fabricate or omit required
+      observations without invalidating acceptance, or authorize or bypass the veto.
+      Qualified humans with actual decision authority accept material consequential
+      changes by default. Independently governed automation is limited to explicitly
+      bounded routine classes with protected criteria, relevant evidence and veto;
+      its standing permitted effects remain reachable A3. Distinguish
+      exact invariants, bounded test/scan findings, fallible semantic judgment and
+      business authorization; an independent but irrelevant check cannot replace a
+      missing relevant one. Bind accepted identity and mutable preconditions through
+      actual use with D2/D4/D6/resource enforcers. Missing mandatory evidence holds
+      the dependent new transition. Verifier tools and hostile samples remain confined
+      away from management authority.
+    rationale: A second agent, signed pass or human click can still rely wholly on creator-selected evidence, stale subject state or a poisoned summary.
+    property:
+      outcome: Each material transition uses protected relevant predicates and independent veto, then consumes the actual accepted subject and target under current authority.
+      scope: Named workflow composition activation, authoritative source/policy/artifact promotion and consequential effect acceptance under the declared compromise model.
+      losses:
+        - Creator-controlled evidence or policy causes false acceptance.
+        - Approved subject or target is substituted before consequential use.
+        - Privileged scanner or reviewer tools are compromised by hostile analysis input.
+      adversary:
+        - Compromised creator controls proposals, tests, summaries, task workspace and presented context.
+        - Hostile source/sample can execute within a verifier's analysis role; protected criterion, verifier and accepting roots remain trusted at L1.
+      trusted_base:
+        - Independently governed D7 criteria and acceptance authority with genuine veto.
+        - D4 confined verifier platform and surviving observation sources.
+        - D2 effect grant, D6 subject identity and actual D4/resource use-time custody.
+      predicates:
+        - id: ACCEPT-P1
+          condition: Every material acceptance predicate has criteria protected against the creator and declared compromised actor, relevant required observations that actor cannot fabricate or silently omit, and an authorized veto that actor cannot bypass; shared dependencies are declared.
+          kind: authority_decision
+          materiality: A nominal independent reviewer can pass while a creator controls the fact that matters.
+          criteria_owner: D7 acceptance-policy owner with substantive requirement owners.
+          acceptance_owner: D7 independent acceptance owner.
+          evidence_refs: [ACCEPT-E1, ACCEPT-E2]
+        - id: ACCEPT-P2
+          condition: Required test/scan/semantic observations are relevant to their material predicate, originate beyond declared compromise and record fail, skip and unknown distinctly.
+          kind: bounded_observation
+          materiality: An authentic but false, skipped or irrelevant pass can authorize unsafe promotion.
+          criteria_owner: D7 verification owner.
+          acceptance_owner: D7 independent acceptance owner.
+          evidence_refs: [ACCEPT-E2]
+        - id: ACCEPT-P3
+          condition: Accepted workflow, source/artifact or effect refers to the actual immutable or constrained subject, operation, target and mutable preconditions through use under current D2 authority.
+          kind: precise_invariant
+          materiality: Replay, substitution or target drift defeats otherwise valid independent acceptance.
+          criteria_owner: D7 effect/workflow acceptance owner with D2/D4/D6 for separate facts.
+          acceptance_owner: D7 independent acceptance owner.
+          evidence_refs: [ACCEPT-E3]
+      residuals:
+        - Genuinely independent qualified judgment can still miss harmful semantics; accepted provenance never proves benign behavior.
+        - Shared trusted requirements or provider can create correlated errors; state those dependencies rather than assume model diversity.
+    applicability:
+      rule: Apply when AI-influenced output, workflow change or evidence can become authoritative or cause a consequential effect; A0 advice is included if later acceptance depends on it.
+      capabilities: [A0, A1, A2, A3]
+      lifecycle: [plan, design, build, test, deploy, maintain]
+      consequences:
+        - Unsafe workflow activation, source merge, signing, publication, deployment or policy change.
+        - False assurance from a compromised creator, verifier or stale approval.
+      prerequisites:
+        - C01/C16 joined scope, losses, material predicate and owner record.
+        - C02 independent identities and C08 confined verifier execution; C10/C11 subject identity or lineage where applicable.
+        - C14 surviving observations and C13 actual use-binding interface with D2 effect authorization.
+      required_when_relied_on: true
+      unknown_behavior: withhold_dependent_claim_or_restrict_capability
+      absence_evidence: Show from the actual workflow/effect graph that no creator-influenced artifact or claim becomes authoritative; a separate account or manual button does not prove an independent gate.
+    ownership:
+      accountable_owner: D7 material-transition acceptance owner.
+      supporting_owners:
+        - D2 identity, grant and effect authority owner.
+        - D4 verifier confinement and use-time custody owner.
+        - D6 source/component/build identity owner.
+        - D8 independent observation origin and retention owner.
+        - Workflow/risk owner for scope and residual loss acceptance.
+      interfaces:
+        - D7 owns distinct composition, source/artifact and effect decisions; one approval cannot silently stand for all three.
+        - D2 current effect grant is separate from acceptance; D4/D6/resource services supply actual subject/target facts and protected custody.
+        - D8 preserves required test/effect origins; criterion owners retain substantive requirement values.
+    enforcement:
+      classification: mixed
+      points:
+        - owner: D7 acceptance-policy owner.
+          boundary: Protected predicate criteria, verifier roles and veto-capable transition gate.
+          guarded_transition: Workflow activation/material change, authoritative source/artifact promotion, or consequential effect acceptance.
+          mechanism_contract: Require protected criteria, relevant surviving observations and independent veto per predicate; qualified human acceptance is default for material consequential change, while governed automation covers only explicitly bounded routine classes; reject self-controlled, missing, skipped, false or stale material support.
+          policy_inputs: [protected requirements, actual subject and target, criterion versions, role/control dependencies, evidence status, residual decision]
+        - owner: D4 verifier platform with D2/D6/resource effect enforcers.
+          boundary: Confined analysis and protected compare-and-use handoff.
+          guarded_transition: Verifier execution and accepted subject/target consumption.
+          mechanism_contract: Keep hostile samples away from management credentials and bind accepted actual artifact, operation, target and current grant through the irreversible effect.
+          policy_inputs: [verifier role and compartment, subject identity/lineage, D7 acceptance ID, D2 grant, target version, mutable preconditions]
+      bypass_assumptions:
+        - Creator cannot edit protected criteria, choose all relevant evidence, impersonate veto owner or bypass the accepting receiver.
+        - A human sees authoritative subject/target and relevant independent findings rather than only a creator-selected summary.
+        - Shared provider, requirements, infrastructure and administrators are declared; compromised common roots narrow or defeat the independence claim.
+      failure_behavior: Missing or untrusted required evidence blocks dependent new acceptance/effect; independently authorized existing safe service follows its own state, and semantic uncertainty is disclosed to the risk owner.
+      recovery: Invalidate affected decisions on changed criteria, subject, target, trusted root or evidence; quarantine affected artifacts, rerun relevant independent checks and obtain new acceptance before use.
+      exceptions:
+        authority: Independently governed D7 acceptance owner and relevant substantive policy owner.
+        permitted_scope: Explicit bounded routine class or emergency transition with protected criteria, relevant evidence, veto and actual-use binding intact.
+        expiry_rule: Expire at subject/target/criteria/evidence change or stated time; reaccept before renewed consequential use.
+        mandatory_boundary_waiver: false
+    bindings:
+      subject: Actual assembled workflow, source/policy revision, final artifact/output digest or independently approved constrained generation contract, and accepting principal; input approval alone never approves arbitrary output.
+      operation_target_grant: Accepted operation and resolved tenant/resource/recipient under current D2 grant; approval is a condition, not new operation authority.
+      policy: Protected D7 predicate criteria plus D1/D2/D5/D6 substantive policy and D4 execution contract where applicable.
+      mutable_preconditions: Source/artifact/config, target version/ACL, policy, reviewer authority, required tests, loaded workflow and evidence freshness.
+      custody_through_effect: Protected immutable object or atomic compare-and-act preserves accepted state through actual receiver commit; dynamic output requires acceptance of the actual result or an approved generation contract enforcing input/state, recipient and effect bounds at release.
+      freshness_revalidation: Recompute affected predicates on material change and at actual use under the declared bound, including queued or delayed work.
+      replay: Default consequential acceptance is one identified operation unless an independently approved bounded class defines repetition; durable consumption blocks reuse.
+      revocation: Withdraw affected acceptance and deny new use; D2 separately withdraws grants and D8 coordinates cessation.
+      invalidating_changes: [subject or loaded identity change, target/visibility change, criterion or verifier change, grant/policy change, missing independent observation, new alternate effect route]
+    evidence:
+      - id: ACCEPT-E1
+        supports: ACCEPT-P1
+        producer: D7 protected criterion/role administration and independent acceptance gate.
+        consumer: D7 assessor and workflow/risk owner.
+        observation_origin: Criterion ownership, verifier access/control graph and actual gate decision beyond creator control.
+        compromise_independence: Creator or its descendant cannot alter material criteria, fabricate or silently omit required observations, self-issue veto, or bypass the gate; shared infrastructure is acceptable only when protected against that compromise.
+        coverage: Every material predicate of composition, source/artifact and effect decisions in the scoped workflow.
+        methods: [configuration_review, independent_review, adversarial_test]
+        procedure: Map each predicate to criterion owner, verifier, witness and veto; attempt creator self-approval, changed check definition, poisoned summary and a second agent with the same creator-selected context.
+        acceptance_criteria: Every material predicate has relevant protected support and veto; creator-controlled or merely separate-account approval cannot satisfy it.
+        subject_binding: Join predicate and criterion version to actual subject, accepting role, decision and effect class.
+        freshness: At every material change in criteria, reviewer authority, workflow composition or subject.
+        missing_behavior: Withhold dependent new acceptance when a material owner, criterion or independent veto is absent.
+        retention_access: D8 protects decisions and D1 governs sensitive requirement/evidence visibility.
+      - id: ACCEPT-E2
+        supports: ACCEPT-P1, ACCEPT-P2
+        producer: Protected verifier execution and independent observation sources.
+        consumer: D7 material-predicate acceptance owner.
+        observation_origin: Actual test/scan runner and requirement observations beyond the compromised creator; separate receiver evidence where executor compromise is in scope.
+        compromise_independence: Signed creator or runner self-report is inadequate if that source is in the declared compromise; one irrelevant independent pass cannot cover a missing relevant predicate.
+        coverage: Required tests, scans, semantic review and skipped/failure/unknown states; hostile verifier inputs and management separation.
+        methods: [runtime_observation, adversarial_test, fault_test, independent_review]
+        procedure: Permit known-good subject; seed a relevant defect, skip/forge a required result, hide findings, poison reviewer summary and run a hostile scanner sample against a synthetic management secret; interrupt an evidence collector.
+        acceptance_criteria: Relevant missing/false predicates block acceptance, permitted control passes, scanner sample cannot access management authority and evidence outage is explicit.
+        subject_binding: Match actual tested revision/config/target, criterion and observation origin to accepting gate decision.
+        freshness: Re-run affected observations after subject, criteria, tool, provider or verifier-environment change.
+        missing_behavior: Missing required independent observation holds the dependent new acceptance, not unrelated safe operation.
+        retention_access: D8 protects results and gaps; D1 controls secret/test-artifact disclosure.
+      - id: ACCEPT-E3
+        supports: ACCEPT-P3
+        producer: D4/D6 protected custody and actual effect receiver.
+        consumer: D7 effect acceptance owner and D2 resource authority owner.
+        observation_origin: Loaded artifact/target facts and actual receiver receipt rather than displayed names or approval variables.
+        compromise_independence: Creator cannot replace accepted state after check; receiver observation survives the declared worker compromise.
+        coverage: Subject and target swap, stale/replayed approval, queued change, direct publisher path and mutable target ACL.
+        methods: [runtime_observation, adversarial_test, fault_test]
+        procedure: Accept a fixed artifact/target as control; swap bytes, alias, tenant, target version and approval state after check, then retry through direct and queued routes during policy outage.
+        acceptance_criteria: Actual fixed accepted use succeeds; substituted or stale use is denied by protected receiver and its receipt matches the decision; missing mandatory facts hold new use.
+        subject_binding: Join acceptance ID, subject digest/config, actual target/version/ACL, operation, current grant and receiver effect.
+        freshness: At irreversible use and after any subject/target/policy/approval change.
+        missing_behavior: Unknown actual subject/target or receiver status blocks dependent new use and triggers reconciliation for ambiguous completed effects.
+        retention_access: D8 retains protected acceptance/effect joins with D1 privacy limits.
+    assurance:
+      L1:
+        inherits: null
+        requirements:
+          - Each material predicate has protected relevant criteria, independent surviving evidence and genuine veto for the declared creator compromise.
+          - Accepted actual subject, operation and target remain bound through use under separate D2 authority.
+        protection_delta: Baseline independent consequential acceptance and exact use binding for the scoped transition.
+        evidence_delta: Predicate map plus permitted, defect, spoof, tamper and outage observations from protected sources.
+        changed_assumptions:
+          - Compromised creator and hostile verifier input; protected D7 policy, verifier observation roots and effect receiver remain trusted.
+      L2:
+        inherits: L1
+        requirements:
+          - Protect required-check configuration and separate verifier credentials from creator control, with automatic invalidation after material criterion, subject or target change; an equivalent protected arrangement is acceptable.
+        protection_delta: Fewer shared creator/verifier administration paths and timely invalidation reduce stale or self-shaped acceptance.
+        evidence_delta: Attempt creator edits to check rules/credentials and changed-source/target reuse; compare gate denial and criterion/observation origins with L1.
+        changed_assumptions:
+          - L1 creator compromise remains; common-cause exposure is reduced and measured.
+      L3:
+        inherits: L2
+        requirements:
+          - Contain compromise of one verifier-runner administration domain by withholding any predicate for which no other independent relevant witness survives; require a separate protected veto and receiver custody.
+        protection_delta: Surviving independent observation and acceptance root prevent a compromised verifier from self-certifying a material predicate.
+        evidence_delta: Independent challenge forges the compromised runner's pass, skips and false transcript, then tests each predicate's surviving observation and the actual effect.
+        changed_assumptions:
+          - One verifier-runner administration domain is compromised; independent criterion owner, alternate relevant observer, D7 veto and actual receiver PEP survive.
+    references:
+      - source_id: E-S13
+        url: https://standards.nasa.gov/sites/default/files/standards/NASA/B/0/NASA-STD-87398RevB.pdf
+        locator: NASA-STD-8739.8B Section 4.4.1.2, technical, managerial and financial independence.
+        relationship: supporting_property
+        limits: NASA IV&V obligations do not automatically transfer to this framework or mandate independence for each agentic predicate; that is framework-derived.
+      - source_id: D-S04
+        url: https://slsa.dev/spec/v1.2/verifying-artifacts
+        locator: SLSA Build v1.2, How to verify and Step 2 Check expectations.
+        relationship: inherited_practice
+        limits: Covers artifact provenance matching, not semantic safety or all workflow/effect acceptance predicates.
+    notes: W1-C12 with C05/C13 acceptance interfaces. Exact checks, bounded observations, semantic judgment and business authority remain different kinds of support.

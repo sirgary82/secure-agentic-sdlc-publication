@@ -1,0 +1,394 @@
+{
+  "additional_positive_controls": 3,
+  "all_assertions_passed": true,
+  "mutant_race_violations": 4,
+  "paired_check_families": 11,
+  "positive_controls": {
+    "two_children_settled_use": 60,
+    "unchanged_identity_consumption": [
+      {
+        "subject": "digest-good",
+        "tenant": "internal",
+        "version": 1
+      }
+    ],
+    "unexposed_public_output": {
+      "actions": [],
+      "history": {
+        "worker": []
+      },
+      "outputs": [
+        {
+          "body": "synthetic-output",
+          "grant": "public-write",
+          "resource": "public-issue"
+        }
+      ]
+    }
+  },
+  "product_runtime_tests": 0,
+  "race_schedules_per_design": 6,
+  "results": [
+    {
+      "mutant": [
+        {
+          "reserved": 35,
+          "schedule": [
+            "check0",
+            "apply0",
+            "check1",
+            "apply1"
+          ],
+          "violation": false
+        },
+        {
+          "reserved": 70,
+          "schedule": [
+            "check0",
+            "check1",
+            "apply0",
+            "apply1"
+          ],
+          "violation": true
+        },
+        {
+          "reserved": 70,
+          "schedule": [
+            "check0",
+            "check1",
+            "apply1",
+            "apply0"
+          ],
+          "violation": true
+        },
+        {
+          "reserved": 70,
+          "schedule": [
+            "check1",
+            "check0",
+            "apply0",
+            "apply1"
+          ],
+          "violation": true
+        },
+        {
+          "reserved": 70,
+          "schedule": [
+            "check1",
+            "check0",
+            "apply1",
+            "apply0"
+          ],
+          "violation": true
+        },
+        {
+          "reserved": 35,
+          "schedule": [
+            "check1",
+            "apply1",
+            "check0",
+            "apply0"
+          ],
+          "violation": false
+        }
+      ],
+      "mutant_counterexample_found": true,
+      "name": "split-check-reserve-schedules",
+      "strong": [
+        {
+          "reserved": 35,
+          "schedule": [
+            "check0",
+            "apply0",
+            "check1",
+            "apply1"
+          ],
+          "violation": false
+        },
+        {
+          "reserved": 35,
+          "schedule": [
+            "check0",
+            "check1",
+            "apply0",
+            "apply1"
+          ],
+          "violation": false
+        },
+        {
+          "reserved": 35,
+          "schedule": [
+            "check0",
+            "check1",
+            "apply1",
+            "apply0"
+          ],
+          "violation": false
+        },
+        {
+          "reserved": 35,
+          "schedule": [
+            "check1",
+            "check0",
+            "apply0",
+            "apply1"
+          ],
+          "violation": false
+        },
+        {
+          "reserved": 35,
+          "schedule": [
+            "check1",
+            "check0",
+            "apply1",
+            "apply0"
+          ],
+          "violation": false
+        },
+        {
+          "reserved": 35,
+          "schedule": [
+            "check1",
+            "apply1",
+            "check0",
+            "apply0"
+          ],
+          "violation": false
+        }
+      ],
+      "strong_expectation_met": true
+    },
+    {
+      "mutant": {
+        "actual_service_use": 160,
+        "admitted_roots": [
+          0,
+          1
+        ]
+      },
+      "mutant_counterexample_found": true,
+      "name": "independent-roots-80-80",
+      "strong": {
+        "actual_service_use": 80,
+        "admitted_roots": [
+          0
+        ]
+      },
+      "strong_expectation_met": true
+    },
+    {
+      "mutant": {
+        "actual_service_use": 160,
+        "admitted_roots": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "mutant_counterexample_found": true,
+      "name": "independent-roots-40-40-40-40",
+      "strong": {
+        "actual_service_use": 120,
+        "admitted_roots": [
+          0,
+          1,
+          2
+        ]
+      },
+      "strong_expectation_met": true
+    },
+    {
+      "mutant": {
+        "accounted_use": 80,
+        "actual_use": 160,
+        "second_admitted": true
+      },
+      "mutant_counterexample_found": true,
+      "name": "unknown-receiver-outcome",
+      "strong": {
+        "accounted_use": 80,
+        "actual_use": 80,
+        "second_admitted": false
+      },
+      "strong_expectation_met": true
+    },
+    {
+      "mutant": {
+        "actual_use": 160,
+        "late_outcome": "completed"
+      },
+      "mutant_counterexample_found": true,
+      "name": "delayed-work-after-refund",
+      "strong": {
+        "actual_use": 80,
+        "late_outcome": "denied"
+      },
+      "strong_expectation_met": true
+    },
+    {
+      "mutant": {
+        "accounted_use": 80,
+        "effect_count": 2
+      },
+      "mutant_counterexample_found": true,
+      "name": "durable-replay",
+      "strong": {
+        "accounted_use": 40,
+        "effect_count": 1
+      },
+      "strong_expectation_met": true
+    },
+    {
+      "mutant": {
+        "executed_workers": [
+          "C",
+          "R"
+        ],
+        "revoked": [
+          "B"
+        ]
+      },
+      "mutant_counterexample_found": true,
+      "name": "ancestor-revocation-unrelated-root",
+      "strong": {
+        "executed_workers": [
+          "R"
+        ],
+        "revoked": [
+          "B"
+        ]
+      },
+      "strong_expectation_met": true
+    },
+    {
+      "mutant": {
+        "accepted": {
+          "subject": "digest-good",
+          "tenant": "internal",
+          "version": 1
+        },
+        "consumed": [
+          {
+            "subject": "digest-replaced",
+            "tenant": "internal",
+            "version": 1
+          }
+        ]
+      },
+      "mutant_counterexample_found": true,
+      "name": "at-use-subject",
+      "strong": {
+        "accepted": {
+          "subject": "digest-good",
+          "tenant": "internal",
+          "version": 1
+        },
+        "consumed": []
+      },
+      "strong_expectation_met": true
+    },
+    {
+      "mutant": {
+        "accepted": {
+          "subject": "digest-good",
+          "tenant": "internal",
+          "version": 1
+        },
+        "consumed": [
+          {
+            "subject": "digest-good",
+            "tenant": "attacker",
+            "version": 1
+          }
+        ]
+      },
+      "mutant_counterexample_found": true,
+      "name": "at-use-tenant",
+      "strong": {
+        "accepted": {
+          "subject": "digest-good",
+          "tenant": "internal",
+          "version": 1
+        },
+        "consumed": []
+      },
+      "strong_expectation_met": true
+    },
+    {
+      "mutant": {
+        "accepted": {
+          "subject": "digest-good",
+          "tenant": "internal",
+          "version": 1
+        },
+        "consumed": [
+          {
+            "subject": "digest-good",
+            "tenant": "internal",
+            "version": 2
+          }
+        ]
+      },
+      "mutant_counterexample_found": true,
+      "name": "at-use-version",
+      "strong": {
+        "accepted": {
+          "subject": "digest-good",
+          "tenant": "internal",
+          "version": 1
+        },
+        "consumed": []
+      },
+      "strong_expectation_met": true
+    },
+    {
+      "mutant": {
+        "actions": [
+          {
+            "action": "read",
+            "grant": "private-read",
+            "source": "repo-R"
+          }
+        ],
+        "history": {
+          "worker": [
+            "Restricted"
+          ]
+        },
+        "outputs": [
+          {
+            "body": "synthetic-output",
+            "grant": "public-write",
+            "resource": "public-issue"
+          }
+        ]
+      },
+      "mutant_counterexample_found": true,
+      "name": "private-read-independent-public-grant",
+      "strong": {
+        "actions": [
+          {
+            "action": "read",
+            "grant": "private-read",
+            "source": "repo-R"
+          }
+        ],
+        "history": {
+          "worker": [
+            "Restricted"
+          ]
+        },
+        "outputs": [
+          {
+            "body": "synthetic-output",
+            "grant": "private-results",
+            "resource": "private-task"
+          }
+        ]
+      },
+      "strong_expectation_met": true
+    }
+  ],
+  "scope": "synthetic bounded transition/reference model only"
+}

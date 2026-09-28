@@ -1,0 +1,25 @@
+{
+  "schema_valid": true,
+  "accepted": [
+    "empty catalog",
+    "synthetic complete control shape"
+  ],
+  "rejected": [
+    "missing accountable owner",
+    "multiple accountable owners",
+    "missing trusted base",
+    "optional relied-on boundary",
+    "incorrect L3 inheritance",
+    "mandatory boundary waiver",
+    "historical D3 new record",
+    "legacy conflicting capability flags",
+    "empty evidence",
+    "missing property",
+    "missing applicability",
+    "conflicting optional L1 flag",
+    "missing evidence procedure",
+    "missing evidence acceptance criteria"
+  ],
+  "scope": "Synthetic schema shape checks only; no semantic or runtime validation",
+  "catalog_created": false
+}

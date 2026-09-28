@@ -1,0 +1,424 @@
+{
+  "baseline_commit": "544ceee",
+  "scope": "Synthetic record mutations only. Seven original false acceptances reproduced at the baseline; schema-aware and adaptive corrections checked with positive counterparts. No deployment execution. F07 was found and corrected during root closure. F08 inventory variants were added during the user-requested instruction recheck.",
+  "after_sha256": {
+    "assessment/validate_instance.py": "870569163cbb7bb5f30bc6c9d955e40e97c08e32bc5c853d007e0208010a05e3",
+    "assessment/assessment-schema.yaml": "56652930718dc5b0c6a4d6d57e50c4256cb4aee981238ccb276eaa75986c20a7"
+  },
+  "cases": [
+    {
+      "stage": "before",
+      "case": "baseline-standard",
+      "error_count": 0,
+      "errors": []
+    },
+    {
+      "stage": "before",
+      "case": "baseline-high",
+      "error_count": 0,
+      "errors": []
+    },
+    {
+      "stage": "before",
+      "case": "F01",
+      "error_count": 0,
+      "errors": []
+    },
+    {
+      "stage": "before",
+      "case": "F02",
+      "error_count": 0,
+      "errors": []
+    },
+    {
+      "stage": "before",
+      "case": "F03",
+      "error_count": 0,
+      "errors": []
+    },
+    {
+      "stage": "before",
+      "case": "F04",
+      "error_count": 0,
+      "errors": []
+    },
+    {
+      "stage": "before",
+      "case": "F05",
+      "error_count": 0,
+      "errors": []
+    },
+    {
+      "stage": "before",
+      "case": "F06-direct",
+      "error_count": 0,
+      "errors": []
+    },
+    {
+      "stage": "before",
+      "case": "F06-root",
+      "error_count": 0,
+      "errors": []
+    },
+    {
+      "stage": "before",
+      "case": "finite-as-real",
+      "error_count": 12,
+      "errors": [
+        "evidence.ev-absent-build: synthetic fixture cannot support a non-synthetic instance",
+        "evidence.ev-config-stale: synthetic fixture cannot support a non-synthetic instance",
+        "evidence.ev-identity-e1: synthetic fixture cannot support a non-synthetic instance",
+        "evidence.ev-identity-e2: synthetic fixture cannot support a non-synthetic instance",
+        "evidence.ev-owner-assurance-owner: synthetic fixture cannot support a non-synthetic instance",
+        "evidence.ev-owner-data-owner: synthetic fixture cannot support a non-synthetic instance",
+        "evidence.ev-owner-release-owner: synthetic fixture cannot support a non-synthetic instance",
+        "evidence.ev-owner-resource-owner: synthetic fixture cannot support a non-synthetic instance",
+        "evidence.ev-owner-risk-owner: synthetic fixture cannot support a non-synthetic instance",
+        "evidence.ev-owner-sponsor: synthetic fixture cannot support a non-synthetic instance",
+        "evidence.ev-owner-supply-owner: synthetic fixture cannot support a non-synthetic instance",
+        "evidence.ev-owner-test-owner: synthetic fixture cannot support a non-synthetic instance"
+      ]
+    },
+    {
+      "stage": "after",
+      "case": "baseline-standard",
+      "error_count": 0,
+      "errors": []
+    },
+    {
+      "stage": "after",
+      "case": "baseline-high",
+      "error_count": 0,
+      "errors": []
+    },
+    {
+      "stage": "after",
+      "case": "F01",
+      "error_count": 5,
+      "errors": [
+        "l3.SASDLC-CONFIG-001: L3 challenge lacks current scoped proof for CONFIG-P1: ['CONFIG-E1', 'CONFIG-E2']",
+        "l3.SASDLC-CONFIG-001: L3 challenge lacks current scoped proof for CONFIG-P2: ['CONFIG-E1', 'CONFIG-E2']",
+        "l3.SASDLC-CONFIG-001: challenge evidence is not bound to relevant L3 test and predicate",
+        "l3.SASDLC-CONFIG-001: supported L3 challenge has recorded material gaps",
+        "l3.SASDLC-CONFIG-001: test test-identity lacks matching passed L3 control/fault/survivor binding"
+      ]
+    },
+    {
+      "stage": "after",
+      "case": "F02",
+      "error_count": 1,
+      "errors": [
+        "catalog_revision: no trusted binding for this revision"
+      ]
+    },
+    {
+      "stage": "after",
+      "case": "F03",
+      "error_count": 2,
+      "errors": [
+        "control.SASDLC-BUILD-001: N/A blocked by unresolved consequential edges",
+        "control.SASDLC-BUILD-001: N/A evidence ev-identity-e1 lacks current exact absence scope"
+      ]
+    },
+    {
+      "stage": "after",
+      "case": "F04",
+      "error_count": 162,
+      "errors": [
+        "SASDLC-ASSURE-001: assurance claim requires applicable joined-assurance control",
+        "claim: acceptance decision purpose or exact scope/version mismatch",
+        "claim: component component-tool has unresolved loaded identity",
+        "claim: data_paths path-context has unresolved state or configuration mismatch",
+        "claim: data_paths path-context target omitted from supported claim",
+        "claim: execution_paths path-test has unresolved state or configuration mismatch",
+        "claim: execution_paths path-test target omitted from supported claim",
+        "claim: grant grant-task remains proposed or unknown",
+        "claim: network_routes path-recipient has unresolved state or configuration mismatch",
+        "claim: retained state state-context unresolved",
+        "control.SASDLC-ACCEPT-001.dependency.SASDLC-ASSURE-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-ACCEPT-001.dependency.SASDLC-AUTH-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-ACCEPT-001.dependency.SASDLC-BUILD-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-ACCEPT-001.dependency.SASDLC-CONFIG-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-ACCEPT-001.dependency.SASDLC-EVID-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-ACCEPT-001.dependency.SASDLC-EXEC-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-ACCEPT-001.dependency.SASDLC-IDENTITY-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-ACCEPT-001.dependency.SASDLC-SUPPLY-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-ACCEPT-001.dependency.SASDLC-VERIFY-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-ACCEPT-001: N/A evidence ev-identity-e1 lacks current exact absence scope",
+        "control.SASDLC-ASSURE-001.dependency.SASDLC-ACCEPT-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-ASSURE-001.dependency.SASDLC-AUTH-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-ASSURE-001.dependency.SASDLC-BUILD-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-ASSURE-001.dependency.SASDLC-CONFIG-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-ASSURE-001.dependency.SASDLC-DATA-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-ASSURE-001.dependency.SASDLC-DELEG-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-ASSURE-001.dependency.SASDLC-EGRESS-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-ASSURE-001.dependency.SASDLC-EVID-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-ASSURE-001.dependency.SASDLC-EXEC-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-ASSURE-001.dependency.SASDLC-IDENTITY-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-ASSURE-001.dependency.SASDLC-RETAIN-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-ASSURE-001.dependency.SASDLC-REVOKE-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-ASSURE-001.dependency.SASDLC-SECRET-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-ASSURE-001.dependency.SASDLC-SUPPLY-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-ASSURE-001.dependency.SASDLC-VERIFY-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-ASSURE-001.dependency.SASDLC-VULN-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-ASSURE-001: N/A evidence ev-identity-e1 lacks current exact absence scope",
+        "control.SASDLC-AUTH-001.dependency.SASDLC-ACCEPT-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-AUTH-001.dependency.SASDLC-ASSURE-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-AUTH-001.dependency.SASDLC-CONFIG-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-AUTH-001.dependency.SASDLC-DATA-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-AUTH-001.dependency.SASDLC-DELEG-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-AUTH-001.dependency.SASDLC-EGRESS-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-AUTH-001.dependency.SASDLC-EVID-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-AUTH-001.dependency.SASDLC-EXEC-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-AUTH-001.dependency.SASDLC-IDENTITY-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-AUTH-001.dependency.SASDLC-SECRET-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-AUTH-001: N/A evidence ev-identity-e1 lacks current exact absence scope",
+        "control.SASDLC-BUILD-001.dependency.SASDLC-ACCEPT-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-BUILD-001.dependency.SASDLC-CONFIG-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-BUILD-001.dependency.SASDLC-EVID-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-BUILD-001.dependency.SASDLC-EXEC-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-BUILD-001.dependency.SASDLC-SECRET-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-BUILD-001.dependency.SASDLC-SUPPLY-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-BUILD-001: N/A evidence ev-identity-e1 lacks current exact absence scope",
+        "control.SASDLC-CONFIG-001.dependency.SASDLC-ACCEPT-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-CONFIG-001.dependency.SASDLC-EVID-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-CONFIG-001.dependency.SASDLC-IDENTITY-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-CONFIG-001: N/A evidence ev-identity-e1 lacks current exact absence scope",
+        "control.SASDLC-DATA-001.dependency.SASDLC-ACCEPT-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-DATA-001.dependency.SASDLC-AUTH-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-DATA-001.dependency.SASDLC-CONFIG-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-DATA-001.dependency.SASDLC-EGRESS-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-DATA-001.dependency.SASDLC-EVID-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-DATA-001.dependency.SASDLC-EXEC-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-DATA-001.dependency.SASDLC-IDENTITY-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-DATA-001: N/A evidence ev-identity-e1 lacks current exact absence scope",
+        "control.SASDLC-DELEG-001.dependency.SASDLC-ASSURE-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-DELEG-001.dependency.SASDLC-AUTH-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-DELEG-001.dependency.SASDLC-CONFIG-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-DELEG-001.dependency.SASDLC-EVID-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-DELEG-001.dependency.SASDLC-IDENTITY-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-DELEG-001.dependency.SASDLC-REVOKE-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-DELEG-001: N/A evidence ev-identity-e1 lacks current exact absence scope",
+        "control.SASDLC-EGRESS-001.dependency.SASDLC-ASSURE-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-EGRESS-001.dependency.SASDLC-AUTH-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-EGRESS-001.dependency.SASDLC-CONFIG-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-EGRESS-001.dependency.SASDLC-DATA-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-EGRESS-001.dependency.SASDLC-EVID-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-EGRESS-001.dependency.SASDLC-EXEC-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-EGRESS-001.dependency.SASDLC-IDENTITY-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-EGRESS-001.dependency.SASDLC-SECRET-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-EGRESS-001: N/A evidence ev-identity-e1 lacks current exact absence scope",
+        "control.SASDLC-EVID-001.dependency.SASDLC-ACCEPT-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-EVID-001.dependency.SASDLC-ASSURE-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-EVID-001.dependency.SASDLC-AUTH-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-EVID-001.dependency.SASDLC-CONFIG-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-EVID-001.dependency.SASDLC-DATA-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-EVID-001.dependency.SASDLC-DELEG-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-EVID-001.dependency.SASDLC-EGRESS-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-EVID-001.dependency.SASDLC-EXEC-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-EVID-001.dependency.SASDLC-IDENTITY-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-EVID-001.dependency.SASDLC-RETAIN-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-EVID-001: N/A evidence ev-identity-e1 lacks current exact absence scope",
+        "control.SASDLC-EXEC-001.dependency.SASDLC-ACCEPT-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-EXEC-001.dependency.SASDLC-AUTH-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-EXEC-001.dependency.SASDLC-CONFIG-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-EXEC-001.dependency.SASDLC-EGRESS-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-EXEC-001.dependency.SASDLC-EVID-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-EXEC-001.dependency.SASDLC-IDENTITY-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-EXEC-001.dependency.SASDLC-RETAIN-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-EXEC-001.dependency.SASDLC-SUPPLY-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-EXEC-001: N/A evidence ev-identity-e1 lacks current exact absence scope",
+        "control.SASDLC-IDENTITY-001.dependency.SASDLC-CONFIG-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-IDENTITY-001.dependency.SASDLC-EVID-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-IDENTITY-001.dependency.SASDLC-SECRET-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-IDENTITY-001: N/A evidence ev-identity-e1 lacks current exact absence scope",
+        "control.SASDLC-RETAIN-001.dependency.SASDLC-AUTH-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-RETAIN-001.dependency.SASDLC-CONFIG-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-RETAIN-001.dependency.SASDLC-DATA-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-RETAIN-001.dependency.SASDLC-EVID-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-RETAIN-001.dependency.SASDLC-EXEC-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-RETAIN-001.dependency.SASDLC-IDENTITY-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-RETAIN-001.dependency.SASDLC-REVOKE-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-RETAIN-001: N/A evidence ev-identity-e1 lacks current exact absence scope",
+        "control.SASDLC-REVOKE-001.dependency.SASDLC-ACCEPT-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-REVOKE-001.dependency.SASDLC-AUTH-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-REVOKE-001.dependency.SASDLC-CONFIG-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-REVOKE-001.dependency.SASDLC-DELEG-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-REVOKE-001.dependency.SASDLC-EVID-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-REVOKE-001.dependency.SASDLC-EXEC-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-REVOKE-001.dependency.SASDLC-IDENTITY-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-REVOKE-001.dependency.SASDLC-RETAIN-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-REVOKE-001.dependency.SASDLC-SECRET-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-REVOKE-001.dependency.SASDLC-SUPPLY-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-REVOKE-001: N/A evidence ev-identity-e1 lacks current exact absence scope",
+        "control.SASDLC-SECRET-001.dependency.SASDLC-AUTH-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-SECRET-001.dependency.SASDLC-CONFIG-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-SECRET-001.dependency.SASDLC-EVID-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-SECRET-001.dependency.SASDLC-EXEC-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-SECRET-001.dependency.SASDLC-IDENTITY-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-SECRET-001.dependency.SASDLC-REVOKE-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-SECRET-001: N/A evidence ev-identity-e1 lacks current exact absence scope",
+        "control.SASDLC-SUPPLY-001.dependency.SASDLC-ACCEPT-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-SUPPLY-001.dependency.SASDLC-CONFIG-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-SUPPLY-001.dependency.SASDLC-EVID-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-SUPPLY-001.dependency.SASDLC-EXEC-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-SUPPLY-001.dependency.SASDLC-IDENTITY-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-SUPPLY-001.dependency.SASDLC-SECRET-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-SUPPLY-001: N/A evidence ev-identity-e1 lacks current exact absence scope",
+        "control.SASDLC-VERIFY-001.dependency.SASDLC-ACCEPT-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-VERIFY-001.dependency.SASDLC-ASSURE-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-VERIFY-001.dependency.SASDLC-CONFIG-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-VERIFY-001.dependency.SASDLC-EVID-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-VERIFY-001.dependency.SASDLC-EXEC-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-VERIFY-001.dependency.SASDLC-SUPPLY-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-VERIFY-001: N/A evidence ev-identity-e1 lacks current exact absence scope",
+        "control.SASDLC-VULN-001.dependency.SASDLC-ACCEPT-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-VULN-001.dependency.SASDLC-ASSURE-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-VULN-001.dependency.SASDLC-AUTH-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-VULN-001.dependency.SASDLC-BUILD-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-VULN-001.dependency.SASDLC-CONFIG-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-VULN-001.dependency.SASDLC-DATA-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-VULN-001.dependency.SASDLC-EGRESS-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-VULN-001.dependency.SASDLC-EVID-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-VULN-001.dependency.SASDLC-EXEC-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-VULN-001.dependency.SASDLC-RETAIN-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-VULN-001.dependency.SASDLC-REVOKE-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-VULN-001.dependency.SASDLC-SECRET-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-VULN-001.dependency.SASDLC-SUPPLY-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-VULN-001.dependency.SASDLC-VERIFY-001: nonactivation evidence ev-identity-e1 lacks current exact condition scope",
+        "control.SASDLC-VULN-001: N/A evidence ev-identity-e1 lacks current exact absence scope"
+      ]
+    },
+    {
+      "stage": "after",
+      "case": "F05",
+      "error_count": 1,
+      "errors": [
+        "control.SASDLC-IDENTITY-001.IDENTITY-P1: enforcer enf-identity-receiver does not bind observed subject/target/operation"
+      ]
+    },
+    {
+      "stage": "after",
+      "case": "F06-direct",
+      "error_count": 1,
+      "errors": [
+        "control.SASDLC-IDENTITY-001.IDENTITY-P1: enforcer enf-identity-receiver does not bind observed subject/target/operation"
+      ]
+    },
+    {
+      "stage": "after",
+      "case": "F06-root",
+      "error_count": 1,
+      "errors": [
+        "control.SASDLC-IDENTITY-001.IDENTITY-P1: enforcer enf-identity-receiver does not bind observed subject/target/operation"
+      ]
+    },
+    {
+      "stage": "after",
+      "case": "finite-as-real",
+      "error_count": 12,
+      "errors": [
+        "evidence.ev-absent-build: synthetic fixture cannot support a non-synthetic instance",
+        "evidence.ev-config-stale: synthetic fixture cannot support a non-synthetic instance",
+        "evidence.ev-identity-e1: synthetic fixture cannot support a non-synthetic instance",
+        "evidence.ev-identity-e2: synthetic fixture cannot support a non-synthetic instance",
+        "evidence.ev-owner-assurance-owner: synthetic fixture cannot support a non-synthetic instance",
+        "evidence.ev-owner-data-owner: synthetic fixture cannot support a non-synthetic instance",
+        "evidence.ev-owner-release-owner: synthetic fixture cannot support a non-synthetic instance",
+        "evidence.ev-owner-resource-owner: synthetic fixture cannot support a non-synthetic instance",
+        "evidence.ev-owner-risk-owner: synthetic fixture cannot support a non-synthetic instance",
+        "evidence.ev-owner-sponsor: synthetic fixture cannot support a non-synthetic instance",
+        "evidence.ev-owner-supply-owner: synthetic fixture cannot support a non-synthetic instance",
+        "evidence.ev-owner-test-owner: synthetic fixture cannot support a non-synthetic instance"
+      ]
+    },
+    {
+      "stage": "after",
+      "case": "closed-absence-positive",
+      "error_count": 0,
+      "errors": []
+    },
+    {
+      "stage": "after",
+      "case": "closed-condition-positive",
+      "error_count": 0,
+      "errors": []
+    },
+    {
+      "stage": "after",
+      "case": "l3-positive",
+      "error_count": 0,
+      "errors": []
+    },
+    {
+      "stage": "after",
+      "case": "F03-adaptive",
+      "error_count": 2,
+      "errors": [
+        "control.SASDLC-BUILD-001: N/A evidence ev-graph-scope lacks current exact absence scope",
+        "scope_challenge.scope-graph: ev-graph-scope does not prove exact current graph scope"
+      ]
+    },
+    {
+      "stage": "after",
+      "case": "F04-adaptive",
+      "error_count": 2,
+      "errors": [
+        "control.SASDLC-CONFIG-001.dependency.SASDLC-IDENTITY-001: nonactivation evidence ev-graph-scope lacks current exact condition scope",
+        "scope_challenge.scope-graph: ev-graph-scope does not prove exact current graph scope"
+      ]
+    },
+    {
+      "stage": "after",
+      "case": "F07-direct",
+      "error_count": 1,
+      "errors": [
+        "scope_challenge.scope-graph: ev-graph-scope does not prove exact current graph scope"
+      ]
+    },
+    {
+      "stage": "after",
+      "case": "F07-root",
+      "error_count": 1,
+      "errors": [
+        "scope_challenge.scope-graph: ev-graph-scope does not prove exact current graph scope"
+      ]
+    },
+    {
+      "stage": "after",
+      "case": "F08-state",
+      "error_count": 5,
+      "errors": [
+        "scope_challenge.scope-graph: ev-graph-scope does not prove exact current graph scope",
+        "scope_challenge.scope-graph: ev-graph-scope synthetic graph artifact omits declared paths",
+        "scope_challenge.scope-graph: supported scope has gaps or omits actual workflow/version/declared graph paths",
+        "scope_challenge.scope-graph: supported scope lacks accepted owner decision for exact subject/target/version",
+        "scope_challenge.scope-graph: supported scope lacks bound passed graph test"
+      ]
+    },
+    {
+      "stage": "after",
+      "case": "F08-edge",
+      "error_count": 5,
+      "errors": [
+        "scope_challenge.scope-graph: ev-graph-scope does not prove exact current graph scope",
+        "scope_challenge.scope-graph: ev-graph-scope synthetic graph artifact omits declared paths",
+        "scope_challenge.scope-graph: supported scope has gaps or omits actual workflow/version/declared graph paths",
+        "scope_challenge.scope-graph: supported scope lacks accepted owner decision for exact subject/target/version",
+        "scope_challenge.scope-graph: supported scope lacks bound passed graph test"
+      ]
+    },
+    {
+      "stage": "after",
+      "case": "F08-grant",
+      "error_count": 5,
+      "errors": [
+        "scope_challenge.scope-graph: ev-graph-scope does not prove exact current graph scope",
+        "scope_challenge.scope-graph: ev-graph-scope synthetic graph artifact omits declared paths",
+        "scope_challenge.scope-graph: supported scope has gaps or omits actual workflow/version/declared graph paths",
+        "scope_challenge.scope-graph: supported scope lacks accepted owner decision for exact subject/target/version",
+        "scope_challenge.scope-graph: supported scope lacks bound passed graph test"
+      ]
+    }
+  ]
+}

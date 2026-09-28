@@ -1,0 +1,263 @@
+{
+  "verifier": "wave3-phase0-snapshot-1",
+  "approved_source_commit": "68bac1543911dcaafe782852d9f0bb1ae6857bb1",
+  "freeze_manifest": "controls/catalog-freeze.yaml",
+  "checks": [
+    {
+      "kind": "phase0_metadata_snapshot",
+      "path": "controls/catalog-freeze.yaml",
+      "expected_sha256": "f2c6fae41dfb7b54bc7c8d4a439acb23a130c67df4908f5ccb6a83e930cd026e",
+      "phase0_commit_sha256": "f2c6fae41dfb7b54bc7c8d4a439acb23a130c67df4908f5ccb6a83e930cd026e",
+      "working_tree_sha256": "f2c6fae41dfb7b54bc7c8d4a439acb23a130c67df4908f5ccb6a83e930cd026e",
+      "ok": true
+    },
+    {
+      "kind": "phase0_metadata_snapshot",
+      "path": "FRAMEWORK.md",
+      "expected_sha256": "702b9654a97c7e357701c93f63fb5457ea62dc9388bdc7a2a76f8dc04e9105bd",
+      "phase0_commit_sha256": "702b9654a97c7e357701c93f63fb5457ea62dc9388bdc7a2a76f8dc04e9105bd",
+      "working_tree_sha256": "702b9654a97c7e357701c93f63fb5457ea62dc9388bdc7a2a76f8dc04e9105bd",
+      "ok": true
+    },
+    {
+      "kind": "frozen_file",
+      "path": "controls/controls.yaml",
+      "expected_sha256": "236b4aead887525ab0c7db77f7ff062a47950d00478b485501fd5d56ef038fee",
+      "approved_commit_sha256": "236b4aead887525ab0c7db77f7ff062a47950d00478b485501fd5d56ef038fee",
+      "working_tree_sha256": "236b4aead887525ab0c7db77f7ff062a47950d00478b485501fd5d56ef038fee",
+      "ok": true
+    },
+    {
+      "kind": "frozen_file",
+      "path": "controls/control-schema.yaml",
+      "expected_sha256": "63e04ff41cba4069eef264bd84272cab91ba01ae79a525fdab56688f8e2732af",
+      "approved_commit_sha256": "63e04ff41cba4069eef264bd84272cab91ba01ae79a525fdab56688f8e2732af",
+      "working_tree_sha256": "63e04ff41cba4069eef264bd84272cab91ba01ae79a525fdab56688f8e2732af",
+      "ok": true
+    },
+    {
+      "kind": "frozen_file",
+      "path": "controls/catalog-index.yaml",
+      "expected_sha256": "cd60ce01ea44c675dd6d077952bb8a18eff44f91d7684ad5c669d6442b24ab5e",
+      "approved_commit_sha256": "cd60ce01ea44c675dd6d077952bb8a18eff44f91d7684ad5c669d6442b24ab5e",
+      "working_tree_sha256": "cd60ce01ea44c675dd6d077952bb8a18eff44f91d7684ad5c669d6442b24ab5e",
+      "ok": true
+    },
+    {
+      "kind": "frozen_file",
+      "path": "controls/CONTROL-CATALOG.md",
+      "expected_sha256": "094f0957ed7819dad1a6940bd0614da7cd15c98c58a2627f134083039beb20d1",
+      "approved_commit_sha256": "094f0957ed7819dad1a6940bd0614da7cd15c98c58a2627f134083039beb20d1",
+      "working_tree_sha256": "094f0957ed7819dad1a6940bd0614da7cd15c98c58a2627f134083039beb20d1",
+      "ok": true
+    },
+    {
+      "kind": "frozen_file",
+      "path": "controls/CONTROL-FAMILY-MAP.md",
+      "expected_sha256": "1abac21fc265cc0745e2954ebc24b0ff870ddadcfcbbe0b754c858e8d0f98fb6",
+      "approved_commit_sha256": "1abac21fc265cc0745e2954ebc24b0ff870ddadcfcbbe0b754c858e8d0f98fb6",
+      "working_tree_sha256": "1abac21fc265cc0745e2954ebc24b0ff870ddadcfcbbe0b754c858e8d0f98fb6",
+      "ok": true
+    },
+    {
+      "kind": "frozen_file",
+      "path": "controls/CONTROL-DEPENDENCY-GRAPH.md",
+      "expected_sha256": "b85ce7c0970611b7222f9ef6f33cc287a0ac973eb8295d5bcf5f03e64b40017c",
+      "approved_commit_sha256": "b85ce7c0970611b7222f9ef6f33cc287a0ac973eb8295d5bcf5f03e64b40017c",
+      "working_tree_sha256": "b85ce7c0970611b7222f9ef6f33cc287a0ac973eb8295d5bcf5f03e64b40017c",
+      "ok": true
+    },
+    {
+      "kind": "frozen_file",
+      "path": "framework/assurance-levels.md",
+      "expected_sha256": "266decc2def042b43efb93cf100388b90ccb5f8089e3b5281ae42041ee5e446c",
+      "approved_commit_sha256": "266decc2def042b43efb93cf100388b90ccb5f8089e3b5281ae42041ee5e446c",
+      "working_tree_sha256": "266decc2def042b43efb93cf100388b90ccb5f8089e3b5281ae42041ee5e446c",
+      "ok": true
+    },
+    {
+      "kind": "frozen_file",
+      "path": "framework/capability-levels.md",
+      "expected_sha256": "6af4955eb078fe1d93707f57203e239a53274cfd4dc854e693988e78a389439b",
+      "approved_commit_sha256": "6af4955eb078fe1d93707f57203e239a53274cfd4dc854e693988e78a389439b",
+      "working_tree_sha256": "6af4955eb078fe1d93707f57203e239a53274cfd4dc854e693988e78a389439b",
+      "ok": true
+    },
+    {
+      "kind": "frozen_file",
+      "path": "framework/domains/README.md",
+      "expected_sha256": "f5777f0b1dbf411fa90db8ea8cea835aa0a35bf899efc57b5a78217a643f6198",
+      "approved_commit_sha256": "f5777f0b1dbf411fa90db8ea8cea835aa0a35bf899efc57b5a78217a643f6198",
+      "working_tree_sha256": "f5777f0b1dbf411fa90db8ea8cea835aa0a35bf899efc57b5a78217a643f6198",
+      "ok": true
+    },
+    {
+      "kind": "frozen_file",
+      "path": "framework/domains.md",
+      "expected_sha256": "aede41759ee2c33a4777ff4b77ba799961e19faf2336b43df3fb1c344b8adf19",
+      "approved_commit_sha256": "aede41759ee2c33a4777ff4b77ba799961e19faf2336b43df3fb1c344b8adf19",
+      "working_tree_sha256": "aede41759ee2c33a4777ff4b77ba799961e19faf2336b43df3fb1c344b8adf19",
+      "ok": true
+    },
+    {
+      "kind": "frozen_file",
+      "path": "framework/lifecycle.md",
+      "expected_sha256": "fc27c75b7b227b5d7b9861a67080048f9dc39c99dc3186e81e6d649a1e037e0c",
+      "approved_commit_sha256": "fc27c75b7b227b5d7b9861a67080048f9dc39c99dc3186e81e6d649a1e037e0c",
+      "working_tree_sha256": "fc27c75b7b227b5d7b9861a67080048f9dc39c99dc3186e81e6d649a1e037e0c",
+      "ok": true
+    },
+    {
+      "kind": "frozen_file",
+      "path": "framework/threat-model.md",
+      "expected_sha256": "99dc0b7fce5fe9b3be208fed5c1c8bdac60235ffbfa0a486fe622f1b73434be0",
+      "approved_commit_sha256": "99dc0b7fce5fe9b3be208fed5c1c8bdac60235ffbfa0a486fe622f1b73434be0",
+      "working_tree_sha256": "99dc0b7fce5fe9b3be208fed5c1c8bdac60235ffbfa0a486fe622f1b73434be0",
+      "ok": true
+    },
+    {
+      "kind": "control_record",
+      "id": "SASDLC-CONFIG-001",
+      "expected_sha256": "135dd3cbea4f1c3c183ae67e66acbac3ebf5f219b1c351b9a284105f64f0ecc0",
+      "approved_commit_sha256": "135dd3cbea4f1c3c183ae67e66acbac3ebf5f219b1c351b9a284105f64f0ecc0",
+      "working_tree_sha256": "135dd3cbea4f1c3c183ae67e66acbac3ebf5f219b1c351b9a284105f64f0ecc0",
+      "ok": true
+    },
+    {
+      "kind": "control_record",
+      "id": "SASDLC-ASSURE-001",
+      "expected_sha256": "d48f8f065ece7a65572e4b356450b70f514db1f7ddccd79541ec3297d74ee1fa",
+      "approved_commit_sha256": "d48f8f065ece7a65572e4b356450b70f514db1f7ddccd79541ec3297d74ee1fa",
+      "working_tree_sha256": "d48f8f065ece7a65572e4b356450b70f514db1f7ddccd79541ec3297d74ee1fa",
+      "ok": true
+    },
+    {
+      "kind": "control_record",
+      "id": "SASDLC-ACCEPT-001",
+      "expected_sha256": "6f2827920a5e8d5e3c7e3764d984836b1a6eb4ceb1200df80002017fc730e9d4",
+      "approved_commit_sha256": "6f2827920a5e8d5e3c7e3764d984836b1a6eb4ceb1200df80002017fc730e9d4",
+      "working_tree_sha256": "6f2827920a5e8d5e3c7e3764d984836b1a6eb4ceb1200df80002017fc730e9d4",
+      "ok": true
+    },
+    {
+      "kind": "control_record",
+      "id": "SASDLC-AUTH-001",
+      "expected_sha256": "9fc03985ae1d1bba0315a03959c55ca81212f98adab4739898ac420314c57da6",
+      "approved_commit_sha256": "9fc03985ae1d1bba0315a03959c55ca81212f98adab4739898ac420314c57da6",
+      "working_tree_sha256": "9fc03985ae1d1bba0315a03959c55ca81212f98adab4739898ac420314c57da6",
+      "ok": true
+    },
+    {
+      "kind": "control_record",
+      "id": "SASDLC-DELEG-001",
+      "expected_sha256": "a0cf32ab7a7c324ac4e288d1111bfbf1681a8327f638592ed8fa5d239fbda5fc",
+      "approved_commit_sha256": "a0cf32ab7a7c324ac4e288d1111bfbf1681a8327f638592ed8fa5d239fbda5fc",
+      "working_tree_sha256": "a0cf32ab7a7c324ac4e288d1111bfbf1681a8327f638592ed8fa5d239fbda5fc",
+      "ok": true
+    },
+    {
+      "kind": "control_record",
+      "id": "SASDLC-EGRESS-001",
+      "expected_sha256": "5b4f5a8bf3eaba9e022e1c0d0bb5093ce2e0462ad7ad84cfd88aa1cca802b342",
+      "approved_commit_sha256": "5b4f5a8bf3eaba9e022e1c0d0bb5093ce2e0462ad7ad84cfd88aa1cca802b342",
+      "working_tree_sha256": "5b4f5a8bf3eaba9e022e1c0d0bb5093ce2e0462ad7ad84cfd88aa1cca802b342",
+      "ok": true
+    },
+    {
+      "kind": "control_record",
+      "id": "SASDLC-EXEC-001",
+      "expected_sha256": "33c73afb01ad44cbabe10143b732b4bd4fa0c58e6067b3b07071589d26c299df",
+      "approved_commit_sha256": "33c73afb01ad44cbabe10143b732b4bd4fa0c58e6067b3b07071589d26c299df",
+      "working_tree_sha256": "33c73afb01ad44cbabe10143b732b4bd4fa0c58e6067b3b07071589d26c299df",
+      "ok": true
+    },
+    {
+      "kind": "control_record",
+      "id": "SASDLC-REVOKE-001",
+      "expected_sha256": "bb9b6b7e37c3aad9c3ad5589479528ad027dd4f877755f80c3c0d7f21eaf5b35",
+      "approved_commit_sha256": "bb9b6b7e37c3aad9c3ad5589479528ad027dd4f877755f80c3c0d7f21eaf5b35",
+      "working_tree_sha256": "bb9b6b7e37c3aad9c3ad5589479528ad027dd4f877755f80c3c0d7f21eaf5b35",
+      "ok": true
+    },
+    {
+      "kind": "control_record",
+      "id": "SASDLC-SUPPLY-001",
+      "expected_sha256": "8e74b84d8a215afdf890d08ccc41a797c71ceaa54f8fd77d6b73d69413efbc94",
+      "approved_commit_sha256": "8e74b84d8a215afdf890d08ccc41a797c71ceaa54f8fd77d6b73d69413efbc94",
+      "working_tree_sha256": "8e74b84d8a215afdf890d08ccc41a797c71ceaa54f8fd77d6b73d69413efbc94",
+      "ok": true
+    },
+    {
+      "kind": "control_record",
+      "id": "SASDLC-EVID-001",
+      "expected_sha256": "94063a28d7e2d5177e20dc16b3df0786b44122f4214e47cdab8b9f5613ef7060",
+      "approved_commit_sha256": "94063a28d7e2d5177e20dc16b3df0786b44122f4214e47cdab8b9f5613ef7060",
+      "working_tree_sha256": "94063a28d7e2d5177e20dc16b3df0786b44122f4214e47cdab8b9f5613ef7060",
+      "ok": true
+    },
+    {
+      "kind": "control_record",
+      "id": "SASDLC-IDENTITY-001",
+      "expected_sha256": "1d6d8f1acf397441ce8c9fa46616ae3eb44ef4d3afe076a45bab3c3e515e1738",
+      "approved_commit_sha256": "1d6d8f1acf397441ce8c9fa46616ae3eb44ef4d3afe076a45bab3c3e515e1738",
+      "working_tree_sha256": "1d6d8f1acf397441ce8c9fa46616ae3eb44ef4d3afe076a45bab3c3e515e1738",
+      "ok": true
+    },
+    {
+      "kind": "control_record",
+      "id": "SASDLC-SECRET-001",
+      "expected_sha256": "96c3857cd3a1ba28f7e41da085f38870f42928e99442be0a3ba04063f01b73a2",
+      "approved_commit_sha256": "96c3857cd3a1ba28f7e41da085f38870f42928e99442be0a3ba04063f01b73a2",
+      "working_tree_sha256": "96c3857cd3a1ba28f7e41da085f38870f42928e99442be0a3ba04063f01b73a2",
+      "ok": true
+    },
+    {
+      "kind": "control_record",
+      "id": "SASDLC-DATA-001",
+      "expected_sha256": "ca2ac85b124a51c1d0fedfdb022001edaa01c123f09087e8724588941048d26d",
+      "approved_commit_sha256": "ca2ac85b124a51c1d0fedfdb022001edaa01c123f09087e8724588941048d26d",
+      "working_tree_sha256": "ca2ac85b124a51c1d0fedfdb022001edaa01c123f09087e8724588941048d26d",
+      "ok": true
+    },
+    {
+      "kind": "control_record",
+      "id": "SASDLC-RETAIN-001",
+      "expected_sha256": "bcdb24119659d06acb04cfc710113837c4a19a87caf738592a0ab362c2c00aa1",
+      "approved_commit_sha256": "bcdb24119659d06acb04cfc710113837c4a19a87caf738592a0ab362c2c00aa1",
+      "working_tree_sha256": "bcdb24119659d06acb04cfc710113837c4a19a87caf738592a0ab362c2c00aa1",
+      "ok": true
+    },
+    {
+      "kind": "control_record",
+      "id": "SASDLC-BUILD-001",
+      "expected_sha256": "42f13e8329f7dc00a5a23cbfb5ead56ad121c3fe84bfa8296833c5c466352102",
+      "approved_commit_sha256": "42f13e8329f7dc00a5a23cbfb5ead56ad121c3fe84bfa8296833c5c466352102",
+      "working_tree_sha256": "42f13e8329f7dc00a5a23cbfb5ead56ad121c3fe84bfa8296833c5c466352102",
+      "ok": true
+    },
+    {
+      "kind": "control_record",
+      "id": "SASDLC-VERIFY-001",
+      "expected_sha256": "defc053cd1c5fe373b7f54da0e4bb7de02b7f209ecf7d103a6a93d6a312459bc",
+      "approved_commit_sha256": "defc053cd1c5fe373b7f54da0e4bb7de02b7f209ecf7d103a6a93d6a312459bc",
+      "working_tree_sha256": "defc053cd1c5fe373b7f54da0e4bb7de02b7f209ecf7d103a6a93d6a312459bc",
+      "ok": true
+    },
+    {
+      "kind": "control_record",
+      "id": "SASDLC-VULN-001",
+      "expected_sha256": "b8d0feeff9ece5f0529794464b22d3e11d4a98a13c9e2dd07b4b0b0328d3d11e",
+      "approved_commit_sha256": "b8d0feeff9ece5f0529794464b22d3e11d4a98a13c9e2dd07b4b0b0328d3d11e",
+      "working_tree_sha256": "b8d0feeff9ece5f0529794464b22d3e11d4a98a13c9e2dd07b4b0b0328d3d11e",
+      "ok": true
+    }
+  ],
+  "summary": {
+    "file_checks": 12,
+    "control_record_checks": 17,
+    "passed": 31,
+    "failed": 0
+  },
+  "errors": [],
+  "scope": "Exact Phase 0 frozen-file and canonical per-record hash verification. This is catalog-integrity evidence only; it does not validate composition, deployment, security, or assurance."
+}

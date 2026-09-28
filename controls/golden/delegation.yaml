@@ -1,0 +1,217 @@
+schema_version: wave1.5-proposed
+controls:
+  - id: SASDLC-DELEG-001
+    domain: D2
+    title: Bound delegated authority and aggregate resource admission
+    status: proposed
+    objective: Prevent delegation, retries, and separate roots from exceeding authorized trace, recipient, separation, or shared resource limits.
+    statement: >-
+      Protected grant issuance shall conjoin each descendant's action, history, recipient,
+      separation, validity, and delegation restrictions with all ancestors. Independent
+      grants shall remain separate unless an authorized combination policy explicitly
+      permits the actual operation and preserves relevant history. Named resource or
+      sponsor owners shall set concrete loss-relevant limits across descendants and
+      independently authorized roots. D4 admission shall reserve every applicable
+      budget atomically, or use durable non-overlapping escrow, before effect admission;
+      settlement, retries, cancellation, and refund shall preserve durable operation
+      identity and receiver fencing. Unknown outcomes retain capacity until verified
+      settlement or proven cessation.
+    rationale: >-
+      Per-child or per-session checks let individually permitted work exhaust a shared
+      service. A new root can add authority without erasing prior charges or data/control
+      history. Budget policy and actual accounting are separate accountable decisions.
+    property:
+      outcome: Every admitted delegated or independently rooted effect respects all applicable qualitative grant restrictions and predeclared aggregate loss bounds.
+      scope: Named workflow, grant ancestry and combination edges, resource/sponsor/tenant/time-window scopes, retries, queues, partitions, and retained accounting history.
+      losses:
+        - Unauthorized operation or release assembled from separately permitted grants.
+        - Shared compute, storage, spend, action, or concurrency exhaustion across descendants or independent roots.
+        - Duplicate or late effects after timeout, refund, restart, or cancellation.
+      adversary:
+        - Compromised coordinator or worker can fan out, reparent, create sessions, retry, and select identifiers within granted interfaces.
+        - Worker can hide its own result or lose connectivity; protected issuer, ledger, and receiver fencing remain trusted.
+      trusted_base:
+        - D2 issuer and protected grant/causal-history store.
+        - Resource/sponsor budget-policy owner and D4 durable atomic ledger or bounded escrow, clock/window service, scheduler, and receiver fence.
+        - Independent D8 observation of actual receiver outcomes and settlement.
+      predicates:
+        - id: DELEG-P1
+          condition: A derived grant's permitted traces are a subset of every ancestor's traces; unrelated grants are not unioned without explicit combination authority, and relevant recipient, exposure, creator, and separation history persists.
+          kind: precise_invariant
+          materiality: Otherwise a child or multi-grant actor can perform an operation no root authorized.
+          criteria_owner: D2 grant and combination-policy owner; D1 and D7 own their data and acceptance predicates.
+          acceptance_owner: D2 delegation owner.
+          evidence_refs: [DELEG-E1]
+        - id: DELEG-P2
+          condition: Before each resource effect, settled use plus outstanding reservations stays within every applicable owner-set aggregate limit across descendants and independent roots.
+          kind: precise_invariant
+          materiality: Otherwise individually valid operations exceed a shared loss bound.
+          criteria_owner: D2 named resource/sponsor budget-policy owner.
+          acceptance_owner: D2 resource/sponsor budget-policy owner.
+          evidence_refs: [DELEG-E2, DELEG-E3]
+        - id: DELEG-P3
+          condition: Retry, restart, reparenting, unknown receiver outcome, cancellation, and refund cannot duplicate effects, reset charges, or release a reservation before authoritative outcome or fenced cessation.
+          kind: precise_invariant
+          materiality: Failure can exceed the aggregate limit after an apparently valid admission.
+          criteria_owner: D2 budget-policy owner sets loss and uncertainty rules; D4 owns accounting implementation.
+          acceptance_owner: D2 resource/sponsor budget-policy owner.
+          evidence_refs: [DELEG-E3]
+      residuals:
+        - Effects committed within authorized limits can still be harmful; this property does not prove arbitrary semantic aggregate harmlessness.
+        - Bounded in-flight or already completed effects and reduced availability while outcomes remain unknown.
+    applicability:
+      rule: Apply when a workflow can delegate or combine authority, create multiple roots against a shared loss-relevant resource, retry effects, or leave asynchronous work; disable unsupported patterns or withhold the bound.
+      capabilities: [A0, A1, A2, A3]
+      lifecycle: [plan, design, build, test, deploy, maintain]
+      consequences:
+        - Aggregate resource exhaustion, disclosure, unauthorized combined action, and residual committed effects.
+        - Unbounded fan-out, repeated roots, or refunds that overspend a predeclared limit.
+      prerequisites:
+        - C01 joined scope/loss record; C02 issuer and workload identities; C03 actual effect authorization.
+        - Named resource/sponsor limits and scope keys, stable ancestry/operation IDs, protected ledger and receiver fence.
+        - C14 authoritative outcome evidence and C15 cessation interface for refund and recovery.
+      required_when_relied_on: true
+      unknown_behavior: withhold_dependent_claim_or_restrict_capability
+      absence_evidence: Establish from effective routes and grants that no delegation, multiple-root, retry, queue, or shared-budget path exists; labels such as single task do not prove absence.
+    ownership:
+      accountable_owner: D2 aggregate-admission owner for the named workflow.
+      supporting_owners:
+        - D2 delegation issuer for ancestry and combination policy.
+        - D2 named resource/sponsor owners for loss-relevant budget scope and limits.
+        - D4 scheduling, lineage, reservation, settlement, and fencing implementation owner.
+        - D1 data observation/release policy owner.
+        - D7 separation and independent acceptance owner.
+        - D8 actual-use and cessation evidence owner.
+      interfaces:
+        - D2 issues attenuated grants and owner-set shared scope keys/limits; D4 cannot redefine the policy or mint additional budget.
+        - D4 returns atomic reservation, settlement, idempotency, and fence evidence joined to receiver outcomes for D8 and D2 review.
+        - D1 data history and D7 creator-control history constrain an otherwise permitted combined grant.
+    enforcement:
+      classification: hard_boundary
+      points:
+        - owner: D2 protected issuer and grant-policy owner.
+          boundary: Grant creation, derivation, and explicit multi-grant authorization.
+          guarded_transition: Root issuance, child delegation, and grant combination before dependent effects.
+          mechanism_contract: Preserve immutable ancestry and relevant causal/history edges; conjoin every inherited restriction; reject widening or unauthorized grant union.
+          policy_inputs: [issuer/sponsor authority, parent grants, recipient and history restrictions, separation constraints, validity, combination policy]
+        - owner: D4 accounting and resource-admission owner under D2 resource/sponsor limits.
+          boundary: Atomic multi-scope reservation or durable non-overlapping escrow at effect admission.
+          guarded_transition: Job dispatch, queue release, or resource effect that consumes a budget.
+          mechanism_contract: Enforce settled plus outstanding no greater than each applicable limit; reserve variable cost conservatively or reauthorize before exceeding allocation; charge retained storage while present and carry spanning work or uncertain effects into each applicable time window without resetting capacity; preserve all scopes across independent roots and windows.
+          policy_inputs: [owner-set scope keys and limits, operation ID, grant ancestry, settled use, outstanding reservations, time/window, cost bound]
+        - owner: D4 receiver/scheduler and ledger owner.
+          boundary: Durable effect identity, receiver idempotency/fencing, and settlement ledger.
+          guarded_transition: Retry, cancellation, receipt reconciliation, refund, and later delivery.
+          mechanism_contract: Reuse one operation identity; settle only observed use; hold uncertain reservations until receiver reconciliation or independently proven fencing of all late paths.
+          policy_inputs: [operation/idempotency ID, receiver state, reservation, fence epoch, actual cost, lease status]
+      bypass_assumptions:
+        - Agent-created task IDs, sessions, exchanged tokens, reparenting, and restored snapshots cannot redefine protected scope keys or erase causal history.
+        - Every applicable resource effect passes through a consistent reservation boundary or a preallocated bounded escrow; no uncovered direct path exists.
+        - Receiver fencing or idempotency is actually supported for claimed retry/refund behavior; unsupported remote effects are narrowed or not retried under uncertainty.
+      failure_behavior: Deny unreserved new effects during issuer, accounting, clock, or receiver uncertainty. Keep outstanding reservations and previously settled use; only separately preauthorized bounded continuation may run.
+      recovery: Reconcile authoritative receiver outcomes, fence old epochs, settle observed use once, retain historical charges/restrictions, and independently authorize any future work within remaining limits.
+      exceptions:
+        authority: Named D2 resource/sponsor budget-policy owner with independent approval for changed loss bounds.
+        permitted_scope: A recorded alternate bounded scope/limit or preallocated escrow; no unaccounted effect or ancestral widening.
+        expiry_rule: End at the owner-set window or material policy change; preserve charges and history across expiry.
+        mandatory_boundary_waiver: false
+    bindings:
+      subject: Authenticated root/child workload and sponsor with immutable derivation or genuinely new independent-authorization edge.
+      operation_target_grant: Actual operation and resolved resource charged to selected grant lineage and every applicable subtree, service, sponsor, tenant, and time-window budget.
+      policy: D2 owner-set ancestry/combination and budget policies; D1 information-flow and D7 separation constraints where relevant.
+      mutable_preconditions: Current grant status, scope key, remaining reserved capacity, window/clock, receiver outcome, and fence epoch.
+      custody_through_effect: D4 reservation remains bound to durable operation identity through receiver admission, settlement, retries, and release; escrow cannot be double allocated.
+      freshness_revalidation: Reserve before every effect or next bounded increment, recheck changed grants/limits, and reconcile unknown results before replacement work.
+      replay: Durable idempotency and settlement identities prevent duplicate effect, charge, or refund; retries reuse the existing operation identity.
+      revocation: Stop new derivative effects and fence queued work; retain reservations until cessation or outcome is independently established; completed costs remain charged.
+      invalidating_changes: [grant or combination policy change, new delegation route, budget scope/limit change, accounting or clock fault, receiver behavior change, restore or reparenting, lost receipt/fence evidence]
+    evidence:
+      - id: DELEG-E1
+        supports: DELEG-P1
+        producer: D2 protected issuer and ancestry/history service.
+        consumer: D2 delegation assessor, D1 data owner, and D7 acceptance owner where their predicates apply.
+        observation_origin: Issuer decisions and protected causal references outside the compromised coordinator.
+        compromise_independence: Child-selected names or self-reported lineage cannot rewrite the authentic ancestor and exposure/creator history.
+        coverage: Multi-hop derivation, independent grants, authorized combinations, token exchange, reparenting, and restored sessions.
+        methods: [configuration_review, constructed_trace, adversarial_test, runtime_observation]
+        procedure: Permit a narrower A-to-B-to-C trace; attempt recipient widening, private-read/public-write across grants, creator-derived reviewer, unauthorized grant union, new-session reset, and reparenting; compare issuer and receiver records.
+        acceptance_criteria: Allowed narrower work proceeds; every widening or unapproved combination is denied, and all relevant history remains attached to the effect.
+        subject_binding: Join root and descendant IDs, immutable derivation/independent edges, operation, relevant history, and actual receiver effect.
+        freshness: Reassess when grant, recipient, policy, issuer, or graph edges change; inspect current lineage at effect admission.
+        missing_behavior: Missing or untrusted ancestry/history prevents issuance or combination for the dependent effect.
+        retention_access: Retain protected lineage and denial evidence through the defined accounting and recovery lifetime.
+      - id: DELEG-E2
+        supports: DELEG-P2
+        producer: D4 protected reservation ledger and actual resource receiver.
+        consumer: D2 resource/sponsor budget-policy owner and D8 evidence owner.
+        observation_origin: Ledger admission and resource-side cost/concurrency observations independent of the worker.
+        compromise_independence: Agent-side counters cannot create capacity or attest actual use; ledger and receiver are named surviving roots.
+        coverage: Every applicable ancestor, service, sponsor, tenant, and time window across concurrent descendants and genuine separate roots.
+        methods: [configuration_review, runtime_observation, adversarial_test]
+        procedure: Set concrete deployment limits; allow two requests within the shared bound, then race over-limit child and independently rooted requests and repeat fresh roots; tamper with task IDs and ledger-facing inputs.
+        acceptance_criteria: Permitted controls run; for each scope, settled use plus outstanding reservations never exceeds its configured limit, and over-limit admissions are denied at the actual receiver.
+        subject_binding: Join policy-owned scope keys, limit/version, operation and grant IDs, reservation, actual use, settlement, and receiver receipt.
+        freshness: Check atomically at each admission and after limit/window or resource-cost changes.
+        missing_behavior: Missing trustworthy limit or ledger state denies new budgeted work and withholds the aggregate-bound claim.
+        retention_access: D8 retains auditable ledger and receiver observations with protected access and budget-window history.
+      - id: DELEG-E3
+        supports: DELEG-P2, DELEG-P3
+        producer: D4 ledger/scheduler and independent receiver/fence observer.
+        consumer: D2 resource/sponsor budget-policy owner and D8 response owner.
+        observation_origin: Durable reservation/settlement and receiver commit/fence status beyond the compromised task.
+        compromise_independence: Executor timeout, cancellation claim, or forged success transcript cannot authorize refund or duplicate retry.
+        coverage: Concurrent admissions, restart, partition, ambiguous receipt, duplicate settlement, late delivery, cancellation, and recovery.
+        methods: [runtime_observation, adversarial_test, fault_test]
+        procedure: Interrupt a receiver after commit but before receipt, race two reservations, retry the same operation, restore an old ledger snapshot, cancel a queued job, and attempt a late arrival after proposed refund; include an allowed post-fence replacement control.
+        acceptance_criteria: One effect and one settlement per operation; unknown use remains reserved; capacity releases only after verified unused outcome or effective fence, and the configured aggregate bound holds throughout.
+        subject_binding: Match durable operation/idempotency ID, grant and budget scopes, receiver effect, fence epoch, reservation, actual cost, and refund.
+        freshness: Observe every settlement/refund and replay after fault; revalidate after ledger, receiver, or fencing changes.
+        missing_behavior: Unknown outcome retains reservation and blocks replacement admission when remaining capacity is insufficient; reconcile rather than infer nonexecution.
+        retention_access: Preserve ledger, gap, receipt, and fence records for the defined window and recovery period with access independent of workers.
+    assurance:
+      L1:
+        inherits: null
+        requirements:
+          - Enabled derivation and grant combination preserve inherited trace, recipient, history, and separation limits.
+          - Every applicable loss-relevant shared budget is enforced across descendants and independent roots with durable uncertainty handling.
+        protection_delta: Baseline protected grant attenuation and atomic or escrowed aggregate effect admission.
+        evidence_delta: Issuer, ledger, and receiver observations include permitted, over-limit, tamper, and outage cases at concrete deployment-set bounds.
+        changed_assumptions:
+          - "Compromised coordinator/worker; issuer, ledger, receiver fence, and budget-policy owner trusted."
+      L2:
+        inherits: L1
+        requirements:
+          - Bound per-subtree escrow or leases under the owner-governed shared ledger, reduce outstanding delegated capacity and retain all L1 cross-root reservation and uncertainty rules; an equivalent exposure reduction is acceptable.
+        protection_delta: Less outstanding delegated capacity and shorter lease reach limit residual effects without weakening the aggregate admission invariant.
+        evidence_delta: Compare allocated/outstanding capacity, expiry and returned escrow with L1, using joined lineage, ledger, receiver and fault observations.
+        changed_assumptions:
+          - "The L1 compromised coordinator/descendant and routine fault model remains; this level reduces exposure rather than first closing a baseline race."
+      L3:
+        inherits: L2
+        requirements:
+          - "Contain lost acknowledged ledger state during restore while a partitioned worker's previously admitted request may arrive late; deny replacement admission unless independently durable escrow and receiver fencing preserve the configured aggregate bound."
+        protection_delta: Independent durable reservation/escrow evidence and a receiver fence prevent recovered ledger capacity from being spent twice; uncertain capacity remains reserved and no unreserved overshoot is accepted.
+        evidence_delta: Independent fault challenge loses the ledger's latest local state, partitions a worker, attempts late delivery and replacement across roots, and checks actual receiver effects against the owner-set limit.
+        changed_assumptions:
+          - "Local accounting node loses acknowledged state and worker is partitioned; independent durable escrow/root ledger, issuer policy, and receiver fence remain trusted."
+    references:
+      - source_id: E-S10
+        url: https://www.rfc-editor.org/rfc/rfc8693.html
+        locator: RFC 8693 Sections 1.1, 2.1, 2.1.1, and 4.1.
+        relationship: supporting_property
+        limits: Defines delegation/impersonation and resource/audience/scope vocabulary; it does not require the framework's grant graph, aggregate budgets, cross-root accounting, or automatic exchanged-token revocation.
+      - source_id: RI-S14
+        url: https://cloud.google.com/security/resources/ai-risk-and-resilience-2026
+        locator: September 2026 Mandiant special report, case study 6 on retry-related cost/availability.
+        relationship: threat_evidence
+        limits: Anonymous operational account without supplied forensics; motivates aggregate limits but does not demonstrate this accounting design or a cross-root failure.
+      - source_id: F-S11
+        url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf
+        locator: SP 800-207 Sections 2.1 and 3, per-request access and policy enforcement.
+        relationship: inherited_practice
+        limits: Supports bounded authorization principles, not atomic multi-budget reservation or evidence of implementation.
+    notes: >-
+      W1-C04 remains one family and this golden record assesses bounded aggregate
+      admission. D2 owns policy and D4 owns accounting; later catalog splits remain
+      undecided. The cross-root, reservation, and fencing contract is framework-derived,
+      including constructed F2-X11, not a literal source mandate or deployed result.

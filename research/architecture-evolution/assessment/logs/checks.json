@@ -1,0 +1,107 @@
+{
+  "source_commit": "8dbb3d66cb292b937f1c824d45258d7e5b66c632",
+  "python": "3.12.12 | packaged by conda-forge | (main, Oct 22 2025, 23:25:55) [GCC 14.3.0]",
+  "PyYAML": "6.0.3",
+  "jsonschema": "4.26.0",
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "controls/validation",
+        "-p",
+        "test_*.py"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "log": "check-01.log"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "composition/validation",
+        "-p",
+        "test_*.py"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "log": "check-02.log"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "assessment",
+        "-p",
+        "test_*.py"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "log": "check-03.log"
+    },
+    {
+      "command": [
+        "python3",
+        "controls/validation/validate_catalog.py",
+        "--require-complete",
+        "--skip-baseline",
+        "--results",
+        "/tmp/ae-fresh/catalog.json"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "log": "check-04.log"
+    },
+    {
+      "command": [
+        "python3",
+        "composition/validation/verify_phase0_snapshot.py"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "log": "check-05.log"
+    },
+    {
+      "command": [
+        "python3",
+        "composition/validation/finite_models.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "log": "check-06.log"
+    },
+    {
+      "command": [
+        "python3",
+        "composition/validation/replay_assessment_redteam.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "log": "check-07.log"
+    },
+    {
+      "command": [
+        "python3",
+        "composition/validation/validate_wave3.py",
+        "--require-complete",
+        "--output",
+        "/tmp/ae-fresh/wave3.json"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "log": "check-08.log"
+    }
+  ]
+}

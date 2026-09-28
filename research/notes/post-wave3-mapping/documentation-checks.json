@@ -1,0 +1,18 @@
+{
+  "scope": "Documentation integrity and traceability only; semantic/source fidelity is recorded separately in VALIDATION.md.",
+  "baseline_revision": "1217dc05e801ae241b07d955f3005c154e7ea34f",
+  "status": "pass",
+  "counts": {
+    "unchanged_tracked_files": 234,
+    "controls": 17,
+    "local_links_checked": 710,
+    "external_link_targets": 18,
+    "trad-rows": 12,
+    "ant-rows": 12,
+    "hva-rows": 17,
+    "walk-rows": 9,
+    "bidirectional_control_row_edges": 181,
+    "official_sources_fingerprinted": 18
+  },
+  "errors": []
+}

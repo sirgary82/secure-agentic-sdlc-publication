@@ -1,0 +1,26 @@
+{
+  "scope": "Executed regression tests; no deployment security verdict",
+  "suites": [
+    {
+      "command": "python -m unittest discover -s controls/validation -p 'test_*.py' -v",
+      "tests": 12,
+      "result": "PASS"
+    },
+    {
+      "command": "python -m unittest discover -s composition/validation -p 'test_finite_models.py' -v",
+      "tests": 8,
+      "result": "PASS"
+    },
+    {
+      "command": "python -m unittest discover -s composition/validation -p 'test_validate_wave3.py' -v",
+      "tests": 13,
+      "result": "PASS"
+    },
+    {
+      "command": "python -m unittest discover -s assessment -p 'test_*.py' -v",
+      "tests": 52,
+      "result": "PASS"
+    }
+  ],
+  "total_tests": 85
+}

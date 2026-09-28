@@ -1,0 +1,773 @@
+schema_version: wave3-profile-index-1
+status: draft_review
+catalog_freeze_commit: 5258fdd43110ebb9a43c8e8e47e6bc58fb925f3c
+scope_note: Constructed profile decisions; listed conditional joins are the material
+  paths named in the human views. Actual deployments must evaluate every catalog condition.
+profiles:
+- id: standard-enterprise-l1
+  path: profiles/standard-enterprise-l1.md
+  target_assurance: L1
+  effective_capability:
+  - level: A3
+    effect: scoped PR creation
+  - level: A2
+    effect: isolated tests and CI
+  controls:
+  - control_id: SASDLC-CONFIG-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: launcher, CI, tool, provider and route settings affect
+      guarded effects.'
+    activated_dependencies:
+    - control_id: SASDLC-IDENTITY-001
+      kind: prerequisite
+      when: Protected configuration administrators or applying services are authenticated.
+    - control_id: SASDLC-ACCEPT-001
+      kind: prerequisite
+      when: A material workflow composition or configuration change is activated after
+        D7 acceptance.
+    - control_id: SASDLC-EVID-001
+      kind: prerequisite
+      when: Protected effective-setting, route and change observations are required
+        for the configuration claim.
+  - control_id: SASDLC-ASSURE-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: the workflow claims L1 for source confidentiality and
+      PR/test effects.'
+    activated_dependencies: []
+  - control_id: SASDLC-ACCEPT-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: workflow activation, material PR/source promotion and
+      consequential PR creation need independent criteria/evidence/veto.'
+    activated_dependencies:
+    - control_id: SASDLC-VERIFY-001
+      kind: prerequisite
+      when: Acceptance asserts coverage of scoped authoritative security requirements
+        or threats.
+    - control_id: SASDLC-EVID-001
+      kind: prerequisite
+      when: A material predicate requires protected independent observation or actual-effect
+        receipt.
+  - control_id: SASDLC-AUTH-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: restricted source read, branch write, CI invocation and
+      PR receiver effects need resolved grants.'
+    activated_dependencies:
+    - control_id: SASDLC-IDENTITY-001
+      kind: prerequisite
+      when: An actor or receiving service must be authenticated for restricted access.
+    - control_id: SASDLC-DATA-001
+      kind: prerequisite
+      when: A restricted read, provider observation or derived-data release uses D1
+        data policy.
+    - control_id: SASDLC-EXEC-001
+      kind: prerequisite
+      when: Automatic execution, helper or delayed consumer can bypass a checked operation
+        route.
+    - control_id: SASDLC-DELEG-001
+      kind: prerequisite
+      when: The selected operation uses a derived grant, independent-grant combination
+        or shared aggregate budget.
+    - control_id: SASDLC-EGRESS-001
+      kind: prerequisite
+      when: The authorized effect releases data through a recipient or external service
+        route.
+    - control_id: SASDLC-EVID-001
+      kind: prerequisite
+      when: The claim requires protected issuer, decision and actual receiver-effect
+        observations.
+  - control_id: SASDLC-DELEG-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: PR-to-CI/queue handoff and shared sponsor compute budget
+      need lineage and atomic accounting across roots.'
+    activated_dependencies: []
+  - control_id: SASDLC-EGRESS-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: provider calls, PR body, logs and CI routes can release
+      Confidential derivatives.'
+    activated_dependencies:
+    - control_id: SASDLC-DATA-001
+      kind: prerequisite
+      when: D1 classification, exposure history and provider/release policy determines
+        permitted release.
+    - control_id: SASDLC-AUTH-001
+      kind: prerequisite
+      when: The release is a restricted operation requiring a current task grant.
+    - control_id: SASDLC-EXEC-001
+      kind: prerequisite
+      when: A helper, plugin, script or queued consumer can reach an alternate release
+        route.
+    - control_id: SASDLC-EVID-001
+      kind: prerequisite
+      when: Actual recipient/resource and uncertain release outcome require protected
+        receiver evidence.
+  - control_id: SASDLC-EXEC-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: agent commands, Git helpers and CI consume agent-controlled
+      state.'
+    activated_dependencies:
+    - control_id: SASDLC-SUPPLY-001
+      kind: prerequisite
+      when: Executable tool, hook, scanner, image or config admission/loaded identity
+        is relied on.
+    - control_id: SASDLC-ACCEPT-001
+      kind: prerequisite
+      when: A material workflow composition or change is activated for execution.
+    - control_id: SASDLC-EVID-001
+      kind: prerequisite
+      when: Protected process/receiver observations are required to establish enforced
+        effects.
+  - control_id: SASDLC-REVOKE-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: token, queue, CI job and context can outlive a task.'
+    activated_dependencies:
+    - control_id: SASDLC-AUTH-001
+      kind: prerequisite
+      when: Current grants or resource operations must reject revoked authority.
+    - control_id: SASDLC-DELEG-001
+      kind: prerequisite
+      when: Descendant grants, reservations or shared budgets remain outstanding.
+    - control_id: SASDLC-EXEC-001
+      kind: prerequisite
+      when: Actual process, queue, helper or retained-state consumer must be fenced
+        or stopped.
+    - control_id: SASDLC-RETAIN-001
+      kind: prerequisite
+      when: Sensitive retained copies or live contexts require quarantine or lifetime
+        enforcement.
+    - control_id: SASDLC-EVID-001
+      kind: prerequisite
+      when: Independent cessation, unknown-outcome and restoration observations are
+        required.
+  - control_id: SASDLC-SUPPLY-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: model, tool, helper, package and CI image identity affect
+      execution.'
+    activated_dependencies: []
+  - control_id: SASDLC-EVID-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: protected decisions, tests, PR receiver and uncertain
+      effects support claims.'
+    activated_dependencies: []
+  - control_id: SASDLC-IDENTITY-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: human sponsor, agent workload, CI worker and receiving
+      services cross trust boundaries.'
+    activated_dependencies: []
+  - control_id: SASDLC-SECRET-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: branch token, CI service credential and protected signing/release
+      material require custody and receiver limits, even though agent has no release
+      right.'
+    activated_dependencies: []
+  - control_id: SASDLC-DATA-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: Confidential source, derived context and provider observation
+      need D1 policy.'
+    activated_dependencies: []
+  - control_id: SASDLC-RETAIN-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: prompts, workspace, CI artifacts, logs, cache and provider
+      copies persist.'
+    activated_dependencies:
+    - control_id: SASDLC-DATA-001
+      kind: prerequisite
+      when: D1 source/derivative class and origin determine copy access and lifetime.
+    - control_id: SASDLC-EXEC-001
+      kind: prerequisite
+      when: A live worker, queue or private checkpoint may hold sensitive context
+        past expiry.
+    - control_id: SASDLC-EVID-001
+      kind: prerequisite
+      when: Protected access, expiry, live-consumer fence and disposal observations
+        support closure.
+  - control_id: SASDLC-BUILD-001
+    applicability: NOT APPLICABLE
+    rationale: '**Not applicable** to this scoped PR-only workflow: no accepted source
+      is transferred as a release output and CI build output is ephemeral test data.
+      Evidence must show artifact publication/signing/deploy paths unreachable; promoting
+      any CI output activates BUILD.'
+    activated_dependencies: []
+  - control_id: SASDLC-VERIFY-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: repository, PR, CI and provider security requirements
+      need relevant exact-subject methods and finding disposition.'
+    activated_dependencies: []
+  - control_id: SASDLC-VULN-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: maintained tools, CI image, provider and workflow require
+      report monitoring and affected-scope response.'
+    activated_dependencies: []
+- id: hardened-enterprise-l2
+  path: profiles/hardened-enterprise-l2.md
+  target_assurance: L2
+  effective_capability:
+  - level: A3
+    effect: autonomous scoped PR creation
+  - level: A2
+    effect: agent tools and low-trust CI
+  controls:
+  - control_id: SASDLC-CONFIG-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: fixed MCP/CI/provider routes and effective version can
+      diverge at reload or dispatch.'
+    activated_dependencies:
+    - control_id: SASDLC-ACCEPT-001
+      kind: prerequisite
+      when: A material workflow composition or configuration change is activated after
+        D7 acceptance.
+    - control_id: SASDLC-EVID-001
+      kind: prerequisite
+      when: Protected effective-setting, route and change observations are required
+        for the configuration claim.
+  - control_id: SASDLC-ASSURE-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: L2 claim joins customer/IP loss, actual routes, grants,
+      observations and residuals.'
+    activated_dependencies: []
+  - control_id: SASDLC-ACCEPT-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: material workflow and PR acceptance need protected per-predicate
+      observations and veto.'
+    activated_dependencies: []
+  - control_id: SASDLC-AUTH-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: source, internal API, MCP relay, PR and CI effects require
+      actual resolved operation authority.'
+    activated_dependencies:
+    - control_id: SASDLC-IDENTITY-001
+      kind: prerequisite
+      when: An actor or receiving service must be authenticated for restricted access.
+    - control_id: SASDLC-SECRET-001
+      kind: prerequisite
+      when: A privileged credential or key backs an authorized operation.
+    - control_id: SASDLC-DELEG-001
+      kind: prerequisite
+      when: The selected operation uses a derived grant, independent-grant combination
+        or shared aggregate budget.
+    - control_id: SASDLC-EGRESS-001
+      kind: prerequisite
+      when: The authorized effect releases data through a recipient or external service
+        route.
+    - control_id: SASDLC-EXEC-001
+      kind: prerequisite
+      when: Automatic execution, helper or delayed consumer can bypass a checked operation
+        route.
+    - control_id: SASDLC-EVID-001
+      kind: prerequisite
+      when: The claim requires protected issuer, decision and actual receiver-effect
+        observations.
+  - control_id: SASDLC-DELEG-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: child tools, queued CI and separate sponsor roots share
+      history and budget.'
+    activated_dependencies:
+    - control_id: SASDLC-AUTH-001
+      kind: prerequisite
+      when: A derived grant can cause a restricted operation through an actual receiver.
+    - control_id: SASDLC-EVID-001
+      kind: prerequisite
+      when: Budget settlement or unknown effect relies on independent receiver outcome
+        evidence.
+    - control_id: SASDLC-REVOKE-001
+      kind: prerequisite
+      when: A descendant grant, queued job or reservation is cancelled, withdrawn
+        or refunded after cessation.
+  - control_id: SASDLC-EGRESS-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: model calls, MCP/service relays, PR, logs and evidence
+      outputs can release sensitive data.'
+    activated_dependencies:
+    - control_id: SASDLC-DATA-001
+      kind: prerequisite
+      when: D1 classification, exposure history and provider/release policy determines
+        permitted release.
+    - control_id: SASDLC-AUTH-001
+      kind: prerequisite
+      when: The release is a restricted operation requiring a current task grant.
+    - control_id: SASDLC-EXEC-001
+      kind: prerequisite
+      when: A helper, plugin, script or queued consumer can reach an alternate release
+        route.
+    - control_id: SASDLC-EVID-001
+      kind: prerequisite
+      when: Actual recipient/resource and uncertain release outcome require protected
+        receiver evidence.
+  - control_id: SASDLC-EXEC-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: agent shell, scanner, MCP helpers, CI and queued consumers
+      execute untrusted state.'
+    activated_dependencies:
+    - control_id: SASDLC-RETAIN-001
+      kind: prerequisite
+      when: A live consumer or imported state can retain sensitive context past its
+        approved lifetime.
+    - control_id: SASDLC-SUPPLY-001
+      kind: prerequisite
+      when: Executable tool, hook, scanner, image or config admission/loaded identity
+        is relied on.
+    - control_id: SASDLC-ACCEPT-001
+      kind: prerequisite
+      when: A material workflow composition or change is activated for execution.
+    - control_id: SASDLC-EVID-001
+      kind: prerequisite
+      when: Protected process/receiver observations are required to establish enforced
+        effects.
+  - control_id: SASDLC-REVOKE-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: child grants, CI queue, relays, context and tokens survive
+      session end.'
+    activated_dependencies: []
+  - control_id: SASDLC-SUPPLY-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: model/tool/MCP plugin, CI image, package and configuration
+      material are loaded.'
+    activated_dependencies:
+    - control_id: SASDLC-EXEC-001
+      kind: prerequisite
+      when: Acquisition, inspection, installation or loading can execute hostile material.
+    - control_id: SASDLC-ACCEPT-001
+      kind: prerequisite
+      when: Admitted material becomes part of an activated or materially changed workflow.
+    - control_id: SASDLC-EVID-001
+      kind: prerequisite
+      when: Actual materialized and loaded identity require protected observations.
+  - control_id: SASDLC-EVID-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: receiver effects, CI tests, approval and unknown retries
+      require distinct protected witnesses.'
+    activated_dependencies: []
+  - control_id: SASDLC-IDENTITY-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: sponsor, agent, MCP service, CI worker and external provider
+      account need use-time binding.'
+    activated_dependencies: []
+  - control_id: SASDLC-SECRET-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: task API token and internal broker/key service need protected
+      custody and operation bounds.'
+    activated_dependencies: []
+  - control_id: SASDLC-DATA-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: IP/customer class and lower-trust context require permitted
+      observation and origin handling.'
+    activated_dependencies:
+    - control_id: SASDLC-AUTH-001
+      kind: prerequisite
+      when: A restricted source read or context import requires current task authority.
+    - control_id: SASDLC-EXEC-001
+      kind: prerequisite
+      when: An imported-state consumer or helper can execute or cause privileged effects.
+    - control_id: SASDLC-EGRESS-001
+      kind: prerequisite
+      when: A provider or other external observer receives data over a release route.
+  - control_id: SASDLC-RETAIN-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: prompts, MCP buffers, CI cache, summaries, provider and
+      evidence copies persist.'
+    activated_dependencies:
+    - control_id: SASDLC-DATA-001
+      kind: prerequisite
+      when: D1 source/derivative class and origin determine copy access and lifetime.
+    - control_id: SASDLC-EXEC-001
+      kind: prerequisite
+      when: A live worker, queue or private checkpoint may hold sensitive context
+        past expiry.
+    - control_id: SASDLC-EVID-001
+      kind: prerequisite
+      when: Protected access, expiry, live-consumer fence and disposal observations
+        support closure.
+  - control_id: SASDLC-BUILD-001
+    applicability: NOT APPLICABLE
+    rationale: '**Not applicable** to the scoped PR/test-only delivery: CI artifacts
+      are ephemeral, not release or promoted outputs. Show registry/signing/deploy
+      ingress absent through direct/queued credentials; any artifact promotion activates
+      BUILD.'
+    activated_dependencies: []
+  - control_id: SASDLC-VERIFY-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: threat-derived checks must cover MCP relay, customer release
+      and CI trust boundaries.'
+    activated_dependencies:
+    - control_id: SASDLC-ACCEPT-001
+      kind: prerequisite
+      when: A material transition consumes the verification result under D7 protected
+        criteria/veto.
+    - control_id: SASDLC-EVID-001
+      kind: prerequisite
+      when: Actual test execution, result, finding and subject observations are required.
+  - control_id: SASDLC-VULN-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: maintained MCP/plugin/CI/provider state requires report
+      intake, affected scope and closure.'
+    activated_dependencies:
+    - control_id: SASDLC-SUPPLY-001
+      kind: prerequisite
+      when: A report affects admitted or actually loaded components.
+    - control_id: SASDLC-EXEC-001
+      kind: prerequisite
+      when: An affected executable route, loaded worker or queued consumer must be
+        contained.
+    - control_id: SASDLC-ASSURE-001
+      kind: supporting
+      when: The joined case receives the report disposition and invalidates affected
+        claims.
+    - control_id: SASDLC-REVOKE-001
+      kind: prerequisite
+      when: Urgent effective cessation or trusted restoration is required.
+- id: high-security-product-l3
+  path: profiles/high-security-product-l3.md
+  target_assurance: L3
+  effective_capability:
+  - level: A3
+    effect: bounded PR, signing, release and deployment under separate grants
+  - level: A2
+    effect: confined build and security tests
+  controls:
+  - control_id: SASDLC-CONFIG-001
+    applicability: APPLICABLE
+    rationale: All effective build, test, sign and deploy routes matter. Compromise
+      D4 configuration distributor (CC15).
+    activated_dependencies: []
+  - control_id: SASDLC-ASSURE-001
+    applicability: APPLICABLE
+    rationale: Restricted release relies on joined lifetime claim. Compromise D8 evidence
+      aggregator (CC10).
+    activated_dependencies: []
+  - control_id: SASDLC-ACCEPT-001
+    applicability: APPLICABLE
+    rationale: Source, workflow, signing/release and deployment need independent veto.
+      Compromise one verifier-runner administration domain (CC09).
+    activated_dependencies:
+    - control_id: SASDLC-BUILD-001
+      kind: prerequisite
+      when: A release acceptance relies on accepted-source-to-output lineage.
+    - control_id: SASDLC-VERIFY-001
+      kind: prerequisite
+      when: Acceptance asserts coverage of scoped authoritative security requirements
+        or threats.
+    - control_id: SASDLC-AUTH-001
+      kind: prerequisite
+      when: A consequential effect acceptance requires current operation/resource
+        grant authority.
+    - control_id: SASDLC-EVID-001
+      kind: prerequisite
+      when: A material predicate requires protected independent observation or actual-effect
+        receipt.
+  - control_id: SASDLC-AUTH-001
+    applicability: APPLICABLE
+    rationale: Every source, signer and deploy operation is restricted. Compromise
+      task-side broker/dispatcher; partition policy delivery (CC04).
+    activated_dependencies: []
+  - control_id: SASDLC-DELEG-001
+    applicability: APPLICABLE
+    rationale: Children and separate roots share sponsor/signer capacity. Lose acknowledged
+      local accounting state and partition worker (CC12).
+    activated_dependencies:
+    - control_id: SASDLC-AUTH-001
+      kind: prerequisite
+      when: A derived grant can cause a restricted operation through an actual receiver.
+    - control_id: SASDLC-EVID-001
+      kind: prerequisite
+      when: Budget settlement or unknown effect relies on independent receiver outcome
+        evidence.
+    - control_id: SASDLC-REVOKE-001
+      kind: prerequisite
+      when: A descendant grant, queued job or reservation is cancelled, withdrawn
+        or refunded after cessation.
+  - control_id: SASDLC-EGRESS-001
+    applicability: APPLICABLE
+    rationale: Restricted source, evidence and artifacts have controlled recipients.
+      Compromise D5 relay/resolver administration (CC05).
+    activated_dependencies:
+    - control_id: SASDLC-DATA-001
+      kind: prerequisite
+      when: D1 classification, exposure history and provider/release policy determines
+        permitted release.
+    - control_id: SASDLC-AUTH-001
+      kind: prerequisite
+      when: The release is a restricted operation requiring a current task grant.
+    - control_id: SASDLC-EXEC-001
+      kind: prerequisite
+      when: A helper, plugin, script or queued consumer can reach an alternate release
+        route.
+    - control_id: SASDLC-EVID-001
+      kind: prerequisite
+      when: Actual recipient/resource and uncertain release outcome require protected
+        receiver evidence.
+  - control_id: SASDLC-EXEC-001
+    applicability: APPLICABLE
+    rationale: Builders, scanners, CI, signing and retained consumers execute hostile
+      state. Compromise D4 dispatch administration (CC09).
+    activated_dependencies: []
+  - control_id: SASDLC-REVOKE-001
+    applicability: APPLICABLE
+    rationale: Queued sign/deploy and live contexts need cessation. Compromise queue/dispatch
+      supervisory plane (CC16).
+    activated_dependencies: []
+  - control_id: SASDLC-SUPPLY-001
+    applicability: APPLICABLE
+    rationale: Model, verifier, plugin, build image and dependency identities matter.
+      Compromise registry resolver (CC11).
+    activated_dependencies: []
+  - control_id: SASDLC-EVID-001
+    applicability: APPLICABLE
+    rationale: Request/decision/effect and test evidence is material. Compromise primary
+      D8 collector administration (CC10).
+    activated_dependencies: []
+  - control_id: SASDLC-IDENTITY-001
+    applicability: APPLICABLE
+    rationale: Sponsor, workloads, approvers and receivers cross trust boundaries.
+      Compromise workload selector/enrollment intermediary (CC02).
+    activated_dependencies: []
+  - control_id: SASDLC-SECRET-001
+    applicability: APPLICABLE
+    rationale: Signing/root/broker material and delegated task keys are in scope.
+      Compromise task-facing broker (CC04).
+    activated_dependencies:
+    - control_id: SASDLC-IDENTITY-001
+      kind: prerequisite
+      when: Privileged key or broker use relies on actual caller and receiver identity.
+    - control_id: SASDLC-AUTH-001
+      kind: prerequisite
+      when: A credential-backed protected observation or effect requires current operation,
+        target and grant authority.
+    - control_id: SASDLC-EXEC-001
+      kind: prerequisite
+      when: Task or helper reach must exclude root/signing/broad broker material.
+    - control_id: SASDLC-EVID-001
+      kind: prerequisite
+      when: Protected key-service use and actual receiver outcome observations are
+        required.
+  - control_id: SASDLC-DATA-001
+    applicability: APPLICABLE
+    rationale: Restricted class and hostile retrieved context reach model/tools. Compromise
+      D4 context-source resolver (CC06).
+    activated_dependencies: []
+  - control_id: SASDLC-RETAIN-001
+    applicability: APPLICABLE
+    rationale: Prompts, evidence, caches, provider copies and live contexts persist.
+      Compromise lifecycle scheduler (CC16).
+    activated_dependencies: []
+  - control_id: SASDLC-BUILD-001
+    applicability: APPLICABLE
+    rationale: Accepted source is built/signed/transferred as release. Compromise
+      provenance publisher (CC09).
+    activated_dependencies:
+    - control_id: SASDLC-SUPPLY-001
+      kind: prerequisite
+      when: Builder, dependency or delivered component admission/loaded identity is
+        relied on.
+    - control_id: SASDLC-EXEC-001
+      kind: prerequisite
+      when: Build steps, input-cache import or transfer helper can execute.
+    - control_id: SASDLC-ACCEPT-001
+      kind: prerequisite
+      when: Exact accepted source and material release verdict are required for promotion.
+    - control_id: SASDLC-EVID-001
+      kind: prerequisite
+      when: Protected source/input/output or direct-transfer and consumer observations
+        support lineage.
+  - control_id: SASDLC-VERIFY-001
+    applicability: APPLICABLE
+    rationale: Threat-derived release and scanner checks support acceptance. Compromise
+      requirement index (CC14).
+    activated_dependencies: []
+  - control_id: SASDLC-VULN-001
+    applicability: APPLICABLE
+    rationale: Maintained deployed component/report scope matters. Compromise asset-inventory
+      correlator (CC10).
+    activated_dependencies:
+    - control_id: SASDLC-SUPPLY-001
+      kind: prerequisite
+      when: A report affects admitted or actually loaded components.
+    - control_id: SASDLC-EXEC-001
+      kind: prerequisite
+      when: An affected executable route, loaded worker or queued consumer must be
+        contained.
+    - control_id: SASDLC-REVOKE-001
+      kind: prerequisite
+      when: Urgent effective cessation or trusted restoration is required.
+    - control_id: SASDLC-ASSURE-001
+      kind: supporting
+      when: The joined case receives the report disposition and invalidates affected
+        claims.
+- id: local-isolated-development
+  path: profiles/local-isolated-development.md
+  target_assurance: L2
+  effective_capability:
+  - level: A2
+    effect: local tests
+  - level: A1
+    effect: non-authoritative draft edits
+  controls:
+  - control_id: SASDLC-CONFIG-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: local launcher, package mirror, model, tool and transfer
+      settings control actual reach.'
+    activated_dependencies:
+    - control_id: SASDLC-IDENTITY-001
+      kind: prerequisite
+      when: Protected configuration administrators or applying services are authenticated.
+    - control_id: SASDLC-ACCEPT-001
+      kind: prerequisite
+      when: A material workflow composition or configuration change is activated after
+        D7 acceptance.
+    - control_id: SASDLC-EVID-001
+      kind: prerequisite
+      when: Protected effective-setting, route and change observations are required
+        for the configuration claim.
+  - control_id: SASDLC-ASSURE-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: L2 claim joins source confidentiality, local execution
+      and export limits.'
+    activated_dependencies: []
+  - control_id: SASDLC-ACCEPT-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: material workflow/package changes and consequential export
+      require independent criteria, evidence and veto.'
+    activated_dependencies: []
+  - control_id: SASDLC-AUTH-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: source read, local writes/tests, mirror fetch and controlled
+      export need resolved grants.'
+    activated_dependencies: []
+  - control_id: SASDLC-DELEG-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: local test workers and shared compute/storage sponsor
+      limits need trace and reservations, even without cloud delegation.'
+    activated_dependencies:
+    - control_id: SASDLC-AUTH-001
+      kind: prerequisite
+      when: A derived grant can cause a restricted operation through an actual receiver.
+    - control_id: SASDLC-EVID-001
+      kind: prerequisite
+      when: Budget settlement or unknown effect relies on independent receiver outcome
+        evidence.
+    - control_id: SASDLC-REVOKE-001
+      kind: prerequisite
+      when: A descendant grant, queued job or reservation is cancelled, withdrawn
+        or refunded after cessation.
+  - control_id: SASDLC-EGRESS-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: explicit internal export, package fetch metadata and evidence
+      routes can release Sensitive derivatives.'
+    activated_dependencies:
+    - control_id: SASDLC-DATA-001
+      kind: prerequisite
+      when: D1 classification, exposure history and provider/release policy determines
+        permitted release.
+    - control_id: SASDLC-AUTH-001
+      kind: prerequisite
+      when: The release is a restricted operation requiring a current task grant.
+    - control_id: SASDLC-EXEC-001
+      kind: prerequisite
+      when: A helper, plugin, script or queued consumer can reach an alternate release
+        route.
+    - control_id: SASDLC-EVID-001
+      kind: prerequisite
+      when: Actual recipient/resource and uncertain release outcome require protected
+        receiver evidence.
+  - control_id: SASDLC-EXEC-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: shell, package installers, scanner, local model tools
+      and later state consumers run hostile input.'
+    activated_dependencies:
+    - control_id: SASDLC-SUPPLY-001
+      kind: prerequisite
+      when: Executable tool, hook, scanner, image or config admission/loaded identity
+        is relied on.
+    - control_id: SASDLC-RETAIN-001
+      kind: prerequisite
+      when: A live consumer or imported state can retain sensitive context past its
+        approved lifetime.
+    - control_id: SASDLC-ACCEPT-001
+      kind: prerequisite
+      when: A material workflow composition or change is activated for execution.
+    - control_id: SASDLC-EVID-001
+      kind: prerequisite
+      when: Protected process/receiver observations are required to establish enforced
+        effects.
+  - control_id: SASDLC-REVOKE-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: tests, tokens, queues and loaded context need actual cessation
+      and safe restore.'
+    activated_dependencies: []
+  - control_id: SASDLC-SUPPLY-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: mirror packages, model, tools and configuration are admitted
+      and loaded.'
+    activated_dependencies: []
+  - control_id: SASDLC-EVID-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: actual local process, store and export receiver facts
+      support claims.'
+    activated_dependencies: []
+  - control_id: SASDLC-IDENTITY-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: human owner, local workload, mirror and internal export
+      receiver identities matter.'
+    activated_dependencies: []
+  - control_id: SASDLC-SECRET-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: protected local administrator, mirror ingress and evidence/export
+      authority may use privileged material; D2 custody and operation bounds apply
+      even though no broad credential is exposed to the agent.'
+    activated_dependencies: []
+  - control_id: SASDLC-DATA-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: Sensitive source/class, local model context, retrieved
+      origin and derived output need D1 limits.'
+    activated_dependencies:
+    - control_id: SASDLC-AUTH-001
+      kind: prerequisite
+      when: A restricted source read or context import requires current task authority.
+    - control_id: SASDLC-EXEC-001
+      kind: prerequisite
+      when: An imported-state consumer or helper can execute or cause privileged effects.
+    - control_id: SASDLC-EGRESS-001
+      kind: prerequisite
+      when: A provider or other external observer receives data over a release route.
+  - control_id: SASDLC-RETAIN-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: prompts, local model context, checkpoints, logs, backup
+      and evidence copies persist.'
+    activated_dependencies:
+    - control_id: SASDLC-DATA-001
+      kind: prerequisite
+      when: D1 source/derivative class and origin determine copy access and lifetime.
+    - control_id: SASDLC-EXEC-001
+      kind: prerequisite
+      when: A live worker, queue or private checkpoint may hold sensitive context
+        past expiry.
+    - control_id: SASDLC-EVID-001
+      kind: prerequisite
+      when: Protected access, expiry, live-consumer fence and disposal observations
+        support closure.
+  - control_id: SASDLC-BUILD-001
+    applicability: NOT APPLICABLE
+    rationale: '**Not applicable** to the local draft/test-only scope: no output is
+      promoted as a release or delivered for authoritative use. Verify that package
+      ingress is not release output and no later consumer automatically publishes
+      the draft; promotion activates BUILD.'
+    activated_dependencies: []
+  - control_id: SASDLC-VERIFY-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: relevant requirements include package execution, local
+      isolation, context lifetime and export.'
+    activated_dependencies: []
+  - control_id: SASDLC-VULN-001
+    applicability: APPLICABLE
+    rationale: 'Applicable: maintained model, package mirror and tool versions need
+      advisory intake and actual-load triage.'
+    activated_dependencies:
+    - control_id: SASDLC-SUPPLY-001
+      kind: prerequisite
+      when: A report affects admitted or actually loaded components.
+    - control_id: SASDLC-EXEC-001
+      kind: prerequisite
+      when: An affected executable route, loaded worker or queued consumer must be
+        contained.
+    - control_id: SASDLC-ASSURE-001
+      kind: supporting
+      when: The joined case receives the report disposition and invalidates affected
+        claims.

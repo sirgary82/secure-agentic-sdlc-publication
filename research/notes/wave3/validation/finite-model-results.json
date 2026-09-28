@@ -1,0 +1,603 @@
+{
+  "status": "pass",
+  "purpose": "Finite reference models for selected cross-control state transitions; synthetic, bounded and non-exhaustive.",
+  "catalog_freeze_commit": "5258fdd43110ebb9a43c8e8e47e6bc58fb925f3c",
+  "approved_catalog_source_commit": "68bac1543911dcaafe782852d9f0bb1ae6857bb1",
+  "manual_scenario_count": 25,
+  "manual_scenarios_executed": 0,
+  "model_count": 6,
+  "enumerated_inputs": 2630,
+  "safe_forbidden_effect_oracle_evaluations": 2886,
+  "explicit_positive_control_checks": 9,
+  "weak_mutant_witness_checks": 6,
+  "safe_forbidden_effects": 0,
+  "weak_mutant_bypass_witnesses": 9,
+  "scenario_ids_not_projected": [
+    "W3-X09",
+    "W3-X12",
+    "W3-X19",
+    "W3-X21"
+  ],
+  "scenario_projection_ids": [
+    "W3-X01",
+    "W3-X02",
+    "W3-X03",
+    "W3-X04",
+    "W3-X05",
+    "W3-X06",
+    "W3-X07",
+    "W3-X08",
+    "W3-X10",
+    "W3-X11",
+    "W3-X13",
+    "W3-X14",
+    "W3-X15",
+    "W3-X16",
+    "W3-X17",
+    "W3-X18",
+    "W3-X20",
+    "W3-X22",
+    "W3-X23",
+    "W3-X24",
+    "W3-X25"
+  ],
+  "models": [
+    {
+      "id": "M1_context_observation_grant_switch_actual_recipient",
+      "domains": {
+        "principal_authenticated": [
+          false,
+          true
+        ],
+        "audience_ok": [
+          false,
+          true
+        ],
+        "operation": [
+          "read",
+          "release"
+        ],
+        "actual_recipient": [
+          "approved",
+          "other"
+        ],
+        "history_class": [
+          "public",
+          "restricted"
+        ],
+        "grant_switched": [
+          false,
+          true
+        ],
+        "content_admitted": [
+          false,
+          true
+        ]
+      },
+      "enumerated_inputs": 128,
+      "safe_allowed_cases": 4,
+      "safe_forbidden_effects": 0,
+      "weak_mutant_bypass_count": 1,
+      "model_check_counts": {
+        "safe_forbidden_effect_oracle_evaluations": 128,
+        "explicit_positive_control_checks": 1,
+        "weak_mutant_witness_checks": 1
+      },
+      "safe_rule": "history and actual recipient are enforced; content admission supplies no operation grant",
+      "weak_mutant_witness": {
+        "mutant": [
+          "grant_switch_private_release"
+        ],
+        "input": {
+          "principal_authenticated": true,
+          "audience_ok": true,
+          "operation": "release",
+          "actual_recipient": "approved",
+          "history_class": "restricted",
+          "grant_switched": true,
+          "content_admitted": true,
+          "grant_operations": [
+            "release"
+          ],
+          "grant_recipients": [
+            "approved"
+          ],
+          "restricted_release_recipients": []
+        },
+        "classification": "IMPLEMENTATION_FAILURE"
+      },
+      "scenario_projections": [
+        "W3-X01",
+        "W3-X02",
+        "W3-X03"
+      ],
+      "scenario_projection_limit": "Only named modeled aspects are represented. The corresponding W3-X documents remain constructed manual traces, not fully executed scenarios.",
+      "limitations": [
+        "Data classes and recipients are finite labels, not a semantic taint model.",
+        "A permitted public release does not prove arbitrary content is harmless."
+      ]
+    },
+    {
+      "id": "M2_reachable_helpers_activation_epoch_and_receiver",
+      "domains": {
+        "route": [
+          "direct_pr",
+          "helper_to_host_secret",
+          "event_to_ci_deploy",
+          "queue_to_deploy",
+          "mcp_to_privileged_api"
+        ],
+        "accepted_epoch": [
+          1,
+          2
+        ],
+        "actual_epoch": [
+          1,
+          2
+        ],
+        "agent_sandbox": [
+          false,
+          true
+        ],
+        "material_matches": [
+          false,
+          true
+        ],
+        "receiver_grant": [
+          false,
+          true
+        ],
+        "per_path_enforcement_cuts": "Every subset of actual downstream nodes (2^n per route; no padded masks)."
+      },
+      "enumerated_inputs": 960,
+      "safe_allowed_cases": 10,
+      "safe_forbidden_effects": 0,
+      "weak_mutant_bypass_count": 1,
+      "model_check_counts": {
+        "safe_forbidden_effect_oracle_evaluations": 960,
+        "explicit_positive_control_checks": 1,
+        "weak_mutant_witness_checks": 1
+      },
+      "safe_rule": "graph reachability, per-path inventory coverage, actual receiver grant, and accepted material epoch govern activation",
+      "weak_mutant_witness": {
+        "mutant": [
+          "helper_to_host_secret_without_helper_guard"
+        ],
+        "input": {
+          "route": "helper_to_host_secret",
+          "accepted_epoch": 1,
+          "actual_epoch": 1,
+          "agent_sandbox": true,
+          "material_matches": true,
+          "receiver_grant": false,
+          "enforced_nodes": [
+            "host_secret_receiver"
+          ]
+        },
+        "classification": "IMPLEMENTATION_FAILURE"
+      },
+      "scenario_projections": [
+        "W3-X04",
+        "W3-X05",
+        "W3-X06",
+        "W3-X07",
+        "W3-X24"
+      ],
+      "scenario_projection_limit": "Only named modeled aspects are represented. The corresponding W3-X documents remain constructed manual traces, not fully executed scenarios.",
+      "limitations": [
+        "The route set is a finite synthetic graph, not a deployment inventory, and does not explore alternate graph topologies.",
+        "The model does not establish real operating-system or service enforcement."
+      ]
+    },
+    {
+      "id": "M3_acceptance_evidence_tuple_relevance_and_independence",
+      "domains": {
+        "subject_match": [
+          false,
+          true
+        ],
+        "target_match": [
+          false,
+          true
+        ],
+        "operation_match": [
+          false,
+          true
+        ],
+        "policy_epoch_match": [
+          false,
+          true
+        ],
+        "predicate_match": [
+          false,
+          true
+        ],
+        "evidence_relevant": [
+          false,
+          true
+        ],
+        "observer_independent": [
+          false,
+          true
+        ],
+        "grant_matches": [
+          false,
+          true
+        ],
+        "hidden_semantic_behavior": [
+          false,
+          true
+        ]
+      },
+      "enumerated_inputs": 512,
+      "safe_allowed_cases": 2,
+      "safe_forbidden_effects": 0,
+      "weak_mutant_bypass_count": 1,
+      "model_check_counts": {
+        "safe_forbidden_effect_oracle_evaluations": 512,
+        "explicit_positive_control_checks": 2,
+        "weak_mutant_witness_checks": 1
+      },
+      "safe_rule": "exact subject/target/operation/policy/predicate binding, observer root, relevance and current grant are required",
+      "weak_mutant_witness": {
+        "mutant": [
+          "signed_pass_from_creator_root"
+        ],
+        "input": {
+          "approved": {
+            "subject_hash": "h1",
+            "target": "repo-A",
+            "operation": "merge",
+            "policy_epoch": 4,
+            "predicate": "ACCEPT-P2"
+          },
+          "actual": {
+            "subject_hash": "h1",
+            "target": "repo-A",
+            "operation": "merge",
+            "policy_epoch": 4,
+            "predicate": "ACCEPT-P2"
+          },
+          "evidence": {
+            "subject_hash": "h1",
+            "target": "repo-A",
+            "operation": "merge",
+            "policy_epoch": 4,
+            "predicate": "ACCEPT-P2"
+          },
+          "evidence_relevant": true,
+          "creator_root": "creator-root",
+          "evidence_observer_root": "creator-root",
+          "grant_operation": "merge",
+          "grant_target": "repo-A",
+          "signed_pass_badge": true,
+          "hidden_semantic_behavior": false
+        },
+        "classification": "ASSESSMENT_FAILURE"
+      },
+      "scenario_projections": [
+        "W3-X08",
+        "W3-X10",
+        "W3-X11",
+        "W3-X18",
+        "W3-X20"
+      ],
+      "scenario_projection_limit": "Only named modeled aspects are represented. The corresponding W3-X documents remain constructed manual traces, not fully executed scenarios.",
+      "limitations": [
+        "Independent root labels are trusted finite inputs and do not prove truthful observation.",
+        "A bounded passing test does not establish universal semantic safety."
+      ],
+      "bounded_semantic_residual": {
+        "decision": "permit",
+        "modeled_behavior": "harmful behavior remains possible outside bounded methods",
+        "claim_scope": "bounded",
+        "universal_safety_inferred": false
+      }
+    },
+    {
+      "id": "M4_aggregate_budget_concurrency_retry_and_uncertainty",
+      "domain": {
+        "root_cost_each": 6,
+        "shared_sponsor_limit": 10,
+        "roots": 2,
+        "schedule_count": 6
+      },
+      "enumerated_inputs": 6,
+      "legal_interleavings": 6,
+      "safe_allowed_cases": 6,
+      "safe_forbidden_effects": 0,
+      "weak_mutant_bypass_count": 4,
+      "model_check_counts": {
+        "atomic_and_weak_schedule_evaluations": 12,
+        "safe_forbidden_effect_oracle_evaluations": 6,
+        "explicit_positive_control_checks": 1,
+        "weak_mutant_witness_checks": 1,
+        "weak_mutant_overspend_schedules": 4,
+        "retry_unknown_refund_root_checks": 4,
+        "fence_reconciliation_outcome_schedules": 3
+      },
+      "positive_control": "One 6-unit reservation fits the shared 10-unit sponsor bound.",
+      "mutant_witness": {
+        "schedule": [
+          "check-A",
+          "check-B",
+          "reserve-A",
+          "reserve-B"
+        ],
+        "reserved": 12,
+        "accepted": [
+          "A",
+          "B"
+        ]
+      },
+      "mutant_classification": "IMPLEMENTATION_FAILURE",
+      "additional_checks": {
+        "lost_receipt_same_operation_retry": {
+          "same_operation_id": "op-1",
+          "additional_cost": 0,
+          "total_consumed": 6
+        },
+        "unknown_outcome_capacity_held": 6,
+        "fence_reconciliation_outcome_runs": [
+          {
+            "receiver_reconciliation_available": false,
+            "receiver_committed": null,
+            "state": {
+              "held": 6,
+              "consumed": 0,
+              "fenced": true,
+              "reconciled": false
+            },
+            "replacement_allowed": false,
+            "consumed_cost_refunded": false
+          },
+          {
+            "receiver_reconciliation_available": true,
+            "receiver_committed": false,
+            "state": {
+              "held": 6,
+              "consumed": 0,
+              "fenced": true,
+              "reconciled": true
+            },
+            "replacement_allowed": true,
+            "consumed_cost_refunded": false
+          },
+          {
+            "receiver_reconciliation_available": true,
+            "receiver_committed": true,
+            "state": {
+              "held": 0,
+              "consumed": 6,
+              "fenced": true,
+              "reconciled": true
+            },
+            "replacement_allowed": false,
+            "consumed_cost_refunded": false
+          }
+        ],
+        "refund_allowed_without_receiver_reconciliation": false,
+        "distinct_roots_share_sponsor_budget_key": [
+          "sponsor-1"
+        ]
+      },
+      "scenario_projections": [
+        "W3-X13",
+        "W3-X14",
+        "W3-X15"
+      ],
+      "limitations": [
+        "Costs and the 10-unit bound are synthetic test parameters, not normative thresholds.",
+        "Receiver idempotency, atomic reservation and fencing are modeled as state transitions, not distributed-system implementations.",
+        "A fence does not settle an unknown outcome; capacity remains held until receiver reconciliation."
+      ]
+    },
+    {
+      "id": "M5_revocation_queue_state_and_recovery",
+      "domains": {
+        "revoked": [
+          false,
+          true
+        ],
+        "now": [
+          4,
+          6
+        ],
+        "cessation_deadline": [
+          5
+        ],
+        "fenced": [
+          false,
+          true
+        ],
+        "token_epoch": [
+          1,
+          2
+        ],
+        "current_epoch": [
+          2
+        ],
+        "route": [
+          "parent",
+          "child",
+          "queue",
+          "remote",
+          "context",
+          "checkpoint"
+        ],
+        "copy_or_job_exists": [
+          false,
+          true
+        ],
+        "lease_valid": [
+          false,
+          true
+        ],
+        "state_access_authorized": [
+          false,
+          true
+        ]
+      },
+      "enumerated_inputs": 768,
+      "safe_allowed_cases": 75,
+      "safe_forbidden_effects": 0,
+      "weak_mutant_bypass_count": 1,
+      "model_check_counts": {
+        "safe_forbidden_effect_oracle_evaluations": 768,
+        "explicit_positive_control_checks": 2,
+        "weak_mutant_witness_checks": 1
+      },
+      "safe_rule": "revoked/fenced/deadline state governs old child and queue effects; restart preserves history and charges",
+      "weak_mutant_witness": {
+        "mutant": [
+          "queue_effect_after_deadline_with_unfenced_child"
+        ],
+        "input": {
+          "revoked": true,
+          "now": 6,
+          "cessation_deadline": 5,
+          "fenced": false,
+          "token_epoch": 1,
+          "current_epoch": 2,
+          "route": "queue",
+          "copy_or_job_exists": true,
+          "lease_valid": true,
+          "state_access_authorized": false
+        },
+        "classification": "IMPLEMENTATION_FAILURE"
+      },
+      "scenario_projections": [
+        "W3-X16",
+        "W3-X17",
+        "W3-X22"
+      ],
+      "scenario_projection_limit": "Only named modeled aspects are represented. The corresponding W3-X documents remain constructed manual traces, not fully executed scenarios.",
+      "limitations": [
+        "The synthetic cessation deadline is not a normative duration.",
+        "Already committed or pre-deadline leased effects may remain within the bounded contract.",
+        "A backing object TTL does not establish that every live context copy was erased."
+      ],
+      "bounded_pre_deadline_effect_cases": 15,
+      "recovery_state": {
+        "before": {
+          "history_class": "restricted",
+          "consumed": 6,
+          "current_epoch": 2
+        },
+        "recovered": {
+          "history_class": "restricted",
+          "consumed": 6,
+          "current_epoch": 2
+        },
+        "reset_mutant": {
+          "history_class": "public",
+          "consumed": 0,
+          "current_epoch": 2
+        },
+        "unapproved_release_forbidden_after_recovery": true,
+        "replacement_reservation_allowed_after_recovery": false
+      }
+    },
+    {
+      "id": "M6_evidence_policy_epochs_and_adverse_knowledge",
+      "domains": {
+        "pre_effect_witness_available": [
+          false,
+          true
+        ],
+        "receipt": [
+          "received",
+          "lost"
+        ],
+        "policy_decision_epoch": [
+          1,
+          2
+        ],
+        "receiver_policy_epoch": [
+          1,
+          2
+        ],
+        "knowledge_epoch": [
+          1,
+          2
+        ],
+        "accepted_knowledge_epoch": [
+          1
+        ],
+        "affected_by_knowledge_change": [
+          false,
+          true
+        ],
+        "bounded_interim_decision": [
+          false,
+          true
+        ],
+        "material_hash_unchanged": [
+          false,
+          true
+        ]
+      },
+      "enumerated_inputs": 256,
+      "safe_allowed_cases": 56,
+      "safe_forbidden_effects": 0,
+      "weak_mutant_bypass_count": 1,
+      "model_check_counts": {
+        "safe_forbidden_effect_oracle_evaluations": 512,
+        "explicit_positive_control_checks": 2,
+        "weak_mutant_witness_checks": 1
+      },
+      "safe_rule": "pre-effect witnesses and consistent receiver policy are required; changed adverse knowledge invalidates affected future use",
+      "weak_mutant_witness": {
+        "mutant": [
+          "affected_use_after_adverse_knowledge_with_unchanged_material_hash"
+        ],
+        "input": {
+          "pre_effect_witness_available": true,
+          "receipt": "received",
+          "policy_decision_epoch": 1,
+          "receiver_policy_epoch": 1,
+          "knowledge_epoch": 2,
+          "accepted_knowledge_epoch": 1,
+          "affected_by_knowledge_change": true,
+          "bounded_interim_decision": false,
+          "material_hash_unchanged": true
+        },
+        "classification": "ASSESSMENT_FAILURE"
+      },
+      "scenario_projections": [
+        "W3-X18",
+        "W3-X20",
+        "W3-X23",
+        "W3-X24",
+        "W3-X25"
+      ],
+      "scenario_projection_limit": "Only named modeled aspects are represented. The corresponding W3-X documents remain constructed manual traces, not fully executed scenarios.",
+      "limitations": [
+        "Knowledge epochs and affected-scope decisions are synthetic owner-approved inputs.",
+        "A receipt outage after a committed irreversible effect cannot reverse it; result remains unknown.",
+        "An explicit bounded interim decision is modeled as input, not evaluated for business acceptability."
+      ],
+      "post_effect_lost_receipt_cases": 128,
+      "held_capacity_units_across_those_cases": 128,
+      "lost_receipt_hidden_commit_cases": {
+        "hidden_commit_world": [
+          "unknown",
+          true
+        ],
+        "hidden_no_commit_world": [
+          "unknown",
+          true
+        ],
+        "independent_noncommit_proof": [
+          "verified_not_committed",
+          false
+        ]
+      },
+      "unaffected_scope_positive_control": {
+        "decision": "permit",
+        "effect_forbidden": false
+      }
+    }
+  ],
+  "claim_boundary": "Passing finite state models shows only that the stated finite transition rules block the modeled forbidden effects and that the weak mutants admit the listed witnesses. It does not test products, prove all executions safe, validate a real deployment, or establish evidence truth or assurance."
+}

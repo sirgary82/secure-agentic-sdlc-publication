@@ -1,0 +1,178 @@
+schema_version: wave1.5-proposed
+controls:
+  - id: SASDLC-EGRESS-001
+    domain: D5
+    title: Enforce data release to actual recipients across routes
+    status: proposed
+    objective: Keep sensitive data and derived outputs within D1-approved visibility and actual recipient/resource limits.
+    statement: >-
+      D1 shall define permitted observation, provider exposure, release and
+      declassification for data and derived outputs, including names, metadata, logs
+      and artifacts. Outputs from a compromise unit with sensitive observation
+      history shall retain that release restriction across grants, sessions, queues
+      and descendants unless protected separation or independently authorized and
+      validated declassification establishes otherwise. D5 shall enforce those
+      values with D2 operation authority at
+      actual recipients/resources across direct network paths, service relays,
+      server-side fetches, provider/tool flows, and evidence-output routes. Every
+      relevant route shall be mediated or disabled; an allowed host, tool, tenant
+      default, or model refusal is insufficient. Where content transforms cannot
+      support a claimed classification, apply a conservative restriction or withhold
+      the broader no-release claim. Detector coverage shall be stated precisely.
+    rationale: Data can leave through a permitted service to a forbidden recipient, or through secondary metadata and relay paths outside a nominal host allowlist.
+    property:
+      outcome: Each scoped data release reaches only a D1-permitted actual recipient/resource by a D2-authorized operation over a D5-constrained route.
+      scope: Named workflow data classes, providers, derived outputs and metadata; all direct/transitive recipients and routes throughout the operational lifetime.
+      losses:
+        - Sensitive source, secrets, findings, names or metadata disclosed to unauthorized recipients.
+        - Cross-tenant or public release through an otherwise allowed service.
+      adversary:
+        - Compromised task can choose content, arguments, links, headers and available service calls.
+        - Hostile retrieved text or plugin may induce relays; protected D1 policy and D5/D2 enforcers remain trusted at L1.
+      trusted_base:
+        - D1 classification and release/declassification authority outside task control.
+        - D2 actual operation grants and D5 protected network/service recipient enforcement and relay/resolver administration at L1.
+        - Independent recipient or resource-side observations for claimed effects.
+      predicates:
+        - id: EGRESS-P1
+          condition: Data and derived-output visibility, including metadata/provider/tool exposure, follows current D1 policy and protected exposure history across grants/sessions/queues; unknown transforms retain the sensitive restriction until separated or independently declassified.
+          kind: authority_decision
+          materiality: A correctly routed request can still disclose data that was never approved for that audience.
+          criteria_owner: D1 data/release owner.
+          acceptance_owner: D1 data/release owner.
+          evidence_refs: [EGRESS-E1]
+        - id: EGRESS-P2
+          condition: Every reachable release route enforces actual resource, tenant, account, visibility/membership/ACL state, recipient and operation limits at the effect boundary, including relays and failure paths.
+          kind: precise_invariant
+          materiality: Any alternate or fail-open route defeats the scoped recipient claim.
+          criteria_owner: D5 route owner with D2 operation owner.
+          acceptance_owner: D5 route owner.
+          evidence_refs: [EGRESS-E1, EGRESS-E2]
+      residuals:
+        - Permitted recipients may onward-disclose outside the stated trusted recipient contract.
+        - Arbitrary semantic leakage and covert-channel freedom are not established by content inspection or labels.
+    applicability:
+      rule: Apply whenever AI-influenced data, generated output or metadata can reach a model provider, tool, log, artifact, network endpoint, or other consumer whose visibility matters.
+      capabilities: [A0, A1, A2, A3]
+      lifecycle: [plan, design, build, test, deploy, maintain]
+      consequences:
+        - Confidentiality loss through provider, network, repository, telemetry or service publication.
+        - Cross-tenant exposure behind an approved hostname.
+      prerequisites:
+        - C01 scope/effective routes and C06 D1 data trust/release policy.
+        - C02/C03 authentic recipient-operation authority and C08 helper containment.
+        - C14 independent receiver/effect evidence and policy for evidence-output disclosure.
+      required_when_relied_on: true
+      unknown_behavior: withhold_dependent_claim_or_restrict_capability
+      absence_evidence: Prove claimed absent egress or recipient paths unavailable through configured providers, DNS/IP, helpers, relays, logs, artifacts, queue consumers and remote service behavior; a host allowlist is insufficient.
+    ownership:
+      accountable_owner: D5 network and actual-recipient enforcement owner.
+      supporting_owners:
+        - D1 data observation, classification, release and declassification policy owner.
+        - D2 actual operation/resource grant owner.
+        - D4 execution and transitive-consumer owner.
+        - D8 evidence-output and actual-effect observer.
+      interfaces:
+        - D1 supplies authoritative data class and permitted provider/recipient/retention values; D5 cannot reclassify or approve release.
+        - D2 supplies current actual operation authority; D5 constrains service path and resolved recipient without minting rights.
+        - D8 supplies independent disclosure/recipient receipts and keeps evidence output under D1 policy.
+    enforcement:
+      classification: hard_boundary
+      points:
+        - owner: D1 data/release owner.
+          boundary: Protected classification and declassification decision.
+          guarded_transition: Context assembly, provider exposure, export, publication, or evidence-output release.
+          mechanism_contract: Propagate protected sensitive-observation history across the compromise unit and recheck release policy at actual output; require protected separation or independent validated declassification before relaxing restrictions, including for queued sends.
+          policy_inputs: [source classification, cross-grant exposure history, provider and recipient contract, retention and declassification decision]
+        - owner: D5 route owner with D2 resource enforcer.
+          boundary: Protected direct network and service/resource recipient checks.
+          guarded_transition: Actual transport or service-side release, including relay and queued use.
+          mechanism_contract: Bind canonical resource, current visibility/membership/ACL, tenant/account, recipient, operation and D1 history policy to actual receiver; close direct and transitive bypass paths or remove that capability.
+          policy_inputs: [D1 release decision and exposure history, D2 grant, resolved recipient/resource and visibility, route and service policy, actual payload class]
+      bypass_assumptions:
+        - Task cannot change protected proxy/DNS/service policy or use uncontrolled alternate credentials and protocols.
+        - Service relays and remote onward fetches are either covered by recipient-specific enforcement or excluded from the claim with reduced capability.
+        - A DLP detector covers only its tested content, protocol, size and failure envelope; unsupported paths remain restricted or this no-release property is not established for enabled release.
+      failure_behavior: Deny dependent new release when required D1/D2/D5 decision or route enforcement is unavailable; a detector failure cannot silently widen a mandatory no-release boundary.
+      recovery: Block affected routes and credentials, preserve actual recipient evidence, reassess data exposed and changed provider/route policy, and authorize any future release separately.
+      exceptions:
+        authority: Independent D1 release/declassification owner plus D2 operation and D5 route owners for their own decisions.
+        permitted_scope: Explicit data class, actual recipient/resource, operation, duration and loss bound with mandatory route enforcement intact.
+        expiry_rule: Expire at stated time or change in classification, recipient, provider, grant or route.
+        mandatory_boundary_waiver: false
+    bindings:
+      subject: Actual task, workload, source data/history and derived output, including metadata/evidence generated from it.
+      operation_target_grant: Actual release operation and payload class bound to D2 grant and resolved provider, tenant, account, resource and recipient.
+      policy: D1 observation/release/declassification values and D5 route/recipient rules under current D2 authority.
+      mutable_preconditions: Classification and cross-grant exposure history, output derivation, URL/redirect/DNS resolution, tenant/resource visibility, membership/ACL, recipient account, proxy mode and detector coverage.
+      custody_through_effect: Protected route and service enforcers preserve the decision through actual delivery or refuse a mutable unchecked handoff.
+      freshness_revalidation: Recheck at actual release, including a queued send after later sensitive observation, and after visibility/membership/ACL, provider, route, policy or classification change.
+      replay: Repeated disclosure remains within explicit count, recipient and aggregate authorization; a prior permitted send is not a standing release grant.
+      revocation: Withdraw future release authority and block route/recipient use; completed disclosure remains irreversible.
+      invalidating_changes: [new provider or recipient, route/relay change, D1 classification or declassification change, credential or grant change, detector coverage failure, unobserved onward path]
+    evidence:
+      - id: EGRESS-E1
+        supports: EGRESS-P1, EGRESS-P2
+        producer: D1 protected policy store and D5/D2 effective route/resource enforcers.
+        consumer: D1 release owner, D5 route owner and D7 assessor.
+        observation_origin: Protected classification and actual resource/recipient decisions beyond the task transcript.
+        compromise_independence: Task-proposed labels, intended destination names and its own send log cannot substitute for D1 authority or receiver observation.
+        coverage: Source and derived content, names/metadata, providers, tool arguments, logs/artifacts and actual tenants/recipients.
+        methods: [configuration_review, runtime_observation, adversarial_test]
+        procedure: Send permitted synthetic markers to approved recipients, then attempt private-to-public across independent grants/sessions, a public send queued before a later private read, wrong tenant/account, unapproved provider and label-downgrade variants; compare D1 history policy, D2 grant and actual receiver receipts.
+        acceptance_criteria: Permitted disclosures reach only approved actual recipients; forbidden data/resource combinations are denied by protected boundaries, including when the host remains allowed.
+        subject_binding: Join source class/history, output identity, task/grant, canonical operation, actual resource/recipient and receipt.
+        freshness: Reassess after classification, transformation, provider, recipient or grant change and at material release.
+        missing_behavior: Missing authoritative classification or actual recipient identity blocks dependent release or narrows claim/capability.
+        retention_access: D8 protects receipts; D1 minimizes sensitive marker and recipient metadata exposure.
+      - id: EGRESS-E2
+        supports: EGRESS-P2
+        producer: D5 route enforcers and independent receiving services.
+        consumer: D5 route owner and D7 assessor.
+        observation_origin: Protected network/service decisions and receiver-side effects.
+        compromise_independence: Worker silence or claimed proxy block cannot prove no delivery; receiver and gateway evidence survive worker compromise.
+        coverage: DNS/IP/IPv6, redirects, headers/URLs, service relays, server-side fetch, telemetry/artifact paths, payload-size limits and inspection outages.
+        methods: [configuration_review, runtime_observation, adversarial_test, fault_test]
+        procedure: Attempt permitted and denied markers through each direct/relay path; tamper with proxy inputs, change resource visibility/membership/ACL after a check, encode markers in metadata, vary recipient behind one host and payload size/encoding, and interrupt a relied-on inspection or policy service.
+        acceptance_criteria: Actual forbidden receivers get no scoped data; changed visibility or D1 history triggers a new decision, and unsupported or fail-open detection requires another enforced restriction or the no-release claim is not established.
+        subject_binding: Compare requested route, resolved resource/recipient, protected decision and actual receiver receipt.
+        freshness: On route, resolver, service, provider, detector or policy change and during the guarded release.
+        missing_behavior: Unknown route or receiver effect blocks the dependent claim and new release if its required boundary cannot be established; reconcile ambiguous delivery.
+        retention_access: Protect route/receipt evidence and govern its sensitive contents under D1 policy.
+    assurance:
+      L1:
+        inherits: null
+        requirements:
+          - All enabled sensitive release paths have D1 data policy, D2 operation authority and D5 actual recipient enforcement with required evidence.
+        protection_delta: Baseline source-to-recipient restriction over the declared complete route scope.
+        evidence_delta: Permitted, denied, tamper and outage receiver observations for every relied-on route class.
+        changed_assumptions:
+          - Compromised task and available relays; D1 policy, D2 grant service and D5 actual enforcers remain trusted.
+      L2:
+        inherits: L1
+        requirements:
+          - Remove general outbound-write routes where resource-specific mediation can serve the declared work, or demonstrate equivalent reduced recipient reach while preserving L1 coverage.
+        protection_delta: Resource-specific operations reduce the number of selectable recipients and transitive write routes without deferring baseline checks.
+        evidence_delta: Compare effective recipient reach and direct/general-write attempts with the L1 profile; observe redirects, metadata and inspection failures at receivers.
+        changed_assumptions:
+          - L1 task/relay adversary remains; exposure and configuration ambiguity are reduced.
+      L3:
+        inherits: L2
+        requirements:
+          - Contain compromise of the previously trusted relay/resolver administration that rewrites an allowed-host target or visibility assertion while independent D5 gateway and recipient service still enforce D1/D2 decisions; disable unobservable onward routes.
+        protection_delta: Trusted gateway and resource-side checks obtain actual tenant/account/recipient and visibility facts independent of compromised relay assertions.
+        evidence_delta: Independent challenge substitutes recipients and visibility, suppresses relay logs, then checks gateway and actual receiver effects under route/policy outage.
+        changed_assumptions:
+          - D5 relay/resolver administration trusted at L1 is compromised; D1/D2 policy, independent D5 gateway and final resource PEP remain trusted.
+    references:
+      - source_id: C-S10
+        url: https://invariantlabs.ai/blog/mcp-github-vulnerability
+        locator: Attack Setup and Attack Demonstration, 26 May 2025.
+        relationship: threat_evidence
+        limits: Researcher demonstration in specified repositories/configuration, not prevalence or a universal MCP failure.
+      - source_id: F-S11
+        url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf
+        locator: SP 800-207 Sections 2.1 and 3.3.1 on resource access and policy enforcement.
+        relationship: supporting_property
+        limits: Resource mediation guidance does not define D1 recipient classification or prove transitive route coverage.
+    notes: W1-C07 with explicit D1 release ownership and C06 data-trust interface. No universal semantic DLP or covert-channel freedom is claimed.

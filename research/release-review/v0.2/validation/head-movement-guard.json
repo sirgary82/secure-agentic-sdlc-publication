@@ -1,0 +1,8 @@
+{
+  "case": "HEAD moved between capture and guard",
+  "initial_commit": "1fed951486e9776b3f602f65ef3ba12a9e612051",
+  "temporary_changed_commit": "07c467a49f0d87696244d6b04cea3f381d05901f",
+  "exit_code": 1,
+  "rejected_before_checks": true,
+  "scope": "Actual empty commit only in disposable clone; git wrapper triggers deterministic race at guard."
+}

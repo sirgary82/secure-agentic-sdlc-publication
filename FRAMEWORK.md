@@ -1,6 +1,6 @@
 # Secure Agentic SDLC Framework — Constitution
 
-**Status:** Architecture v0.1 — FROZEN. Human approval of the Wave 1.5 architecture adopted this canonical constitution. The historical [architecture decision](research/notes/wave1.5/ARCHITECTURE-DECISION.md) records its proposed origin and bounded evidence, with a cutoff of 2026-09-26 UTC. The framework is unreleased; controls remain under development and the catalog is empty.
+**Status:** Architecture v0.1 — FROZEN. Normative Control Catalog v0.1 — FROZEN. Framework release — NOT YET RELEASED. The historical [architecture decision](research/notes/wave1.5/ARCHITECTURE-DECISION.md) records the architecture's origin; the [Wave 2 decision](research/notes/wave2/WAVE2-DECISION.md) records catalog validation. The [catalog freeze record](controls/CATALOG-FREEZE.md) adopts human approval without changing the seventeen normative records.
 
 ## Purpose
 
@@ -37,11 +37,15 @@ State the security property separately from its enforcement and evidence. Name a
 
 Follow automatic and delayed reach under existing grants; stop current-grant propagation only at genuinely new independent authorization unavailable through existing rights. Keep receiving obligations and residual influence visible. Bind acceptance to actual subject, action, target and effect through use. Missing mandatory evidence blocks the dependent transition; it does not itself require shutting down separately authorized ongoing service.
 
-The [control schema](controls/control-schema.yaml) defines record shape and evidence requirements, not completed observations. Semantic reference resolution, owner independence, route coverage and applicability require assessment. Its retained `wave1.5-proposed` value identifies the approved schema format; it does not set architecture status. Its example controls array and the catalog are empty.
+The [control schema](controls/control-schema.yaml) defines record shape and evidence requirements, not completed observations. Semantic reference resolution, owner independence, route coverage and applicability require assessment. Its retained `wave1.5-proposed` value identifies the approved schema format; it does not set architecture status. Its example controls array remains empty; the [catalog](controls/controls.yaml) contains the normative records.
 
 ## Architecture change rule
 
-During future Wave 2 work, evidence may refine control wording and mappings. Changes to the frozen architecture require an explicit architecture-change proposal and decision. This includes the domain taxonomy, lifecycle, authority model, capability and assurance axes, and core trust-boundary semantics. Do not change them silently.
+During validation, record findings and proposed changes without modifying the frozen normative records. Changes to the frozen architecture require an explicit architecture-change proposal and decision. This includes the domain taxonomy, lifecycle, authority model, capability and assurance axes, and core trust-boundary semantics. Do not change them silently.
+
+## Normative catalog change rule
+
+The seventeen control records, their schema and approved dependency index are frozen for Wave 3. Record a control defect under `research/change-proposals/control/`, a schema defect under `research/change-proposals/schema/`, and an architecture defect under `research/architecture-change-proposals/`. Test current and proposed semantics separately where useful. Only explicit post-Wave-3 human approval can adopt a normative correction. Profiles, examples, simulations and generated summaries cannot amend a control or waive an applicable L1 boundary.
 
 ## Research rule
 

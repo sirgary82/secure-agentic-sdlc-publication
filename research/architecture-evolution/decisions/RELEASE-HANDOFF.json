@@ -1,0 +1,260 @@
+{
+  "stage": "retain-current-release-decision",
+  "repository": "https://github.com/sirgary82/secure-agentic-sdlc",
+  "assessment_branch": "assessment/architecture-evolution-v0.2",
+  "assessment_delivery_commit": "4e9a8afb16bde0ba01d75f6e9e35051df45e4554",
+  "assessment_source_commit": "8dbb3d66cb292b937f1c824d45258d7e5b66c632",
+  "assessment_handoff": "research/architecture-evolution/assessment/HANDOFF.json",
+  "candidate_branch": "assessment/architecture-evolution-v0.2",
+  "candidate_commit": "4e9a8afb16bde0ba01d75f6e9e35051df45e4554",
+  "candidate_tree": "7e068a44cba4542792909145244c1ead2f63789b",
+  "base_commit": "7f57d0e39e3c3336e796558d5edc14c67f35941b",
+  "base_branch": "main",
+  "original_feature_branch": "feat/wave2-wave3-review",
+  "original_feature_commit": "8dbb3d66cb292b937f1c824d45258d7e5b66c632",
+  "frozen_revisions": {
+    "architecture": "7f57d0e39e3c3336e796558d5edc14c67f35941b",
+    "approved_catalog_source": "68bac1543911dcaafe782852d9f0bb1ae6857bb1",
+    "catalog_freeze": "5258fdd43110ebb9a43c8e8e47e6bc58fb925f3c"
+  },
+  "retained_normative_inputs": [
+    {
+      "path": "FRAMEWORK.md",
+      "sha256": "702b9654a97c7e357701c93f63fb5457ea62dc9388bdc7a2a76f8dc04e9105bd"
+    },
+    {
+      "path": "assessment/assessment-schema.yaml",
+      "sha256": "56652930718dc5b0c6a4d6d57e50c4256cb4aee981238ccb276eaa75986c20a7"
+    },
+    {
+      "path": "controls/CATALOG-FREEZE.md",
+      "sha256": "548c23e8e9d408d0b292e5eafe0cd8fa29cb8cb175c270e234b78ac577fd9a31"
+    },
+    {
+      "path": "controls/CONTROL-CATALOG.md",
+      "sha256": "094f0957ed7819dad1a6940bd0614da7cd15c98c58a2627f134083039beb20d1"
+    },
+    {
+      "path": "controls/CONTROL-DEPENDENCY-GRAPH.md",
+      "sha256": "b85ce7c0970611b7222f9ef6f33cc287a0ac973eb8295d5bcf5f03e64b40017c"
+    },
+    {
+      "path": "controls/CONTROL-FAMILY-MAP.md",
+      "sha256": "1abac21fc265cc0745e2954ebc24b0ff870ddadcfcbbe0b754c858e8d0f98fb6"
+    },
+    {
+      "path": "controls/catalog-freeze.yaml",
+      "sha256": "f2c6fae41dfb7b54bc7c8d4a439acb23a130c67df4908f5ccb6a83e930cd026e"
+    },
+    {
+      "path": "controls/catalog-index.yaml",
+      "sha256": "cd60ce01ea44c675dd6d077952bb8a18eff44f91d7684ad5c669d6442b24ab5e"
+    },
+    {
+      "path": "controls/control-schema.yaml",
+      "sha256": "63e04ff41cba4069eef264bd84272cab91ba01ae79a525fdab56688f8e2732af"
+    },
+    {
+      "path": "controls/controls.yaml",
+      "sha256": "236b4aead887525ab0c7db77f7ff062a47950d00478b485501fd5d56ef038fee"
+    },
+    {
+      "path": "framework/assurance-levels.md",
+      "sha256": "266decc2def042b43efb93cf100388b90ccb5f8089e3b5281ae42041ee5e446c"
+    },
+    {
+      "path": "framework/capability-levels.md",
+      "sha256": "6af4955eb078fe1d93707f57203e239a53274cfd4dc854e693988e78a389439b"
+    },
+    {
+      "path": "framework/domains.md",
+      "sha256": "aede41759ee2c33a4777ff4b77ba799961e19faf2336b43df3fb1c344b8adf19"
+    },
+    {
+      "path": "framework/domains/README.md",
+      "sha256": "f5777f0b1dbf411fa90db8ea8cea835aa0a35bf899efc57b5a78217a643f6198"
+    },
+    {
+      "path": "framework/lifecycle.md",
+      "sha256": "fc27c75b7b227b5d7b9861a67080048f9dc39c99dc3186e81e6d649a1e037e0c"
+    },
+    {
+      "path": "framework/threat-model.md",
+      "sha256": "99dc0b7fce5fe9b3be208fed5c1c8bdac60235ffbfa0a486fe622f1b73434be0"
+    }
+  ],
+  "decision_evidence_inputs": [
+    {
+      "path": "research/architecture-evolution/assessment/HANDOFF.json",
+      "sha256": "ad7ef9c50d52f593fd48ae6be7c4c257e1539a832ada7f67421c7e7c29fbf34c"
+    },
+    {
+      "path": "research/architecture-evolution/assessment/RECOMMENDATION.md",
+      "sha256": "06221910d78a19fcfe5c1ced9f868f4a3681de6b4ca736464e7a1a6b9c8ce74d"
+    },
+    {
+      "path": "research/architecture-evolution/assessment/FINDINGS.md",
+      "sha256": "464d664e52dfc57be8acf1995f10a0551a509773952254f3d7deaad359dac055"
+    },
+    {
+      "path": "research/architecture-evolution/assessment/VALIDATION.md",
+      "sha256": "3323e693fb512e3bfe743181741a919f5f31b59b3f38f3b139fd2034568cdc06"
+    },
+    {
+      "path": "research/notes/wave2/WAVE2-DECISION.md",
+      "sha256": "202347646480255ec93708bdcbac1339bdf3b5f7ee3214f2e1f60a4f07232921"
+    },
+    {
+      "path": "research/notes/wave3/WAVE3-DECISION.md",
+      "sha256": "b915a9f443481a3ef0e33c022c1f862145e82b2b7ed10644537e36dcabe61ae3"
+    },
+    {
+      "path": "research/notes/post-wave3-mapping/DECISION.md",
+      "sha256": "9d37c840f9615d5439b5e727d6933e77686889ff4804d64be4e5c97c32491727"
+    },
+    {
+      "path": "README.md",
+      "sha256": "ff46b52fb680b94e27ad27dbd04a6f24bb676d9a29fb22b03610c7ca13e5372c"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha256": "979fff6113bd36be4e7100475e95164af5bccdf8d2943815ab7820755d9a6498"
+    }
+  ],
+  "component_versions": {
+    "repository_framework_release": {
+      "intended": "v0.2",
+      "current_status": "NOT_YET_RELEASED",
+      "applied": false
+    },
+    "architecture": "v0.1",
+    "normative_control_catalog": "v0.1",
+    "normative_control_schema": "wave1.5-proposed",
+    "dependency_index_format": "wave2-index-1",
+    "assessment_schema": "wave3-assessment-instance-1"
+  },
+  "release_scope": [
+    {
+      "name": "Wave 2 catalog, families, conditional dependencies and provenance",
+      "paths": [
+        "controls/",
+        "research/notes/wave2/"
+      ]
+    },
+    {
+      "name": "Wave 3 composition, profiles, assessment and validation",
+      "paths": [
+        "composition/",
+        "profiles/",
+        "assessment/",
+        "research/notes/wave3/"
+      ]
+    },
+    {
+      "name": "Traditional/Secure SDLC, Anthropic, Human-vs-Agent, reverse index, walkthrough and adoption guidance",
+      "paths": [
+        "docs/",
+        "research/notes/post-wave3-mapping/"
+      ]
+    },
+    {
+      "name": "Assessment and retain-current decision records; existing research retained",
+      "paths": [
+        "research/architecture-evolution/assessment/",
+        "research/architecture-evolution/decisions/"
+      ]
+    }
+  ],
+  "deferred_work": [
+    {
+      "item": "L3 scenario views",
+      "reason": "Optional assessment view outside this bounded decision."
+    },
+    {
+      "item": "Typed joins and format migrations",
+      "reason": "Retained identifiers suffice; no migration authorized."
+    },
+    {
+      "item": "Authoring improvements and settlement guidance",
+      "reason": "Optional work outside this stage; no new program commissioned."
+    },
+    {
+      "item": "Deployment and empirical usability studies",
+      "reason": "No stronger effectiveness or usability claim is made by this release scope."
+    }
+  ],
+  "separately_owned_work": [
+    {
+      "finding_ids": [
+        "AE-001",
+        "AE-002"
+      ],
+      "owner": "Repository owner through separate follow-up",
+      "status": "No completed fix commit identified in inspected refs",
+      "included_commits": [],
+      "included_in_pinned_candidate": false,
+      "stage3_gate": "Identify actual commits before inclusion; review and validate any changes. If absent, retain disclosed draft-tool limitations and manual checks; do not claim validator completeness for these properties."
+    }
+  ],
+  "normative_changes": [],
+  "architecture_implementation_required": false,
+  "decision_source": {
+    "owner_instruction": "Current task explicitly directs retaining Architecture v0.1 and Normative Control Catalog v0.1 and preparing the repository v0.2 merge/release gate.",
+    "technical_recommendation": {
+      "outcome": "KEEP_CURRENT",
+      "path": "research/architecture-evolution/assessment/RECOMMENDATION.md",
+      "commit": "4e9a8afb16bde0ba01d75f6e9e35051df45e4554"
+    },
+    "prior_records": [
+      "FRAMEWORK.md",
+      "controls/CATALOG-FREEZE.md",
+      "research/notes/wave2/WAVE2-DECISION.md",
+      "research/notes/wave3/WAVE3-DECISION.md",
+      "research/notes/post-wave3-mapping/DECISION.md"
+    ],
+    "scope_override": "Historical DEVELOP_PROPOSAL recommendations do not authorize proposal development in this task.",
+    "merge_or_publication_approval_recorded": false
+  },
+  "unresolved_decisions": [],
+  "required_missing_inputs": [],
+  "outcome": "RELEASE_DECISION_READY",
+  "report_paths": [
+    "research/architecture-evolution/decisions/RELEASE-DECISION.md",
+    "research/architecture-evolution/decisions/RELEASE-HANDOFF.json",
+    "research/architecture-evolution/decisions/VALIDATION.md"
+  ],
+  "stage3_review_root": "research/release-gates/v0.2/",
+  "stage3_metadata_targets": [
+    {
+      "path": "README.md",
+      "change": "Current release status, evidence limits and reading navigation."
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "change": "Current release status line only; preserve governance semantics."
+    },
+    {
+      "path": "docs/README.md",
+      "change": "Current release and reading navigation as needed."
+    }
+  ],
+  "historical_status_paths_to_preserve": [
+    "FRAMEWORK.md",
+    "framework/",
+    "controls/CATALOG-FREEZE.md",
+    "controls/catalog-freeze.yaml",
+    "research/notes/"
+  ],
+  "evidence_limits": [
+    "Bounded framework/research validation only",
+    "No deployment certification",
+    "No broad product-runtime proof",
+    "No empirical usability claim"
+  ],
+  "delivery": {
+    "branch": "decision/retain-current-v0.2",
+    "worktree": "${WORKTREE}",
+    "commit_locator": "Local decision branch commit containing these three files; exact commit reported after creation.",
+    "candidate_relation": "Decision delivery adds only these three reports on top of candidate_commit; Stage 3 must include them and pin its actual final candidate."
+  }
+}
