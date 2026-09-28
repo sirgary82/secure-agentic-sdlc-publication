@@ -510,6 +510,15 @@ def validate_instance(instance: dict, catalog: dict | None = None,
             errors.append(p + ': survivor missing or same as compromised function')
         if challenge['outcome'] != 'SUPPORTED':
             continue
+        # Required survivors must also survive the declared assessment scope.
+        # Separate challenges do not imply simultaneous hypothetical faults.
+        compromised = set(instance['actual_scope']['compromised_functions'])
+        for root in instance['common_roots']:
+            if root['compromised_at_target_level']:
+                compromised.update(root['affected_enforcer_refs'])
+                compromised.update(root['affected_observer_refs'])
+        for survivor in sorted(set(challenge['surviving_root_refs']) & compromised):
+            errors.append(p + f': required survivor is compromised: {survivor}')
         if challenge['gaps']:
             errors.append(p + ': supported L3 challenge has recorded material gaps')
         if not challenge['test_refs'] or not challenge['challenge_evidence_refs']:

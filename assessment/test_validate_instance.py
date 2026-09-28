@@ -116,6 +116,55 @@ class InstanceValidationTests(unittest.TestCase):
     def test_supported_l3_challenge_finite_positive(self):
         self.assertEqual(validate_instance(supported_config_l3_fixture(), CATALOG, INDEX), [])
 
+    def test_l3_supported_challenge_rejects_globally_compromised_survivor(self):
+        x = supported_config_l3_fixture()
+        ch = next(c for c in x['l3_challenges'] if c['control_id'] == 'SASDLC-CONFIG-001')
+        survivor = ch['surviving_root_refs'][0]
+        x['actual_scope']['compromised_functions'].append(survivor)
+        self.check_bad(x, 'required survivor is compromised: ' + survivor)
+
+    def test_l3_intact_survivor_does_not_mask_compromised_required_survivor(self):
+        x = supported_config_l3_fixture()
+        ch = next(c for c in x['l3_challenges'] if c['control_id'] == 'SASDLC-CONFIG-001')
+        survivor = ch['surviving_root_refs'][0]
+        ch['surviving_root_refs'].append('enf-identity-receiver')
+        next(t for t in x['tests'] if t['id'] == 'test-config-l3')['surviving_root_refs'] = list(ch['surviving_root_refs'])
+        self.assertEqual(validate_instance(x, CATALOG, INDEX), [])
+        x['actual_scope']['compromised_functions'].append(survivor)
+        self.check_bad(x, 'required survivor is compromised: ' + survivor)
+
+    def test_l3_survivor_respects_declared_common_root_compromise(self):
+        for kind, survivor in (('enforcer', 'enf-identity-receiver'), ('observer', 'obs-issuer')):
+            with self.subTest(kind=kind):
+                x = supported_config_l3_fixture()
+                ch = next(c for c in x['l3_challenges'] if c['control_id'] == 'SASDLC-CONFIG-001')
+                ch['surviving_root_refs'] = [survivor]
+                next(t for t in x['tests'] if t['id'] == 'test-config-l3')['surviving_root_refs'] = [survivor]
+                root = x['common_roots'][0]
+                root['affected_enforcer_refs'] = [survivor] if kind == 'enforcer' else []
+                root['affected_observer_refs'] = [survivor] if kind == 'observer' else []
+                root['compromised_at_target_level'] = False
+                self.assertEqual(validate_instance(x, CATALOG, INDEX), [])
+                root['compromised_at_target_level'] = True
+                self.check_bad(x, 'required survivor is compromised: ' + survivor)
+
+    def test_l3_unsuccessful_challenge_can_record_compromised_survivor(self):
+        x = supported_config_l3_fixture()
+        ch = next(c for c in x['l3_challenges'] if c['control_id'] == 'SASDLC-CONFIG-001')
+        x['actual_scope']['compromised_functions'].append(ch['surviving_root_refs'][0])
+        ch['outcome'] = 'UNSUPPORTED'
+        ch['gaps'] = ['The required survivor did not survive the declared compromise.']
+        self.assertEqual(validate_instance(x, CATALOG, INDEX), [])
+        self.assertEqual(x['claim']['outcome'], 'PARTIALLY SUPPORTED')
+
+    def test_l3_different_challenges_do_not_imply_simultaneous_faults(self):
+        x = supported_config_l3_fixture()
+        config = next(c for c in x['l3_challenges'] if c['control_id'] == 'SASDLC-CONFIG-001')
+        other = next(c for c in x['l3_challenges'] if c['control_id'] != 'SASDLC-CONFIG-001')
+        # This separate hypothetical fault does not declare global compromise.
+        other['compromised_function_ref'] = config['surviving_root_refs'][0]
+        self.assertEqual(validate_instance(x, CATALOG, INDEX), [])
+
     def test_l3_challenge_rejects_stale_config_proof(self):
         x = supported_config_l3_fixture()
         next(e for e in x['evidence'] if e['id'].startswith('ev-l3-config-p1'))['expires_at'] = '2026-09-20T00:00:00Z'

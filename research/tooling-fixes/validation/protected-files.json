@@ -1,0 +1,100 @@
+{
+  "base_commit": "68f2ee97bb6e4f90c35540eb2c3a7a170d70823a",
+  "implementation_commit": "20a74fbe2d1e7bff91e3d800cecca2120124f8bc",
+  "unchanged_files": [
+    {
+      "path": "FRAMEWORK.md",
+      "sha256": "702b9654a97c7e357701c93f63fb5457ea62dc9388bdc7a2a76f8dc04e9105bd"
+    },
+    {
+      "path": "assessment/assessment-schema.yaml",
+      "sha256": "56652930718dc5b0c6a4d6d57e50c4256cb4aee981238ccb276eaa75986c20a7"
+    },
+    {
+      "path": "controls/CATALOG-FREEZE.md",
+      "sha256": "548c23e8e9d408d0b292e5eafe0cd8fa29cb8cb175c270e234b78ac577fd9a31"
+    },
+    {
+      "path": "controls/catalog-freeze.yaml",
+      "sha256": "f2c6fae41dfb7b54bc7c8d4a439acb23a130c67df4908f5ccb6a83e930cd026e"
+    },
+    {
+      "path": "controls/catalog-index.yaml",
+      "sha256": "cd60ce01ea44c675dd6d077952bb8a18eff44f91d7684ad5c669d6442b24ab5e"
+    },
+    {
+      "path": "controls/control-schema.yaml",
+      "sha256": "63e04ff41cba4069eef264bd84272cab91ba01ae79a525fdab56688f8e2732af"
+    },
+    {
+      "path": "controls/controls.yaml",
+      "sha256": "236b4aead887525ab0c7db77f7ff062a47950d00478b485501fd5d56ef038fee"
+    },
+    {
+      "path": "controls/golden/GOLDEN-CONTROLS.md",
+      "sha256": "6be95da05dbc0c8d866866aee90a26b65ca1e8b0770944eb55350dbba2df6a33"
+    },
+    {
+      "path": "controls/golden/acceptance.yaml",
+      "sha256": "12ce56f2393ac55abc277ccd7eadfde22a85f005adffc49b0beec44d2bad5e34"
+    },
+    {
+      "path": "controls/golden/authorization.yaml",
+      "sha256": "b3b65747cb02e56e081422757a4784e184dbc29a54719a5f8829670565ab7206"
+    },
+    {
+      "path": "controls/golden/delegation.yaml",
+      "sha256": "bfbc131306a24d3dad22bb8a46681eed7a1d137baeabdf45dc546631232540d3"
+    },
+    {
+      "path": "controls/golden/egress.yaml",
+      "sha256": "8764b2cdb911c7b1bffc32a890f860c07a30e62fca65eaa470a4595d279405e1"
+    },
+    {
+      "path": "controls/golden/execution.yaml",
+      "sha256": "d29b74cceb23bab92048c41d8d588339234a4f4eda69a6142821ca13d8a8252e"
+    },
+    {
+      "path": "controls/golden/revocation.yaml",
+      "sha256": "fd8f0dcd2f22455da589436c84bf8e50b6d7e4ed18ea90b0a4b19ecc738ac418"
+    },
+    {
+      "path": "controls/golden/supply-chain.yaml",
+      "sha256": "fbd25ee633c90efca5ce075006893723e66724c771b13ca87e2dbd34fbab7868"
+    },
+    {
+      "path": "controls/golden/telemetry.yaml",
+      "sha256": "b54cb32ccdfbdbf7e55e9be2923dae6552d2f014fd46ed010f18e6026e6315c4"
+    },
+    {
+      "path": "framework/assurance-levels.md",
+      "sha256": "266decc2def042b43efb93cf100388b90ccb5f8089e3b5281ae42041ee5e446c"
+    },
+    {
+      "path": "framework/capability-levels.md",
+      "sha256": "6af4955eb078fe1d93707f57203e239a53274cfd4dc854e693988e78a389439b"
+    },
+    {
+      "path": "framework/domains.md",
+      "sha256": "aede41759ee2c33a4777ff4b77ba799961e19faf2336b43df3fb1c344b8adf19"
+    },
+    {
+      "path": "framework/domains/README.md",
+      "sha256": "f5777f0b1dbf411fa90db8ea8cea835aa0a35bf899efc57b5a78217a643f6198"
+    },
+    {
+      "path": "framework/lifecycle.md",
+      "sha256": "fc27c75b7b227b5d7b9861a67080048f9dc39c99dc3186e81e6d649a1e037e0c"
+    },
+    {
+      "path": "framework/threat-model.md",
+      "sha256": "99dc0b7fce5fe9b3be208fed5c1c8bdac60235ffbfa0a486fe622f1b73434be0"
+    }
+  ],
+  "changed_existing_files": [
+    "assessment/test_validate_instance.py",
+    "assessment/validate_instance.py",
+    "controls/validation/test_validate_catalog.py",
+    "controls/validation/validate_catalog.py"
+  ]
+}
