@@ -561,8 +561,9 @@ def _check_assessment(root: Path, controls: list[dict], index: list[dict], contr
             try:
                 spec.loader.exec_module(module)
                 semantic_fn = getattr(module, "validate_instance")
-                catalog = {"controls": controls}
-                catalog_index = {"controls": index}
+                # Pass the complete pinned documents, including their version metadata.
+                catalog = load_yaml(root / "controls/controls.yaml")
+                catalog_index = load_yaml(root / "controls/catalog-index.yaml")
                 for path in full_instance_paths:
                     sample = json.loads(path.read_text(encoding="utf-8")) if path.suffix.lower() == ".json" else load_yaml(path)
                     for message in semantic_fn(sample, catalog, catalog_index):

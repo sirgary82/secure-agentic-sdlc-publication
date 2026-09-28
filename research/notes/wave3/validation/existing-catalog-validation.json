@@ -32,14 +32,5 @@
     "errors": []
   },
   "warnings": [],
-  "issues": [],
-  "wave3_context": {
-    "command": "python controls/validation/validate_catalog.py --require-complete --skip-baseline --results /tmp/wave3-existing-catalog-validation.json",
-    "reason_for_baseline_flag": "Historical validator pins pre-freeze status text. Wave 3 separately verifies approved normative bytes and the metadata-only freeze snapshot. This flag does not waive preservation.",
-    "unit_tests": {
-      "command": "python -m unittest discover -s controls/validation -p 'test_*.py' -v",
-      "count": 12,
-      "result": "PASS"
-    }
-  }
+  "issues": []
 }

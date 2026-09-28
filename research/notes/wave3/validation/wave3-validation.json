@@ -1,0 +1,143 @@
+{
+  "validator": "wave3-structure-1",
+  "status": "pass",
+  "mode": "require_complete",
+  "catalog_freeze_commit": "5258fdd43110ebb9a43c8e8e47e6bc58fb925f3c",
+  "approved_catalog_source_commit": "68bac1543911dcaafe782852d9f0bb1ae6857bb1",
+  "checks": [
+    {
+      "code": "frozen_catalog_schema",
+      "status": "pass",
+      "error_count": 0,
+      "pending_count": 0
+    },
+    {
+      "code": "control_ids",
+      "status": "pass",
+      "error_count": 0,
+      "pending_count": 0
+    },
+    {
+      "code": "index_ids",
+      "status": "pass",
+      "error_count": 0,
+      "pending_count": 0
+    },
+    {
+      "code": "freeze_snapshot",
+      "status": "pass",
+      "error_count": 0,
+      "pending_count": 0
+    },
+    {
+      "code": "composition_graph",
+      "status": "pass",
+      "error_count": 0,
+      "pending_count": 0
+    },
+    {
+      "code": "composition_invariants",
+      "status": "pass",
+      "error_count": 0,
+      "pending_count": 0
+    },
+    {
+      "code": "attack_scenarios",
+      "status": "pass",
+      "error_count": 0,
+      "pending_count": 0
+    },
+    {
+      "code": "profiles",
+      "status": "pass",
+      "error_count": 0,
+      "pending_count": 0
+    },
+    {
+      "code": "assessment_schema_examples",
+      "status": "pass",
+      "error_count": 0,
+      "pending_count": 0
+    },
+    {
+      "code": "generated_graph_determinism",
+      "status": "pass",
+      "error_count": 0,
+      "pending_count": 0
+    },
+    {
+      "code": "wave3_internal_links",
+      "status": "pass",
+      "error_count": 0,
+      "pending_count": 0
+    },
+    {
+      "code": "complete_output_tree",
+      "status": "pass",
+      "error_count": 0,
+      "pending_count": 0
+    }
+  ],
+  "summary": {
+    "check_count": 12,
+    "passed_checks": 12,
+    "pending_checks": 0,
+    "failed_checks": 0,
+    "error_count": 0,
+    "pending_count": 0,
+    "scenario_summary": {
+      "scenario_count": 25,
+      "classes_present": [
+        "admitted_but_hostile_component",
+        "admitted_state_substitution",
+        "approved_domain_wrong_recipient",
+        "assurance_case_staleness",
+        "cross_root_budget_abuse",
+        "descendant_authority_expansion",
+        "evidence_outage",
+        "evidence_spoofing",
+        "identity_authorization_confusion",
+        "indirect_execution",
+        "irrelevant_independent_evidence",
+        "persistent_state_reentry",
+        "poisoned_shared_context",
+        "policy_configuration_split_brain",
+        "private_read_public_write",
+        "provider_opacity",
+        "recovery_reintroduces_compromise",
+        "retry_unknown_outcome_double_effect",
+        "revocation_survival",
+        "security_tool_privilege_bridge",
+        "split_authority_composition",
+        "stale_approval",
+        "toolchain_escape",
+        "valid_provenance_harmful_semantics",
+        "vulnerability_knowledge_change"
+      ],
+      "missing_classes": [],
+      "controls_exercised": [
+        "SASDLC-ACCEPT-001",
+        "SASDLC-ASSURE-001",
+        "SASDLC-AUTH-001",
+        "SASDLC-BUILD-001",
+        "SASDLC-CONFIG-001",
+        "SASDLC-DATA-001",
+        "SASDLC-DELEG-001",
+        "SASDLC-EGRESS-001",
+        "SASDLC-EVID-001",
+        "SASDLC-EXEC-001",
+        "SASDLC-IDENTITY-001",
+        "SASDLC-RETAIN-001",
+        "SASDLC-REVOKE-001",
+        "SASDLC-SECRET-001",
+        "SASDLC-SUPPLY-001",
+        "SASDLC-VERIFY-001",
+        "SASDLC-VULN-001"
+      ],
+      "missing_controls": []
+    }
+  },
+  "errors": [],
+  "pending": [],
+  "claim_boundary": "Structural checks only. A clean result does not establish security, deployment correctness, evidence sufficiency, profile adequacy or assurance."
+}

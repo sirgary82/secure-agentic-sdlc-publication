@@ -41,7 +41,7 @@ for stage,mod in [('before',before),('after',after)]:
  for case in ['baseline-standard','baseline-high','F01','F02','F03','F04','F05','F06-direct','F06-root','finite-as-real']:
   profile='high-security-product-l3' if case in ['F01','baseline-high'] else 'standard-enterprise-l1'
   x=mutate(example(stage,profile),case)
-  errors=mod.validate_instance(x)
+  errors=sorted(mod.validate_instance(x))
   records.append({'stage':stage,'case':case,'error_count':len(errors),'errors':errors})
 
 sys.path.insert(0,str(ROOT/'assessment'))
@@ -54,7 +54,7 @@ for case in ('closed-absence-positive','closed-condition-positive','l3-positive'
   ev=next(e for e in x['evidence'] if e['id']=='ev-graph-scope');obs=copy.deepcopy(next(o for o in x['registries']['observers'] if o['id']==ev['observer_ref']));obs['id']='obs-scope-only';x['registries']['observers'].append(obs);ev['observer_ref']=obs['id']
   if case=='F07-direct':x['actual_scope']['compromised_functions'].append(obs['id'])
   else:x['common_roots'][0].update(affected_observer_refs=[obs['id']],affected_enforcer_refs=[],compromised_at_target_level=True)
- errors=after.validate_instance(x)
+ errors=sorted(after.validate_instance(x))
  records.append({'stage':'after','case':case,'error_count':len(errors),'errors':errors})
 for r in records:
  expected_rejection=(r['case']=='finite-as-real' or (r['stage']=='after' and r['case'].startswith('F')))

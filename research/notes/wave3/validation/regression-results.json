@@ -18,8 +18,9 @@
     },
     {
       "command": "python -m unittest discover -s assessment -p 'test_*.py' -v",
-      "tests": 24,
+      "tests": 51,
       "result": "PASS"
     }
-  ]
+  ],
+  "total_tests": 84
 }
