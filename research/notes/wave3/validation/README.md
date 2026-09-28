@@ -14,6 +14,7 @@ python composition/attack-scenarios/render_scenarios.py --check
 python composition/validation/render_coverage.py --check
 python profiles/render_profile_index.py --check
 python assessment/examples/build_examples.py --check
+python composition/validation/replay_assessment_redteam.py --check
 python composition/validation/validate_wave3.py --require-complete --output /tmp/wave3-validation.json
 ```
 
