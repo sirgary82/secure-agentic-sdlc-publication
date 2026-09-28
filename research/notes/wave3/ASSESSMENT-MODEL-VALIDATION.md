@@ -35,3 +35,9 @@ The validator treats declared scope, timestamps, IDs, observer custody and owner
 One instance names a workflow scope. Narrower supported work should be represented with a genuinely narrower scope and its own applicable joins, not by selecting favorable predicates from an unresolved wider instance. The current conservative whole-workflow support check may reject broad records that mix independently separable scopes; splitting such an assessment is preferable to weakening the gate.
 
 The representation is adequate for bounded assessment instances and future machine assistance. It is not an assessment product, runtime authorization engine, complete graph-discovery algorithm or guarantee of truthful evidence.
+
+## Final adversarial closure
+
+The fresh review found six groups of false-acceptance defects in the new assessment tooling; root closure found a seventh involving a compromised scope observer. These were corrected in the draft layer. No frozen control, normative schema or architecture edit was needed. Catalog revision, current exact enforcer scope, owner-decision purpose, graph-bound absence/nonactivation, L3 fault/predicate evidence, compromised observation roots and active exception expiry are now checked explicitly.
+
+All 51 assessment regression tests passed. The independent root replay records 27 baseline/current/adaptive records, including schema-aware attacks and positive finite counterparts. See the [red-team report](FINAL-COMPOSITION-RED-TEAM.md) and [machine results](validation/assessment-redteam-results.json). Main examples remain partial rather than being promoted to whole-workflow support. Validator and schema fingerprints bind the replay to the reviewed implementation.

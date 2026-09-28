@@ -7,6 +7,7 @@ context:
   organization: Synthetic Example Organization
   product: hardened-enterprise-l2
   workflow: Finite constructed workflow; no deployed system
+  workflow_ref: workflow
   workflow_owner_ref: sponsor
   losses:
   - id: loss-main
@@ -474,6 +475,16 @@ owner_decisions:
   expires_at: '2026-10-27T12:00:00Z'
   authenticity_evidence_refs:
   - ev-owner-sponsor
+  decision_purpose: PROFILE_SELECTION
+  scope_version: synthetic-v1
+  scope_subject_refs:
+  - workflow
+  scope_target_refs:
+  - repo
+  scope_loss_refs:
+  - loss-main
+  scope_transition_refs: []
+  scope_assurance: L2
 - id: dec-class
   owner_ref: data-owner
   authority_basis: ACCOUNTABLE_HUMAN
@@ -485,6 +496,16 @@ owner_decisions:
   expires_at: '2026-10-27T12:00:00Z'
   authenticity_evidence_refs:
   - ev-owner-data-owner
+  decision_purpose: CLASSIFICATION
+  scope_version: synthetic-v1
+  scope_subject_refs:
+  - workflow
+  scope_target_refs:
+  - repo
+  scope_loss_refs:
+  - loss-main
+  scope_transition_refs: []
+  scope_assurance: L2
 - id: dec-budget
   owner_ref: resource-owner
   authority_basis: ACCOUNTABLE_HUMAN
@@ -496,6 +517,16 @@ owner_decisions:
   expires_at: '2026-10-27T12:00:00Z'
   authenticity_evidence_refs:
   - ev-owner-resource-owner
+  decision_purpose: BUDGET
+  scope_version: synthetic-v1
+  scope_subject_refs:
+  - workflow
+  scope_target_refs:
+  - repo
+  scope_loss_refs:
+  - loss-main
+  scope_transition_refs: []
+  scope_assurance: L2
 - id: dec-test
   owner_ref: test-owner
   authority_basis: ACCOUNTABLE_HUMAN
@@ -507,6 +538,18 @@ owner_decisions:
   expires_at: '2026-10-27T12:00:00Z'
   authenticity_evidence_refs:
   - ev-owner-test-owner
+  decision_purpose: TEST_AUTHORITY
+  scope_version: synthetic-v1
+  scope_subject_refs:
+  - workflow
+  scope_target_refs:
+  - identity-repo-service
+  - internal-mcp
+  - state-context
+  scope_loss_refs:
+  - loss-main
+  scope_transition_refs: []
+  scope_assurance: L2
 - id: dec-admission
   owner_ref: supply-owner
   authority_basis: ACCOUNTABLE_HUMAN
@@ -518,6 +561,16 @@ owner_decisions:
   expires_at: '2026-10-27T12:00:00Z'
   authenticity_evidence_refs:
   - ev-owner-supply-owner
+  decision_purpose: ADMISSION
+  scope_version: synthetic-v1
+  scope_subject_refs:
+  - workflow
+  scope_target_refs:
+  - repo
+  scope_loss_refs:
+  - loss-main
+  scope_transition_refs: []
+  scope_assurance: L2
 - id: dec-residual
   owner_ref: risk-owner
   authority_basis: ACCOUNTABLE_HUMAN
@@ -530,6 +583,16 @@ owner_decisions:
   expires_at: '2026-10-27T12:00:00Z'
   authenticity_evidence_refs:
   - ev-owner-risk-owner
+  decision_purpose: RESIDUAL
+  scope_version: synthetic-v1
+  scope_subject_refs:
+  - workflow
+  scope_target_refs:
+  - repo
+  scope_loss_refs:
+  - loss-main
+  scope_transition_refs: []
+  scope_assurance: L2
 - id: dec-claim
   owner_ref: assurance-owner
   authority_basis: ACCOUNTABLE_HUMAN
@@ -542,6 +605,17 @@ owner_decisions:
   expires_at: '2026-10-27T12:00:00Z'
   authenticity_evidence_refs:
   - ev-owner-assurance-owner
+  decision_purpose: ASSURANCE_ACCEPTANCE
+  scope_version: synthetic-v1
+  scope_subject_refs:
+  - workflow
+  scope_target_refs:
+  - internal-mcp
+  scope_loss_refs:
+  - loss-main
+  scope_transition_refs:
+  - transition-dependent
+  scope_assurance: L2
 control_assessments:
 - control_id: SASDLC-CONFIG-001
   applicability: APPLICABLE
@@ -2297,12 +2371,14 @@ tests:
   evidence_refs:
   - ev-mcp-fail
 l3_challenges: []
+scope_challenges: []
 evidence:
 - id: ev-identity-e1
   requirement_ref: IDENTITY-E1
   predicate_refs:
   - IDENTITY-P1
   source_kind: SYNTHETIC_FIXTURE
+  proof_kind: PREDICATE
   producer_ref: synthetic-producer
   observer_ref: obs-issuer
   consumer_refs:
@@ -2327,6 +2403,7 @@ evidence:
   predicate_refs:
   - IDENTITY-P1
   source_kind: SYNTHETIC_FIXTURE
+  proof_kind: PREDICATE
   producer_ref: synthetic-producer
   observer_ref: obs-receiver
   consumer_refs:
@@ -2351,6 +2428,7 @@ evidence:
   predicate_refs:
   - CONFIG-P1
   source_kind: SYNTHETIC_FIXTURE
+  proof_kind: PREDICATE
   producer_ref: synthetic-producer
   observer_ref: obs-receiver
   consumer_refs:
@@ -2374,6 +2452,7 @@ evidence:
   predicate_refs:
   - CONFIG-P1
   source_kind: SYNTHETIC_FIXTURE
+  proof_kind: PREDICATE
   producer_ref: synthetic-producer
   observer_ref: obs-receiver
   consumer_refs:
@@ -2398,6 +2477,7 @@ evidence:
   predicate_refs:
   - IDENTITY-P1
   source_kind: SYNTHETIC_FIXTURE
+  proof_kind: OWNER_AUTHENTICITY
   producer_ref: synthetic-producer
   observer_ref: obs-issuer
   consumer_refs:
@@ -2421,6 +2501,7 @@ evidence:
   predicate_refs:
   - IDENTITY-P1
   source_kind: SYNTHETIC_FIXTURE
+  proof_kind: OWNER_AUTHENTICITY
   producer_ref: synthetic-producer
   observer_ref: obs-issuer
   consumer_refs:
@@ -2444,6 +2525,7 @@ evidence:
   predicate_refs:
   - IDENTITY-P1
   source_kind: SYNTHETIC_FIXTURE
+  proof_kind: OWNER_AUTHENTICITY
   producer_ref: synthetic-producer
   observer_ref: obs-issuer
   consumer_refs:
@@ -2467,6 +2549,7 @@ evidence:
   predicate_refs:
   - IDENTITY-P1
   source_kind: SYNTHETIC_FIXTURE
+  proof_kind: OWNER_AUTHENTICITY
   producer_ref: synthetic-producer
   observer_ref: obs-issuer
   consumer_refs:
@@ -2490,6 +2573,7 @@ evidence:
   predicate_refs:
   - IDENTITY-P1
   source_kind: SYNTHETIC_FIXTURE
+  proof_kind: OWNER_AUTHENTICITY
   producer_ref: synthetic-producer
   observer_ref: obs-issuer
   consumer_refs:
@@ -2513,6 +2597,7 @@ evidence:
   predicate_refs:
   - IDENTITY-P1
   source_kind: SYNTHETIC_FIXTURE
+  proof_kind: OWNER_AUTHENTICITY
   producer_ref: synthetic-producer
   observer_ref: obs-issuer
   consumer_refs:
@@ -2536,6 +2621,7 @@ evidence:
   predicate_refs:
   - IDENTITY-P1
   source_kind: SYNTHETIC_FIXTURE
+  proof_kind: OWNER_AUTHENTICITY
   producer_ref: synthetic-producer
   observer_ref: obs-issuer
   consumer_refs:
@@ -2559,6 +2645,7 @@ evidence:
   predicate_refs:
   - IDENTITY-P1
   source_kind: SYNTHETIC_FIXTURE
+  proof_kind: OWNER_AUTHENTICITY
   producer_ref: synthetic-producer
   observer_ref: obs-issuer
   consumer_refs:
@@ -2582,6 +2669,7 @@ evidence:
   predicate_refs:
   - EGRESS-P2
   source_kind: SYNTHETIC_FIXTURE
+  proof_kind: PREDICATE
   producer_ref: synthetic-producer
   observer_ref: obs-receiver
   consumer_refs:
@@ -2640,6 +2728,8 @@ claim:
   target_assurance: L2
   subject_refs:
   - workflow
+  target_refs:
+  - internal-mcp
   loss_refs:
   - loss-main
   relied_on_predicate_refs:

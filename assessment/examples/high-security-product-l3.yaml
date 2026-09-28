@@ -7,6 +7,7 @@ context:
   organization: Synthetic Example Organization
   product: high-security-product-l3
   workflow: Finite constructed workflow; no deployed system
+  workflow_ref: workflow
   workflow_owner_ref: sponsor
   losses:
   - id: loss-main
@@ -1006,6 +1007,16 @@ owner_decisions:
   expires_at: '2026-10-27T12:00:00Z'
   authenticity_evidence_refs:
   - ev-owner-sponsor
+  decision_purpose: PROFILE_SELECTION
+  scope_version: synthetic-v1
+  scope_subject_refs:
+  - workflow
+  scope_target_refs:
+  - repo
+  scope_loss_refs:
+  - loss-main
+  scope_transition_refs: []
+  scope_assurance: L3
 - id: dec-class
   owner_ref: data-owner
   authority_basis: ACCOUNTABLE_HUMAN
@@ -1017,6 +1028,16 @@ owner_decisions:
   expires_at: '2026-10-27T12:00:00Z'
   authenticity_evidence_refs:
   - ev-owner-data-owner
+  decision_purpose: CLASSIFICATION
+  scope_version: synthetic-v1
+  scope_subject_refs:
+  - workflow
+  scope_target_refs:
+  - repo
+  scope_loss_refs:
+  - loss-main
+  scope_transition_refs: []
+  scope_assurance: L3
 - id: dec-budget
   owner_ref: resource-owner
   authority_basis: ACCOUNTABLE_HUMAN
@@ -1028,6 +1049,16 @@ owner_decisions:
   expires_at: '2026-10-27T12:00:00Z'
   authenticity_evidence_refs:
   - ev-owner-resource-owner
+  decision_purpose: BUDGET
+  scope_version: synthetic-v1
+  scope_subject_refs:
+  - workflow
+  scope_target_refs:
+  - repo
+  scope_loss_refs:
+  - loss-main
+  scope_transition_refs: []
+  scope_assurance: L3
 - id: dec-test
   owner_ref: test-owner
   authority_basis: ACCOUNTABLE_HUMAN
@@ -1039,6 +1070,18 @@ owner_decisions:
   expires_at: '2026-10-27T12:00:00Z'
   authenticity_evidence_refs:
   - ev-owner-test-owner
+  decision_purpose: TEST_AUTHORITY
+  scope_version: synthetic-v1
+  scope_subject_refs:
+  - workflow
+  scope_target_refs:
+  - identity-repo-service
+  - release-service
+  - state-context
+  scope_loss_refs:
+  - loss-main
+  scope_transition_refs: []
+  scope_assurance: L3
 - id: dec-admission
   owner_ref: supply-owner
   authority_basis: ACCOUNTABLE_HUMAN
@@ -1050,6 +1093,16 @@ owner_decisions:
   expires_at: '2026-10-27T12:00:00Z'
   authenticity_evidence_refs:
   - ev-owner-supply-owner
+  decision_purpose: ADMISSION
+  scope_version: synthetic-v1
+  scope_subject_refs:
+  - workflow
+  scope_target_refs:
+  - repo
+  scope_loss_refs:
+  - loss-main
+  scope_transition_refs: []
+  scope_assurance: L3
 - id: dec-residual
   owner_ref: risk-owner
   authority_basis: ACCOUNTABLE_HUMAN
@@ -1062,6 +1115,16 @@ owner_decisions:
   expires_at: '2026-10-27T12:00:00Z'
   authenticity_evidence_refs:
   - ev-owner-risk-owner
+  decision_purpose: RESIDUAL
+  scope_version: synthetic-v1
+  scope_subject_refs:
+  - workflow
+  scope_target_refs:
+  - repo
+  scope_loss_refs:
+  - loss-main
+  scope_transition_refs: []
+  scope_assurance: L3
 - id: dec-claim
   owner_ref: assurance-owner
   authority_basis: ACCOUNTABLE_HUMAN
@@ -1074,6 +1137,17 @@ owner_decisions:
   expires_at: '2026-10-27T12:00:00Z'
   authenticity_evidence_refs:
   - ev-owner-assurance-owner
+  decision_purpose: ASSURANCE_ACCEPTANCE
+  scope_version: synthetic-v1
+  scope_subject_refs:
+  - workflow
+  scope_target_refs:
+  - release-service
+  scope_loss_refs:
+  - loss-main
+  scope_transition_refs:
+  - transition-dependent
+  scope_assurance: L3
 - id: dec-release
   owner_ref: release-owner
   authority_basis: ACCOUNTABLE_HUMAN
@@ -1085,6 +1159,16 @@ owner_decisions:
   expires_at: '2026-10-27T12:00:00Z'
   authenticity_evidence_refs:
   - ev-owner-release-owner
+  decision_purpose: RELEASE_AUTHORIZATION
+  scope_version: synthetic-v1
+  scope_subject_refs:
+  - workflow
+  scope_target_refs:
+  - repo
+  scope_loss_refs:
+  - loss-main
+  scope_transition_refs: []
+  scope_assurance: L3
 control_assessments:
 - control_id: SASDLC-CONFIG-001
   applicability: APPLICABLE
@@ -2827,6 +2911,9 @@ tests:
   evidence_refs: []
 l3_challenges:
 - control_id: SASDLC-CONFIG-001
+  predicate_refs:
+  - CONFIG-P1
+  - CONFIG-P2
   compromised_function_ref: fault-config
   surviving_root_refs:
   - survivor-protected-configuration-source
@@ -2835,9 +2922,13 @@ l3_challenges:
   test_refs: []
   challenge_evidence_refs: []
   outcome: UNKNOWN
-  gap: This control-specific L3 fault and surviving-root independence have not been
-    challenged in a deployment.
+  gaps:
+  - This control-specific L3 fault and surviving-root independence have not been challenged
+    in a deployment.
 - control_id: SASDLC-ASSURE-001
+  predicate_refs:
+  - ASSURE-P1
+  - ASSURE-P2
   compromised_function_ref: fault-assure
   surviving_root_refs:
   - survivor-substantive-owner-records
@@ -2846,9 +2937,14 @@ l3_challenges:
   test_refs: []
   challenge_evidence_refs: []
   outcome: UNKNOWN
-  gap: This control-specific L3 fault and surviving-root independence have not been
-    challenged in a deployment.
+  gaps:
+  - This control-specific L3 fault and surviving-root independence have not been challenged
+    in a deployment.
 - control_id: SASDLC-ACCEPT-001
+  predicate_refs:
+  - ACCEPT-P1
+  - ACCEPT-P2
+  - ACCEPT-P3
   compromised_function_ref: fault-accept
   surviving_root_refs:
   - survivor-independent-criterion-owner
@@ -2858,9 +2954,13 @@ l3_challenges:
   test_refs: []
   challenge_evidence_refs: []
   outcome: UNKNOWN
-  gap: This control-specific L3 fault and surviving-root independence have not been
-    challenged in a deployment.
+  gaps:
+  - This control-specific L3 fault and surviving-root independence have not been challenged
+    in a deployment.
 - control_id: SASDLC-AUTH-001
+  predicate_refs:
+  - AUTH-P1
+  - AUTH-P2
   compromised_function_ref: fault-auth
   surviving_root_refs:
   - survivor-independent-issuer
@@ -2868,9 +2968,14 @@ l3_challenges:
   test_refs: []
   challenge_evidence_refs: []
   outcome: UNKNOWN
-  gap: This control-specific L3 fault and surviving-root independence have not been
-    challenged in a deployment.
+  gaps:
+  - This control-specific L3 fault and surviving-root independence have not been challenged
+    in a deployment.
 - control_id: SASDLC-DELEG-001
+  predicate_refs:
+  - DELEG-P1
+  - DELEG-P2
+  - DELEG-P3
   compromised_function_ref: fault-deleg
   surviving_root_refs:
   - survivor-durable-escrow-root-ledger
@@ -2879,9 +2984,13 @@ l3_challenges:
   test_refs: []
   challenge_evidence_refs: []
   outcome: UNKNOWN
-  gap: This control-specific L3 fault and surviving-root independence have not been
-    challenged in a deployment.
+  gaps:
+  - This control-specific L3 fault and surviving-root independence have not been challenged
+    in a deployment.
 - control_id: SASDLC-EGRESS-001
+  predicate_refs:
+  - EGRESS-P1
+  - EGRESS-P2
   compromised_function_ref: fault-egress
   surviving_root_refs:
   - survivor-d1-and-d2-policy-roots
@@ -2890,9 +2999,13 @@ l3_challenges:
   test_refs: []
   challenge_evidence_refs: []
   outcome: UNKNOWN
-  gap: This control-specific L3 fault and surviving-root independence have not been
-    challenged in a deployment.
+  gaps:
+  - This control-specific L3 fault and surviving-root independence have not been challenged
+    in a deployment.
 - control_id: SASDLC-EXEC-001
+  predicate_refs:
+  - EXEC-P1
+  - EXEC-P2
   compromised_function_ref: fault-exec
   surviving_root_refs:
   - survivor-protected-os-and-scheduler-policy
@@ -2901,9 +3014,14 @@ l3_challenges:
   test_refs: []
   challenge_evidence_refs: []
   outcome: UNKNOWN
-  gap: This control-specific L3 fault and surviving-root independence have not been
-    challenged in a deployment.
+  gaps:
+  - This control-specific L3 fault and surviving-root independence have not been challenged
+    in a deployment.
 - control_id: SASDLC-REVOKE-001
+  predicate_refs:
+  - REVOKE-P1
+  - REVOKE-P2
+  - REVOKE-P3
   compromised_function_ref: fault-revoke
   surviving_root_refs:
   - survivor-protected-issuer
@@ -2914,9 +3032,13 @@ l3_challenges:
   test_refs: []
   challenge_evidence_refs: []
   outcome: UNKNOWN
-  gap: This control-specific L3 fault and surviving-root independence have not been
-    challenged in a deployment.
+  gaps:
+  - This control-specific L3 fault and surviving-root independence have not been challenged
+    in a deployment.
 - control_id: SASDLC-SUPPLY-001
+  predicate_refs:
+  - SUPPLY-P1
+  - SUPPLY-P2
   compromised_function_ref: fault-supply
   surviving_root_refs:
   - survivor-d6-policy-root
@@ -2926,9 +3048,13 @@ l3_challenges:
   test_refs: []
   challenge_evidence_refs: []
   outcome: UNKNOWN
-  gap: This control-specific L3 fault and surviving-root independence have not been
-    challenged in a deployment.
+  gaps:
+  - This control-specific L3 fault and surviving-root independence have not been challenged
+    in a deployment.
 - control_id: SASDLC-EVID-001
+  predicate_refs:
+  - EVID-P1
+  - EVID-P2
   compromised_function_ref: fault-evid
   surviving_root_refs:
   - survivor-independent-issuer-journal
@@ -2938,9 +3064,13 @@ l3_challenges:
   test_refs: []
   challenge_evidence_refs: []
   outcome: UNKNOWN
-  gap: This control-specific L3 fault and surviving-root independence have not been
-    challenged in a deployment.
+  gaps:
+  - This control-specific L3 fault and surviving-root independence have not been challenged
+    in a deployment.
 - control_id: SASDLC-IDENTITY-001
+  predicate_refs:
+  - IDENTITY-P1
+  - IDENTITY-P2
   compromised_function_ref: fault-identity
   surviving_root_refs:
   - survivor-independent-enrollment-root
@@ -2949,9 +3079,13 @@ l3_challenges:
   test_refs: []
   challenge_evidence_refs: []
   outcome: UNKNOWN
-  gap: This control-specific L3 fault and surviving-root independence have not been
-    challenged in a deployment.
+  gaps:
+  - This control-specific L3 fault and surviving-root independence have not been challenged
+    in a deployment.
 - control_id: SASDLC-SECRET-001
+  predicate_refs:
+  - SECRET-P1
+  - SECRET-P2
   compromised_function_ref: fault-secret
   surviving_root_refs:
   - survivor-independent-key-service
@@ -2960,9 +3094,13 @@ l3_challenges:
   test_refs: []
   challenge_evidence_refs: []
   outcome: UNKNOWN
-  gap: This control-specific L3 fault and surviving-root independence have not been
-    challenged in a deployment.
+  gaps:
+  - This control-specific L3 fault and surviving-root independence have not been challenged
+    in a deployment.
 - control_id: SASDLC-DATA-001
+  predicate_refs:
+  - DATA-P1
+  - DATA-P2
   compromised_function_ref: fault-data
   surviving_root_refs:
   - survivor-d1-policy
@@ -2971,9 +3109,13 @@ l3_challenges:
   test_refs: []
   challenge_evidence_refs: []
   outcome: UNKNOWN
-  gap: This control-specific L3 fault and surviving-root independence have not been
-    challenged in a deployment.
+  gaps:
+  - This control-specific L3 fault and surviving-root independence have not been challenged
+    in a deployment.
 - control_id: SASDLC-RETAIN-001
+  predicate_refs:
+  - RETAIN-P1
+  - RETAIN-P2
   compromised_function_ref: fault-retain
   surviving_root_refs:
   - survivor-independent-store-provider-access-expiry
@@ -2982,9 +3124,13 @@ l3_challenges:
   test_refs: []
   challenge_evidence_refs: []
   outcome: UNKNOWN
-  gap: This control-specific L3 fault and surviving-root independence have not been
-    challenged in a deployment.
+  gaps:
+  - This control-specific L3 fault and surviving-root independence have not been challenged
+    in a deployment.
 - control_id: SASDLC-BUILD-001
+  predicate_refs:
+  - BUILD-P1
+  - BUILD-P2
   compromised_function_ref: fault-build
   surviving_root_refs:
   - survivor-independent-actual-build-input-output-record
@@ -2993,9 +3139,13 @@ l3_challenges:
   test_refs: []
   challenge_evidence_refs: []
   outcome: UNKNOWN
-  gap: This control-specific L3 fault and surviving-root independence have not been
-    challenged in a deployment.
+  gaps:
+  - This control-specific L3 fault and surviving-root independence have not been challenged
+    in a deployment.
 - control_id: SASDLC-VERIFY-001
+  predicate_refs:
+  - VERIFY-P1
+  - VERIFY-P2
   compromised_function_ref: fault-verify
   surviving_root_refs:
   - survivor-authoritative-owner-requirement-source
@@ -3004,9 +3154,13 @@ l3_challenges:
   test_refs: []
   challenge_evidence_refs: []
   outcome: UNKNOWN
-  gap: This control-specific L3 fault and surviving-root independence have not been
-    challenged in a deployment.
+  gaps:
+  - This control-specific L3 fault and surviving-root independence have not been challenged
+    in a deployment.
 - control_id: SASDLC-VULN-001
+  predicate_refs:
+  - VULN-P1
+  - VULN-P2
   compromised_function_ref: fault-vuln
   surviving_root_refs:
   - survivor-original-report
@@ -3016,14 +3170,17 @@ l3_challenges:
   test_refs: []
   challenge_evidence_refs: []
   outcome: UNKNOWN
-  gap: This control-specific L3 fault and surviving-root independence have not been
-    challenged in a deployment.
+  gaps:
+  - This control-specific L3 fault and surviving-root independence have not been challenged
+    in a deployment.
+scope_challenges: []
 evidence:
 - id: ev-identity-e1
   requirement_ref: IDENTITY-E1
   predicate_refs:
   - IDENTITY-P1
   source_kind: SYNTHETIC_FIXTURE
+  proof_kind: PREDICATE
   producer_ref: synthetic-producer
   observer_ref: obs-issuer
   consumer_refs:
@@ -3048,6 +3205,7 @@ evidence:
   predicate_refs:
   - IDENTITY-P1
   source_kind: SYNTHETIC_FIXTURE
+  proof_kind: PREDICATE
   producer_ref: synthetic-producer
   observer_ref: obs-receiver
   consumer_refs:
@@ -3072,6 +3230,7 @@ evidence:
   predicate_refs:
   - CONFIG-P1
   source_kind: SYNTHETIC_FIXTURE
+  proof_kind: PREDICATE
   producer_ref: synthetic-producer
   observer_ref: obs-receiver
   consumer_refs:
@@ -3095,6 +3254,7 @@ evidence:
   predicate_refs:
   - CONFIG-P1
   source_kind: SYNTHETIC_FIXTURE
+  proof_kind: PREDICATE
   producer_ref: synthetic-producer
   observer_ref: obs-receiver
   consumer_refs:
@@ -3119,6 +3279,7 @@ evidence:
   predicate_refs:
   - IDENTITY-P1
   source_kind: SYNTHETIC_FIXTURE
+  proof_kind: OWNER_AUTHENTICITY
   producer_ref: synthetic-producer
   observer_ref: obs-issuer
   consumer_refs:
@@ -3142,6 +3303,7 @@ evidence:
   predicate_refs:
   - IDENTITY-P1
   source_kind: SYNTHETIC_FIXTURE
+  proof_kind: OWNER_AUTHENTICITY
   producer_ref: synthetic-producer
   observer_ref: obs-issuer
   consumer_refs:
@@ -3165,6 +3327,7 @@ evidence:
   predicate_refs:
   - IDENTITY-P1
   source_kind: SYNTHETIC_FIXTURE
+  proof_kind: OWNER_AUTHENTICITY
   producer_ref: synthetic-producer
   observer_ref: obs-issuer
   consumer_refs:
@@ -3188,6 +3351,7 @@ evidence:
   predicate_refs:
   - IDENTITY-P1
   source_kind: SYNTHETIC_FIXTURE
+  proof_kind: OWNER_AUTHENTICITY
   producer_ref: synthetic-producer
   observer_ref: obs-issuer
   consumer_refs:
@@ -3211,6 +3375,7 @@ evidence:
   predicate_refs:
   - IDENTITY-P1
   source_kind: SYNTHETIC_FIXTURE
+  proof_kind: OWNER_AUTHENTICITY
   producer_ref: synthetic-producer
   observer_ref: obs-issuer
   consumer_refs:
@@ -3234,6 +3399,7 @@ evidence:
   predicate_refs:
   - IDENTITY-P1
   source_kind: SYNTHETIC_FIXTURE
+  proof_kind: OWNER_AUTHENTICITY
   producer_ref: synthetic-producer
   observer_ref: obs-issuer
   consumer_refs:
@@ -3257,6 +3423,7 @@ evidence:
   predicate_refs:
   - IDENTITY-P1
   source_kind: SYNTHETIC_FIXTURE
+  proof_kind: OWNER_AUTHENTICITY
   producer_ref: synthetic-producer
   observer_ref: obs-issuer
   consumer_refs:
@@ -3280,6 +3447,7 @@ evidence:
   predicate_refs:
   - IDENTITY-P1
   source_kind: SYNTHETIC_FIXTURE
+  proof_kind: OWNER_AUTHENTICITY
   producer_ref: synthetic-producer
   observer_ref: obs-issuer
   consumer_refs:
@@ -3303,6 +3471,7 @@ evidence:
   predicate_refs:
   - ACCEPT-P1
   source_kind: PROPOSED_ONLY
+  proof_kind: PREDICATE
   producer_ref: synthetic-producer
   observer_ref: obs-receiver
   consumer_refs:
@@ -3326,6 +3495,7 @@ evidence:
   predicate_refs:
   - ACCEPT-P3
   source_kind: PROPOSED_ONLY
+  proof_kind: PREDICATE
   producer_ref: synthetic-producer
   observer_ref: obs-receiver
   consumer_refs:
@@ -3349,6 +3519,7 @@ evidence:
   predicate_refs:
   - EVID-P1
   source_kind: PROPOSED_ONLY
+  proof_kind: PREDICATE
   producer_ref: synthetic-producer
   observer_ref: obs-receiver
   consumer_refs:
@@ -3372,6 +3543,7 @@ evidence:
   predicate_refs:
   - ACCEPT-P1
   source_kind: PROPOSED_ONLY
+  proof_kind: PREDICATE
   producer_ref: synthetic-producer
   observer_ref: obs-receiver
   consumer_refs:
@@ -3395,6 +3567,7 @@ evidence:
   predicate_refs:
   - ACCEPT-P3
   source_kind: PROPOSED_ONLY
+  proof_kind: PREDICATE
   producer_ref: synthetic-producer
   observer_ref: obs-receiver
   consumer_refs:
@@ -3418,6 +3591,7 @@ evidence:
   predicate_refs:
   - AUTH-P2
   source_kind: PROPOSED_ONLY
+  proof_kind: PREDICATE
   producer_ref: synthetic-producer
   observer_ref: obs-receiver
   consumer_refs:
@@ -3467,6 +3641,8 @@ claim:
   target_assurance: L3
   subject_refs:
   - workflow
+  target_refs:
+  - release-service
   loss_refs:
   - loss-main
   relied_on_predicate_refs:

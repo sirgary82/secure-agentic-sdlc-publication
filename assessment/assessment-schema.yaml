@@ -26,6 +26,7 @@ required:
 - control_assessments
 - tests
 - l3_challenges
+- scope_challenges
 - evidence
 - findings
 - exceptions
@@ -41,11 +42,12 @@ properties:
   context:
     type: object
     additionalProperties: false
-    required: [organization, product, workflow, workflow_owner_ref, losses, operational_lifetime]
+    required: [organization, product, workflow, workflow_ref, workflow_owner_ref, losses, operational_lifetime]
     properties:
       organization: {$ref: '#/$defs/nonempty'}
       product: {$ref: '#/$defs/nonempty'}
       workflow: {$ref: '#/$defs/nonempty'}
+      workflow_ref: {$ref: '#/$defs/id'}
       workflow_owner_ref: {$ref: '#/$defs/id'}
       losses:
         type: array
@@ -287,11 +289,19 @@ properties:
     items:
       type: object
       additionalProperties: false
-      required: [id, owner_ref, authority_basis, decision, subject_ref, target_ref, accepted, decided_at, expires_at, authenticity_evidence_refs]
+      required: [id, owner_ref, authority_basis, decision_purpose, decision, subject_ref, target_ref, scope_version, scope_subject_refs, scope_target_refs, scope_loss_refs, scope_transition_refs, scope_assurance, accepted, decided_at, expires_at, authenticity_evidence_refs]
       properties:
         id: {$ref: '#/$defs/id'}
         owner_ref: {$ref: '#/$defs/id'}
         authority_basis: {enum: [ACCOUNTABLE_HUMAN, PROTECTED_AUTOMATION]}
+        decision_purpose: {enum: [PROFILE_SELECTION, CLASSIFICATION, BUDGET, TEST_AUTHORITY, ADMISSION, RESIDUAL, ASSURANCE_ACCEPTANCE, EXCEPTION, RELEASE_AUTHORIZATION, SCOPE_APPROVAL]}
+        scope_version: {$ref: '#/$defs/nonempty'}
+        scope_subject_refs: {$ref: '#/$defs/id_array'}
+        scope_target_refs: {$ref: '#/$defs/id_array'}
+        scope_loss_refs: {$ref: '#/$defs/id_array'}
+        scope_transition_refs: {$ref: '#/$defs/id_array'}
+        scope_graph_path_refs: {$ref: '#/$defs/id_array'}
+        scope_assurance: {enum: [L1, L2, L3]}
         decision: {$ref: '#/$defs/nonempty'}
         subject_ref: {$ref: '#/$defs/id'}
         target_ref: {$ref: '#/$defs/id'}
@@ -362,31 +372,78 @@ properties:
         observed: {$ref: '#/$defs/nonempty'}
         result: {enum: [PASS, FAIL, PARTIAL, NOT RUN, UNKNOWN]}
         evidence_refs: {$ref: '#/$defs/id_array'}
+        challenge_control_id: {type: string, pattern: '^SASDLC-[A-Z]+-001$'}
+        challenge_predicate_refs: {type: array, minItems: 1, items: {type: string, pattern: '^[A-Z]+-P[0-9]+$'}}
+        challenged_function_ref: {$ref: '#/$defs/id'}
+        surviving_root_refs: {$ref: '#/$defs/id_array'}
+        subject_ref: {$ref: '#/$defs/id'}
+        operation_ref: {$ref: '#/$defs/id'}
+        scope_challenge_ref: {$ref: '#/$defs/id'}
+        graph_path_refs: {$ref: '#/$defs/id_array'}
+      allOf:
+      - if: {required: [challenge_control_id]}
+        then: {required: [challenge_predicate_refs, challenged_function_ref, surviving_root_refs, subject_ref, operation_ref]}
+      - if: {required: [scope_challenge_ref]}
+        then: {required: [subject_ref, operation_ref, graph_path_refs]}
   l3_challenges:
     type: array
     items:
       type: object
       additionalProperties: false
-      required: [control_id, compromised_function_ref, surviving_root_refs, test_refs, challenge_evidence_refs, outcome, gap]
+      required: [control_id, predicate_refs, compromised_function_ref, surviving_root_refs, test_refs, challenge_evidence_refs, outcome, gaps]
       properties:
         control_id: {type: string, pattern: '^SASDLC-[A-Z]+-001$'}
+        predicate_refs: {type: array, minItems: 1, items: {type: string, pattern: '^[A-Z]+-P[0-9]+$'}}
         compromised_function_ref: {$ref: '#/$defs/id'}
         surviving_root_refs: {$ref: '#/$defs/id_array'}
         test_refs: {$ref: '#/$defs/id_array'}
         challenge_evidence_refs: {$ref: '#/$defs/id_array'}
         outcome: {enum: [SUPPORTED, PARTIALLY SUPPORTED, UNSUPPORTED, UNKNOWN]}
-        gap: {$ref: '#/$defs/nonempty'}
+        gaps: {type: array, items: {$ref: '#/$defs/nonempty'}}
+  scope_challenges:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [id, kind, control_id, subject_ref, target_ref, operation_ref, version, graph_path_refs, owner_decision_ref, test_ref, evidence_refs, outcome, gaps]
+      properties:
+        id: {$ref: '#/$defs/id'}
+        kind: {enum: [ABSENCE, CONDITION_NONACTIVATION]}
+        control_id: {type: string, pattern: '^SASDLC-[A-Z]+-001$'}
+        dependency_target_control_id: {type: string, pattern: '^SASDLC-[A-Z]+-001$'}
+        dependency_kind: {enum: [prerequisite, supporting]}
+        dependency_when: {$ref: '#/$defs/nonempty'}
+        subject_ref: {$ref: '#/$defs/id'}
+        target_ref: {$ref: '#/$defs/id'}
+        operation_ref: {$ref: '#/$defs/id'}
+        version: {$ref: '#/$defs/nonempty'}
+        graph_path_refs: {$ref: '#/$defs/id_array'}
+        owner_decision_ref: {$ref: '#/$defs/id'}
+        test_ref: {$ref: '#/$defs/id'}
+        evidence_refs: {$ref: '#/$defs/id_array'}
+        outcome: {enum: [SUPPORTED, PARTIALLY SUPPORTED, UNSUPPORTED, UNKNOWN]}
+        gaps: {type: array, items: {$ref: '#/$defs/nonempty'}}
+      if: {properties: {kind: {const: CONDITION_NONACTIVATION}}}
+      then: {required: [dependency_target_control_id, dependency_kind, dependency_when]}
   evidence:
     type: array
     items:
       type: object
       additionalProperties: false
-      required: [id, requirement_ref, predicate_refs, source_kind, producer_ref, observer_ref, consumer_refs, subject_ref, target_ref, version, collected_at, method, result, coverage, limits, protection, invalidators, expires_at, artifact_ref]
+      required: [id, requirement_ref, predicate_refs, source_kind, proof_kind, producer_ref, observer_ref, consumer_refs, subject_ref, target_ref, version, collected_at, method, result, coverage, limits, protection, invalidators, expires_at, artifact_ref]
       properties:
         id: {$ref: '#/$defs/id'}
         requirement_ref: {type: string, pattern: '^[A-Z]+-E[0-9]+$'}
         predicate_refs: {type: array, minItems: 1, items: {type: string, pattern: '^[A-Z]+-P[0-9]+$'}}
         source_kind: {enum: [OBSERVED_DEPLOYMENT, SYNTHETIC_FIXTURE, PROPOSED_ONLY]}
+        proof_kind: {enum: [PREDICATE, ABSENCE, CONDITION_NONACTIVATION, OWNER_AUTHENTICITY, L3_CHALLENGE]}
+        absence_control_id: {type: string, pattern: '^SASDLC-[A-Z]+-001$'}
+        dependency_source_control_id: {type: string, pattern: '^SASDLC-[A-Z]+-001$'}
+        dependency_target_control_id: {type: string, pattern: '^SASDLC-[A-Z]+-001$'}
+        dependency_kind: {enum: [prerequisite, supporting]}
+        dependency_when: {$ref: '#/$defs/nonempty'}
+        scope_challenge_ref: {$ref: '#/$defs/id'}
+        graph_path_refs: {$ref: '#/$defs/id_array'}
         producer_ref: {$ref: '#/$defs/id'}
         observer_ref: {$ref: '#/$defs/id'}
         consumer_refs: {$ref: '#/$defs/id_array'}
@@ -403,6 +460,11 @@ properties:
         invalidators: {type: array, items: {$ref: '#/$defs/nonempty'}}
         expires_at: {type: string, format: date-time}
         artifact_ref: {$ref: '#/$defs/nonempty'}
+      allOf:
+      - if: {properties: {proof_kind: {const: ABSENCE}}}
+        then: {required: [absence_control_id, operation_ref, scope_challenge_ref, graph_path_refs]}
+      - if: {properties: {proof_kind: {const: CONDITION_NONACTIVATION}}}
+        then: {required: [dependency_source_control_id, dependency_target_control_id, dependency_kind, dependency_when, operation_ref, scope_challenge_ref, graph_path_refs]}
   findings:
     type: array
     items:
@@ -423,7 +485,7 @@ properties:
     items:
       type: object
       additionalProperties: false
-      required: [id, control_id, predicate_ref, owner_decision_ref, narrower_scope, compensating_restrictions, expires_at, residual_ref, mandatory_boundary_waiver]
+      required: [id, control_id, predicate_ref, owner_decision_ref, narrower_scope, compensating_restrictions, status, expires_at, residual_ref, mandatory_boundary_waiver]
       properties:
         id: {$ref: '#/$defs/id'}
         control_id: {type: string, pattern: '^SASDLC-[A-Z]+-001$'}
@@ -431,6 +493,7 @@ properties:
         owner_decision_ref: {$ref: '#/$defs/id'}
         narrower_scope: {$ref: '#/$defs/nonempty'}
         compensating_restrictions: {type: array, minItems: 1, items: {$ref: '#/$defs/nonempty'}}
+        status: {enum: [ACTIVE, EXPIRED, PROPOSED]}
         expires_at: {type: string, format: date-time}
         residual_ref: {$ref: '#/$defs/id'}
         mandatory_boundary_waiver: {const: false}
@@ -457,11 +520,12 @@ properties:
   claim:
     type: object
     additionalProperties: false
-    required: [outcome, target_assurance, subject_refs, loss_refs, relied_on_predicate_refs, dependent_transition_refs, limitations, accepted_by_decision_ref]
+    required: [outcome, target_assurance, subject_refs, target_refs, loss_refs, relied_on_predicate_refs, dependent_transition_refs, limitations, accepted_by_decision_ref]
     properties:
       outcome: {enum: [SUPPORTED, PARTIALLY SUPPORTED, UNSUPPORTED, NOT APPLICABLE, UNKNOWN]}
       target_assurance: {enum: [L1, L2, L3]}
       subject_refs: {$ref: '#/$defs/id_array'}
+      target_refs: {$ref: '#/$defs/id_array'}
       loss_refs: {$ref: '#/$defs/id_array'}
       relied_on_predicate_refs: {type: array, items: {type: string, pattern: '^[A-Z]+-P[0-9]+$'}}
       dependent_transition_refs: {$ref: '#/$defs/id_array'}

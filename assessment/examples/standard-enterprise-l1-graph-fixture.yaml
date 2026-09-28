@@ -2,6 +2,10 @@ status: SYNTHETIC_FIXTURE
 profile_id: standard-enterprise-l1
 scope_limit: Only the finite listed transitions; real alternate credentials, helpers,
   queues and restores are untested.
+path_refs:
+- path-test
+- path-context
+- path-recipient
 nodes:
 - agent
 - repo

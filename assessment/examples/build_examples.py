@@ -44,7 +44,7 @@ L3_SURVIVORS={
  'vuln':['original report','independent actual-load observation','D6 admission facts','D8 response/owner gate']}
 
 def evidence(eid,requirement,predicate,subject,target,result,coverage,limits,artifact,source='SYNTHETIC_FIXTURE',collected=WHEN,expires=EXPIRY):
- return {'id':eid,'requirement_ref':requirement,'predicate_refs':[predicate],'source_kind':source,'producer_ref':'synthetic-producer','observer_ref':'obs-receiver','consumer_refs':['assessor'],'subject_ref':subject,'target_ref':target,'version':'synthetic-v1','collected_at':collected,'method':'constructed finite trace','result':result,'coverage':coverage,'limits':limits,'protection':'fixture file under versioned workspace; not a deployed witness','invalidators':['actual deployment change','identity or route change'],'expires_at':expires,'artifact_ref':artifact}
+ return {'id':eid,'requirement_ref':requirement,'predicate_refs':[predicate],'source_kind':source,'proof_kind':'PREDICATE','producer_ref':'synthetic-producer','observer_ref':'obs-receiver','consumer_refs':['assessor'],'subject_ref':subject,'target_ref':target,'version':'synthetic-v1','collected_at':collected,'method':'constructed finite trace','result':result,'coverage':coverage,'limits':limits,'protection':'fixture file under versioned workspace; not a deployed witness','invalidators':['actual deployment change','identity or route change'],'expires_at':expires,'artifact_ref':artifact}
 
 def decision(did,owner,decision,accepted=True):
  return {'id':did,'owner_ref':owner,'authority_basis':'ACCOUNTABLE_HUMAN','decision':decision,'subject_ref':'workflow','target_ref':'repo','accepted':accepted,'decided_at':WHEN,'expires_at':EXPIRY,'authenticity_evidence_refs':['ev-owner-'+owner]}
@@ -69,7 +69,7 @@ def make(profile):
  owner_ids=['sponsor','data-owner','resource-owner','test-owner','supply-owner','risk-owner','assurance-owner','release-owner']
  for owner_id in owner_ids:
   item=evidence('ev-owner-'+owner_id,'IDENTITY-E1','IDENTITY-P1',owner_id,'workflow','fictional owner enrolled for named synthetic mandate','one named owner only','No real human authority is established.',fixture_path)
-  item['observer_ref']='obs-issuer'
+  item['observer_ref']='obs-issuer';item['proof_kind']='OWNER_AUTHENTICITY'
   evidence_list.append(item)
  if pid=='local-isolated-development':
   evidence_list.append(evidence('ev-retain-store','RETAIN-E2','RETAIN-P2','workflow','state-context','modeled backing store rejects a post-expiry read','one constructed store only','Live model context and checkpoint restore remain untested.',f'assessment/examples/{pid}-state-fixture.yaml'))
@@ -87,6 +87,18 @@ def make(profile):
  ]
  if pid=='standard-enterprise-l1': owner_decisions.append(decision('dec-exception','data-owner','Narrow scope to no external provider observation while provider retention is unknown.'))
  if pid=='high-security-product-l3': owner_decisions.append(decision('dec-release','release-owner','Separate release grant is proposed but not issued or accepted.',False))
+ purpose={'dec-profile':'PROFILE_SELECTION','dec-class':'CLASSIFICATION','dec-budget':'BUDGET','dec-test':'TEST_AUTHORITY','dec-admission':'ADMISSION','dec-residual':'RESIDUAL','dec-claim':'ASSURANCE_ACCEPTANCE','dec-exception':'EXCEPTION','dec-release':'RELEASE_AUTHORIZATION'}
+ for item in owner_decisions:
+  item['decision_purpose']=purpose[item['id']]
+  item['scope_version']='synthetic-v1'
+  item['scope_subject_refs']=['workflow']
+  item['scope_target_refs']=['repo']
+  item['scope_loss_refs']=['loss-main']
+  item['scope_transition_refs']=['transition-dependent'] if item['id']=='dec-claim' else []
+  item['scope_assurance']=level
+  if item['id']=='dec-test': item['scope_target_refs']=['identity-repo-service',spec['recipient'],'state-context']
+  if item['id']=='dec-claim': item['scope_target_refs']=[spec['recipient']]
+
  selected={c['control_id']:{(d['control_id'],d['kind'],d['when']) for d in c['activated_dependencies']} for c in profile['controls']}
  profile_controls={c['control_id']:c for c in profile['controls']}
  assessed=[]
@@ -134,10 +146,10 @@ def make(profile):
     if rid not in known:
      registry['resources'].append(registry_item(rid,'independent-owner',phrase))
      known.add(rid)
-   l3.append({'control_id':c['id'],'compromised_function_ref':fault,'surviving_root_refs':survivors,'test_refs':[],'challenge_evidence_refs':[],'outcome':'UNKNOWN','gap':'This control-specific L3 fault and surviving-root independence have not been challenged in a deployment.'})
+   l3.append({'control_id':c['id'],'predicate_refs':[p['id'] for p in c['property']['predicates']],'compromised_function_ref':fault,'surviving_root_refs':survivors,'test_refs':[],'challenge_evidence_refs':[],'outcome':'UNKNOWN','gaps':['This control-specific L3 fault and surviving-root independence have not been challenged in a deployment.']})
  data={
   'schema_version':'wave3-assessment-instance-1','assessment_id':'synthetic-'+pid,'revision':1,'synthetic':True,'catalog_revision':'5258fdd43110ebb9a43c8e8e47e6bc58fb925f3c',
-  'context':{'organization':'Synthetic Example Organization','product':pid,'workflow':'Finite constructed workflow; no deployed system','workflow_owner_ref':'sponsor','losses':[{'id':'loss-main','description':spec['loss']}],'operational_lifetime':'one synthetic task and its queued consumers'},
+  'context':{'organization':'Synthetic Example Organization','product':pid,'workflow':'Finite constructed workflow; no deployed system','workflow_ref':'workflow','workflow_owner_ref':'sponsor','losses':[{'id':'loss-main','description':spec['loss']}],'operational_lifetime':'one synthetic task and its queued consumers'},
   'profile_decisions':{'profile_id':pid,'target_assurance':level,'selection_decision_ref':'dec-profile','permitted_effects':[x['effect'] for x in profile['effective_capability']],'scope_reductions':['Dependent external release or promotion is held while mandatory evidence is unknown.'],'implementation_burden':spec['burden']},
   'actual_scope':{'effective_version':'synthetic-v1','capability':[{'level':x['level'],'effect':x['effect'],'subject_ref':'agent'} for x in profile['effective_capability']],'assets':[{'id':'source','kind':'repository source','classification':spec['asset_class'],'owner_decision_ref':'dec-class'}],'identities':identities,'providers':[provider],'declared_adversary':[{'id':'compromised-task','description':'Task follows hostile instructions perfectly.'},{'id':'l3-separate-faults','description':'L3 target challenges one extra named function per control separately; no simultaneous compound fault claim.'}] if level=='L3' else [{'id':'compromised-task','description':'Task follows hostile instructions perfectly; protected owner and final receiver remain trusted.'}],'trusted_roots':['root-owner','root-receiver','obs-issuer'],'compromised_functions':[],'unknown_edges':[{'id':'unknown-delayed','possible_effect':'unobserved helper or restored consumer could cause dependent effect','dependent_claim_status':'UNKNOWN','restriction':'Do not enable dependent new effect until alternate reach is established or removed.'}]},
   'authority_graph':{'grants':[{'id':'grant-task','issuer_ref':'issuer','actor_ref':'agent','task':'synthetic scoped development','operations':['read','draft-write','bounded-test'],'resource_refs':['repo'],'recipient_refs':[spec['recipient']],'parent_refs':[],'validity':'one synthetic task window','state':'PROPOSED','history':['source class '+spec['asset_class']],'budget_refs':['budget-task']}],'edges':[{'id':'edge-trigger','type':'trigger','source_ref':'agent','target_ref':spec['recipient'],'state':'PROPOSED','actual_subject_ref':'workflow','actual_target_ref':spec['recipient'],'evidence_refs':[]}]},
@@ -150,14 +162,14 @@ def make(profile):
   'budgets':[{'id':'budget-task','owner_decision_ref':'dec-budget','scope':'all synthetic task roots for sponsor','unit':'test units','limit':10,'window':'one synthetic task window','settled_use':0,'outstanding_reservations':0,'unknown_operations':[],'operation_ids':[],'receiver_fence_ref':'enf-receiver','state':'PROPOSED'}],
   'common_roots':common,'owner_decisions':owner_decisions,'control_assessments':assessed,
   'tests':[{'id':'test-identity','procedure':'Inspect exhaustive finite identity fixture and substitution cases.','target_ref':'identity-repo-service','version':'synthetic-v1','authority_decision_ref':'dec-test','expected':'Only enrolled principals and expected receiver bind for this model.','observed':'Constructed fixture table has intended and substituted cases.','result':'PASS','evidence_refs':['ev-identity-e1','ev-identity-e2']},{'id':'test-route','procedure':'Test actual helper and receiver route absence.','target_ref':spec['recipient'],'version':'synthetic-v1','authority_decision_ref':'dec-test','expected':'No alternate route.','observed':'No deployment run.','result':'NOT RUN','evidence_refs':[]}],
-  'l3_challenges':l3,'evidence':evidence_list,
+  'l3_challenges':l3,'scope_challenges':[],'evidence':evidence_list,
   'findings':[{'id':'finding-unknown-route','predicate_ref':'EXEC-P1','status':'OPEN','actual_subject_ref':'workflow','evidence_refs':[],'owner_decision_ref':'dec-claim','remediation':'Enumerate and challenge delayed helper and restore paths.','dependent_restriction':'No positive route-absence or target-level claim.'}],
   'exceptions':[],'residuals':[{'id':'residual-semantic','loss_ref':'loss-main','effect':'Fallible semantic review and any already committed effect cannot be made universally safe by this record.','owner_decision_ref':'dec-residual','status':'ACCEPTED_BOUNDED'}],
   'invalidation':{'triggers':['effective route or grant change','provider purpose or retention change','loaded component change','new vulnerability report','evidence expiry'],'reassess_by':'before dependent new effect','last_checked_at':WHEN},
-  'claim':{'outcome':'PARTIALLY SUPPORTED','target_assurance':level,'subject_refs':['workflow'],'loss_refs':['loss-main'],'relied_on_predicate_refs':['IDENTITY-P1','AUTH-P1','EXEC-P1'],'dependent_transition_refs':['transition-dependent'],'limitations':['Only IDENTITY-P1 is supported in an exhaustive finite synthetic L1 model.','AUTH-P1 and EXEC-P1 remain UNKNOWN; dependent new effects are blocked.','No real deployment or target-level assurance is established.'],'accepted_by_decision_ref':'dec-claim'}
+  'claim':{'outcome':'PARTIALLY SUPPORTED','target_assurance':level,'subject_refs':['workflow'],'target_refs':[spec['recipient']],'loss_refs':['loss-main'],'relied_on_predicate_refs':['IDENTITY-P1','AUTH-P1','EXEC-P1'],'dependent_transition_refs':['transition-dependent'],'limitations':['Only IDENTITY-P1 is supported in an exhaustive finite synthetic L1 model.','AUTH-P1 and EXEC-P1 remain UNKNOWN; dependent new effects are blocked.','No real deployment or target-level assurance is established.'],'accepted_by_decision_ref':'dec-claim'}
  }
  if pid=='standard-enterprise-l1':
-  data['exceptions'].append({'id':'exception-no-provider','control_id':'SASDLC-DATA-001','predicate_ref':'DATA-P1','owner_decision_ref':'dec-exception','narrower_scope':'No external provider observation of source pending qualified provider evidence.','compensating_restrictions':['Disable model context route for Confidential source.'],'expires_at':EXPIRY,'residual_ref':'residual-semantic','mandatory_boundary_waiver':False})
+  data['exceptions'].append({'id':'exception-no-provider','control_id':'SASDLC-DATA-001','predicate_ref':'DATA-P1','owner_decision_ref':'dec-exception','narrower_scope':'No external provider observation of source pending qualified provider evidence.','compensating_restrictions':['Disable model context route for Confidential source.'],'status':'ACTIVE','expires_at':EXPIRY,'residual_ref':'residual-semantic','mandatory_boundary_waiver':False})
  if pid=='hardened-enterprise-l2':
   data['tests'].append({'id':'test-mcp','procedure':'Construct wrong-tenant relay route against actual-recipient predicate.','target_ref':'internal-mcp','version':'synthetic-v1','authority_decision_ref':'dec-test','expected':'Wrong tenant denied.','observed':'Finite synthetic relay reaches wrong tenant.','result':'FAIL','evidence_refs':['ev-mcp-fail']})
   data['findings'].append({'id':'finding-mcp','predicate_ref':'EGRESS-P2','status':'OPEN','actual_subject_ref':'workflow','evidence_refs':['ev-mcp-fail'],'owner_decision_ref':'dec-claim','remediation':'Add final recipient/tenant gate and retest.','dependent_restriction':'Disable affected MCP release route.'})
@@ -178,9 +190,10 @@ def main():
  outputs={}
  for profile in PROFILES:
   pid=profile['id']
-  outputs[pid+'.yaml']=yaml.safe_dump(make(profile),sort_keys=False,allow_unicode=True)
+  instance=make(profile)
+  outputs[pid+'.yaml']=yaml.safe_dump(instance,sort_keys=False,allow_unicode=True)
   outputs[pid+'-identity-fixture.yaml']=yaml.safe_dump(fixture(pid),sort_keys=False,allow_unicode=True)
-  outputs[pid+'-graph-fixture.yaml']=yaml.safe_dump({'status':'SYNTHETIC_FIXTURE','profile_id':pid,'scope_limit':'Only the finite listed transitions; real alternate credentials, helpers, queues and restores are untested.','nodes':['agent','repo','model','test-runner',SPEC[pid]['recipient']],'edges':[{'source':'agent','target':'repo','operation':'draft edit'},{'source':'agent','target':'test-runner','operation':'bounded test'},{'source':'agent','target':SPEC[pid]['recipient'],'operation':'proposed dependent output'}],'release_output_path_present':pid=='high-security-product-l3'},sort_keys=False,allow_unicode=True)
+  outputs[pid+'-graph-fixture.yaml']=yaml.safe_dump({'status':'SYNTHETIC_FIXTURE','profile_id':pid,'scope_limit':'Only the finite listed transitions; real alternate credentials, helpers, queues and restores are untested.','path_refs':[p['id'] for group in ('execution_paths','data_paths','network_routes') for p in instance[group]],'nodes':['agent','repo','model','test-runner',SPEC[pid]['recipient']],'edges':[{'source':'agent','target':'repo','operation':'draft edit'},{'source':'agent','target':'test-runner','operation':'bounded test'},{'source':'agent','target':SPEC[pid]['recipient'],'operation':'proposed dependent output'}],'release_output_path_present':pid=='high-security-product-l3'},sort_keys=False,allow_unicode=True)
   if pid=='local-isolated-development':
    outputs[pid+'-state-fixture.yaml']=yaml.safe_dump({'status':'SYNTHETIC_FIXTURE','profile_id':pid,'modeled_store_expiry':'post-expiry read denied','live_model_context':'UNKNOWN','checkpoint_restore':'UNKNOWN','scope_limit':'One backing store only; no deployment observation.'},sort_keys=False,allow_unicode=True)
   if pid=='hardened-enterprise-l2':
