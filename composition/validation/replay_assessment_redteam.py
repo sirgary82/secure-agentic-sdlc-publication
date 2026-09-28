@@ -46,7 +46,7 @@ for stage,mod in [('before',before),('after',after)]:
 
 sys.path.insert(0,str(ROOT/'assessment'))
 from test_validate_instance import supported_graph_scope_fixture, supported_config_l3_fixture
-for case in ('closed-absence-positive','closed-condition-positive','l3-positive','F03-adaptive','F04-adaptive','F07-direct','F07-root'):
+for case in ('closed-absence-positive','closed-condition-positive','l3-positive','F03-adaptive','F04-adaptive','F07-direct','F07-root','F08-state','F08-edge','F08-grant'):
  x=supported_config_l3_fixture() if case=='l3-positive' else supported_graph_scope_fixture('CONDITION_NONACTIVATION' if case in ('closed-condition-positive','F04-adaptive') else 'ABSENCE')
  if case in ('F03-adaptive','F04-adaptive'):
   ev=next(e for e in x['evidence'] if e['id']=='ev-graph-scope');ev.update(target_ref='identity-repo-service',operation_ref='op-identity-enroll')
@@ -54,12 +54,15 @@ for case in ('closed-absence-positive','closed-condition-positive','l3-positive'
   ev=next(e for e in x['evidence'] if e['id']=='ev-graph-scope');obs=copy.deepcopy(next(o for o in x['registries']['observers'] if o['id']==ev['observer_ref']));obs['id']='obs-scope-only';x['registries']['observers'].append(obs);ev['observer_ref']=obs['id']
   if case=='F07-direct':x['actual_scope']['compromised_functions'].append(obs['id'])
   else:x['common_roots'][0].update(affected_observer_refs=[obs['id']],affected_enforcer_refs=[],compromised_at_target_level=True)
+ if case.startswith('F08'):
+  records_list=x['retained_state'] if case=='F08-state' else x['authority_graph']['edges' if case=='F08-edge' else 'grants']
+  added=copy.deepcopy(records_list[0]);added['id']='unexamined-'+case;records_list.append(added)
  errors=sorted(after.validate_instance(x))
  records.append({'stage':'after','case':case,'error_count':len(errors),'errors':errors})
 for r in records:
  expected_rejection=(r['case']=='finite-as-real' or (r['stage']=='after' and r['case'].startswith('F')))
  if bool(r['errors']) != expected_rejection:raise SystemExit('Unexpected red-team result: '+str(r))
-report={'baseline_commit':BASE,'scope':'Synthetic record mutations only. Seven original false acceptances reproduced at the baseline; schema-aware and adaptive corrections checked with positive counterparts. No deployment execution. F07 was found and corrected during root closure.',
+report={'baseline_commit':BASE,'scope':'Synthetic record mutations only. Seven original false acceptances reproduced at the baseline; schema-aware and adaptive corrections checked with positive counterparts. No deployment execution. F07 was found and corrected during root closure. F08 inventory variants were added during the user-requested instruction recheck.',
  'after_sha256':{p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in ['assessment/validate_instance.py','assessment/assessment-schema.yaml']},'cases':records}
 output=ROOT/'research/notes/wave3/validation/assessment-redteam-results.json'
 rendered=json.dumps(report,indent=2)+'\n'

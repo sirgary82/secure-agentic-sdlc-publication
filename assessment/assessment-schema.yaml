@@ -301,6 +301,7 @@ properties:
         scope_loss_refs: {$ref: '#/$defs/id_array'}
         scope_transition_refs: {$ref: '#/$defs/id_array'}
         scope_graph_path_refs: {$ref: '#/$defs/id_array'}
+        scope_graph_context_refs: {$ref: '#/$defs/id_array'}
         scope_assurance: {enum: [L1, L2, L3]}
         decision: {$ref: '#/$defs/nonempty'}
         subject_ref: {$ref: '#/$defs/id'}
@@ -380,11 +381,12 @@ properties:
         operation_ref: {$ref: '#/$defs/id'}
         scope_challenge_ref: {$ref: '#/$defs/id'}
         graph_path_refs: {$ref: '#/$defs/id_array'}
+        graph_context_refs: {$ref: '#/$defs/id_array'}
       allOf:
       - if: {required: [challenge_control_id]}
         then: {required: [challenge_predicate_refs, challenged_function_ref, surviving_root_refs, subject_ref, operation_ref]}
       - if: {required: [scope_challenge_ref]}
-        then: {required: [subject_ref, operation_ref, graph_path_refs]}
+        then: {required: [subject_ref, operation_ref, graph_path_refs, graph_context_refs]}
   l3_challenges:
     type: array
     items:
@@ -405,7 +407,7 @@ properties:
     items:
       type: object
       additionalProperties: false
-      required: [id, kind, control_id, subject_ref, target_ref, operation_ref, version, graph_path_refs, owner_decision_ref, test_ref, evidence_refs, outcome, gaps]
+      required: [id, kind, control_id, subject_ref, target_ref, operation_ref, version, graph_path_refs, graph_context_refs, owner_decision_ref, test_ref, evidence_refs, outcome, gaps]
       properties:
         id: {$ref: '#/$defs/id'}
         kind: {enum: [ABSENCE, CONDITION_NONACTIVATION]}
@@ -418,6 +420,7 @@ properties:
         operation_ref: {$ref: '#/$defs/id'}
         version: {$ref: '#/$defs/nonempty'}
         graph_path_refs: {$ref: '#/$defs/id_array'}
+        graph_context_refs: {$ref: '#/$defs/id_array'}
         owner_decision_ref: {$ref: '#/$defs/id'}
         test_ref: {$ref: '#/$defs/id'}
         evidence_refs: {$ref: '#/$defs/id_array'}
@@ -444,6 +447,7 @@ properties:
         dependency_when: {$ref: '#/$defs/nonempty'}
         scope_challenge_ref: {$ref: '#/$defs/id'}
         graph_path_refs: {$ref: '#/$defs/id_array'}
+        graph_context_refs: {$ref: '#/$defs/id_array'}
         producer_ref: {$ref: '#/$defs/id'}
         observer_ref: {$ref: '#/$defs/id'}
         consumer_refs: {$ref: '#/$defs/id_array'}
@@ -462,9 +466,9 @@ properties:
         artifact_ref: {$ref: '#/$defs/nonempty'}
       allOf:
       - if: {properties: {proof_kind: {const: ABSENCE}}}
-        then: {required: [absence_control_id, operation_ref, scope_challenge_ref, graph_path_refs]}
+        then: {required: [absence_control_id, operation_ref, scope_challenge_ref, graph_path_refs, graph_context_refs]}
       - if: {properties: {proof_kind: {const: CONDITION_NONACTIVATION}}}
-        then: {required: [dependency_source_control_id, dependency_target_control_id, dependency_kind, dependency_when, operation_ref, scope_challenge_ref, graph_path_refs]}
+        then: {required: [dependency_source_control_id, dependency_target_control_id, dependency_kind, dependency_when, operation_ref, scope_challenge_ref, graph_path_refs, graph_context_refs]}
   findings:
     type: array
     items:

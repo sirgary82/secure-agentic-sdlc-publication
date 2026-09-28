@@ -21,8 +21,8 @@ Astra's final decision is that the frozen architecture and seventeen-control cat
 | Attack program | 25 constructed end-to-end scenarios; all 24 required classes plus adverse knowledge affecting unchanged material | All seventeen controls are exercised. These are manual modeled traces, not product exploits. |
 | Weakened attack outcomes | 19 IMPLEMENTATION_FAILURE; 6 ASSESSMENT_FAILURE | One primary classification per constructed mutant. No demonstrated frozen CONTROL_DEFECT, SCHEMA_DEFECT or ARCHITECTURE_DEFECT. Honest provider opacity remains EVIDENCE_LIMITATION; falsely declaring it sufficient is an assessment failure. |
 | Executable models | 6 reference models; 2,630 inputs/schedules; 2,886 safe forbidden-effect evaluations; 9 positive checks; 9 weak-mutant bypass witnesses | Zero forbidden effects under the reference rules over their finite domains. Selected aspects of 21 scenario IDs are projected; zero complete W3-X scenarios were executed against products. |
-| Fresh final red team | 7 assessment-tool finding groups corrected and retested | Paper false acceptance was possible in the new draft validator. The report preserves the failures and corrections; it does not hide them as a clean first pass. |
-| Regression tests | 84 passing tests: 12 existing catalog, 21 composition, 51 assessment | These test code, references and synthetic records. The separate red-team replay covers 27 baseline/current/adaptive records. |
+| Fresh final red team | 8 assessment-tool finding groups corrected and retested (including the instruction recheck) | Paper false acceptance was possible in the new draft validator. The report preserves the failures and corrections; it does not hide them as a clean first pass. |
+| Regression tests | 85 passing tests: 12 existing catalog, 21 composition, 52 assessment | These test code, references and synthetic records. The separate red-team replay covers 30 baseline/current/adaptive records. |
 | Profiles | Four accepted target designs with four synthetic instances | Standard enterprise L1, hardened enterprise L2, high-security product L3, local/isolated L2. None is certified or claimed implemented. |
 | Common causes | 17 shared compromise roots explicitly mapped | Different check names, accounts, models or services do not establish independence. L3 requires named challenged functions and surviving enforcement/observation roots. |
 
@@ -84,3 +84,7 @@ Human review should consider this package for a framework v0.1 draft, preserving
 | `5748d5f` | Complete fresh red-team review and replay evidence |
 
 The final `wave3: finalize validation decision` commit contains this decision, completion audit, strict results and the validator integration correction; its hash is reported on delivery rather than embedded recursively in itself.
+
+### Instruction recheck
+
+The user-requested [phase-by-phase recheck](INSTRUCTION-RECHECK.md) verified the initial work and corrected F08: absence/nonactivation scope proofs now bind retained-state, authority-edge and grant inventories as well as execution/data/network paths. Frozen normative semantics remain unchanged. The recheck is committed separately after the original final decision.

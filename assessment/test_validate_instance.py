@@ -63,12 +63,13 @@ def supported_config_l3_fixture():
 def supported_graph_scope_fixture(kind='ABSENCE'):
     x = example(); x['actual_scope']['unknown_edges'] = []
     paths = [p['id'] for name in ('execution_paths', 'data_paths', 'network_routes') for p in x[name]]
+    context = [r['id'] for r in x['retained_state']] + [r['id'] for r in x['authority_graph']['edges']] + [r['id'] for r in x['authority_graph']['grants']]
     owner = deepcopy(next(d for d in x['owner_decisions'] if d['id'] == 'dec-budget'))
-    owner.update(id='dec-scope', decision_purpose='SCOPE_APPROVAL', target_ref='repo-pr', scope_target_refs=['repo-pr'], scope_graph_path_refs=paths)
+    owner.update(id='dec-scope', decision_purpose='SCOPE_APPROVAL', target_ref='repo-pr', scope_target_refs=['repo-pr'], scope_graph_path_refs=paths, scope_graph_context_refs=context)
     x['owner_decisions'].append(owner)
     ev = deepcopy(next(e for e in x['evidence'] if e['id'] == 'ev-absent-build'))
     ev.update(id='ev-graph-scope', proof_kind=kind, subject_ref='workflow', target_ref='repo-pr',
-              operation_ref='op-dependent', graph_path_refs=paths, scope_challenge_ref='scope-graph')
+              operation_ref='op-dependent', graph_path_refs=paths, graph_context_refs=context, scope_challenge_ref='scope-graph')
     if kind == 'ABSENCE':
         ev.update(absence_control_id='SASDLC-BUILD-001', requirement_ref='BUILD-E1', predicate_refs=['BUILD-P1'])
         cid = 'SASDLC-BUILD-001'
@@ -92,10 +93,10 @@ def supported_graph_scope_fixture(kind='ABSENCE'):
         'version': 'synthetic-v1', 'authority_decision_ref': 'dec-test',
         'expected': 'Condition absent for the named control and graph.',
         'observed': 'Constructed closed graph has no named effect.', 'result': 'PASS',
-        'evidence_refs': [ev['id']], 'scope_challenge_ref': 'scope-graph', 'graph_path_refs': paths})
+        'evidence_refs': [ev['id']], 'scope_challenge_ref': 'scope-graph', 'graph_path_refs': paths, 'graph_context_refs': context})
     x['scope_challenges'].append({'id': 'scope-graph', 'kind': kind, 'control_id': cid,
         'subject_ref': 'workflow', 'target_ref': 'repo-pr', 'operation_ref': 'op-dependent',
-        'version': 'synthetic-v1', 'graph_path_refs': paths,
+        'version': 'synthetic-v1', 'graph_path_refs': paths, 'graph_context_refs': context,
         'owner_decision_ref': 'dec-scope', 'test_ref': 'test-scope', 'evidence_refs': [ev['id']],
         'outcome': 'SUPPORTED', 'gaps': [], **extra})
     return x
@@ -249,6 +250,16 @@ class InstanceValidationTests(unittest.TestCase):
                     x['common_roots'][0].update(affected_observer_refs=[observer['id']],
                         affected_enforcer_refs=[], compromised_at_target_level=True)
                 self.check_bad(x, 'does not prove exact current graph scope')
+
+    def test_scope_inventory_covers_state_and_authority(self):
+        for kind in ('ABSENCE', 'CONDITION_NONACTIVATION'):
+            for collection in ('retained_state', 'edges', 'grants'):
+                with self.subTest(kind=kind, collection=collection):
+                    x = supported_graph_scope_fixture(kind)
+                    items = x['retained_state'] if collection == 'retained_state' else x['authority_graph'][collection]
+                    added = deepcopy(items[0]); added['id'] = 'unexamined-' + collection
+                    items.append(added)
+                    self.check_bad(x, 'omits actual workflow/version/declared graph paths')
 
     def test_active_exception_expiry(self):
         x = example(); x['exceptions'][0]['expires_at'] = '2026-09-01T00:00:00Z'

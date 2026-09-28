@@ -249,6 +249,7 @@ def validate_instance(instance: dict, catalog: dict | None = None,
         if ev['proof_kind'] in ('ABSENCE', 'CONDITION_NONACTIVATION'):
             ref(ev['scope_challenge_ref'], 'scope_challenges', p + '.scope_challenge_ref')
             refs(ev['graph_path_refs'], ('execution_paths', 'data_paths', 'network_routes'), p + '.graph_path_refs')
+            refs(ev['graph_context_refs'], ('retained_state', 'edge', 'grant'), p + '.graph_context_refs')
         if ev['proof_kind'] == 'ABSENCE' and ev.get('absence_control_id') not in controls:
             errors.append(p + ': unknown absence-control scope')
         if ev['proof_kind'] == 'CONDITION_NONACTIVATION':
@@ -276,6 +277,8 @@ def validate_instance(instance: dict, catalog: dict | None = None,
         refs(decision['scope_transition_refs'], 'transitions', p + '.scope_transition_refs')
         if 'scope_graph_path_refs' in decision:
             refs(decision['scope_graph_path_refs'], ('execution_paths', 'data_paths', 'network_routes'), p + '.scope_graph_path_refs')
+        if 'scope_graph_context_refs' in decision:
+            refs(decision['scope_graph_context_refs'], ('retained_state', 'edge', 'grant'), p + '.scope_graph_context_refs')
         if decision['accepted']:
             if not decision['authenticity_evidence_refs'] or _time(decision['decided_at']) > now or _time(decision['expires_at']) < now:
                 errors.append(p + ': accepted decision lacks current owner authenticity or valid decision time')
@@ -297,6 +300,7 @@ def validate_instance(instance: dict, catalog: dict | None = None,
             ref(test['subject_ref'], actor, p + '.subject_ref')
             ref(test['operation_ref'], 'operations', p + '.operation_ref')
             refs(test['graph_path_refs'], ('execution_paths', 'data_paths', 'network_routes'), p + '.graph_path_refs')
+            refs(test['graph_context_refs'], ('retained_state', 'edge', 'grant'), p + '.graph_context_refs')
         if 'challenge_control_id' in test:
             if test['challenge_control_id'] not in controls:
                 errors.append(p + ': unknown L3 challenge control')
@@ -308,6 +312,7 @@ def validate_instance(instance: dict, catalog: dict | None = None,
                 if predicates.get(pred, (None,))[0] != test['challenge_control_id']:
                     errors.append(p + f': challenge predicate {pred} outside named control')
     all_path_ids = {path['id'] for name in ('execution_paths', 'data_paths', 'network_routes') for path in instance[name]}
+    all_context_ids = set(groups['retained_state']) | set(groups['edge']) | set(groups['grant'])
     for scope in instance['scope_challenges']:
         p = f"scope_challenge.{scope['id']}"
         if scope['control_id'] not in controls:
@@ -316,6 +321,7 @@ def validate_instance(instance: dict, catalog: dict | None = None,
         ref(scope['target_ref'], target, p + '.target_ref')
         ref(scope['operation_ref'], 'operations', p + '.operation_ref')
         refs(scope['graph_path_refs'], ('execution_paths', 'data_paths', 'network_routes'), p + '.graph_path_refs')
+        refs(scope['graph_context_refs'], ('retained_state', 'edge', 'grant'), p + '.graph_context_refs')
         ref(scope['owner_decision_ref'], 'owner_decisions', p + '.owner_decision_ref')
         ref(scope['test_ref'], 'tests', p + '.test_ref')
         refs(scope['evidence_refs'], 'evidence', p + '.evidence_refs')
@@ -325,17 +331,20 @@ def validate_instance(instance: dict, catalog: dict | None = None,
         if scope['outcome'] == 'SUPPORTED':
             if (scope['gaps'] or scope['subject_ref'] != instance['context']['workflow_ref'] or
                 scope['version'] != instance['actual_scope']['effective_version'] or
-                set(scope['graph_path_refs']) != all_path_ids or len(scope['graph_path_refs']) != len(all_path_ids)):
+                set(scope['graph_path_refs']) != all_path_ids or len(scope['graph_path_refs']) != len(all_path_ids) or
+                set(scope['graph_context_refs']) != all_context_ids or len(scope['graph_context_refs']) != len(all_context_ids)):
                 errors.append(p + ': supported scope has gaps or omits actual workflow/version/declared graph paths')
             if (not owner.get('accepted') or owner.get('scope_version') != scope['version'] or
                 scope['subject_ref'] not in owner.get('scope_subject_refs', []) or
                 scope['target_ref'] not in owner.get('scope_target_refs', []) or
-                set(owner.get('scope_graph_path_refs', [])) != all_path_ids):
+                set(owner.get('scope_graph_path_refs', [])) != all_path_ids or
+                set(owner.get('scope_graph_context_refs', [])) != all_context_ids):
                 errors.append(p + ': supported scope lacks accepted owner decision for exact subject/target/version')
             if (test.get('result') != 'PASS' or test.get('scope_challenge_ref') != scope['id'] or
                 (test.get('subject_ref'), test.get('target_ref'), test.get('operation_ref'), test.get('version')) !=
                 (scope['subject_ref'], scope['target_ref'], scope['operation_ref'], scope['version']) or
                 set(test.get('graph_path_refs', [])) != all_path_ids or
+                set(test.get('graph_context_refs', [])) != all_context_ids or
                 not set(scope['evidence_refs']).issubset(test.get('evidence_refs', []))):
                 errors.append(p + ': supported scope lacks bound passed graph test')
             if not scope['evidence_refs']:
@@ -347,6 +356,7 @@ def validate_instance(instance: dict, catalog: dict | None = None,
                     (ev['subject_ref'], ev['target_ref'], ev.get('operation_ref'), ev['version']) !=
                     (scope['subject_ref'], scope['target_ref'], scope['operation_ref'], scope['version']) or
                     set(ev.get('graph_path_refs', [])) != all_path_ids or
+                    set(ev.get('graph_context_refs', [])) != all_context_ids or
                     ev['source_kind'] == 'PROPOSED_ONLY' or not fresh(ev, now) or
                     ev['observer_ref'] in instance['actual_scope']['compromised_functions'] or
                     any(root['compromised_at_target_level'] and ev['observer_ref'] in root['affected_observer_refs']
@@ -356,7 +366,7 @@ def validate_instance(instance: dict, catalog: dict | None = None,
                     artifact = ROOT / ev['artifact_ref']
                     try:
                         fixture = _read(artifact)
-                        if fixture.get('status') != 'SYNTHETIC_FIXTURE' or set(fixture.get('path_refs', [])) != all_path_ids:
+                        if fixture.get('status') != 'SYNTHETIC_FIXTURE' or set(fixture.get('path_refs', [])) != all_path_ids or set(fixture.get('context_refs', [])) != all_context_ids:
                             errors.append(p + f': {eid} synthetic graph artifact omits declared paths')
                     except (OSError, ValueError, yaml.YAMLError, AttributeError):
                         errors.append(p + f': {eid} synthetic graph artifact is unavailable or malformed')

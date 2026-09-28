@@ -41,3 +41,7 @@ The representation is adequate for bounded assessment instances and future machi
 The fresh review found six groups of false-acceptance defects in the new assessment tooling; root closure found a seventh involving a compromised scope observer. These were corrected in the draft layer. No frozen control, normative schema or architecture edit was needed. Catalog revision, current exact enforcer scope, owner-decision purpose, graph-bound absence/nonactivation, L3 fault/predicate evidence, compromised observation roots and active exception expiry are now checked explicitly.
 
 All 51 assessment regression tests passed. The independent root replay records 27 baseline/current/adaptive records, including schema-aware attacks and positive finite counterparts. See the [red-team report](FINAL-COMPOSITION-RED-TEAM.md) and [machine results](validation/assessment-redteam-results.json). Main examples remain partial rather than being promoted to whole-workflow support. Validator and schema fingerprints bind the replay to the reviewed implementation.
+
+## Instruction recheck addendum
+
+F08 added explicit inventory binding for retained-state objects, authority edges and grants in absence/nonactivation scope proofs. The current suite passes 52 assessment tests, including six object-addition combinations under one parameterized test, and the replay contains 30 records. See [the recheck](INSTRUCTION-RECHECK.md) for reproduction and phase coverage. The original closure counts above describe the earlier commit.

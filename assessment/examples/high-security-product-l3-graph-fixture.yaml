@@ -6,6 +6,12 @@ path_refs:
 - path-test
 - path-context
 - path-recipient
+context_refs:
+- state-context
+- edge-trigger
+- edge-new-release
+- grant-task
+- grant-release
 nodes:
 - agent
 - repo
