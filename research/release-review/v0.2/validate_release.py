@@ -12,6 +12,15 @@ def sha(b):return hashlib.sha256(b).hexdigest()
 def main():
  p=argparse.ArgumentParser();p.add_argument('--output-dir',type=Path,required=True);p.add_argument('--critical-only',action='store_true');a=p.parse_args();out=a.output_dir.resolve();out.mkdir(parents=True,exist_ok=True)
  results=[];env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1')
+ head_before=git('rev-parse','HEAD')
+ def committed_inputs():
+  changed=git('diff','--name-only','HEAD')
+  if changed:raise RuntimeError('Tracked working/staged input differs from tested HEAD: '+changed)
+  for path in git('ls-files','--others','--exclude-standard').splitlines():
+   if not (path.startswith('research/release-review/v0.2/') and Path(path).suffix in {'.md','.json','.log'}):
+    raise RuntimeError('Uncommitted non-report input: '+path)
+  if git('rev-parse','HEAD')!=head_before:raise RuntimeError('HEAD moved during validation')
+ committed_inputs()
  def run(name,cmd,cwd=ROOT):
   x=subprocess.run(cmd,cwd=cwd,env=env,capture_output=True,text=True);(out/(name+'.log')).write_text(x.stdout+x.stderr);results.append({'name':name,'command':cmd,'exit_code':x.returncode,'result':'PASS' if x.returncode==0 else 'FAIL','log':name+'.log'});return x
  meta=json.loads((REVIEW/'release-metadata.json').read_text());errors=[]
@@ -74,6 +83,7 @@ def main():
   run('traceability-render',['python3','controls/validation/render_traceability.py'],cwd=clone)
   target='research/notes/wave2/CONTROL-TRACEABILITY.md'
   same=(clone/target).read_bytes()==(ROOT/target).read_bytes();results.append({'name':'traceability-equality','result':'PASS' if same else 'FAIL'})
- result={'tested_commit':git('rev-parse','HEAD'),'tested_tree':git('rev-parse','HEAD^{tree}'),'python':sys.version,'PyYAML':importlib.metadata.version('PyYAML'),'jsonschema':importlib.metadata.version('jsonschema'),'mode':'critical' if a.critical_only else 'full','status':'PASS' if not any(x['result']=='FAIL' for x in results) else 'FAIL','checks':results,'limits':'Structural/synthetic/reference validation only. Known AE-001/002 are not fixed or treated as security passes.'}
+ committed_inputs()
+ result={'tested_commit':head_before,'tested_tree':git('rev-parse','HEAD^{tree}'),'python':sys.version,'PyYAML':importlib.metadata.version('PyYAML'),'jsonschema':importlib.metadata.version('jsonschema'),'mode':'critical' if a.critical_only else 'full','status':'PASS' if not any(x['result']=='FAIL' for x in results) else 'FAIL','checks':results,'limits':'Structural/synthetic/reference validation only. Known AE-001/002 are not fixed or treated as security passes.'}
  (out/'results.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({'status':result['status'],'checks':len(results),'tested_commit':result['tested_commit']},indent=2));return result['status']!='PASS'
 if __name__=='__main__':raise SystemExit(main())
