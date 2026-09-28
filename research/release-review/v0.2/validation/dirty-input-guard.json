@@ -1,0 +1,17 @@
+{
+  "tested_commit": "1fed951486e9776b3f602f65ef3ba12a9e612051",
+  "cases": [
+    {
+      "case": "tracked_dirt",
+      "exit_code": 1,
+      "expected_diagnostic": "Tracked working/staged input",
+      "rejected_before_checks": true
+    },
+    {
+      "case": "untracked_code",
+      "exit_code": 1,
+      "expected_diagnostic": "Uncommitted non-report input",
+      "rejected_before_checks": true
+    }
+  ]
+}

@@ -209,3 +209,45 @@ The frozen catalog addition is compared with its later approved Wave 2 source, n
 | A | VALIDATION / TOOLING | `research/notes/wave3/validation/regression-results.json` |
 | A | VALIDATION / TOOLING | `research/notes/wave3/validation/wave3-validation.json` |
 | M | RESEARCH | `research/sources.md` |
+
+## Release-stage delta beyond entry
+
+README.md and CONTRIBUTING.md receive the exact RELEASE_STATUS_METADATA deltas; docs/README.md receives navigation only. All entry-path classifications above remain applicable; no file is deleted or renamed. Additional paths below complete the candidate inventory.
+
+| Category | Path |
+|---|---|
+| VERSION / RELEASE | `docs/releases/v0.2.md` |
+| RESEARCH | `research/release-review/v0.2/ADVERSARIAL-REVIEW.md` |
+| RESEARCH | `research/release-review/v0.2/DIFF-INVENTORY.md` |
+| RESEARCH | `research/release-review/v0.2/FREEZE-INTEGRITY.md` |
+| RESEARCH | `research/release-review/v0.2/INTERPRETATION-REVIEW.md` |
+| RESEARCH | `research/release-review/v0.2/MERGE-DECISION.md` |
+| RESEARCH | `research/release-review/v0.2/RELEASE-BASELINE.md` |
+| RESEARCH | `research/release-review/v0.2/VALIDATION.md` |
+| RESEARCH | `research/release-review/v0.2/release-metadata.json` |
+| VALIDATION / TOOLING | `research/release-review/v0.2/validate_release.py` |
+| RESEARCH | `research/release-review/v0.2/validation/catalog-render.log` |
+| RESEARCH | `research/release-review/v0.2/validation/catalog.json` |
+| RESEARCH | `research/release-review/v0.2/validation/catalog.log` |
+| RESEARCH | `research/release-review/v0.2/validation/coverage.log` |
+| RESEARCH | `research/release-review/v0.2/validation/dirty-input-guard.json` |
+| RESEARCH | `research/release-review/v0.2/validation/examples.log` |
+| RESEARCH | `research/release-review/v0.2/validation/finite.log` |
+| RESEARCH | `research/release-review/v0.2/validation/freeze.log` |
+| RESEARCH | `research/release-review/v0.2/validation/graph.log` |
+| RESEARCH | `research/release-review/v0.2/validation/head-movement-guard.json` |
+| RESEARCH | `research/release-review/v0.2/validation/mapping-raw.log` |
+| RESEARCH | `research/release-review/v0.2/validation/mapping.json` |
+| RESEARCH | `research/release-review/v0.2/validation/profiles.log` |
+| RESEARCH | `research/release-review/v0.2/validation/release-integrity.json` |
+| RESEARCH | `research/release-review/v0.2/validation/replay.log` |
+| RESEARCH | `research/release-review/v0.2/validation/results.json` |
+| RESEARCH | `research/release-review/v0.2/validation/scenarios.log` |
+| RESEARCH | `research/release-review/v0.2/validation/traceability-render.log` |
+| RESEARCH | `research/release-review/v0.2/validation/unit-assessment.log` |
+| RESEARCH | `research/release-review/v0.2/validation/unit-composition.log` |
+| RESEARCH | `research/release-review/v0.2/validation/unit-controls.log` |
+| RESEARCH | `research/release-review/v0.2/validation/wave3.json` |
+| RESEARCH | `research/release-review/v0.2/validation/wave3.log` |
+
+Total base-to-final-report-candidate changed paths: **236**. Every non-entry path is listed above; no OTHER or unrelated checkout material is imported. Git integration is rechecked against the remote base at execution.
