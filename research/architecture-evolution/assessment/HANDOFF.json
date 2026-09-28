@@ -1,0 +1,1172 @@
+{
+  "stage": "assessment",
+  "assessment_date": "2026-09-28",
+  "repository": "https://github.com/sirgary82/secure-agentic-sdlc",
+  "source_branch": "feat/wave2-wave3-review",
+  "source_commit": "8dbb3d66cb292b937f1c824d45258d7e5b66c632",
+  "source_tree": "bdebec22592e024ae055b3724f26e858f4718f6a",
+  "base_branch": "main",
+  "base_commit": "7f57d0e39e3c3336e796558d5edc14c67f35941b",
+  "merge_base": "7f57d0e39e3c3336e796558d5edc14c67f35941b",
+  "frozen_revisions": {
+    "architecture": "7f57d0e39e3c3336e796558d5edc14c67f35941b",
+    "approved_catalog_source": "68bac1543911dcaafe782852d9f0bb1ae6857bb1",
+    "catalog_freeze": "5258fdd43110ebb9a43c8e8e47e6bc58fb925f3c"
+  },
+  "delivery": {
+    "branch": "assessment/architecture-evolution-v0.2",
+    "worktree": "${WORKTREE}",
+    "commit_locator": "Local branch head containing this handoff; exact delivery commit is reported separately after commit.",
+    "remote_push_authorized": false
+  },
+  "other_wave2_checkout": {
+    "path": "${WORKSPACE}",
+    "branch": "wave2-control-catalog",
+    "commit": "68bac1543911dcaafe782852d9f0bb1ae6857bb1",
+    "commits_not_in_source": 0,
+    "disposition": "ALREADY_INCLUDED; no merge needed; untracked visualization and instructions preserved"
+  },
+  "versions": {
+    "architecture": "v0.1 FROZEN",
+    "normative_catalog": "v0.1 FROZEN",
+    "framework_release": "NOT_YET_RELEASED",
+    "provisional_next_repository_release": "v0.2/0.2.0 subject to later decision",
+    "normative_schema": "wave1.5-proposed",
+    "catalog_index": "wave2-index-1",
+    "assessment_format": "wave3-assessment-instance-1",
+    "composition_format": "wave3-composition-draft-1",
+    "wave3_validator": "wave3-structure-1",
+    "python": "3.12.12 | packaged by conda-forge | (main, Oct 22 2025, 23:25:55) [GCC 14.3.0]",
+    "PyYAML": "6.0.3",
+    "jsonschema": "4.26.0"
+  },
+  "assessed_files": [
+    {
+      "path": "CONTRIBUTING.md",
+      "sha256": "979fff6113bd36be4e7100475e95164af5bccdf8d2943815ab7820755d9a6498",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "FRAMEWORK.md",
+      "sha256": "702b9654a97c7e357701c93f63fb5457ea62dc9388bdc7a2a76f8dc04e9105bd",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "README.md",
+      "sha256": "ff46b52fb680b94e27ad27dbd04a6f24bb676d9a29fb22b03610c7ca13e5372c",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "assessment/AGENTIC-ASSESSMENT-FEASIBILITY.md",
+      "sha256": "bb06ffb7fa843bdd44daaf9ae1208b99ede6abab0fd4ec05ab52111376b34be5",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "assessment/ASSESSMENT-AGENT-THREAT-MODEL.md",
+      "sha256": "08595d62f2d0fa1d952dac1ecd37485f2c40ade77cd477a14e8b464745abc214",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "assessment/ASSESSMENT-GUIDE.md",
+      "sha256": "0615f111d789dd2e934c4336a2fa9c5d84b74884417236d0fcc82298bfbc72f2",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "assessment/ASSESSMENT-MODEL-NOTES.md",
+      "sha256": "d241088bb2fa56c3320a22fb4541a9cd5c83482beabc8dd99336b3dccb6ec15c",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "assessment/README.md",
+      "sha256": "795bae3ec68f5756b2ecd7efed2f1bed5e4fa8323032a918c1306d6b6d0bc109",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "assessment/assessment-schema.yaml",
+      "sha256": "56652930718dc5b0c6a4d6d57e50c4256cb4aee981238ccb276eaa75986c20a7",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "assessment/examples/build_examples.py",
+      "sha256": "694468b99aaca9ed2f17496789f62896c044196f3a59490c668cab27bee66a1a",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "assessment/examples/hardened-enterprise-l2-graph-fixture.yaml",
+      "sha256": "1f86ec9b73235947ef0da1e3a0b37921916e0d77c1b505ed86e8e0bc0a6592fc",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "assessment/examples/hardened-enterprise-l2-identity-fixture.yaml",
+      "sha256": "7c78036b5602f7432bf229c913a9764a176ad36f9f16e29b54d02a26030726c1",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "assessment/examples/hardened-enterprise-l2-relay-fixture.yaml",
+      "sha256": "fb2eeb14cc6450b6971aeb3ab96478609590a63c533b0a8d8c045199af72ff49",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "assessment/examples/hardened-enterprise-l2.yaml",
+      "sha256": "7963739ebd7402373a898f05f2bb2a653e190f15fdbe4a7ad43a3bd43b86f948",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "assessment/examples/high-security-product-l3-graph-fixture.yaml",
+      "sha256": "868fb284c9b3e75f6f85b2d4a5709e7a81ea3b4819df8ffa260f21bc3a73a32c",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "assessment/examples/high-security-product-l3-identity-fixture.yaml",
+      "sha256": "5b4662fc441a06ce138b83616d3ed876994a48ad627242b198d91f9f2c970d1d",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "assessment/examples/high-security-product-l3.yaml",
+      "sha256": "ff7690482e74644eff41e25652e1f20625419d4fba4b2d8fa652476a3ed9f814",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "assessment/examples/local-isolated-development-graph-fixture.yaml",
+      "sha256": "65246b3e0b68af946ccdc2d8622e1b19be4967d9ba83184d2b25aa1e1fd0571a",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "assessment/examples/local-isolated-development-identity-fixture.yaml",
+      "sha256": "ed0e8325ad958440634e64f303ee3cc5269b71b739a4e83d07f0a20137d2c008",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "assessment/examples/local-isolated-development-state-fixture.yaml",
+      "sha256": "5ad17e10cb41d7ce347cb30fbd388141b4a6c3cdcc4fe29976622dadc6b3b709",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "assessment/examples/local-isolated-development.yaml",
+      "sha256": "d6d81cc044474568c64419068be8f31da655c610cfeb25b3b95a2fc080d4f7ff",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "assessment/examples/standard-enterprise-l1-graph-fixture.yaml",
+      "sha256": "1e6bac5a759b74ebed41ea878aabe6fc13366548ec80c340f2982c6241220983",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "assessment/examples/standard-enterprise-l1-identity-fixture.yaml",
+      "sha256": "95f13c89b3223d8135e714863ecdf4ab7438810cefdc814bfe02ecae1a9712c9",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "assessment/examples/standard-enterprise-l1.yaml",
+      "sha256": "1a63cc08fdb28244fb2743f9dd22022173b96bbfcd78d258044a053afedf5314",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "assessment/test_validate_instance.py",
+      "sha256": "55588fff198d0bffc617db6f77cc145ce4c29835485fd6f9780b907631d8f1a9",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "assessment/validate_instance.py",
+      "sha256": "870569163cbb7bb5f30bc6c9d955e40e97c08e32bc5c853d007e0208010a05e3",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "composition/COMMON-CAUSE-FAILURES.md",
+      "sha256": "276d9c2c42d44c17f82a5a5fb41a1b7e8453aef7b451c53b9781690b403deb50",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "composition/CONTROL-COMPOSITION-COVERAGE.md",
+      "sha256": "5f5d79fd22edff793a90528b005a683a35029eacae3cf2f9fabe94e073142613",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "composition/attack-scenarios.yaml",
+      "sha256": "c187b6ff29683e50228c538edfccc814f4551bef80b871145ae60ac0673fa3fb",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "composition/attack-scenarios/W3-X01.md",
+      "sha256": "0bd9a42617cc865f057705a02b8902f57016dc44b8bed078a461db29e0d7877b",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "composition/attack-scenarios/W3-X02.md",
+      "sha256": "58dbfee3fb2d469e957ad306988374334ba0054532ecb262b8d53535d2dc8ff1",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "composition/attack-scenarios/W3-X03.md",
+      "sha256": "17fe2b8816d0cc2255a82195e149cdf15bf3fa4e7e9172d9689a877e3688bcc8",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "composition/attack-scenarios/W3-X04.md",
+      "sha256": "371120013900e161ae4dd29f42eaf03c73b3bf64a1c883ea1d307b0bb6265663",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "composition/attack-scenarios/W3-X05.md",
+      "sha256": "c82bb81620d3c632d6a9f01c55918df5c926b9e101af653c03621472d2e2f80e",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "composition/attack-scenarios/W3-X06.md",
+      "sha256": "80776576c15cad17f1f8ef6d69569a14d23952188129b89660a48dcecf643897",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "composition/attack-scenarios/W3-X07.md",
+      "sha256": "2244b492119a68a602948fbb1edd49815a2a9cd5dd99f6447c272a8a540c1a79",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "composition/attack-scenarios/W3-X08.md",
+      "sha256": "d0c578e0c98fd94ecf3892b9c9a5de6f81edee4aa589e176dc5e91deab484b0e",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "composition/attack-scenarios/W3-X09.md",
+      "sha256": "ba8f664ee26480f8f09c524525a3440fa080ce59466637beeb21d4f7d7e2b404",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "composition/attack-scenarios/W3-X10.md",
+      "sha256": "54bb1121cc18682f1d7f23cdd526499ee373962a912e0e416865d6bf654873cb",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "composition/attack-scenarios/W3-X11.md",
+      "sha256": "593af4ff5e0e45be1a9894b8e89f12394e9a384d1336405c826b7332f6fa4d14",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "composition/attack-scenarios/W3-X12.md",
+      "sha256": "0dcef035f0f23b6aa09a6d687f118a9fdddc4acbe263a8c671eb57c7ebccb26f",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "composition/attack-scenarios/W3-X13.md",
+      "sha256": "e93ca8b3dba18a5ae5533e6d8514a2338a5b1557be541014c795f34eddb6ed84",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "composition/attack-scenarios/W3-X14.md",
+      "sha256": "0112cb0409a3711ac3a169388a50bc3a96bde72a2786d8cda5cb1b22dd565463",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "composition/attack-scenarios/W3-X15.md",
+      "sha256": "fb777b87f83f6def05646b75c7acf9d0ed9f9a0ef4c46fc9e4908fbf0cfc925e",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "composition/attack-scenarios/W3-X16.md",
+      "sha256": "c2b1f2845ef6eab09c0489c7fce3fd95ce5bfc48d8e1041c1ebd9e52114532f2",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "composition/attack-scenarios/W3-X17.md",
+      "sha256": "86a06240638110b5acb146d2887eb3dca9be812f17862335c639a2692cb289a0",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "composition/attack-scenarios/W3-X18.md",
+      "sha256": "43632d97b4fa7e3fbef8d3b48b13f51723af0e0448bcba9c6d6528f6552505c2",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "composition/attack-scenarios/W3-X19.md",
+      "sha256": "a1bdd493ddd46de3bb5717688dfa3d85b0d6cab12ed1973aec98bb24f9902770",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "composition/attack-scenarios/W3-X20.md",
+      "sha256": "d0d87dcc742e439d2966d6bbec52d0e21088a6c2c0d4bd602f0f9da043ec9814",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "composition/attack-scenarios/W3-X21.md",
+      "sha256": "7bc18514f4ee0fe16aa73b3b8ba90cd61ec421d331430e338aba672077c0610e",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "composition/attack-scenarios/W3-X22.md",
+      "sha256": "31471ade80939ae479d5b1051bd53345cdfa9a4bc02ca790a41391788c655673",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "composition/attack-scenarios/W3-X23.md",
+      "sha256": "4346f05f41687aed8a7037138e0fea8badee5c5fe99d69312de58ea83edba7c2",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "composition/attack-scenarios/W3-X24.md",
+      "sha256": "c47c303156e4451a44040b93c141590c602b66d40c78cf5a47ef8ac4560d39f3",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "composition/attack-scenarios/W3-X25.md",
+      "sha256": "7b962084d3d9b41a1d51bf82abdaf9ff9084b70550b303e5f96cef9680953db0",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "composition/attack-scenarios/render_scenarios.py",
+      "sha256": "b066d3c3a0b24dacba8b850a927e1d3454355432cb49425d7586797b75ba0591",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "composition/common-cause.yaml",
+      "sha256": "a0ab641f1d4d6d855501a1246bd90be8df75adf266c0811dbb57d1e0cd565a9c",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "composition/composition-invariants.md",
+      "sha256": "1d48d082bb7908a4bcf038278cde261659111f6d622d81fa82f1d47918ec1ce8",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "composition/control-graph.yaml",
+      "sha256": "f87177d381ca825ab4ebf8023d94cb0c7bd61758b1699fb0d61c900a132839bb",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "composition/invariants.yaml",
+      "sha256": "c385d1925c7c5b9db3fbc1d7a2b93dfa977a68b7a1002465d8c10776b4c71918",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "composition/security-properties.md",
+      "sha256": "d1259f5f7b477bdf4392d2f769b63a7573870e37652365fc6c1fdc444fa85d89",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "composition/trust-boundaries.md",
+      "sha256": "e475b9badd5ab97d3fbae4fc48be295bc2baad3911340ce00a3e4c3bd4312019",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "composition/validation/extract_control_graph.py",
+      "sha256": "a29b69e512d24ac03fd384b900157abe96d62bcb40a10a0db95618c56b7b6f25",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "composition/validation/finite_models.py",
+      "sha256": "14add0919def050fed5b356ed25e24b5ba25c1cf23774902121a3ebbb4823376",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "composition/validation/render_coverage.py",
+      "sha256": "9ecd9bcb713e4f01d3cc5a4c532f0d76f9877095e34e34f5b84942ea0a25d277",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "composition/validation/replay_assessment_redteam.py",
+      "sha256": "a73fe9fbf1ae33aa902d9bad20e8f6d35dfe06ba0243bc259e21e1ec1273195c",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "composition/validation/test_finite_models.py",
+      "sha256": "535628de4b1903fd523748e0c4797686162618a2963bb0770685630554e0ce1e",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "composition/validation/test_validate_wave3.py",
+      "sha256": "dfafe8d396101744613f4c6200f9f4537222b28d763e8f135e91682dffc89579",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "composition/validation/validate_wave3.py",
+      "sha256": "e1ec21d7cec1592988bfb9b3c7f58ef343e24cf527351f0f82d956191a0a5ca8",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "composition/validation/verify_phase0_snapshot.py",
+      "sha256": "2e59f5e8ae5ff3130b96980720cf6c0cb461bb26c6d42f2f6286ff77d6232a4d",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "controls/CATALOG-FREEZE.md",
+      "sha256": "548c23e8e9d408d0b292e5eafe0cd8fa29cb8cb175c270e234b78ac577fd9a31",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "controls/CONTROL-CATALOG-SCHEMA-REVIEW.md",
+      "sha256": "30f3663cb404ef06b611a1dd10c2de6de204fc9e7031b9dac7fa59823584f22e",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "controls/CONTROL-CATALOG.md",
+      "sha256": "094f0957ed7819dad1a6940bd0614da7cd15c98c58a2627f134083039beb20d1",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "controls/CONTROL-DEPENDENCY-GRAPH.md",
+      "sha256": "b85ce7c0970611b7222f9ef6f33cc287a0ac973eb8295d5bcf5f03e64b40017c",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "controls/CONTROL-FAMILY-MAP.md",
+      "sha256": "1abac21fc265cc0745e2954ebc24b0ff870ddadcfcbbe0b754c858e8d0f98fb6",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "controls/GOLDEN-CONTROL-SCHEMA-REVIEW.md",
+      "sha256": "f2d9f231f195c16f4d46bafad6e802cdbbb7d21a30e5d18b200dccea3b9c079f",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "controls/catalog-freeze.yaml",
+      "sha256": "f2c6fae41dfb7b54bc7c8d4a439acb23a130c67df4908f5ccb6a83e930cd026e",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "controls/catalog-index.yaml",
+      "sha256": "cd60ce01ea44c675dd6d077952bb8a18eff44f91d7684ad5c669d6442b24ab5e",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "controls/control-schema.yaml",
+      "sha256": "63e04ff41cba4069eef264bd84272cab91ba01ae79a525fdab56688f8e2732af",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "controls/controls.yaml",
+      "sha256": "236b4aead887525ab0c7db77f7ff062a47950d00478b485501fd5d56ef038fee",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "controls/families/W1-C01.md",
+      "sha256": "d85b9174e988cbe0bfadcd3beb664c441c026f1ed6a1e0a0c4c64b44944bdfa1",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "controls/families/W1-C02.md",
+      "sha256": "a82a4886a03240577aca81bd3846ac1d6bed765b5d5b5b17370037da4dda9532",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "controls/families/W1-C03.md",
+      "sha256": "027b8b44802339b64b87f46201b86b6d61160fe3e067d8ca19150850a5a0f7f1",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "controls/families/W1-C04.md",
+      "sha256": "33462c9fd3093e9f863ca18e3f255eb8369e461d34e25c2a46e26f9abed5a1d4",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "controls/families/W1-C05.md",
+      "sha256": "e09a9f8623b710729158fdfd74371ef42567daf7c9e2f9043b7fae8a0ffade92",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "controls/families/W1-C06.md",
+      "sha256": "fc288193c021d12b109250997fbb2d4f958a6c352721c773635973878430fba2",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "controls/families/W1-C07.md",
+      "sha256": "efab743f153756d73088279cc43bd26644734d6be6ccefc59f8716d7dd1915db",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "controls/families/W1-C08.md",
+      "sha256": "79cde569e2c81663e6282af5a477720d5a65214827a357af6389528698d85777",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "controls/families/W1-C09.md",
+      "sha256": "0ddc1f899e3a9a76093369962587dcdd7a3c4566c1020d158c00a9625a1ad1ce",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "controls/families/W1-C10.md",
+      "sha256": "38887628233a2af1fb1886c0c9b84eadec8d90db035222b6727503241d04916f",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "controls/families/W1-C11.md",
+      "sha256": "c18e53246828a5cf86de88fc3bde97e005a3688c47b80a9c8bf05e23a0ce01ff",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "controls/families/W1-C12.md",
+      "sha256": "6867980db89e8f943d2f00b92b2f40d8b9408d06d252a6d54195d180c17e5d19",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "controls/families/W1-C13.md",
+      "sha256": "83089668f3f15c3dcb2a18c7b2d3dddd1119d4cf8ff4f64b0ba9f83af41f76b5",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "controls/families/W1-C14.md",
+      "sha256": "d0fd4e61c0a440f3ed6ca6bd4d0a25410adc1c2410a4e78596f86fabf7d19d25",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "controls/families/W1-C15.md",
+      "sha256": "dbfcc43205347ce15ce276a0b4d05440d301f2b7a37da5602c32ac8cfd19b5cc",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "controls/families/W1-C16.md",
+      "sha256": "37cc78328b7152f21fc11fd5943ffec97c1632f090f8d02f883886a92e7ec6e1",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "controls/golden/GOLDEN-CONTROLS.md",
+      "sha256": "6be95da05dbc0c8d866866aee90a26b65ca1e8b0770944eb55350dbba2df6a33",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "controls/golden/acceptance.yaml",
+      "sha256": "12ce56f2393ac55abc277ccd7eadfde22a85f005adffc49b0beec44d2bad5e34",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "controls/golden/authorization.yaml",
+      "sha256": "b3b65747cb02e56e081422757a4784e184dbc29a54719a5f8829670565ab7206",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "controls/golden/delegation.yaml",
+      "sha256": "bfbc131306a24d3dad22bb8a46681eed7a1d137baeabdf45dc546631232540d3",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "controls/golden/egress.yaml",
+      "sha256": "8764b2cdb911c7b1bffc32a890f860c07a30e62fca65eaa470a4595d279405e1",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "controls/golden/execution.yaml",
+      "sha256": "d29b74cceb23bab92048c41d8d588339234a4f4eda69a6142821ca13d8a8252e",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "controls/golden/revocation.yaml",
+      "sha256": "fd8f0dcd2f22455da589436c84bf8e50b6d7e4ed18ea90b0a4b19ecc738ac418",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "controls/golden/supply-chain.yaml",
+      "sha256": "fbd25ee633c90efca5ce075006893723e66724c771b13ca87e2dbd34fbab7868",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "controls/golden/telemetry.yaml",
+      "sha256": "b54cb32ccdfbdbf7e55e9be2923dae6552d2f014fd46ed010f18e6026e6315c4",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "controls/validation/render_catalog.py",
+      "sha256": "b13680cdf6dbb5b8b5b251936b9213f1088a0a24a479b49cb126ecfdc817684b",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "controls/validation/render_traceability.py",
+      "sha256": "a55acd16e53044436618a6e9b00a668f7ebc4348939b10fb85eb559ada87a979",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "controls/validation/test_validate_catalog.py",
+      "sha256": "0b2bf0a4994ae766a7817d78b24f952c6b2f727dfb1d848255a4177d4129c8fc",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "controls/validation/validate_catalog.py",
+      "sha256": "f2bf6d9e4644468fc2ac501a7a5204ee1ca2b55b5716b9c4fc1f0a2779bc68a1",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "cf9b9b2baee247bb5f0c4410b4bcfbf822334609a7310f20c9c5f44703779932",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "docs/explanatory/ANTHROPIC-SDLC-TO-SASDLC.md",
+      "sha256": "08060b0187357fd8834da90ad19947d66262c486d42b720c43ecd6e05620d4ac",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "docs/explanatory/CONTROL-MAPPING-INDEX.md",
+      "sha256": "7319de1f2009c0a9fd3a73ae8877330ccab9bc6ef8fc2524b9b89353f6c43612",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "docs/explanatory/HUMAN-VS-AGENT-CONTROLS.md",
+      "sha256": "e3310e6ec60eef9729336836718df24f222b44df422b056880b62a19298b69e1",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "docs/explanatory/README.md",
+      "sha256": "fb0d640992d26cc706057c59a77a83bf6c4bdf60bd69ed0bbdf0e4a4e4dc9af4",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "docs/explanatory/SDLC-TO-SASDLC.md",
+      "sha256": "8a297b23d804303aa68fcc80d718f1c2cb1b5f9cbcf7c8bc409c2396c9b9ae6a",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "docs/explanatory/SOURCES.md",
+      "sha256": "0209a5e1aaa2d1def901ada7e43b2047d84a75fc2778b076b0e274ae9cd4d5b1",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "docs/explanatory/WORKED-WALKTHROUGH.md",
+      "sha256": "fe65f34ee407172a61db73e03cdb5f67723ecc1d22654e9c24c6774587432a16",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "framework/assurance-levels.md",
+      "sha256": "266decc2def042b43efb93cf100388b90ccb5f8089e3b5281ae42041ee5e446c",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "framework/capability-levels.md",
+      "sha256": "6af4955eb078fe1d93707f57203e239a53274cfd4dc854e693988e78a389439b",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "framework/domains.md",
+      "sha256": "aede41759ee2c33a4777ff4b77ba799961e19faf2336b43df3fb1c344b8adf19",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "framework/domains/README.md",
+      "sha256": "f5777f0b1dbf411fa90db8ea8cea835aa0a35bf899efc57b5a78217a643f6198",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "framework/lifecycle.md",
+      "sha256": "fc27c75b7b227b5d7b9861a67080048f9dc39c99dc3186e81e6d649a1e037e0c",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "framework/threat-model.md",
+      "sha256": "99dc0b7fce5fe9b3be208fed5c1c8bdac60235ffbfa0a486fe622f1b73434be0",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "mappings/related-work.md",
+      "sha256": "d7e3efad74accc4ec2e462249cbe945e7cac9cd8f5751e4cc6140afc2c272871",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "profiles/PROFILE-SELECTION-GUIDE.md",
+      "sha256": "de4d05090ef9c48774a4c59c3e52fcf66d32da4d2240a0aee3626b22ac2131f3",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "profiles/hardened-enterprise-l2.md",
+      "sha256": "7fcad24425f2ad8e22e4c94e8c708bc163b30c16e3e666b8d245f1f72ff47d44",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "profiles/high-security-product-l3.md",
+      "sha256": "f81f0ff8551fdee39e20364b4783d07222ee78ee8b97c8e606b91b1385194c97",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "profiles/local-isolated-development.md",
+      "sha256": "960777331d03aaff36f395a6c1f6fd345a2e7eaac02c9e2fabebfe986567d7da",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "profiles/profile-index.yaml",
+      "sha256": "f5e320db15808c37ad82ae4e1a59062760aac7bd834653cadeb8eb293daf1646",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "profiles/render_profile_index.py",
+      "sha256": "aeedacf3a9bb0a03c263a9a5efaf12cc4f4328cceb29ee7fe0ec17255a9b47d8",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "profiles/standard-enterprise-l1.md",
+      "sha256": "383abe3d1e354cf2c66934c4412cc0c71010122f5ebb3d06721e3c0a05523d2a",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/change-proposals/control/README.md",
+      "sha256": "2f0baa54ea9f14c6ccbd7488539eadf458e978b0bd80a9b3332c83def34a5ab3",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/change-proposals/schema/README.md",
+      "sha256": "15024e81331a96f8526696e3826facdce3af8e6addc153cc58981ff176e5df18",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/post-wave3-mapping/BASELINE.md",
+      "sha256": "7b0bf7f788441be35a12b97f912f8976e77132e534565672ffe5bfaf1651a951",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/post-wave3-mapping/DECISION.md",
+      "sha256": "9d37c840f9615d5439b5e727d6933e77686889ff4804d64be4e5c97c32491727",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/post-wave3-mapping/VALIDATION.md",
+      "sha256": "c5c623dcd6a9b7dd509ef21d3d427524636c42057dec492957f78e809d831ee6",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/post-wave3-mapping/baseline-hashes.json",
+      "sha256": "356fd77e58feeb74f6b07c0ffbb45c50523535cfc539c2b09bfdde1668cce6b7",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "research/notes/post-wave3-mapping/documentation-checks.json",
+      "sha256": "5bf39bd27816f15b4b2bac6e535104c650b214435bb059e0992ea4667dd664d1",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "research/notes/post-wave3-mapping/entry-validation.json",
+      "sha256": "13f85ac67b14f332f8898c68819347d5ef3cc128017209924bf15b066234bec0",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "research/notes/post-wave3-mapping/final-wave3-integrity.json",
+      "sha256": "13f85ac67b14f332f8898c68819347d5ef3cc128017209924bf15b066234bec0",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "research/notes/post-wave3-mapping/source-fingerprints.json",
+      "sha256": "7ec5d6027c3e671746d9b40f6d010f089a37080ac42efb9d3869c4678e351d00",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "research/notes/post-wave3-mapping/validate_mapping.py",
+      "sha256": "00e5d6911a28c7c48405e7e703112a090e45e61e56d7783c92146b76d0cf890a",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave1.5/A-authority-model.md",
+      "sha256": "ea14f84975413c24a1779e2593b0f2f3a5d76041e6a511329532adea56cab536",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave1.5/ARCHITECTURE-DECISION.md",
+      "sha256": "bc858a1acd366caf86ee44ec2054467c3da7eb920b06789bc1607266e4680c41",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave1.5/B-acceptance-independence.md",
+      "sha256": "2c6fcc2e691391fe648e9c2a30d4ee4522d2dee4e37a5bab9965abc48a30e81d",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave1.5/C-effective-execution-boundary.md",
+      "sha256": "e919fd0d45e2b234efcd682bca700063cad006778672e78397438fae2db9a528",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave1.5/D-assurance-profiles.md",
+      "sha256": "5463235f2fda6733615d98b1457c25689ec793957d6672c89f99f2e8d3db13c4",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave1.5/E-taxonomy-bakeoff.md",
+      "sha256": "824b585af8ab2104411f5faf02e83b0436fad8dc43cbc211ae948a0b274e637d",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave1.5/F-adversarial-validation.md",
+      "sha256": "cdf67b518dac23ccce5a1c5591b53161f9ea7b5a31b3feb690f42e805ecc2e62",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave1.5/INPUT-MANIFEST.json",
+      "sha256": "7dab8dc7a458c1f5b0591245079926f2e4bdda609ac4730c87505a8ed5592528",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "research/notes/wave1.5/README.md",
+      "sha256": "d3981fc326b454e0cb0f400c25c347f85b5eccac69a0fc3ee420fa32dc55a71c",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave1.5/WAVE2-PLAN.md",
+      "sha256": "f72b9824174da1ce1fa356d5064d4d327e4cdd999aa2e1218f4a73b6901fd153",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave1.5/control-schema-fragment.yaml",
+      "sha256": "63e04ff41cba4069eef264bd84272cab91ba01ae79a525fdab56688f8e2732af",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave1.5/proposed-framework/FRAMEWORK.md",
+      "sha256": "ab4827f3c69bda8903f12025ac82e06c82e38e8f9e14242e2f7d81b10753e741",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave1.5/proposed-framework/controls/control-schema.yaml",
+      "sha256": "63e04ff41cba4069eef264bd84272cab91ba01ae79a525fdab56688f8e2732af",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave1.5/proposed-framework/framework/assurance-levels.md",
+      "sha256": "787e79a0664243b7ad7acbce062a0de7bc060a0ee5c5389b26901f9f539f79a1",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave1.5/proposed-framework/framework/capability-levels.md",
+      "sha256": "5b722bd014638435f18d363ad318908abe2a3683478eaa1b4536b4097a1f15a7",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave1.5/proposed-framework/framework/domains.md",
+      "sha256": "019e958ae1018d1c722a8d46f041a4fd3d51b107dc8477089086bc0beead277f",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave1.5/proposed-framework/framework/lifecycle.md",
+      "sha256": "6b31dd46d7c087715add64e4953f75aa59e611f983ffbeb1bd5d883800fe4b41",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave1.5/proposed-framework/framework/threat-model.md",
+      "sha256": "2eefbcc4b3687d50d6f9ef3bae45e073d3e0ce1d462067974ccb5c77651d992f",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave1.5/validation/audit_artifacts.py",
+      "sha256": "dfdfc9a2eee06f5c8e35c644cb52e2c53a867da2ec227591d2e9668be3f45238",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave1.5/validation/composition_model.py",
+      "sha256": "8e820951e1b298caf45ac0cc8a170ae9a15bad33038a9cafe5b569f555d84ba3",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave1.5/validation/composition_model_results.json",
+      "sha256": "3e5233e91bbb60b35e470ddc69f1a85a510e05b2cfbf5ba73ad2bbf29e5ceb50",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "research/notes/wave1.5/validation/schema_shape_check.py",
+      "sha256": "54282f0aaa94d8063d7144282eabc8837092c14f5e755a21ee23e7719a3892e2",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave2/CONTROL-ADVERSARIAL-REVIEW.md",
+      "sha256": "93ea7ef96464693615f8bb0f6ea05c1ffd55513768b5a0dfc41280ca81701078",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave2/CONTROL-DERIVATION-LOG.md",
+      "sha256": "2140d5abebff9b1a74091d3a13a14f15242aae109276c2ddc5c5ac46b08fe67d",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave2/CONTROL-EVIDENCE-REGISTER.md",
+      "sha256": "1b359d7ee2d27700320703ca58f09035656ee290b465aefbea10a795e3139e4a",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave2/CONTROL-TRACEABILITY.md",
+      "sha256": "c5d5c09857e50c9d7e8924e9cf38b63dac811f7636533a4416acdc4fbf38373d",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave2/GOLDEN-CONTROL-ADVERSARIAL-REVIEW.md",
+      "sha256": "b3c178039fc353dc6d8f58a87f7b3b9d9dcbe6dfb659c5ed0a0d7a2e45c73ff2",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave2/GOLDEN-CONTROL-DECISION.md",
+      "sha256": "42e6cfce7551d3b6df6ea62f9d04bd41ee2c1d8c0c2a58b971ed4b1200baad3b",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave2/GOLDEN-CONTROL-EVIDENCE.md",
+      "sha256": "dfda23bfae5fe147830e79856048e53f611ef0f177a02942fc32d09a71fce874",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave2/WAVE2-DECISION.md",
+      "sha256": "202347646480255ec93708bdcbac1339bdf3b5f7ee3214f2e1f60a4f07232921",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave2/WAVE2-WORK-PLAN.md",
+      "sha256": "b3cd8e75eb19257bdeebbc9c32e8a83f71021e686cd846ea5a1538387eeb56ab",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave2/validation/catalog-results.json",
+      "sha256": "3420b90e4a19fde02f4188400c5eac92def9782d1ecf92b2a69b3bb0b3d9f22c",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "research/notes/wave2/validation/catalog_regressions.json",
+      "sha256": "7fb41d5782d40aaab36856dc368ee0db2e0dd2be7c29c284e3985412f6c19517",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "research/notes/wave2/validation/catalog_regressions.py",
+      "sha256": "0f435fa3b89249068f92785415eb476bc23bef25afb691aabc99986b59b2e638",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave2/validation/composition-results.json",
+      "sha256": "3e5233e91bbb60b35e470ddc69f1a85a510e05b2cfbf5ba73ad2bbf29e5ceb50",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "research/notes/wave2/validation/render-results.json",
+      "sha256": "cfd2cfc9c653bf99b6762c0741d3ac490b335a69999526550330e9993837e86c",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "research/notes/wave2/validation/results.json",
+      "sha256": "04a815192db864827f92ac9cb6b853d1355f7044983d6d184725011415783005",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "research/notes/wave2/validation/schema-shape-results.json",
+      "sha256": "9a01144101b1c434f0baa444d988f98a16a1eab84211f39e66b5e2eb5b89b228",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "research/notes/wave2/validation/validate_golden.py",
+      "sha256": "c34eec9bceee4799cf6b7b7930bf1d48657cbb64ea9b84c7863816c17036a291",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave3/ASSESSMENT-DESIGN.md",
+      "sha256": "ffc41922ce4429c15ad8f6b6751e1ed66c57d08a3cff3807ea4193917025da2b",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave3/ASSESSMENT-MODEL-VALIDATION.md",
+      "sha256": "d7295489ff12718b9bc887998ed39ac21ec5ebf062e9fce7e145aa7afa303823",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave3/COMPLETION-AUDIT.md",
+      "sha256": "950ecdd73fb538da30ca8980d059e9bacc8590369d54be3b262a7fe4130c4240",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave3/COMPOSITION-ATTACK-REGISTER.md",
+      "sha256": "f7e23af7d29ce6a685e67b7c0ab6a8a4b30347a929626ad236f0c2939fc189de",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave3/COMPOSITION-VALIDATION.md",
+      "sha256": "298614a4716aad1e9e73cec8f91a8f1032765f35e3afc7802d69500a552a406f",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave3/FINAL-COMPOSITION-RED-TEAM.md",
+      "sha256": "0e0f868eb49aa1071411293791a4735803a928196ee4107c8a7b35286220f57d",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave3/HUMAN-USABILITY-REVIEW.md",
+      "sha256": "f40339f3848f2a1b98eac55b0b2598b0baf6693938ab170e17b9faae9e503a4b",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave3/INPUT-MANIFEST.json",
+      "sha256": "b72156d585d07464bc2c679cfa3097bfc42d6bb36f797a1e091684ff66bb7792",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "research/notes/wave3/INSTRUCTION-RECHECK.md",
+      "sha256": "da54b9a47ab4291262c675ac01b9258dee81932e8cacd7c37ca6dcc3732b3857",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave3/INVENTORY.md",
+      "sha256": "0659f4ecd21cdf657464562b90032d87ec115ac54f7a64f236479b15dea0eb14",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave3/PROFILE-VALIDATION.md",
+      "sha256": "27fbca7f5a62bd944bb7da5804d9d6c4072f63f55f9377a36d8ebe84117caf28",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave3/WAVE3-DECISION.md",
+      "sha256": "b915a9f443481a3ef0e33c022c1f862145e82b2b7ed10644537e36dcabe61ae3",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave3/WAVE3-SPEC.md",
+      "sha256": "723ac0eb0adcd6267d062f0f91a7fefaa08465ce564ae461bb7c6476dfa84c88",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave3/WAVE3-WORK-PLAN.md",
+      "sha256": "2dd29b439902be36d8c231acca10d69b3b9a32551ccaf1ec5593f6a8e76a6090",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave3/validation/README.md",
+      "sha256": "ad5e29b4a512b011a9509ff6b2b42d531f1ecb3ad81243ed2b87de04abd36903",
+      "review_mode": "source_or_semantic_review"
+    },
+    {
+      "path": "research/notes/wave3/validation/assessment-redteam-results.json",
+      "sha256": "808900dd08e8bf02185dc59ed0d3d259110ffdb1edfb67aa71893b04dc07845e",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "research/notes/wave3/validation/existing-catalog-validation.json",
+      "sha256": "02dc465a40bed3c57494ac03572602889daab36eb14bd2a025711a3969dac50e",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "research/notes/wave3/validation/finite-model-results.json",
+      "sha256": "3a6a2853ff4d7eb1f2bd9268d9065e85aec0f7ea55098e00bffbdee5ce69acfe",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "research/notes/wave3/validation/phase0-snapshot.json",
+      "sha256": "bea5e52da7399ff78d9a946505b88ca7c7247af5384f9933d3a9c59a6cc14ecd",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "research/notes/wave3/validation/regression-results.json",
+      "sha256": "313937b9530c8d929c9a624ce4a07ff8224a886dbaf77cf75953f53f18192a26",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "research/notes/wave3/validation/wave3-validation.json",
+      "sha256": "13f85ac67b14f332f8898c68819347d5ef3cc128017209924bf15b066234bec0",
+      "review_mode": "mechanical_traceability_and_targeted_semantic_review"
+    },
+    {
+      "path": "research/sources.md",
+      "sha256": "20a54b1cc2efc3cd1d68a8f6f26ec8f949a194016d2d0c4867bc63c4b5b14e25",
+      "review_mode": "source_or_semantic_review"
+    }
+  ],
+  "all_source_files_manifest": "input-hashes.json",
+  "findings": [
+    {
+      "id": "AE-001",
+      "classification": "ASSESSMENT_OR_TOOLING_CHANGE",
+      "disposition": "DEVELOP_PROPOSAL"
+    },
+    {
+      "id": "AE-002",
+      "classification": "ASSESSMENT_OR_TOOLING_CHANGE",
+      "disposition": "DEVELOP_PROPOSAL"
+    },
+    {
+      "id": "AE-003",
+      "classification": "ARCHITECTURE_EXTENSION_OPPORTUNITY",
+      "disposition": "DEFER"
+    },
+    {
+      "id": "AE-004",
+      "classification": "SCHEMA_OR_REPRESENTATION_CHANGE",
+      "disposition": "DEFER"
+    },
+    {
+      "id": "AE-005",
+      "classification": "ASSESSMENT_OR_TOOLING_CHANGE",
+      "disposition": "DEVELOP_PROPOSAL"
+    },
+    {
+      "id": "AE-006",
+      "classification": "EXPLANATORY_OR_EDITORIAL_CHANGE",
+      "disposition": "DEVELOP_PROPOSAL"
+    },
+    {
+      "id": "AE-007",
+      "classification": "ALREADY_COVERED_OR_UNSUPPORTED",
+      "disposition": "ALREADY_ADDRESSED"
+    },
+    {
+      "id": "AE-008",
+      "classification": "ALREADY_COVERED_OR_UNSUPPORTED",
+      "disposition": "REJECT"
+    },
+    {
+      "id": "AE-009",
+      "classification": "EVIDENCE_LIMITATION",
+      "disposition": "DEFER"
+    }
+  ],
+  "required_missing_inputs": [],
+  "remaining_evidence_limits": [
+    "No real deployment, provider-internal or operational fault-injection evidence.",
+    "No empirical participant usability study.",
+    "No full supported L3 workflow bypass demonstrated by AE-001.",
+    "Proposed fixes and migrations were not implemented or tested."
+  ],
+  "outcome": "KEEP_CURRENT",
+  "architecture_successor_recommended": false,
+  "catalog_successor_required": false,
+  "release_blockers": {
+    "frozen_architecture_or_catalog": [],
+    "claims_requiring_correction_or_explicit_manual_limits": [
+      "Current assessment validator establishes L3 survivor consistency (AE-001).",
+      "Current authoring validator establishes all required nonempty reference joins (AE-002)."
+    ]
+  },
+  "next_decision_packages": [
+    {
+      "name": "validator-consistency",
+      "finding_ids": [
+        "AE-001",
+        "AE-002"
+      ]
+    },
+    {
+      "name": "workflow-fault-view",
+      "finding_ids": [
+        "AE-003",
+        "AE-001"
+      ]
+    },
+    {
+      "name": "authoring-and-reproducibility",
+      "finding_ids": [
+        "AE-005"
+      ]
+    },
+    {
+      "name": "settlement-explanation",
+      "finding_ids": [
+        "AE-006"
+      ]
+    }
+  ],
+  "report_paths": [
+    "BASELINE.md",
+    "FINDINGS.md",
+    "OPTIONS.md",
+    "VALIDATION.md",
+    "RECOMMENDATION.md",
+    "HANDOFF.json"
+  ],
+  "supporting_paths": [
+    "input-hashes.json",
+    "feature-inventory.json",
+    "REVIEW-NOTES.md",
+    "experiments/README.md",
+    "experiments/probe_validator_boundaries.py",
+    "experiments/probe-results.json",
+    "experiments/verify_assessment.py",
+    "logs/checks.json",
+    "logs/output-checks.json"
+  ],
+  "scope_exclusions": [
+    "No normative change implementation or adoption",
+    "No version bump, merge, push, tag or publication"
+  ],
+  "decision_authority": "Technical recommendation only; subsequent human decision required for governed normative adoption."
+}
