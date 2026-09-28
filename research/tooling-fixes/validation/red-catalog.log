@@ -1,0 +1,91 @@
+......FFFFFF.EE.F......
+======================================================================
+ERROR: test_malformed_reference_shapes_are_rejected (test_validate_catalog.CatalogValidatorNegativeTests.test_malformed_reference_shapes_are_rejected) (value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "${WORKTREE}/controls/validation/test_validate_catalog.py", line 149, in test_malformed_reference_shapes_are_rejected
+    codes = {i['code'] for i in self.run_validation()['issues']}
+                                ^^^^^^^^^^^^^^^^^^^^^
+  File "${WORKTREE}/controls/validation/test_validate_catalog.py", line 44, in run_validation
+    return vc.validate(args)
+           ^^^^^^^^^^^^^^^^^
+  File "${WORKTREE}/controls/validation/validate_catalog.py", line 457, in validate
+    for raw in pred.get("evidence_refs", []):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'NoneType' object is not iterable
+
+======================================================================
+ERROR: test_malformed_reference_shapes_are_rejected (test_validate_catalog.CatalogValidatorNegativeTests.test_malformed_reference_shapes_are_rejected) (value=17)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "${WORKTREE}/controls/validation/test_validate_catalog.py", line 149, in test_malformed_reference_shapes_are_rejected
+    codes = {i['code'] for i in self.run_validation()['issues']}
+                                ^^^^^^^^^^^^^^^^^^^^^
+  File "${WORKTREE}/controls/validation/test_validate_catalog.py", line 44, in run_validation
+    return vc.validate(args)
+           ^^^^^^^^^^^^^^^^^
+  File "${WORKTREE}/controls/validation/validate_catalog.py", line 457, in validate
+    for raw in pred.get("evidence_refs", []):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'int' object is not iterable
+
+======================================================================
+FAIL: test_empty_links_identified_in_each_direction (test_validate_catalog.CatalogValidatorNegativeTests.test_empty_links_identified_in_each_direction) (direction='predicate')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "${WORKTREE}/controls/validation/test_validate_catalog.py", line 119, in test_empty_links_identified_in_each_direction
+    self.assertIn(expected, codes)
+AssertionError: 'empty_predicate_evidence_refs' not found in {'nonreciprocal_reference'}
+
+======================================================================
+FAIL: test_empty_links_identified_in_each_direction (test_validate_catalog.CatalogValidatorNegativeTests.test_empty_links_identified_in_each_direction) (direction='evidence')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "${WORKTREE}/controls/validation/test_validate_catalog.py", line 119, in test_empty_links_identified_in_each_direction
+    self.assertIn(expected, codes)
+AssertionError: 'empty_evidence_predicate_refs' not found in {'nonreciprocal_reference'}
+
+======================================================================
+FAIL: test_empty_parsed_predicate_and_evidence_links_rejected (test_validate_catalog.CatalogValidatorNegativeTests.test_empty_parsed_predicate_and_evidence_links_rejected) (raw=' ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "${WORKTREE}/controls/validation/test_validate_catalog.py", line 92, in test_empty_parsed_predicate_and_evidence_links_rejected
+    self.assertIn('empty_predicate_evidence_refs', codes)
+AssertionError: 'empty_predicate_evidence_refs' not found in set()
+
+======================================================================
+FAIL: test_empty_parsed_predicate_and_evidence_links_rejected (test_validate_catalog.CatalogValidatorNegativeTests.test_empty_parsed_predicate_and_evidence_links_rejected) (raw=',')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "${WORKTREE}/controls/validation/test_validate_catalog.py", line 92, in test_empty_parsed_predicate_and_evidence_links_rejected
+    self.assertIn('empty_predicate_evidence_refs', codes)
+AssertionError: 'empty_predicate_evidence_refs' not found in set()
+
+======================================================================
+FAIL: test_empty_parsed_predicate_and_evidence_links_rejected (test_validate_catalog.CatalogValidatorNegativeTests.test_empty_parsed_predicate_and_evidence_links_rejected) (raw=' , ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "${WORKTREE}/controls/validation/test_validate_catalog.py", line 92, in test_empty_parsed_predicate_and_evidence_links_rejected
+    self.assertIn('empty_predicate_evidence_refs', codes)
+AssertionError: 'empty_predicate_evidence_refs' not found in set()
+
+======================================================================
+FAIL: test_empty_parsed_predicate_and_evidence_links_rejected (test_validate_catalog.CatalogValidatorNegativeTests.test_empty_parsed_predicate_and_evidence_links_rejected) (raw=', ,')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "${WORKTREE}/controls/validation/test_validate_catalog.py", line 92, in test_empty_parsed_predicate_and_evidence_links_rejected
+    self.assertIn('empty_predicate_evidence_refs', codes)
+AssertionError: 'empty_predicate_evidence_refs' not found in set()
+
+======================================================================
+FAIL: test_multiple_blank_reference_entries_cannot_hide_empty_join (test_validate_catalog.CatalogValidatorNegativeTests.test_multiple_blank_reference_entries_cannot_hide_empty_join)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "${WORKTREE}/controls/validation/test_validate_catalog.py", line 104, in test_multiple_blank_reference_entries_cannot_hide_empty_join
+    self.assertIn('empty_predicate_evidence_refs', codes)
+AssertionError: 'empty_predicate_evidence_refs' not found in set()
+
+----------------------------------------------------------------------
+Ran 18 tests in 57.785s
+
+FAILED (failures=7, errors=2)

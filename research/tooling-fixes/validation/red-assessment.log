@@ -1,0 +1,45 @@
+......................F...FFF.............................
+======================================================================
+FAIL: test_l3_intact_survivor_does_not_mask_compromised_required_survivor (test_validate_instance.InstanceValidationTests.test_l3_intact_survivor_does_not_mask_compromised_required_survivor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "${WORKTREE}/assessment/test_validate_instance.py", line 134, in test_l3_intact_survivor_does_not_mask_compromised_required_survivor
+    self.check_bad(x, 'required survivor is compromised: ' + survivor)
+  File "${WORKTREE}/assessment/test_validate_instance.py", line 108, in check_bad
+    self.assertTrue(any(marker in e for e in errors), [e[:220] for e in errors])
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_l3_supported_challenge_rejects_globally_compromised_survivor (test_validate_instance.InstanceValidationTests.test_l3_supported_challenge_rejects_globally_compromised_survivor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "${WORKTREE}/assessment/test_validate_instance.py", line 124, in test_l3_supported_challenge_rejects_globally_compromised_survivor
+    self.check_bad(x, 'required survivor is compromised: ' + survivor)
+  File "${WORKTREE}/assessment/test_validate_instance.py", line 108, in check_bad
+    self.assertTrue(any(marker in e for e in errors), [e[:220] for e in errors])
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_l3_survivor_respects_declared_common_root_compromise (test_validate_instance.InstanceValidationTests.test_l3_survivor_respects_declared_common_root_compromise) (kind='enforcer')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "${WORKTREE}/assessment/test_validate_instance.py", line 149, in test_l3_survivor_respects_declared_common_root_compromise
+    self.check_bad(x, 'required survivor is compromised: ' + survivor)
+  File "${WORKTREE}/assessment/test_validate_instance.py", line 108, in check_bad
+    self.assertTrue(any(marker in e for e in errors), [e[:220] for e in errors])
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_l3_survivor_respects_declared_common_root_compromise (test_validate_instance.InstanceValidationTests.test_l3_survivor_respects_declared_common_root_compromise) (kind='observer')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "${WORKTREE}/assessment/test_validate_instance.py", line 149, in test_l3_survivor_respects_declared_common_root_compromise
+    self.check_bad(x, 'required survivor is compromised: ' + survivor)
+  File "${WORKTREE}/assessment/test_validate_instance.py", line 108, in check_bad
+    self.assertTrue(any(marker in e for e in errors), [e[:220] for e in errors])
+AssertionError: False is not true : ['l3.SASDLC-CONFIG-001: challenge evidence ev-l3-config-p1-config-e1 is stale, proposed, unrelated, or lacks surviving observation', 'l3.SASDLC-CONFIG-001: challenge evidence ev-l3-config-p1-config-e2 is stale, proposed, unrelated, or lacks surviving observation', 'l3.SASDLC-CONFIG-001: challenge evidence ev-l3-config-p2-config-e1 is stale, proposed, unrelated, or lacks surviving observation', 'l3.SASDLC-CONFIG-001: challenge evidence ev-l3-config-p2-config-e2 is stale, proposed, unrelated, or lacks surviving observation', "l3.SASDLC-CONFIG-001: L3 challenge lacks current scoped proof for CONFIG-P2: ['CONFIG-E1', 'CONFIG-E2']", "l3.SASDLC-CONFIG-001: L3 challenge lacks current scoped proof for CONFIG-P1: ['CONFIG-E1', 'CONFIG-E2']"]
+
+----------------------------------------------------------------------
+Ran 57 tests in 49.209s
+
+FAILED (failures=4)

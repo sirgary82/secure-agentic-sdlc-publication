@@ -1,0 +1,16 @@
+{
+  "tested_commit": "20a74fbe2d1e7bff91e3d800cecca2120124f8bc",
+  "case_count": 30,
+  "case_results_equal": true,
+  "changed_fields": [
+    "after_sha256"
+  ],
+  "before_hashes": {
+    "assessment/validate_instance.py": "870569163cbb7bb5f30bc6c9d955e40e97c08e32bc5c853d007e0208010a05e3",
+    "assessment/assessment-schema.yaml": "56652930718dc5b0c6a4d6d57e50c4256cb4aee981238ccb276eaa75986c20a7"
+  },
+  "after_hashes": {
+    "assessment/validate_instance.py": "34518fbbc03d7c68e439ede496f7980c6b5ba5f2c59d373f56717672013b60ce",
+    "assessment/assessment-schema.yaml": "56652930718dc5b0c6a4d6d57e50c4256cb4aee981238ccb276eaa75986c20a7"
+  }
+}

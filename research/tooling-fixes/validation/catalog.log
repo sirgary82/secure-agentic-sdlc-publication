@@ -1,0 +1,25 @@
+{
+  "status": "pass",
+  "mode": "strict",
+  "counts": {
+    "catalog_controls": 17,
+    "index_controls": 17,
+    "golden_records": 8,
+    "families_covered": 16,
+    "dependencies": 135,
+    "source_references": 36,
+    "predicates": 37,
+    "evidence": 36
+  },
+  "pending": [],
+  "required_outputs_missing": [],
+  "local_markdown_link_issues": [],
+  "preservation": {
+    "status": "skipped",
+    "checks": [],
+    "errors": []
+  },
+  "warnings": [],
+  "issue_count": 0,
+  "issues": []
+}

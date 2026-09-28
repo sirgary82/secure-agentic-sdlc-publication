@@ -1,0 +1,58 @@
+{
+  "l3": {
+    "positive": 0,
+    "adverse": 1,
+    "boundary_witness": 7
+  },
+  "references": {
+    "positive": {
+      "status": "pass",
+      "issues": [],
+      "errors": null
+    },
+    "unknown_reference": {
+      "status": "fail",
+      "issues": [
+        {
+          "code": "predicate_evidence_ref",
+          "message": "SASDLC-CONFIG-001/CONFIG-P1: unknown evidence refs ['DOES-NOT-EXIST']"
+        },
+        {
+          "code": "nonreciprocal_reference",
+          "message": "SASDLC-CONFIG-001: CONFIG-P1 references DOES-NOT-EXIST, but DOES-NOT-EXIST does not support CONFIG-P1"
+        },
+        {
+          "code": "nonreciprocal_reference",
+          "message": "SASDLC-CONFIG-001: CONFIG-E1 supports CONFIG-P1, but CONFIG-P1 does not reference CONFIG-E1"
+        },
+        {
+          "code": "nonreciprocal_reference",
+          "message": "SASDLC-CONFIG-001: CONFIG-E2 supports CONFIG-P1, but CONFIG-P1 does not reference CONFIG-E2"
+        }
+      ],
+      "errors": null
+    },
+    "empty_parsed_references": {
+      "status": "fail",
+      "issues": [
+        {
+          "code": "empty_predicate_evidence_refs",
+          "message": "SASDLC-CONFIG-001/CONFIG-P1: evidence_refs must resolve to at least one evidence ID"
+        },
+        {
+          "code": "empty_predicate_evidence_refs",
+          "message": "SASDLC-CONFIG-001/CONFIG-P2: evidence_refs must resolve to at least one evidence ID"
+        },
+        {
+          "code": "empty_evidence_predicate_refs",
+          "message": "SASDLC-CONFIG-001/CONFIG-E1: supports must resolve to at least one predicate ID"
+        },
+        {
+          "code": "empty_evidence_predicate_refs",
+          "message": "SASDLC-CONFIG-001/CONFIG-E2: supports must resolve to at least one predicate ID"
+        }
+      ],
+      "errors": null
+    }
+  }
+}

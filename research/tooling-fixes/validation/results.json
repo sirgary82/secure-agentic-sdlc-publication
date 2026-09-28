@@ -1,0 +1,131 @@
+{
+  "tested_commit": "20a74fbe2d1e7bff91e3d800cecca2120124f8bc",
+  "tested_tree": "44db70a51ebb7e8f424d07ec3c6dd87e67f113a5",
+  "python": "3.12.12 | packaged by conda-forge | (main, Oct 22 2025, 23:25:55) [GCC 14.3.0]",
+  "PyYAML": "6.0.3",
+  "jsonschema": "4.26.0",
+  "checks": [
+    {
+      "name": "catalog-tests",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "controls/validation",
+        "-p",
+        "test_validate_catalog.py"
+      ],
+      "exit_code": 0,
+      "log": "catalog-tests.log"
+    },
+    {
+      "name": "assessment-tests",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "assessment",
+        "-p",
+        "test_validate_instance.py"
+      ],
+      "exit_code": 0,
+      "log": "assessment-tests.log"
+    },
+    {
+      "name": "composition-tests",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "composition/validation",
+        "-p",
+        "test_*.py"
+      ],
+      "exit_code": 0,
+      "log": "composition-tests.log"
+    },
+    {
+      "name": "catalog",
+      "command": [
+        "python3",
+        "controls/validation/validate_catalog.py",
+        "--require-complete",
+        "--skip-baseline",
+        "--results",
+        "/tmp/sasdlc-validator-fix/integration/catalog.json"
+      ],
+      "exit_code": 0,
+      "log": "catalog.log"
+    },
+    {
+      "name": "freeze",
+      "command": [
+        "python3",
+        "composition/validation/verify_phase0_snapshot.py"
+      ],
+      "exit_code": 0,
+      "log": "freeze.log"
+    },
+    {
+      "name": "finite",
+      "command": [
+        "python3",
+        "composition/validation/finite_models.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log": "finite.log"
+    },
+    {
+      "name": "replay",
+      "command": [
+        "python3",
+        "composition/validation/replay_assessment_redteam.py",
+        "--check"
+      ],
+      "exit_code": 1,
+      "log": "replay.log"
+    },
+    {
+      "name": "examples",
+      "command": [
+        "python3",
+        "assessment/examples/build_examples.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log": "examples.log"
+    },
+    {
+      "name": "wave3",
+      "command": [
+        "python3",
+        "composition/validation/validate_wave3.py",
+        "--require-complete",
+        "--output",
+        "/tmp/sasdlc-validator-fix/integration/wave3.json"
+      ],
+      "exit_code": 0,
+      "log": "wave3.log"
+    },
+    {
+      "name": "probe",
+      "command": [
+        "python3",
+        "research/architecture-evolution/assessment/experiments/probe_validator_boundaries.py",
+        "--root",
+        ".",
+        "--output",
+        "/tmp/sasdlc-validator-fix/integration/probe.json"
+      ],
+      "exit_code": 0,
+      "log": "probe.log"
+    }
+  ]
+}
