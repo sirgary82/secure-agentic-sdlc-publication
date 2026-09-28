@@ -1,0 +1,5 @@
+{
+  "entry_commit": "143be8b4725f3448603d7ea88bc6609ffc0ad2ad",
+  "errors": [],
+  "scope": "Every entry file retained except exact three metadata deltas; current YAML duplicate keys, reading links and nonempty actual catalog joins."
+}
