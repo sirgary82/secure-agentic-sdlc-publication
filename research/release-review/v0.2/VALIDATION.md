@@ -38,3 +38,5 @@ Use `--critical-only` for documented post-merge integrity/schema/reference/gener
 Initial full run on `cb9ad2f62bda550f62c0845fddbd30b42cc0d260` passed its checks, but a parallel adversarial run of the old runner crossed a HEAD change and mislabeled its ending revision. That run is excluded as candidate evidence. RR-03 corrected result binding in `1fed951486e9776b3f602f65ef3ba12a9e612051`; targeted rejection tests and the clean full run above supersede it. This is a release-harness correction, not an implementation of the owner's AE-001/002 work.
 
 Prior 85-test results at `8dbb3d6` remain historical. Live official-source review is documented in [INTERPRETATION-REVIEW](INTERPRETATION-REVIEW.md); old response-byte fingerprints are not passed off as newly recomputed hashes. Another model's agreement, a signed record or a schema pass does not establish operational independence or truthful observations.
+
+Captured renderer logs normalize trailing blank lines only; test/result content is unchanged. The final report-only delta receives fresh link/integrity checks before publication.
