@@ -1,6 +1,6 @@
 # Contributing to the Secure Agentic SDLC Framework
 
-**Status:** Architecture v0.1 — FROZEN. Normative Control Catalog v0.1 — FROZEN. Framework release — NOT YET RELEASED. See the [catalog freeze record](controls/CATALOG-FREEZE.md).
+**Repository version: v0.2.** Architecture v0.1 — FROZEN. Normative Control Catalog v0.1 — FROZEN. See the [release notes](docs/releases/v0.2.md) and historical [catalog freeze record](controls/CATALOG-FREEZE.md).
 
 This repository is evidence-led. Proposed control additions or revisions should identify a security property and scoped claim, its enforcement boundary, and evidence that could verify it. Use the [canonical constitution](FRAMEWORK.md) and [control schema](controls/control-schema.yaml). Do not treat schema shape or a written control as proof of operational effectiveness.
 

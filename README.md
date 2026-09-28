@@ -1,6 +1,6 @@
 # Secure Agentic SDLC Framework
 
-**Status:** Architecture v0.1 — FROZEN. Normative Control Catalog v0.1 — FROZEN. Framework release — NOT YET RELEASED. Human approval froze the seventeen-control Wave 2 catalog; see the [catalog freeze record](controls/CATALOG-FREEZE.md). Wave 3 composition, profile and assessment validation is authorized. Website implementation, commercial product implementation, public release and Wave 4 remain out of scope.
+**Repository version: v0.2.** Architecture v0.1 — FROZEN. Normative Control Catalog v0.1 — FROZEN. This bounded framework/research release includes the completed Wave 2 catalog and Wave 3 validation. See the [release notes](docs/releases/v0.2.md) for scope and limits. The historical [catalog freeze record](controls/CATALOG-FREEZE.md) preserves the accepted baseline.
 
 This vendor-neutral framework defines security and assurance conditions for software development in which AI agents can read and modify code, execute tools, use delegated authority, communicate externally and cause consequential effects. Secure conventional SDLC foundations remain necessary.
 
@@ -22,3 +22,9 @@ Wave 3 tests the frozen controls without silently changing them. Control and sch
 Start with the [human-readable controls](controls/CONTROL-CATALOG.md) and [family map](controls/CONTROL-FAMILY-MAP.md). The [dependency graph](controls/CONTROL-DEPENDENCY-GRAPH.md) explains conditional joins and protected bootstrap. The YAML defines reusable requirements, not completed observations.
 
 Human profile decisions and deployment-specific evidence stay separate from the normative framework; see the [assessment boundary](assessment/README.md). [Derivation](research/notes/wave2/CONTROL-DERIVATION-LOG.md), [evidence](research/notes/wave2/CONTROL-EVIDENCE-REGISTER.md), [traceability](research/notes/wave2/CONTROL-TRACEABILITY.md) and the [bounded catalog review](research/notes/wave2/CONTROL-ADVERSARIAL-REVIEW.md) document the basis and limits. Wave 2 did not certify a deployment or perform the full Wave 3 cross-control attack review. Wave 3 tests composition and assessment using explicitly synthetic examples; it does not establish production conformity.
+
+## Release scope and reading guide
+
+Start with the [explanatory guide](docs/explanatory/README.md), [worked profiles](profiles/PROFILE-SELECTION-GUIDE.md) and [assessment guide](assessment/ASSESSMENT-GUIDE.md). The [retain-current decision](research/architecture-evolution/decisions/RELEASE-DECISION.md) separates repository v0.2 from the retained v0.1 architecture and catalog. Frozen documents retain their historical milestone status; this page and the release notes describe the current repository version.
+
+The included validators are draft research tools. Their success does not establish deployment assurance. Known limitations require manual review of L3 survivor/compromise consistency and nonempty parsed predicate/evidence links; see [release limitations](docs/releases/v0.2.md#known-tooling-limits). No deployment certification, broad product-runtime proof or empirical usability claim is made.
