@@ -78,6 +78,84 @@ class CatalogValidatorNegativeTests(unittest.TestCase):
         codes = {x["code"] for x in self.run_validation()["issues"]}
         self.assertIn("predicate_evidence_ref", codes)
 
+    def test_empty_parsed_predicate_and_evidence_links_rejected(self):
+        for raw in (' ', ',', ' , ', ', ,'):
+            with self.subTest(raw=raw):
+                doc = self.read_yaml(ROOT / 'controls/controls.yaml')
+                record = next(c for c in doc['controls'] if c['id'] == 'SASDLC-CONFIG-001')
+                for pred in record['property']['predicates']:
+                    pred['evidence_refs'] = [raw]
+                for evidence in record['evidence']:
+                    evidence['supports'] = raw
+                self.write_yaml(self.catalog, doc)
+                codes = {i['code'] for i in self.run_validation()['issues']}
+                self.assertIn('empty_predicate_evidence_refs', codes)
+                self.assertIn('empty_evidence_predicate_refs', codes)
+
+    def test_multiple_blank_reference_entries_cannot_hide_empty_join(self):
+        doc = self.read_yaml(self.catalog)
+        record = next(c for c in doc['controls'] if c['id'] == 'SASDLC-CONFIG-001')
+        for pred in record['property']['predicates']:
+            pred['evidence_refs'] = [' ', ',', ' , ']
+        for evidence in record['evidence']:
+            evidence['supports'] = ' , '
+        self.write_yaml(self.catalog, doc)
+        codes = {i['code'] for i in self.run_validation()['issues']}
+        self.assertIn('empty_predicate_evidence_refs', codes)
+        self.assertIn('empty_evidence_predicate_refs', codes)
+
+    def test_empty_links_identified_in_each_direction(self):
+        for direction, expected in (('predicate', 'empty_predicate_evidence_refs'),
+                                    ('evidence', 'empty_evidence_predicate_refs')):
+            with self.subTest(direction=direction):
+                doc = self.read_yaml(ROOT / 'controls/controls.yaml')
+                record = next(c for c in doc['controls'] if c['id'] == 'SASDLC-CONFIG-001')
+                if direction == 'predicate':
+                    record['property']['predicates'][0]['evidence_refs'] = [' , ']
+                else:
+                    record['evidence'][0]['supports'] = ' , '
+                self.write_yaml(self.catalog, doc)
+                codes = {i['code'] for i in self.run_validation()['issues']}
+                self.assertIn(expected, codes)
+
+    def test_valid_padded_comma_separated_links_remain_accepted(self):
+        doc = self.read_yaml(self.catalog)
+        record = next(c for c in doc['controls'] if c['id'] == 'SASDLC-CONFIG-001')
+        for pred in record['property']['predicates']:
+            pred['evidence_refs'] = ['  ' + ' , '.join(pred['evidence_refs']) + '  ']
+        for evidence in record['evidence']:
+            evidence['supports'] = '  ' + evidence['supports'] + '  '
+        self.write_yaml(self.catalog, doc)
+        self.assertEqual(self.run_validation()['issues'], [])
+
+    def test_nonempty_links_still_require_reciprocity(self):
+        doc = self.read_yaml(self.catalog)
+        record = next(c for c in doc['controls'] if c['id'] == 'SASDLC-CONFIG-001')
+        record['property']['predicates'][0]['evidence_refs'] = ['CONFIG-E1']
+        self.write_yaml(self.catalog, doc)
+        codes = {i['code'] for i in self.run_validation()['issues']}
+        self.assertIn('nonreciprocal_reference', codes)
+        self.assertNotIn('empty_predicate_evidence_refs', codes)
+        self.assertNotIn('empty_evidence_predicate_refs', codes)
+
+    def test_malformed_reference_shapes_are_rejected(self):
+        for value in (None, 17, [], [None]):
+            with self.subTest(value=value):
+                doc = self.read_yaml(ROOT / 'controls/controls.yaml')
+                record = next(c for c in doc['controls'] if c['id'] == 'SASDLC-CONFIG-001')
+                record['property']['predicates'][0]['evidence_refs'] = value
+                record['evidence'][0]['supports'] = value
+                self.write_yaml(self.catalog, doc)
+                codes = {i['code'] for i in self.run_validation()['issues']}
+                self.assertIn('schema', codes)
+        doc = self.read_yaml(ROOT / 'controls/controls.yaml')
+        record = next(c for c in doc['controls'] if c['id'] == 'SASDLC-CONFIG-001')
+        del record['property']['predicates'][0]['evidence_refs']
+        del record['evidence'][0]['supports']
+        self.write_yaml(self.catalog, doc)
+        codes = {i['code'] for i in self.run_validation()['issues']}
+        self.assertIn('schema', codes)
+
     def test_unregistered_source_id_is_rejected(self):
         doc = self.read_yaml(self.catalog)
         doc["controls"][0]["references"][0]["source_id"] = "Z-S99"

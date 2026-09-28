@@ -453,9 +453,10 @@ def validate(args) -> dict:
         pred_links: dict[str, set[str]] = {}
         for pred in predicates:
             pid = str(pred.get("id", ""))
-            refs = set()
-            for raw in pred.get("evidence_refs", []):
-                refs.update(x.strip() for x in str(raw).split(",") if x.strip())
+            refs = split_ids(pred.get("evidence_refs", []))
+            if not refs:
+                issue("empty_predicate_evidence_refs",
+                      f"{cid}/{pid}: evidence_refs must resolve to at least one evidence ID")
             pred_links[pid] = refs
             unknown = refs - evidence_ids
             if unknown:
@@ -464,6 +465,9 @@ def validate(args) -> dict:
         for ev in evidence:
             eid = str(ev.get("id", ""))
             supports = split_ids(ev.get("supports", []))
+            if not supports:
+                issue("empty_evidence_predicate_refs",
+                      f"{cid}/{eid}: supports must resolve to at least one predicate ID")
             evidence_links[eid] = supports
             unknown = supports - pred_ids
             if unknown:
