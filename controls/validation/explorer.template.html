@@ -262,7 +262,7 @@ const domById = Object.fromEntries(DATA.domains.map(d=>[d.id,d]));
 const domColor = id => `var(--${id.toLowerCase()})`;
 const COMP = DATA.composition;
 const invById = Object.fromEntries(COMP.invariants.map(i=>[i.id,i]));
-const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
+const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} }, remove(k){ try { localStorage.removeItem(k); } catch {} } };
 const rel = Object.fromEntries(DATA.release.map(r=>[r.component,r.version]));
 $('#metaLine').textContent = [rel.Repository && `Repository ${rel.Repository}`, rel.Architecture && `architecture ${rel.Architecture.toLowerCase()}`, rel['Normative catalog'] && `catalog ${rel['Normative catalog'].toLowerCase()}`, DATA.meta.commit && `@ ${DATA.meta.commit}`].filter(Boolean).join(' · ');
 function pressed(btn, on){ btn.setAttribute('aria-pressed', on ? 'true' : 'false'); }
@@ -528,7 +528,7 @@ function renderDetail(){
 }
 
 /* ---------------- Scenarios ---------------- */
-const sstate = { sel: COMP.scenarios[0]?.id, inv: null };
+const sstate = { sel: store.get('sasdlc-sc') || COMP.scenarios[0]?.id, inv: null };
 function buildScenarios(){
   const f = $('#invFilter');
   const all = el('button',{class:'chip','data-i':'',onclick:()=>{ sstate.inv=null; renderScList(); }}, 'All');
@@ -537,14 +537,19 @@ function buildScenarios(){
 }
 function renderScList(){
   document.querySelectorAll('#invFilter .chip').forEach(b => pressed(b, (b.dataset.i||null)===sstate.inv));
+  const matches = COMP.scenarios.filter(s => !sstate.inv || s.invariants.includes(sstate.inv));
+  if (!matches.some(s=>s.id===sstate.sel)) sstate.sel = matches[0]?.id || null;
   const ul = $('#scList'); ul.innerHTML = '';
-  COMP.scenarios.filter(s => !sstate.inv || s.invariants.includes(sstate.inv)).forEach(s => ul.append(el('li',{},
+  matches.forEach(s => ul.append(el('li',{},
     el('button',{class:'sc-item','data-s':s.id,'aria-pressed':String(s.id===sstate.sel),onclick:()=>selectScenario(s.id)}, el('span',{class:'mono',text:s.id}), el('span',{text:s.title})))));
+  selectScenario(sstate.sel);
 }
 function selectScenario(id){
-  sstate.sel = id; store.set('sasdlc-sc', id);
-  document.querySelectorAll('#scList .sc-item').forEach(b => pressed(b, b.dataset.s===id));
   const s = COMP.scenarios.find(x=>x.id===id), st = $('#story'); st.innerHTML = '';
+  sstate.sel = s?.id || null;
+  if (s) store.set('sasdlc-sc', s.id); else store.remove('sasdlc-sc');
+  document.querySelectorAll('#scList .sc-item').forEach(b => pressed(b, b.dataset.s===sstate.sel));
+  if (!s){ st.append(el('p',{class:'muted',text:'No scenarios match this invariant.'})); return; }
   st.append(el('div',{}, el('div',{class:'eyebrow',text:`${s.id} · ${s.class}`}), el('h2',{text:s.title}), el('p',{style:'margin:6px 0 0;color:var(--ink-2)',text:s.objective})));
   st.append(el('div',{class:'tags'}, ...s.invariants.map(i=>el('span',{class:'tag',title:invById[i].requirement,text:`${i} ${invById[i].title}`})),
     el('span',{class:'tag',text:s.mutant.classification.replace('_',' ').toLowerCase()})));
@@ -580,7 +585,6 @@ let saved = null; try { saved = JSON.parse(store.get('sasdlc-x')||'null'); } cat
 if (saved && saved.mode==='custom'){ state.mode='custom'; state.cap=saved.cap||'A3'; state.traits=new Set(saved.traits||[]); syncTraits(); update(); }
 else useProfile(saved && profById[saved.profile] ? saved.profile : DATA.profiles[0].id);
 const savedSel = store.get('sasdlc-sel'); if (savedSel && byId[savedSel]) select(savedSel);
-const savedSc = store.get('sasdlc-sc'); selectScenario(COMP.scenarios.some(s=>s.id===savedSc) ? savedSc : COMP.scenarios[0].id);
 const hash = location.hash.slice(1);
 showTab(hash==='explorer' ? 'ex' : hash==='scenarios' ? 'sc' : hash==='map' ? 'map' : (store.get('sasdlc-tab')||'map'));
 </script>
