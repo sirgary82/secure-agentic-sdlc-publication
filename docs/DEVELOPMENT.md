@@ -21,9 +21,12 @@ The virtual environment and Python caches are ignored. If using a shallow
 checkout, run `git fetch --unshallow` before provenance/integrity checks; those
 checks intentionally consult historical commits.
 
-On Windows, use `py -3.12 -m venv .venv` and activate
+For native Windows Atlas preview, use `py -3.12 -m venv .venv` and activate
 `.venv\Scripts\Activate.ps1` in PowerShell. Use a writable temporary output
-directory in place of `/tmp` in the Atlas preview instructions.
+directory in place of `/tmp`. For the full validation suite on Windows, use WSL
+and a Linux checkout: existing provenance tools invoke `python3`, and frozen
+file hashes require the original line endings. Native Windows full-suite
+validation is not a supported environment.
 
 ## Validation
 

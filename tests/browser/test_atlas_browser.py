@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import importlib.util
 from pathlib import Path
+import re
 import tempfile
 import unittest
 
@@ -83,6 +84,27 @@ class AtlasBrowserTests(unittest.TestCase):
         expect(self.page.locator('#scList [aria-pressed="true"]')).to_have_attribute("data-s", "W3-X16")
         self.page.get_by_role("tab", name="Dependency explorer").click()
         expect(self.page.locator("#profileCard")).to_contain_text("High-security product development")
+
+    def test_control_scenario_link_clears_an_excluding_filter(self):
+        self.scenarios()
+        self.page.locator('#invFilter [data-i="I02"]').click()
+        self.page.get_by_role("tab", name="Dependency explorer").click()
+        self.page.locator("#graph").get_by_role("button", name=re.compile(r"^AUTH, ")).click()
+        self.page.locator("#detail").get_by_role("button", name="W3-X01", exact=True).click()
+        expect(self.page.get_by_role("tab", name="Attack scenarios")).to_have_attribute("aria-selected", "true")
+        expect(self.page.locator('#invFilter [data-i=""]')).to_have_attribute("aria-pressed", "true")
+        expect(self.page.locator('#scList [aria-pressed="true"]')).to_have_attribute("data-s", "W3-X01")
+        expect(self.page.locator("#story h2")).to_have_text("Valid identity, wrong tenant operation")
+
+    def test_control_scenario_link_keeps_an_including_filter(self):
+        self.scenarios()
+        self.page.locator('#invFilter [data-i="I01"]').click()
+        self.page.get_by_role("tab", name="Dependency explorer").click()
+        self.page.locator("#graph").get_by_role("button", name=re.compile(r"^AUTH, ")).click()
+        self.page.locator("#detail").get_by_role("button", name="W3-X01", exact=True).click()
+        expect(self.page.locator('#invFilter [data-i="I01"]')).to_have_attribute("aria-pressed", "true")
+        expect(self.page.locator('#scList [aria-pressed="true"]')).to_have_attribute("data-s", "W3-X01")
+        expect(self.page.locator("#scList .sc-item")).to_have_count(1)
 
     def test_custom_workflow_can_switch_back_to_a_profile(self):
         self.page.get_by_role("tab", name="Dependency explorer").click()

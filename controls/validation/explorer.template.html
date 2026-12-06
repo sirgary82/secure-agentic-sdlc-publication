@@ -545,7 +545,11 @@ function renderScList(){
   selectScenario(sstate.sel);
 }
 function selectScenario(id){
-  const s = COMP.scenarios.find(x=>x.id===id), st = $('#story'); st.innerHTML = '';
+  const s = COMP.scenarios.find(x=>x.id===id);
+  if (s && sstate.inv && !s.invariants.includes(sstate.inv)){
+    sstate.inv = null; sstate.sel = s.id; renderScList(); return;
+  }
+  const st = $('#story'); st.innerHTML = '';
   sstate.sel = s?.id || null;
   if (s) store.set('sasdlc-sc', s.id); else store.remove('sasdlc-sc');
   document.querySelectorAll('#scList .sc-item').forEach(b => pressed(b, b.dataset.s===sstate.sel));
