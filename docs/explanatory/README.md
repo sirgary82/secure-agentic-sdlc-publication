@@ -12,7 +12,9 @@ Then follow [one change from intent to incident](WORKED-WALKTHROUGH.md), or find
 
 ## Snapshot and authority
 
-These mappings use repository revision `1217dc05e801ae241b07d955f3005c154e7ea34f` on `wave3-composition`, with Architecture v0.1 and Normative Control Catalog v0.1 frozen. The framework is **not released**. The live [Wave 3 decision](../../research/notes/wave3/WAVE3-DECISION.md) is complete within its stated synthetic-validation limits. [Baseline and hashes](../../research/notes/post-wave3-mapping/BASELINE.md) preserve provenance.
+These mappings were prepared against repository revision `1217dc05e801ae241b07d955f3005c154e7ea34f` on `wave3-composition`, before the repository v0.2 release decision. [Baseline and hashes](../../research/notes/post-wave3-mapping/BASELINE.md) preserve that milestone's provenance.
+
+**Current repository: v0.2. Architecture v0.1 and Normative Control Catalog v0.1 remain frozen.** See the [current repository status](../../README.md#current-status), [v0.2 scope](../releases/v0.2.md) and [subsequent validator corrections](../../research/tooling-fixes/AE-001-AE-002-VALIDATION.md). Historical “not released” wording in frozen records describes those milestones. The [Wave 3 decision](../../research/notes/wave3/WAVE3-DECISION.md) is complete within its stated synthetic-validation limits. These explanatory views do not establish deployment assurance or assert a published GitHub Release/tag.
 
 External sources were inspected on **2026-09-28**. The [shared source register](SOURCES.md) records dates, editions, locators, limited excerpts and retrieval limits. The Academy snapshot has twelve practices plus an introduction and closing lesson. It is not a vendor assessment.
 

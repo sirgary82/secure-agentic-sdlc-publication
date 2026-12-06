@@ -8,6 +8,12 @@ The framework connects **threats → security properties → enforcement → evi
 
 **Repository v0.2 — Wave 2 and Wave 3 complete, with subsequent validator fixes merged.**
 
+**Version guide:** v0.2 is the repository's framework/research version. Architecture
+v0.1 and Normative Control Catalog v0.1 are separately versioned, frozen
+components; their v0.1 labels are intentional. Historical freeze records retain
+the status at their milestone. Use `main` for the current repository view. This
+version label does not assert that a GitHub Release or version tag was published.
+
 | Component | Current state |
 |---|---|
 | Architecture | **v0.1 — FROZEN**; seven domains, with D3 retired/reserved |
@@ -31,6 +37,8 @@ This work provides a framework, worked examples and bounded validation. It does 
 | Assess an implementation | [Assessment guide](assessment/ASSESSMENT-GUIDE.md), [schema](assessment/assessment-schema.yaml) and [synthetic examples](assessment/examples/) |
 | Understand how controls compose | [Composition invariants](composition/composition-invariants.md), [conditional dependencies](controls/CONTROL-DEPENDENCY-GRAPH.md) and [common-cause failures](composition/COMMON-CAUSE-FAILURES.md) |
 | Inspect the validation evidence | [Wave 3 completion audit](research/notes/wave3/COMPLETION-AUDIT.md) and [subsequent validator corrections](research/tooling-fixes/AE-001-AE-002-VALIDATION.md) |
+| Explore the framework interactively | [SASDLC Atlas setup and preview](site/README.md): framework map, dependency explorer and attack scenarios |
+| Run or contribute to the tools | [Development setup and validation](docs/DEVELOPMENT.md), including dependencies and CI |
 
 The human-readable catalog is the normal reading surface. The [normative YAML](controls/controls.yaml) and [control schema](controls/control-schema.yaml) support tooling and detailed assessment.
 
