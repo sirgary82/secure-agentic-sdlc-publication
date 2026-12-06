@@ -67,7 +67,9 @@ python -m unittest discover -s tests/browser -p 'test_*.py' -v
 
 On a Linux machine missing browser system libraries, use
 `python -m playwright install --with-deps chromium`; installing system packages
-may require administrator rights. Ordinary renderer and validation use does not
+may require administrator rights. CI uses Ubuntu 24.04, supported by the pinned
+Playwright release; newer OS releases may need a newer browser-test dependency
+set before their system dependencies can be installed. Ordinary renderer and validation use does not
 require Playwright or Chromium. Browser tests generate disposable HTML, use
 isolated browser contexts, block external font requests, and check filter/story
 consistency, empty-result recovery, saved selections and profile/custom navigation.
@@ -83,8 +85,8 @@ Generated output belongs outside tracked source files. Template changes go in
 
 [GitHub Actions](../.github/workflows/validate.yml) runs the same component and
 Chromium commands for pull requests into `main`, pushes to `main`, and manual
-runs. It checks out full history, installs the pinned dependencies on Python
-3.12, and grants the job read-only repository access. It does not publish Atlas
+runs. It checks out full history, installs the pinned dependencies on Ubuntu
+24.04 with Python 3.12, and grants the job read-only repository access. It does not publish Atlas
 or deploy a website.
 
 Repository v0.2 is distinct from frozen Architecture v0.1 and Catalog v0.1.
