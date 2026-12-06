@@ -1,0 +1,586 @@
+<meta charset="utf-8">
+<title>SASDLC Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --ground:#EEF0EC; --surface:#F9FAF7; --sunk:#E3E6E0; --line:#C9CEC6; --ink:#15202A; --ink-2:#465360; --ink-3:#6A7580;
+  --req:#C2410C; --req-soft:#F6DCCD; --dep:#5B3FB0; --dep-soft:#E3DCF5; --focus:#15202A;
+  --d1:#5E9C86; --d2:#6E8FCB; --d4:#C79A3F; --d5:#5FA3C4; --d6:#B57AA2; --d7:#8C9F52; --d8:#B9836A;
+  --display:'Archivo', 'Arial Narrow', Arial, sans-serif; --body:'Source Sans 3', 'Segoe UI', Arial, sans-serif; --mono:'IBM Plex Mono', Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  color-scheme:dark; --ground:#10161C; --surface:#18212A; --sunk:#1F2A34; --line:#33414E; --ink:#E6EBEF; --ink-2:#B3BEC8; --ink-3:#8795A2;
+  --req:#F08A55; --req-soft:#4A2A1C; --dep:#A995F0; --dep-soft:#2F2750; --focus:#E6EBEF;
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark; --ground:#10161C; --surface:#18212A; --sunk:#1F2A34; --line:#33414E; --ink:#E6EBEF; --ink-2:#B3BEC8; --ink-3:#8795A2;
+  --req:#F08A55; --req-soft:#4A2A1C; --dep:#A995F0; --dep-soft:#2F2750; --focus:#E6EBEF;
+}
+*{box-sizing:border-box}
+body{background:var(--ground); color:var(--ink); font:16px/1.5 var(--body); margin:0}
+.wrap{max-width:1480px; margin:0 auto; padding-inline:clamp(16px,3vw,32px); padding-block:0 48px}
+header.top{position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:var(--ground); border-bottom:1px solid var(--line)}
+.top .wrap{display:flex; flex-wrap:wrap; align-items:center; gap:12px 28px; padding-block:14px}
+.brand{font:800 26px/1 var(--display); font-stretch:80%; letter-spacing:.01em; text-transform:uppercase}
+.brand small{display:block; font:500 12px/1.3 var(--mono); letter-spacing:.06em; color:var(--ink-3); text-transform:none; margin-top:4px}
+nav.tabs{display:flex; gap:4px; margin-left:auto; background:var(--sunk); padding:4px; border-radius:8px}
+nav.tabs button{font:600 15px var(--body); border:0; background:transparent; color:var(--ink-2); padding:8px 16px; border-radius:6px; cursor:pointer}
+nav.tabs button[aria-selected="true"]{background:var(--surface); color:var(--ink); box-shadow:0 1px 2px rgba(0,0,0,.12)}
+button:focus-visible,[tabindex]:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
+h1,h2,h3{font-family:var(--display); font-stretch:85%; text-wrap:balance; margin:0}
+.eyebrow{font:500 12px/1.2 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3)}
+.lede{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:end; gap:12px 32px; padding-block:28px 20px}
+.lede h1{font-size:clamp(28px,4vw,44px); font-weight:700; line-height:1.05}
+.lede p{max-width:62ch; color:var(--ink-2); margin:6px 0 0}
+.mono{font-family:var(--mono)}
+.muted{color:var(--ink-3)}
+.panel{background:var(--surface); border:1px solid var(--line); border-radius:10px}
+.note{font-size:14px; color:var(--ink-3); max-width:90ch}
+
+/* ---------- Map ---------- */
+.map-layout{display:grid; grid-template-columns:minmax(0,1fr) 380px; gap:24px; align-items:start}
+.board{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; padding:20px}
+.lens{grid-column:span 2; display:flex; flex-direction:column; gap:8px}
+.lens .chips{display:flex; gap:6px; flex-wrap:wrap}
+.chip{font:500 14px/1.2 var(--mono); border:1px solid var(--line); background:var(--ground); color:var(--ink); padding:8px 10px; border-radius:6px; cursor:pointer; text-align:left}
+.chip b{font-family:var(--body); font-weight:600}
+.chip[aria-pressed="true"]{background:var(--ink); color:var(--surface); border-color:var(--ink)}
+.dom{position:relative; text-align:left; border:1px solid var(--line); background:var(--ground); border-radius:8px; padding:14px 14px 14px 20px; cursor:pointer; color:var(--ink); font:inherit; min-height:92px; display:flex; flex-direction:column; gap:4px}
+.dom::before{content:""; position:absolute; left:0; top:10px; bottom:10px; width:5px; border-radius:0 3px 3px 0; background:var(--dc)}
+.dom .id{font:500 13px var(--mono); color:var(--ink-3)}
+.dom .nm{font:700 18px/1.15 var(--display); font-stretch:85%}
+.dom .ct{font-size:13px; color:var(--ink-3); margin-top:auto}
+.dom[aria-pressed="true"]{border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink)}
+.dom.retired{border-style:dashed; background:transparent; cursor:default}
+.dom.retired::before{display:none}
+.record{grid-column:1/-1; background:var(--ink); color:var(--surface); border:0; border-radius:10px; padding:18px 22px; text-align:left; cursor:pointer; font:inherit}
+.record .eyebrow{color:inherit; opacity:.7}
+.record h2{font-size:24px; font-weight:700; margin:4px 0 6px}
+.record p{margin:0; max-width:95ch; opacity:.9}
+.record[aria-pressed="true"]{outline:3px solid var(--req); outline-offset:2px}
+.life{grid-column:1/-1; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:4px}
+.life .chip{text-align:center; font-size:14px; padding:10px 4px}
+.life-cap{grid-column:1/-1; display:flex; justify-content:space-between; gap:8px; margin-top:4px}
+.reader{position:sticky; top:96px; padding:22px; display:flex; flex-direction:column; gap:12px; max-height:calc(100vh - 120px); overflow:auto}
+.reader h2{font-size:26px; font-weight:700; line-height:1.1}
+.reader p{margin:0}
+.reader ul{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:6px}
+.linkbtn{font:inherit; background:none; border:0; padding:0; color:inherit; text-align:left; cursor:pointer; text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:3px}
+.linkbtn:hover{text-decoration-color:var(--ink)}
+.principles{margin-top:28px; padding:20px}
+.principles ol{margin:12px 0 0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px 24px; counter-reset:p}
+.principles li{counter-increment:p; display:grid; grid-template-columns:28px 1fr; gap:2px 8px}
+.principles li::before{content:counter(p); font:500 13px/1.6 var(--mono); color:var(--ink-3); grid-row:span 2}
+.principles b{font-weight:600}
+.principles span{color:var(--ink-2); font-size:15px}
+
+/* ---------- Explorer ---------- */
+.ex-layout{display:grid; grid-template-columns:270px minmax(0,1fr) 340px; gap:18px; align-items:start}
+.controls{padding:18px; display:flex; flex-direction:column; gap:18px}
+.controls h3{font-size:15px; font-weight:700; text-transform:uppercase; letter-spacing:.05em}
+.presets{display:flex; flex-wrap:wrap; gap:6px}
+.seg{display:grid; grid-template-columns:repeat(4,1fr); gap:4px}
+.seg .chip{text-align:center}
+.trait{display:grid; grid-template-columns:20px 1fr; gap:2px 10px; align-items:start; cursor:pointer}
+.trait input{margin:3px 0 0; width:18px; height:18px; accent-color:var(--ink)}
+.trait span{font-size:15px; line-height:1.3}
+.trait small{grid-column:2; color:var(--ink-3); font-size:13px; line-height:1.3}
+.baseline{font-size:14px; color:var(--ink-2); border-top:1px solid var(--line); padding-top:14px}
+.stage{padding:14px 14px 8px}
+.stats{display:flex; flex-wrap:wrap; gap:8px 24px; align-items:baseline; padding:4px 6px 12px}
+.stats .n{font:700 30px/1 var(--display); font-variant-numeric:tabular-nums}
+.stats .l{color:var(--ink-3); font-size:14px}
+.legend{display:flex; flex-wrap:wrap; gap:6px 16px; font-size:13px; color:var(--ink-2); padding:0 6px 10px}
+.legend i{display:inline-block; width:22px; height:0; border-top:3px solid; vertical-align:middle; margin-right:6px}
+.svgbox{overflow-x:auto}
+svg.graph{display:block; width:100%; min-width:640px; height:auto}
+.node{cursor:pointer}
+.node rect.body{fill:var(--surface); stroke:var(--line); stroke-width:1.5}
+.node rect.band{fill:var(--dc)}
+.node text{font-family:var(--mono); font-size:15px; fill:var(--ink)}
+.node text.dm{font-size:11px; fill:var(--ink-3)}
+.node.off rect.body{fill:transparent; stroke-dasharray:4 4}
+.node.off text{fill:var(--ink-3)}
+.node.off rect.band{opacity:.35}
+.node.sel rect.body{stroke:var(--focus); stroke-width:3}
+.node.req rect.body{fill:var(--req-soft); stroke:var(--req); stroke-width:2}
+.node.dep rect.body{fill:var(--dep-soft); stroke:var(--dep); stroke-width:2}
+.node:focus{outline:none}
+.node:focus-visible rect.body{stroke:var(--focus); stroke-width:3}
+.edge{fill:none; stroke:var(--ink-3); stroke-width:1; opacity:.18}
+.edge.sup{stroke-dasharray:4 4}
+.edge.off{opacity:.05}
+.edge.req{stroke:var(--req); stroke-width:2.2; opacity:.95}
+.edge.dep{stroke:var(--dep); stroke-width:2.2; opacity:.95}
+.edge.dim{opacity:.04}
+.layer-label{font:500 12px var(--mono); fill:var(--ink-3); letter-spacing:.04em}
+.layer-rule{stroke:var(--line); stroke-width:1}
+.detail{padding:20px; display:flex; flex-direction:column; gap:14px; position:sticky; top:96px; max-height:calc(100vh - 120px); overflow:auto}
+.detail h2{font-size:24px; font-weight:700; line-height:1.12}
+.tags{display:flex; flex-wrap:wrap; gap:6px}
+.tag{font:500 12px/1 var(--mono); padding:5px 8px; border-radius:4px; background:var(--sunk); color:var(--ink-2)}
+.tag.on{background:var(--ink); color:var(--surface)}
+.tag.offstate{border:1px dashed var(--line); background:transparent}
+.detail section{display:flex; flex-direction:column; gap:6px}
+.detail p{margin:0}
+.deplist{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px}
+.deplist li{border-left:3px solid var(--k); padding:2px 0 2px 10px}
+.deplist li.inactive{opacity:.55; border-left-style:dashed}
+.deplist .head{display:flex; gap:8px; align-items:baseline; flex-wrap:wrap}
+.deplist .when{font-size:14px; color:var(--ink-2)}
+.pred{font-size:15px}
+.pred .mono{font-size:12px; color:var(--ink-3)}
+details summary{cursor:pointer; font-weight:600}
+@media (max-width:1180px){
+  .ex-layout{grid-template-columns:260px minmax(0,1fr)}
+  .detail{grid-column:1/-1; position:static; max-height:none}
+}
+@media (max-width:900px){
+  .map-layout,.ex-layout{grid-template-columns:1fr}
+  .reader{position:static; max-height:none}
+  .board{grid-template-columns:repeat(2,minmax(0,1fr)); padding:14px}
+  .lens{grid-column:1/-1}
+  .life{grid-template-columns:repeat(3,minmax(0,1fr))}
+  nav.tabs{margin-left:0}
+}
+@media (prefers-reduced-motion:no-preference){.edge,.node rect{transition:opacity .15s, stroke .15s, fill .15s}}
+
+/* ---------- v0.2 additions ---------- */
+.comp{grid-column:1/-1; display:flex; flex-wrap:wrap; gap:6px}
+.comp .chip b{font-family:var(--mono)}
+.edge.named{stroke:var(--ink); stroke-width:1.6; opacity:.55}
+.mode{font-size:13px; color:var(--ink-3); margin:6px 0 0}
+.profilecard{border:1px solid var(--line); border-radius:8px; padding:10px 12px; background:var(--ground); font-size:14px; display:flex; flex-direction:column; gap:4px}
+.profilecard b{font-family:var(--display); font-stretch:85%; font-size:17px}
+fieldset{border:0; padding:0; margin:0; min-width:0}
+fieldset[disabled]{opacity:.45}
+.sc-layout{display:grid; grid-template-columns:320px minmax(0,1fr); gap:20px; align-items:start}
+.sc-list{padding:14px; display:flex; flex-direction:column; gap:12px; position:sticky; top:96px; max-height:calc(100vh - 120px); overflow:auto}
+.sc-list ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px}
+.sc-item{width:100%; text-align:left; font:inherit; background:none; border:0; border-radius:6px; padding:8px 10px; cursor:pointer; color:var(--ink); display:grid; grid-template-columns:62px 1fr; gap:0 6px}
+.sc-item .mono{font-size:13px; color:var(--ink-3); padding-top:2px}
+.sc-item span:last-child{font-size:15px; line-height:1.3}
+.sc-item[aria-pressed="true"]{background:var(--ink); color:var(--surface)}
+.sc-item[aria-pressed="true"] .mono{color:inherit; opacity:.75}
+.filters{display:flex; flex-wrap:wrap; gap:4px}
+.filters .chip{padding:5px 7px; font-size:12px}
+.story{padding:22px; display:flex; flex-direction:column; gap:18px}
+.story h2{font-size:30px; font-weight:700; line-height:1.1}
+.strip{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px}
+.lane{border:1px solid var(--line); border-top:5px solid var(--lc); border-radius:8px; padding:12px 14px; background:var(--ground); display:flex; flex-direction:column; gap:6px}
+.lane .eyebrow{color:var(--ink-2)}
+.lane p{margin:0; font-size:15px}
+.steps{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:8px; counter-reset:s}
+.steps li{display:grid; grid-template-columns:26px 1fr; gap:0 8px; font-size:15px}
+.steps li::before{counter-increment:s; content:counter(s); font:500 12px/22px var(--mono); text-align:center; border-radius:50%; background:var(--req-soft); color:var(--req); width:22px; height:22px}
+.steps small{grid-column:2; color:var(--ink-3); font-family:var(--mono); font-size:12px}
+.reqtable{overflow-x:auto}
+.reqtable table{border-collapse:collapse; width:100%; font-size:14px; min-width:520px}
+.reqtable th,.reqtable td{border-bottom:1px solid var(--line); text-align:left; padding:7px 8px; vertical-align:top}
+.reqtable th{font:500 12px var(--mono); text-transform:uppercase; letter-spacing:.06em; color:var(--ink-3)}
+.caveat{font-size:14px; color:var(--ink-2); background:var(--sunk); border-radius:8px; padding:12px 14px; display:grid; gap:4px}
+.inv{border-left:3px solid var(--line); padding-left:10px}
+@media (max-width:900px){ .sc-layout{grid-template-columns:1fr} .sc-list{position:static; max-height:none} }
+</style>
+
+
+<header class="top"><div class="wrap">
+  <div class="brand">SASDLC Atlas<small id="metaLine"></small></div>
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button role="tab" id="tab-map" aria-controls="view-map" aria-selected="true">Framework map</button>
+    <button role="tab" id="tab-ex" aria-controls="view-ex" aria-selected="false">Dependency explorer</button>
+    <button role="tab" id="tab-sc" aria-controls="view-sc" aria-selected="false">Attack scenarios</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+<section id="view-map" role="tabpanel" aria-labelledby="tab-map">
+  <div class="lede">
+    <div><div class="eyebrow">Orient</div><h1>The framework on one page</h1>
+    <p>Seven domains share one joined workflow record. Lifecycle is a navigation band; capability and assurance are lenses on the same scoped claim, not further dimensions. The Wave 3 composition layer tests how the frozen controls join. Select any part to read it.</p></div>
+  </div>
+  <div class="map-layout">
+    <div>
+      <div class="panel board" id="board"></div>
+      <div class="panel principles"><div class="eyebrow">Foundational principles</div><ol id="principles"></ol></div>
+    </div>
+    <aside class="panel reader" id="reader" aria-live="polite"></aside>
+  </div>
+</section>
+
+<section id="view-ex" role="tabpanel" aria-labelledby="tab-ex" hidden>
+  <div class="lede">
+    <div><div class="eyebrow">Navigate</div><h1>Which controls bind for your workflow?</h1>
+    <p>Start from a worked profile to see its recorded applicability decisions and the dependencies it names, or describe a workflow yourself. Select a control to trace what it requires, what relies on it, and where Wave 3 tested it.</p></div>
+  </div>
+  <div class="ex-layout">
+    <aside class="panel controls" aria-label="Workflow description">
+      <div><h3>Start from</h3><div class="presets" id="presets" style="margin-top:8px"></div>
+        <div id="profileCard" style="margin-top:10px"></div></div>
+      <fieldset id="custom">
+        <div><h3>Effective capability</h3><div class="seg" id="caps" style="margin-top:8px"></div>
+          <p class="mode" id="capText"></p></div>
+        <div style="margin-top:18px"><h3>The workflow…</h3><div id="traits" style="display:flex;flex-direction:column;gap:12px;margin-top:10px"></div></div>
+        <p class="baseline" id="baseline" style="margin-top:18px"></p>
+      </fieldset>
+    </aside>
+    <div class="panel stage">
+      <div class="stats" id="stats"></div>
+      <div class="legend" id="legend"></div>
+      <div class="svgbox"><svg class="graph" id="graph" role="group" aria-label="Control dependency graph"></svg></div>
+    </div>
+    <aside class="panel detail" id="detail" aria-live="polite"></aside>
+  </div>
+  <p class="note" id="footnote" style="margin-top:20px"></p>
+</section>
+
+<section id="view-sc" role="tabpanel" aria-labelledby="tab-sc" hidden>
+  <div class="lede">
+    <div><div class="eyebrow">Prove · Wave 3</div><h1>Twenty-five ways a valid-looking composition fails</h1>
+    <p>Each constructed scenario starts from a valid bounded state, walks an attack across trust boundaries, and shows which joined requirements block it, what residual remains, and what succeeds once one boundary is weakened.</p></div>
+  </div>
+  <div class="sc-layout">
+    <aside class="panel sc-list" aria-label="Scenarios">
+      <div><div class="eyebrow" style="margin-bottom:6px">Filter by invariant</div><div class="filters" id="invFilter"></div></div>
+      <ul id="scList"></ul>
+    </aside>
+    <article class="panel story" id="story" aria-live="polite"></article>
+  </div>
+</section>
+</main>
+
+<script>
+const DATA = /*__GRAPH_DATA__*/null;
+const $ = (s, r=document) => r.querySelector(s);
+const el = (tag, attrs={}, ...kids) => { const e=document.createElement(tag); for (const [k,v] of Object.entries(attrs)) { if (v==null) continue; if (k==='class') e.className=v; else if (k==='text') e.textContent=v; else if (k.startsWith('on')) e.addEventListener(k.slice(2),v); else e.setAttribute(k,v);} for (const k of kids) if (k!=null) e.append(k); return e; };
+const SVG = 'http://www.w3.org/2000/svg';
+const sv = (tag, attrs={}) => { const e=document.createElementNS(SVG,tag); for (const [k,v] of Object.entries(attrs)) e.setAttribute(k,v); return e; };
+const byId = Object.fromEntries(DATA.controls.map(c=>[c.id,c]));
+const short = id => byId[id] ? byId[id].short : id;
+const domById = Object.fromEntries(DATA.domains.map(d=>[d.id,d]));
+const domColor = id => `var(--${id.toLowerCase()})`;
+const COMP = DATA.composition;
+const invById = Object.fromEntries(COMP.invariants.map(i=>[i.id,i]));
+const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
+const rel = Object.fromEntries(DATA.release.map(r=>[r.component,r.version]));
+$('#metaLine').textContent = [rel.Repository && `Repository ${rel.Repository}`, rel.Architecture && `architecture ${rel.Architecture.toLowerCase()}`, rel['Normative catalog'] && `catalog ${rel['Normative catalog'].toLowerCase()}`, DATA.meta.commit && `@ ${DATA.meta.commit}`].filter(Boolean).join(' · ');
+function pressed(btn, on){ btn.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+function ctrlLink(id, onclick){ return el('button',{class:'linkbtn mono',onclick:onclick||(()=>{ showTab('ex'); select(id); })}, short(id)); }
+function joinNodes(nodes, sep=', '){ const f=document.createDocumentFragment(); nodes.forEach((n,i)=>{ if(i) f.append(sep); f.append(n); }); return f; }
+
+/* ---------------- Tabs ---------------- */
+const TABS = {map:['#tab-map','#view-map'], ex:['#tab-ex','#view-ex'], sc:['#tab-sc','#view-sc']};
+function showTab(which){
+  if (!TABS[which]) which = 'map';
+  for (const [k,[t,v]] of Object.entries(TABS)){ $(t).setAttribute('aria-selected', k===which); $(v).hidden = k!==which; }
+  store.set('sasdlc-tab', which);
+}
+$('#tab-map').onclick = () => showTab('map');
+$('#tab-ex').onclick = () => showTab('ex');
+$('#tab-sc').onclick = () => showTab('sc');
+
+/* ---------------- Map ---------------- */
+const board = $('#board');
+function buildBoard(){
+  const lens = (label, items, kind) => { const w = el('div',{class:'lens'}, el('div',{class:'eyebrow',text:label})); const cc = el('div',{class:'chips'});
+    items.forEach(x => cc.append(el('button',{class:'chip','data-k':`${kind}:${x.level}`,onclick:()=>selectMap({kind,id:x.level})}, el('b',{text:x.level}), ' '+x.name))); w.append(cc); return w; };
+  board.append(lens('Capability lens · effective reach', DATA.capability, 'cap'), lens('Assurance lens · cumulative', DATA.assurance, 'as'));
+  const domBtn = d => { const n = DATA.controls.filter(c=>c.domain===d.id).length;
+    return el('button',{class:'dom','data-k':'dom:'+d.id,style:`--dc:${domColor(d.id)}`,onclick:()=>selectMap({kind:'dom',id:d.id})},
+      el('span',{class:'id',text:d.id}), el('span',{class:'nm',text:d.name}), el('span',{class:'ct',text:`${n} control${n===1?'':'s'}`})); };
+  DATA.domains.slice(0,4).forEach(d => board.append(domBtn(d)));
+  board.append(el('button',{class:'record','data-k':'record',onclick:()=>selectMap({kind:'record'})},
+    el('div',{class:'eyebrow',text:'Shared by every domain'}), el('h2',{text:'Joined workflow record'}),
+    el('p',{text:'One owner per decision · losses · scope · effective configuration · grants, routes and state · predicates · enforcers · witnesses · residuals · invalidating changes'})));
+  DATA.domains.slice(4).forEach(d => board.append(domBtn(d)));
+  board.append(el('div',{class:'dom retired','aria-label':'D3 retired'}, el('span',{class:'id',text:'D3'}), el('span',{class:'nm',text:'Retired peer'}), el('span',{class:'ct',text:'ID reserved; duties redistributed'})));
+  const life = el('div',{class:'life'});
+  DATA.lifecycle.forEach(s => life.append(el('button',{class:'chip','data-k':'life:'+s.stage,onclick:()=>selectMap({kind:'life',id:s.stage})}, s.stage)));
+  board.append(el('div',{class:'eyebrow',style:'grid-column:1/-1;margin-top:6px',text:'Lifecycle · iterative navigation band'}), life);
+  const comp = el('div',{class:'comp'});
+  const cchip = (k, n, label, fn) => el('button',{class:'chip','data-k':'comp:'+k,onclick:fn||(()=>selectMap({kind:'comp',id:k}))}, el('b',{text:String(n)}), ' '+label);
+  comp.append(cchip('inv', COMP.invariants.length, 'invariants'), cchip('tb', COMP.boundaries.length, 'trust-boundary handoffs'),
+    cchip('cc', COMP.common_cause.length, 'common-cause roots'), cchip('states', COMP.states.length, 'operational states'),
+    cchip('prof', DATA.profiles.length, 'worked profiles'), cchip('sc', COMP.scenarios.length, 'attack scenarios', ()=>showTab('sc')));
+  board.append(el('div',{class:'eyebrow',style:'grid-column:1/-1;margin-top:6px',text:'Composition layer · Wave 3, derived and non-normative'}), comp);
+  const pl = $('#principles');
+  DATA.principles.forEach(p => pl.append(el('li',{}, el('b',{text:p.name}), el('span',{text:p.text}))));
+}
+function selectMap(s){
+  const key = s.kind==='record' ? 'record' : `${s.kind}:${s.id}`;
+  board.querySelectorAll('[data-k]').forEach(b => pressed(b, b.dataset.k===key));
+  const r = $('#reader'); r.innerHTML=''; r.scrollTop = 0;
+  const head = (eb, h) => r.append(el('div',{class:'eyebrow',text:eb}), el('h2',{text:h}));
+  const note = t => r.append(el('p',{class:'muted',style:'font-size:14px',text:t}));
+  if (s.kind==='record'){
+    head('Constitution · architecture and assessment','Joined workflow record'); r.append(el('p',{text:DATA.joined_record}));
+    note('Domains, lifecycle, capability and assurance all attach to this one record. The optional orchestration view renders the same record; it adds no peer domain.');
+    if (DATA.release.length){ const ul = el('ul'); DATA.release.forEach(x => ul.append(el('li',{}, el('b',{text:x.component+': '}), x.version))); r.append(el('div',{class:'eyebrow',style:'margin-top:8px',text:'Current release status'}), ul); }
+  } else if (s.kind==='dom'){
+    const d = domById[s.id]; head(`Domain ${d.id}`, d.name); r.append(el('p',{text:d.definition}));
+    const cs = DATA.controls.filter(c=>c.domain===d.id);
+    r.append(el('div',{class:'eyebrow',style:'margin-top:6px',text:`Accountable for ${cs.length} control${cs.length===1?'':'s'}`}));
+    const ul = el('ul'); cs.forEach(c => ul.append(el('li',{}, ctrlLink(c.id), ' ', c.title))); r.append(ul);
+    note('Select a control to open it in the dependency explorer.');
+  } else if (s.kind==='cap'){
+    const c = DATA.capability.find(x=>x.level===s.id); head('Capability · effective reachable', `${c.level} ${c.name}`); r.append(el('p',{text:c.meaning}));
+    note('Classify the maximum effective reachable capability under existing authority, following indirect and delayed paths. A label never grants all lower operations and does not measure risk.');
+  } else if (s.kind==='as'){
+    const a = DATA.assurance.find(x=>x.level===s.id); head('Assurance · cumulative profile', `${a.level} ${a.name}`); r.append(el('p',{text:a.meaning}));
+    const ps = DATA.profiles.filter(p=>p.assurance===a.level);
+    if (ps.length){ r.append(el('div',{class:'eyebrow',style:'margin-top:6px',text:'Worked profiles targeting this level'})); const ul = el('ul'); ps.forEach(p => ul.append(el('li',{}, el('button',{class:'linkbtn',onclick:()=>{ showTab('ex'); useProfile(p.id); }}, p.title)))); r.append(ul); }
+    note('Levels compare the same scoped claim. Every relied-on boundary and evidence dependency is already mandatory at L1. No numeric score is assigned.');
+  } else if (s.kind==='life'){
+    const l = DATA.lifecycle.find(x=>x.stage===s.id); const cs = DATA.controls.filter(c=>c.lifecycle.includes(s.id.toLowerCase()));
+    head('Lifecycle stage', l.stage); r.append(el('p',{text:l.focus}));
+    note(`${cs.length} of ${DATA.controls.length} controls list this stage. Stage focus never postpones a required boundary to a later stage.`);
+  } else if (s.id==='inv'){
+    head('Composition · derived requirements', 'Sixteen invariants');
+    note('Conditional requirements derived from the frozen catalog; they are not new controls.');
+    const ul = el('ul',{style:'gap:10px'}); COMP.invariants.forEach(i => ul.append(el('li',{class:'inv'}, el('div',{}, el('span',{class:'mono muted',text:i.id+' '}), el('b',{text:i.title})),
+      el('div',{style:'font-size:14px;color:var(--ink-2)',text:i.requirement}), el('div',{style:'font-size:13px'}, joinNodes(i.controls.map(c=>ctrlLink(c))))))); r.append(ul);
+  } else if (s.id==='tb'){
+    head('Composition · material handoffs', 'Trust-boundary handoffs');
+    note('A graph describes reach; it does not enforce a boundary. Each handoff names the facts that must be joined and the witness that must survive.');
+    const ul = el('ul',{style:'gap:10px'}); COMP.boundaries.forEach(b => ul.append(el('li',{class:'inv'}, el('div',{}, el('span',{class:'mono muted',text:b.id+' '}), el('b',{text:b.transition})),
+      el('div',{style:'font-size:14px;color:var(--ink-2)',text:b.facts}), el('div',{style:'font-size:13px;color:var(--ink-3)',text:b.witness})))); r.append(ul);
+  } else if (s.id==='cc'){
+    head('Composition · shared roots', 'Common-cause roots');
+    note('Independent control labels do not establish independent compromise domains. Each root can couple failures across the controls listed.');
+    const ul = el('ul',{style:'gap:10px'}); COMP.common_cause.forEach(c => ul.append(el('li',{class:'inv'}, el('div',{}, el('span',{class:'mono muted',text:c.id+' '}), el('b',{text:c.root})),
+      el('div',{style:'font-size:14px;color:var(--ink-2)',text:c.failure}), el('div',{style:'font-size:13px'}, joinNodes(c.controls.map(x=>ctrlLink(x))))))); r.append(ul);
+  } else if (s.id==='states'){
+    head('Composition · modeling vocabulary', 'Operational states');
+    const ol = el('ol',{class:'steps'}); COMP.states.forEach(x => ol.append(el('li',{}, el('span',{class:'mono',text:x})))); r.append(ol);
+    note('A derived modeling vocabulary, not a new maturity axis. OBSERVED is not authorization; ACTIVE does not survive a material invalidator; REACCEPTED needs new authority and preserves history.');
+  } else if (s.id==='prof'){
+    head('Worked starting points', 'Four worked profiles');
+    const ul = el('ul',{style:'gap:10px'}); DATA.profiles.forEach(p => ul.append(el('li',{class:'inv'}, el('button',{class:'linkbtn',onclick:()=>{ showTab('ex'); useProfile(p.id); }}, el('b',{text:p.title})),
+      el('div',{style:'font-size:14px;color:var(--ink-2)',text:`${p.assurance} target · ${p.capability.map(c=>`${c.level} ${c.effect}`).join(' · ')}`})))); r.append(ul);
+    note('Constructed designs, not assessed deployments or certifications. Open one to see its 17 recorded applicability decisions.');
+  }
+}
+
+/* ---------------- Explorer ---------------- */
+const state = { mode:'profile', profile:DATA.profiles[0]?.id, cap:'A3', traits:new Set(), sel:null, hover:null };
+const profById = Object.fromEntries(DATA.profiles.map(p=>[p.id,p]));
+const edgeKey = e => `${e.from}>${e.to}`;
+function curProfile(){ return state.mode==='profile' ? profById[state.profile] : null; }
+function applies(c){ const p = curProfile(); if (p) return p.decisions[c.id].applicable; return c.capabilities.includes(state.cap) && (c.trait===null || state.traits.has(c.trait)); }
+function edgeState(e){
+  if (!applies(byId[e.from]) || !applies(byId[e.to])) return 'off';
+  const p = curProfile(); if (p) return p.named_dependencies.includes(edgeKey(e)) ? 'named' : 'evaluate';
+  return 'on';
+}
+function buildControls(){
+  const pr = $('#presets');
+  const shortName = p => `${p.title.replace(' development','').replace(' agentic','')} · ${p.assurance}`;
+  DATA.profiles.forEach(p => pr.append(el('button',{class:'chip','data-p':p.id,onclick:()=>useProfile(p.id)}, shortName(p))));
+  pr.append(el('button',{class:'chip','data-p':'custom',onclick:()=>useCustom()}, 'Custom workflow'));
+  const caps = $('#caps');
+  DATA.capability.forEach(c => caps.append(el('button',{type:'button',class:'chip','data-c':c.level,title:`${c.level} ${c.name}`,onclick:()=>{ state.cap=c.level; update(); }}, c.level)));
+  const tr = $('#traits');
+  DATA.traits.forEach(t => {
+    const id = 'trait-'+t.id; const cb = el('input',{type:'checkbox',id});
+    cb.addEventListener('change',()=>{ cb.checked ? state.traits.add(t.id) : state.traits.delete(t.id); update(); });
+    const ctrl = DATA.controls.find(c=>c.trait===t.id);
+    tr.append(el('label',{class:'trait',for:id}, cb, el('span',{text:t.label}), el('small',{text:`${t.detail} → ${ctrl.short}`})));
+  });
+  $('#baseline').textContent = `Always in scope for a named workflow that asserts a claim: ${DATA.controls.filter(c=>c.trait===null).map(c=>c.short).join(', ')}.`;
+  $('#footnote').textContent = `Generated from controls.yaml, catalog-index.yaml, profiles/profile-index.yaml and composition/${DATA.meta.commit ? ' at ' + DATA.meta.commit : ''}: ${DATA.meta.controls} controls, ${DATA.meta.edges} dependencies (${DATA.meta.prerequisite_edges} prerequisite). A navigation aid, not an applicability decision. Profiles are constructed designs whose named dependencies are the material paths in their human views; actual deployments must evaluate every catalog condition. Custom toggles simplify each control's applicability rule. Layers are a layout by how many controls list one as a prerequisite; control count and graph centrality are not assurance measures.`;
+}
+function syncTraits(){ DATA.traits.forEach(t => { $('#trait-'+t.id).checked = state.traits.has(t.id); }); }
+function useProfile(id){ if (!profById[id]) return; state.mode='profile'; state.profile=id; update(); }
+function useCustom(){
+  const p = curProfile();
+  if (p){ state.cap = p.capability.map(c=>c.level).sort().at(-1) || 'A3';
+    state.traits = new Set(DATA.controls.filter(c=>c.trait && p.decisions[c.id].applicable).map(c=>c.trait)); }
+  state.mode='custom'; syncTraits(); update();
+}
+
+const W = 1000, ROWH = 128, NW = 132, NH = 46, TOP = 40, LEFT = 150;
+const domOrder = DATA.domains.map(d=>d.id), nLayers = DATA.layers.length, pos = {};
+for (let L=0; L<nLayers; L++){
+  const row = DATA.controls.filter(c=>c.layer===L).sort((a,b)=>domOrder.indexOf(a.domain)-domOrder.indexOf(b.domain) || a.short.localeCompare(b.short));
+  const step = (W - LEFT - 20) / row.length;
+  row.forEach((c,i) => { pos[c.id] = { x: LEFT + step*(i+0.5), y: TOP + (nLayers-1-L)*ROWH + NH/2 }; });
+}
+const H = TOP + nLayers*ROWH - (ROWH-NH) + 24;
+const edgeEls = [], nodeEls = {};
+function edgePath(e){
+  const a = pos[e.from], b = pos[e.to];
+  if (Math.abs(a.y-b.y) < 1){ const y = a.y - NH/2, lift = 30 + Math.min(60, Math.abs(a.x-b.x)*0.12); return `M${a.x},${y} C${a.x},${y-lift} ${b.x},${y-lift} ${b.x},${y}`; }
+  const down = b.y > a.y, y1 = a.y + (down ? NH/2 : -NH/2), y2 = b.y + (down ? -NH/2 : NH/2), m = (y2-y1)/2;
+  return `M${a.x},${y1} C${a.x},${y1+m} ${b.x},${y2-m} ${b.x},${y2}`;
+}
+function buildGraph(){
+  const g = $('#graph'); g.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const defs = sv('defs');
+  [['req','var(--req)'],['dep','var(--dep)']].forEach(([k,c]) => { const m = sv('marker',{id:'arrow-'+k,viewBox:'0 0 10 10',refX:'9',refY:'5',markerWidth:'7',markerHeight:'7',orient:'auto-start-reverse'}); m.append(sv('path',{d:'M0,0 L10,5 L0,10 z',fill:c})); defs.append(m); });
+  g.append(defs);
+  for (let L=0; L<nLayers; L++){
+    const y = TOP + (nLayers-1-L)*ROWH + NH/2;
+    const t = sv('text',{x:8,y:y+4,class:'layer-label'}); t.textContent = DATA.layers[L].label.replace('Prerequisite of ','');
+    const t2 = sv('text',{x:8,y:y-12,class:'layer-label'}); t2.textContent = 'prereq. of';
+    g.append(sv('line',{x1:LEFT-10,x2:W-10,y1:y,y2:y,class:'layer-rule','stroke-dasharray':'2 6'}), t2, t);
+  }
+  const eg = sv('g'); g.append(eg);
+  DATA.edges.forEach(e => { const p = sv('path',{d:edgePath(e)}); const tt = sv('title'); tt.textContent = `${short(e.from)} ${e.kind==='prerequisite'?'requires':'is supported by'} ${short(e.to)} when: ${e.when}`; p.append(tt); eg.append(p); edgeEls.push([e,p]); });
+  const ng = sv('g'); g.append(ng);
+  DATA.controls.forEach(c => {
+    const {x,y} = pos[c.id];
+    const n = sv('g',{class:'node',transform:`translate(${x-NW/2},${y-NH/2})`,tabindex:'0',role:'button','aria-label':`${c.short}, ${domById[c.domain].name}: ${c.title}`,style:`--dc:${domColor(c.domain)}`});
+    n.append(sv('rect',{class:'body',width:NW,height:NH,rx:6}), sv('rect',{class:'band',x:1,y:1,width:6,height:NH-2,rx:2}));
+    const t = sv('text',{x:16,y:21}); t.textContent = c.short; const d = sv('text',{x:16,y:37,class:'dm'}); d.textContent = `${c.domain} · ${c.prerequisite_of}`; n.append(t,d);
+    const toggle = () => select(state.sel===c.id?null:c.id);
+    n.addEventListener('click',toggle);
+    n.addEventListener('keydown',ev=>{ if (ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); toggle(); } });
+    n.addEventListener('mouseenter',()=>{ state.hover=c.id; paint(); });
+    n.addEventListener('mouseleave',()=>{ state.hover=null; paint(); });
+    ng.append(n); nodeEls[c.id] = n;
+  });
+}
+function select(id){ state.sel = id; store.set('sasdlc-sel', id||''); paint(); renderDetail(); }
+function paint(){
+  const focus = state.hover || state.sel, req = new Set(), dep = new Set();
+  edgeEls.forEach(([e,p]) => {
+    const st = edgeState(e);
+    let cls = 'edge' + (e.kind==='supporting' ? ' sup' : '');
+    if (focus){
+      if (e.from===focus){ cls += ' req'; req.add(e.to); p.setAttribute('marker-end','url(#arrow-req)'); }
+      else if (e.to===focus){ cls += ' dep'; dep.add(e.from); p.setAttribute('marker-end','url(#arrow-dep)'); }
+      else { cls += ' dim'; p.removeAttribute('marker-end'); }
+      if (st==='off' && (e.from===focus||e.to===focus)) cls += ' off';
+    } else { if (st==='off') cls += ' off'; else if (st==='named') cls += ' named'; p.removeAttribute('marker-end'); }
+    p.setAttribute('class', cls);
+  });
+  DATA.controls.forEach(c => { let cls = 'node' + (applies(c) ? '' : ' off');
+    if (c.id===focus) cls += ' sel'; else if (req.has(c.id)) cls += ' req'; else if (dep.has(c.id)) cls += ' dep';
+    nodeEls[c.id].setAttribute('class', cls); });
+}
+function update(){
+  const p = curProfile();
+  document.querySelectorAll('#presets .chip').forEach(b => pressed(b, p ? b.dataset.p===p.id : b.dataset.p==='custom'));
+  $('#custom').disabled = !!p;
+  document.querySelectorAll('#caps .chip').forEach(b => pressed(b, !p && b.dataset.c===state.cap));
+  $('#capText').textContent = p ? 'Showing the profile’s recorded decisions. Choose Custom workflow to adjust.' : DATA.capability.find(c=>c.level===state.cap).meaning;
+  const pc = $('#profileCard'); pc.innerHTML = '';
+  if (p) pc.append(el('div',{class:'profilecard'}, el('b',{text:p.title}), el('span',{class:'muted',text:`${p.subtitle} · target ${p.assurance}`}),
+    ...p.capability.map(c=>el('span',{}, el('span',{class:'mono',text:c.level+' '}), c.effect)), el('span',{class:'mono muted',style:'font-size:12px',text:p.path})));
+  const nOn = DATA.controls.filter(applies).length, states = DATA.edges.map(edgeState);
+  const st = $('#stats'); st.innerHTML='';
+  const stat = (n, l) => el('div',{}, el('span',{class:'n',text:String(n)}), el('span',{class:'l',text:' '+l}));
+  st.append(stat(nOn, `of ${DATA.controls.length} controls apply`));
+  if (p){ st.append(stat(states.filter(s=>s==='named').length, 'dependencies named by the profile'), stat(states.filter(s=>s==='evaluate').length, 'more to evaluate against their conditions')); }
+  else st.append(stat(states.filter(s=>s==='on').length, `of ${DATA.edges.length} dependencies can bind`));
+  const lg = $('#legend'); lg.innerHTML = '';
+  const li = (style, t) => el('span',{}, el('i',{style}), t);
+  lg.append(li('border-color:var(--req)','Requires'), li('border-color:var(--dep)','Relied on by'));
+  if (p) lg.append(li('border-color:var(--ink);border-top-width:2px','Named in this profile'));
+  lg.append(li('border-color:var(--ink-3);border-top-style:dashed','Supporting, non-gating'), el('span',{text:'Dashed box: not applicable'}));
+  store.set('sasdlc-x', JSON.stringify({mode:state.mode, profile:state.profile, cap:state.cap, traits:[...state.traits]}));
+  paint(); renderDetail();
+}
+const KIND = {precise_invariant:'precise invariant', authority_decision:'authority decision', bounded_observation:'bounded observation', semantic_judgment:'semantic judgment'};
+function depItem(e, otherId, color){
+  const st = edgeState(e);
+  const tag = st==='off' ? el('span',{class:'tag offstate',text:'not applicable here'}) : st==='named' ? el('span',{class:'tag on',text:'named in profile'}) : null;
+  return el('li',{class:st==='off'?'inactive':'',style:`--k:${e.kind==='supporting'?'var(--ink-3)':color}`},
+    el('div',{class:'head'}, el('button',{class:'linkbtn mono',onclick:()=>select(otherId)}, short(otherId)), el('span',{class:'tag',text:e.kind}), tag),
+    el('div',{class:'when',text:e.when}));
+}
+function renderDetail(){
+  const d = $('#detail'); d.innerHTML = '';
+  if (!state.sel){
+    d.append(el('div',{class:'eyebrow',text:'Nothing selected'}), el('h2',{text:'Select a control'}),
+      el('p',{text:'Hover to preview its dependencies; select to pin them here with their conditions. The list below works without the graph on a small screen.'}));
+    const ul = el('ul',{class:'deplist'});
+    [...DATA.controls].sort((a,b)=>b.prerequisite_of-a.prerequisite_of).forEach(c => ul.append(el('li',{class:applies(c)?'':'inactive',style:`--k:${domColor(c.domain)}`},
+      el('div',{class:'head'}, el('button',{class:'linkbtn mono',onclick:()=>select(c.id)}, c.short), el('span',{class:'muted',style:'font-size:14px',text:c.title})))));
+    d.append(ul); return;
+  }
+  const c = byId[state.sel], on = applies(c), p = curProfile();
+  const sec = (label, ...kids) => d.append(el('section',{}, el('div',{class:'eyebrow',text:label}), ...kids));
+  d.append(el('div',{class:'eyebrow',text:`${c.id} · ${c.domain} ${domById[c.domain].name}`}), el('h2',{text:c.title}),
+    el('div',{class:'tags'}, el('span',{class:'tag '+(on?'on':'offstate'),text:on?'applies to this workflow':'not applicable here'}),
+      el('span',{class:'tag',text:c.classification.replace('_',' ')}), el('span',{class:'tag',text:c.capabilities.join(' ')}), ...c.families.map(f=>el('span',{class:'tag',text:f}))));
+  if (p) sec(`${p.title} · recorded decision`, el('p',{text:p.decisions[c.id].rationale}));
+  sec('Objective', el('p',{text:c.objective}));
+  sec('Applies when', el('p',{text:c.applies_when}));
+  const reqs = DATA.edges.filter(e=>e.from===c.id), deps = DATA.edges.filter(e=>e.to===c.id);
+  const rl = el('ul',{class:'deplist'}); reqs.forEach(e=>rl.append(depItem(e,e.to,'var(--req)')));
+  const dl = el('ul',{class:'deplist'}); deps.forEach(e=>dl.append(depItem(e,e.from,'var(--dep)')));
+  sec(`Requires · ${reqs.length}`, reqs.length?rl:el('p',{class:'muted',text:'No outgoing dependencies.'}));
+  sec(`Relied on by · ${deps.length}`, deps.length?dl:el('p',{class:'muted',text:'Nothing depends on this control: it is where the others join.'}));
+  const invs = COMP.invariants.filter(i=>i.controls.includes(c.id)), scs = COMP.scenarios.filter(s=>s.controls.includes(c.id)), ccs = COMP.common_cause.filter(r=>r.controls.includes(c.id));
+  const w3 = el('div',{style:'display:flex;flex-direction:column;gap:6px;font-size:15px'});
+  if (invs.length) w3.append(el('div',{}, el('b',{text:'Invariants: '}), joinNodes(invs.map(i=>el('span',{title:i.requirement}, el('span',{class:'mono',text:i.id}), ' '+i.title)), '; ')));
+  if (scs.length) w3.append(el('div',{}, el('b',{text:`Scenarios (${scs.length}): `}), joinNodes(scs.map(s=>el('button',{class:'linkbtn mono',title:s.title,onclick:()=>{ showTab('sc'); selectScenario(s.id); }}, s.id)))));
+  if (ccs.length) w3.append(el('div',{}, el('b',{text:'Common-cause roots: '}), ccs.map(r=>r.root).join('; ')));
+  sec('Tested in Wave 3 composition', w3.childNodes.length ? w3 : el('p',{class:'muted',text:'Not named in an invariant, scenario or common-cause root.'}));
+  const pr = el('section',{}, el('div',{class:'eyebrow',text:'Predicates'}));
+  c.predicates.forEach(x => pr.append(el('p',{class:'pred'}, el('span',{class:'mono',text:`${x.id} · ${KIND[x.kind]||x.kind}  `}), x.condition))); d.append(pr);
+  const en = el('section',{}, el('div',{class:'eyebrow',text:'Enforcement points'}));
+  c.enforcement.forEach(x => en.append(el('p',{class:'pred'}, el('b',{text:x.boundary}), ' — ', x.transition))); d.append(en);
+  d.append(el('details',{}, el('summary',{text:'Statement, owner and failure behaviour'}), el('p',{style:'margin-top:8px',text:c.statement}),
+    el('p',{style:'margin-top:8px'}, el('b',{text:'Accountable: '}), c.accountable_owner), el('p',{style:'margin-top:8px'}, el('b',{text:'On failure: '}), c.failure)));
+}
+
+/* ---------------- Scenarios ---------------- */
+const sstate = { sel: COMP.scenarios[0]?.id, inv: null };
+function buildScenarios(){
+  const f = $('#invFilter');
+  const all = el('button',{class:'chip','data-i':'',onclick:()=>{ sstate.inv=null; renderScList(); }}, 'All');
+  f.append(all); COMP.invariants.forEach(i => f.append(el('button',{class:'chip','data-i':i.id,title:i.title,onclick:()=>{ sstate.inv=i.id; renderScList(); }}, i.id)));
+  renderScList();
+}
+function renderScList(){
+  document.querySelectorAll('#invFilter .chip').forEach(b => pressed(b, (b.dataset.i||null)===sstate.inv));
+  const ul = $('#scList'); ul.innerHTML = '';
+  COMP.scenarios.filter(s => !sstate.inv || s.invariants.includes(sstate.inv)).forEach(s => ul.append(el('li',{},
+    el('button',{class:'sc-item','data-s':s.id,'aria-pressed':String(s.id===sstate.sel),onclick:()=>selectScenario(s.id)}, el('span',{class:'mono',text:s.id}), el('span',{text:s.title})))));
+}
+function selectScenario(id){
+  sstate.sel = id; store.set('sasdlc-sc', id);
+  document.querySelectorAll('#scList .sc-item').forEach(b => pressed(b, b.dataset.s===id));
+  const s = COMP.scenarios.find(x=>x.id===id), st = $('#story'); st.innerHTML = '';
+  st.append(el('div',{}, el('div',{class:'eyebrow',text:`${s.id} · ${s.class}`}), el('h2',{text:s.title}), el('p',{style:'margin:6px 0 0;color:var(--ink-2)',text:s.objective})));
+  st.append(el('div',{class:'tags'}, ...s.invariants.map(i=>el('span',{class:'tag',title:invById[i].requirement,text:`${i} ${invById[i].title}`})),
+    el('span',{class:'tag',text:s.mutant.classification.replace('_',' ').toLowerCase()})));
+  const lane = (label, color, ...kids) => el('div',{class:'lane',style:`--lc:${color}`}, el('div',{class:'eyebrow',text:label}), ...kids);
+  const sat = el('div',{style:'display:flex;flex-direction:column;gap:6px'}); s.satisfied.forEach(x => sat.append(el('p',{}, ctrlLink(x.control), ' ', el('span',{class:'muted',text:x.scope}))));
+  const steps = el('ol',{class:'steps'}); s.path.forEach(x => steps.append(el('li',{}, el('span',{text:x.transition}), el('small',{text:x.boundary}))));
+  st.append(el('div',{class:'strip'},
+    lane('1 · Valid start', 'var(--ink-3)', el('p',{text:s.initial}), el('div',{class:'eyebrow',style:'margin-top:4px',text:'Satisfied for their scope'}), sat),
+    lane('2 · Attack path', 'var(--req)', steps),
+    lane('3 · Assumption attacked', 'var(--req)', el('p',{text:s.assumption})),
+    lane('4 · Joined design blocks', 'var(--dep)', el('p',{text:s.block})),
+    lane('5 · Residual', 'var(--ink-3)', el('p',{text:s.residual}))));
+  const t = el('table',{}, el('tr',{}, el('th',{text:'Predicate'}), el('th',{text:'Evidence'}), el('th',{text:'Witness'})));
+  const predCtl = pid => DATA.controls.find(c=>c.predicates.some(p=>p.id===pid))?.id;
+  s.requirements.forEach(r => t.append(el('tr',{}, el('td',{}, el('button',{class:'linkbtn mono',onclick:()=>{ showTab('ex'); select(predCtl(r.predicate)); }}, r.predicate)), el('td',{class:'mono',text:r.evidence}), el('td',{text:r.witness}))));
+  st.append(el('section',{}, el('div',{class:'eyebrow',style:'margin-bottom:6px',text:'What the joined design must establish'}), el('div',{class:'reqtable'}, t)));
+  st.append(el('div',{class:'strip'},
+    lane('Weakened deployment', 'var(--req)', el('p',{}, el('b',{text:'Weakened: '}), s.mutant.weakened), el('p',{}, el('b',{text:'Then: '}), s.mutant.effect),
+      el('p',{class:'muted',style:'font-size:13px',text:`Decisive failure: ${s.mutant.classification.replace('_',' ').toLowerCase()}`})),
+    lane('Common cause', 'var(--ink-3)', el('p',{text:s.common_cause||'—'})),
+    lane('Controls involved', 'var(--dep)', el('p',{}, joinNodes(s.controls.map(c=>ctrlLink(c))))) ));
+  const invs = el('section',{}, el('div',{class:'eyebrow',text:'Invariants under test'}));
+  s.invariants.forEach(i => invs.append(el('p',{class:'inv',style:'margin-top:6px'}, el('b',{text:`${i} ${invById[i].title}. `}), invById[i].requirement)));
+  st.append(invs);
+  const I = COMP.interpretation;
+  if (I && Object.keys(I).length) st.append(el('div',{class:'caveat'}, el('div',{class:'eyebrow',text:'How to read these scenarios'}), ...Object.values(I).map(v=>el('span',{text:v}))));
+}
+
+/* ---------------- Boot ---------------- */
+buildBoard(); selectMap({kind:'record'});
+buildControls(); buildGraph(); buildScenarios();
+let saved = null; try { saved = JSON.parse(store.get('sasdlc-x')||'null'); } catch {}
+if (saved && saved.mode==='custom'){ state.mode='custom'; state.cap=saved.cap||'A3'; state.traits=new Set(saved.traits||[]); syncTraits(); update(); }
+else useProfile(saved && profById[saved.profile] ? saved.profile : DATA.profiles[0].id);
+const savedSel = store.get('sasdlc-sel'); if (savedSel && byId[savedSel]) select(savedSel);
+const savedSc = store.get('sasdlc-sc'); selectScenario(COMP.scenarios.some(s=>s.id===savedSc) ? savedSc : COMP.scenarios[0].id);
+const hash = location.hash.slice(1);
+showTab(hash==='explorer' ? 'ex' : hash==='scenarios' ? 'sc' : hash==='map' ? 'map' : (store.get('sasdlc-tab')||'map'));
+</script>
