@@ -1,3 +1,40 @@
-# Placeholder
+# SASDLC Atlas
 
-Reserved for v0.1 research and implementation material.
+Atlas is an interactive reading view over repository **v0.2**, whose Architecture
+**v0.1** and Normative Control Catalog **v0.1** remain frozen. It provides:
+
+- A framework map covering domains, lifecycle, capability and assurance.
+- A dependency explorer with four worked profiles and a custom workflow view.
+- Constructed Wave 3 attack scenarios, filterable by composition invariant.
+
+Atlas is a navigation aid. Profiles and custom toggles do not decide actual
+deployment applicability or establish assurance. No hosted website is configured.
+
+## Generate and view
+
+From the repository root, complete the [Python setup](../docs/DEVELOPMENT.md#setup).
+Then generate HTML and JSON into a temporary directory, outside tracked sources:
+
+```bash
+python controls/validation/render_graph.py --out-dir /tmp/sasdlc-atlas
+python -m http.server 8000 --bind 127.0.0.1 --directory /tmp/sasdlc-atlas
+```
+
+Open [the local Atlas](http://127.0.0.1:8000/explorer.html) while the server is
+running. Stop it with Ctrl+C. You can also open the generated `explorer.html`
+directly in a browser. Use a different output directory if `/tmp` is unavailable.
+
+The generated page embeds its data; it does not fetch the catalog at runtime.
+Its optional Google Fonts stylesheet makes external requests; system fallback
+fonts work offline. Browser tests block those font requests. Regenerate after
+changing source data or the template: generated pages are snapshots, and display
+the source commit rather than updating automatically.
+
+## Test and contribute
+
+[Development instructions](../docs/DEVELOPMENT.md#validation) describe component
+checks and Chromium smoke tests. Renderer tests live in
+`controls/validation/test_render_graph.py`; interaction tests live in
+`tests/browser/test_atlas_browser.py`. Source data remains in the canonical
+framework, catalog, profiles and composition documents. Do not edit frozen
+requirements to change a navigation view.
