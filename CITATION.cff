@@ -5,7 +5,7 @@ authors:
   - family-names: Kouhia
     given-names: Ari
 version: '0.2'
-repository-code: 'https://github.com/sirgary82/secure-agentic-sdlc'
+repository-code: 'https://github.com/sirgary82/secure-agentic-sdlc-publication'
 license:
   - CC-BY-4.0
   - Apache-2.0

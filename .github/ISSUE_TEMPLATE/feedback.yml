@@ -7,7 +7,7 @@ body:
       value: |
         First-time readers are welcome. You do not need a proposed fix or a full assessment.
         Do not include secrets, customer material or exploitable vulnerability details.
-        For confidential concerns, read [SECURITY.md](https://github.com/sirgary82/secure-agentic-sdlc/blob/main/SECURITY.md).
+        For confidential concerns, read [SECURITY.md](https://github.com/sirgary82/secure-agentic-sdlc-publication/blob/main/SECURITY.md).
   - type: textarea
     id: feedback
     attributes:

@@ -9,9 +9,9 @@ from developers, security reviewers, platform teams, researchers and first-time
 readers. Tell us where you got stuck, which assumption does not fit your work,
 or what a concrete example helped you understand.
 
-- [Feedback or question](https://github.com/sirgary82/secure-agentic-sdlc/issues/new?template=feedback.yml): reading experience, terminology, missing examples and adoption questions.
-- [Framework finding](https://github.com/sirgary82/secure-agentic-sdlc/issues/new?template=framework-finding.yml): a specific claim, control, dependency or counterexample that needs review.
-- [Tooling bug](https://github.com/sirgary82/secure-agentic-sdlc/issues/new?template=tooling-bug.yml): Atlas, validators, setup or CI problems.
+- [Feedback or question](https://github.com/sirgary82/secure-agentic-sdlc-publication/issues/new?template=feedback.yml): reading experience, terminology, missing examples and adoption questions.
+- [Framework finding](https://github.com/sirgary82/secure-agentic-sdlc-publication/issues/new?template=framework-finding.yml): a specific claim, control, dependency or counterexample that needs review.
+- [Tooling bug](https://github.com/sirgary82/secure-agentic-sdlc-publication/issues/new?template=tooling-bug.yml): Atlas, validators, setup or CI problems.
 
 Search existing issues first when practical. One topic per issue helps discussion.
 Uncertain findings are welcome; distinguish what you observed from what you infer.

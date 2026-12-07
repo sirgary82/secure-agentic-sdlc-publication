@@ -60,7 +60,7 @@ exact replay of redacted original bytes. Use the private original bundle for
 exact historical verification, and the manifest plus current checks for the
 sanitized counterpart. No original private objects are needed by public CI.
 
-## Remote retention and public-launch hold
+## Remote retention in the original repository
 
 Replacing ordinary branches does not erase GitHub's read-only pull-request refs,
 cached commit views, old workflow logs/artifacts or copies in other clones.
@@ -73,7 +73,21 @@ The original private recovery copy must never be pushed back into sanitized
 history. Existing clones need a fresh checkout or careful migration; merging an
 old branch would reintroduce the removed identity/path information.
 
-Repository visibility and Atlas deployment remain private/off pending a later
-explicit public-launch decision and verification of provider-retained history.
+## Separate private publication candidate
+
+The owner selected a separate standalone repository,
+`sirgary82/secure-agentic-sdlc-publication`, for future publication. Only the nine
+sanitized ordinary heads are copied; original PR refs, replace refs, backups,
+workflow artifacts and recovery data are excluded. This is not a GitHub fork.
+
+The sanitized history and this manifest are preserved unchanged. Current
+operational links point to the publication candidate; historical records keep
+their original project URLs and IDs as provenance. CI resolves the recorded
+historical IDs through the same pinned manifest and frozen-content checks.
+
+Keep both repositories private for now. A later public launch must verify the
+publication repo's own refs and objects rather than assuming a branch rewrite
+purged the original provider. The original repository and recovery bundle remain
+private even if the separate publication candidate is later opened.
 
 Reference: [GitHub sensitive-data removal guidance](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository).

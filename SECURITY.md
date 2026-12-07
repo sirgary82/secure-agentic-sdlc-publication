@@ -6,7 +6,7 @@ Do not put exploitable vulnerability details, secrets, customer information or
 private assessment data in public issues, PRs or discussion threads.
 
 Use **Security → Advisories → Report a vulnerability** on
-[this repository](https://github.com/sirgary82/secure-agentic-sdlc/security/advisories)
+[this repository](https://github.com/sirgary82/secure-agentic-sdlc-publication/security/advisories)
 when GitHub private vulnerability reporting is enabled. The public-launch
 procedure requires enabling and checking this route. During private release
 preparation that public reporting route is not yet available. If the button is
@@ -22,7 +22,7 @@ response time, embargo duration, support contract or bug-bounty program.
 ## Framework feedback versus a vulnerability
 
 Ordinary wording questions, bounded synthetic counterexamples and missing
-examples can use the [framework finding form](https://github.com/sirgary82/secure-agentic-sdlc/issues/new?template=framework-finding.yml).
+examples can use the [framework finding form](https://github.com/sirgary82/secure-agentic-sdlc-publication/issues/new?template=framework-finding.yml).
 If the finding exposes a real exploitable weakness or private implementation
 details, start with the confidential route instead.
 

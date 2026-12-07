@@ -8,7 +8,7 @@ copyright ownership to the maintainer.
 ## Suggested credit
 
 > Based on the Secure Agentic SDLC Framework by Ari Kouhia (@sirgary82),
-> https://github.com/sirgary82/secure-agentic-sdlc, repository v0.2
+> https://github.com/sirgary82/secure-agentic-sdlc-publication, repository v0.2
 > (include the exact tag or commit used). Framework content licensed under
 > CC BY 4.0: https://creativecommons.org/licenses/by/4.0/.
 > Changes: describe your adaptations, or state that the material is unchanged.

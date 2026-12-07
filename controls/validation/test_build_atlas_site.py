@@ -36,6 +36,8 @@ class AtlasSiteTests(unittest.TestCase):
         self.assertNotIn(site.rg.PLACEHOLDER, html)
         self.assertIn('href="versions/"', html)
         self.assertIn(self.git("rev-parse", "HEAD"), html)
+        self.assertIn('href="https://github.com/sirgary82/secure-agentic-sdlc-publication/issues/new?template=feedback.yml"', html)
+        self.assertIn('href="https://github.com/sirgary82/secure-agentic-sdlc-publication/tree/', html)
         self.assertTrue((self.out / ".nojekyll").exists())
         self.assertTrue((self.out / "licenses/Apache-2.0.txt").is_file())
         self.assertTrue((self.out / "licenses/CC-BY-4.0.txt").is_file())

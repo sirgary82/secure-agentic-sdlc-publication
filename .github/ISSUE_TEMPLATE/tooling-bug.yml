@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         Use synthetic inputs and sanitized logs. Do not attach real credentials or assessment data.
-        For exploitable weaknesses, follow [SECURITY.md](https://github.com/sirgary82/secure-agentic-sdlc/blob/main/SECURITY.md).
+        For exploitable weaknesses, follow [SECURITY.md](https://github.com/sirgary82/secure-agentic-sdlc-publication/blob/main/SECURITY.md).
   - type: input
     id: environment
     attributes:

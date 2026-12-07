@@ -3,6 +3,18 @@
 This operator guide prepares repository v0.2 for wider review. It does not
 record that visibility changed, a tag was created, or a release/site was published.
 
+## Repository roles
+
+The publication candidate is **`sirgary82/secure-agentic-sdlc-publication`**. It is
+a standalone private repository seeded only from the sanitized ordinary branch
+heads, not a GitHub fork or a mirror of the original provider refs.
+
+The original **`sirgary82/secure-agentic-sdlc`** remains private with its retained
+PR records and recovery provenance. Do not change the original's visibility or
+copy its PR refs, caches or private recovery bundle into the publication repo.
+Historical documents intentionally retain their original IDs and project URLs;
+use the checked privacy-provenance map to locate sanitized counterparts here.
+
 The project packages frozen Architecture v0.1 and Catalog v0.1, worked profiles,
 synthetic validation, draft validators and Atlas. Public feedback can improve
 explanation, tools and assessment usability, and challenge the baseline through
@@ -27,14 +39,16 @@ Before changing visibility:
       A recognizable-credential pattern scan is useful but not a full audit.
 - [ ] Verify frozen source hashes are unchanged and any path-only privacy
       redactions to historical evidence have original/sanitized digest records.
-- [ ] Complete the [privacy migration checks](PRIVACY-MIGRATION.md), including
-      provider-retained PR refs and cached objects; branch rewrites alone do not
-      prove that old private information is gone from GitHub.
+- [ ] Complete the [privacy migration checks](PRIVACY-MIGRATION.md) for this
+      standalone publication repo: sanitized heads only, no inherited PR refs,
+      and no original private commit objects. Keep the original repo private;
+      its provider-retained history is not part of this publication candidate.
 - [ ] Obtain the owner's final approval to expose this repository and its history.
 
 At activation:
 
-1. Make the existing repository public after final approval.
+1. Make only `secure-agentic-sdlc-publication` public after final approval.
+   Keep the original `secure-agentic-sdlc` private.
 2. Keep Issues enabled. Enable GitHub private vulnerability reporting and check
    **Security → Advisories → Report a vulnerability** before inviting reports.
    Check issue forms, security-policy links and the PR template through GitHub.
@@ -43,7 +57,7 @@ At activation:
 4. Run **Validate framework and Atlas** on `main`. Successful validation packages
    the site. Deployment runs only for a public repository and a non-PR event,
    after checks pass and while the source is still the current main commit.
-5. Verify [the Atlas URL](https://sirgary82.github.io/secure-agentic-sdlc/): map,
+5. Verify [the Atlas URL](https://sirgary82.github.io/secure-agentic-sdlc-publication/): map,
    profiles/custom workflow, filters, source, attribution, feedback and version
    links. Change wording that calls the URL planned after it is verified live.
 6. Set the GitHub description to `Secure Agentic SDLC: framework, control catalog

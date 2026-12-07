@@ -16,7 +16,7 @@ import tempfile
 import render_graph as rg
 
 
-REPO = "https://github.com/sirgary82/secure-agentic-sdlc"
+REPO = "https://github.com/sirgary82/secure-agentic-sdlc-publication"
 RELEASE_TAG = re.compile(r"v[0-9]+\.[0-9]+(?:\.[0-9]+)?(?:-[A-Za-z0-9.-]+)?\Z")
 
 

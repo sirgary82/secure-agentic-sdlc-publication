@@ -13,7 +13,7 @@ deployment applicability or establish assurance.
 ## Hosted Atlas
 
 The prepared URL is
-[sirgary82.github.io/secure-agentic-sdlc](https://sirgary82.github.io/secure-agentic-sdlc/).
+[sirgary82.github.io/secure-agentic-sdlc-publication](https://sirgary82.github.io/secure-agentic-sdlc-publication/).
 It becomes live after [public-launch activation](../docs/PUBLIC-RELEASE.md#launch-sequence).
 Until then, use local preview below.
 

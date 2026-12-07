@@ -44,18 +44,23 @@ The human-readable catalog is the normal reading surface. The [normative YAML](c
 
 ## Help review and improve the framework
 
+This is the **private publication candidate** at
+`sirgary82/secure-agentic-sdlc-publication`. It preserves the sanitized project
+history and checked validation provenance. The original repository remains
+private; see [repository roles and launch checks](docs/PUBLIC-RELEASE.md#repository-roles).
+
 This project is being prepared for wider public feedback. We welcome developers,
 platform teams, security practitioners, researchers and first-time readers.
 Contribute a question, confusing passage, synthetic counterexample, tooling bug
 or experience report; a pull request is not required.
 
 Start with [how to contribute](CONTRIBUTING.md), or open a
-[feedback issue](https://github.com/sirgary82/secure-agentic-sdlc/issues/new?template=feedback.yml).
+[feedback issue](https://github.com/sirgary82/secure-agentic-sdlc-publication/issues/new?template=feedback.yml).
 Concrete feedback is especially useful on assessment authoring, L3 fault
 scenarios, settlement guidance and example clarity. See [governance](GOVERNANCE.md),
 [community guidelines](CODE_OF_CONDUCT.md) and [confidential reporting](SECURITY.md).
 
-The planned [hosted Atlas](https://sirgary82.github.io/secure-agentic-sdlc/) will
+The planned [hosted Atlas](https://sirgary82.github.io/secure-agentic-sdlc-publication/) will
 replace temporary artifact links after GitHub Pages activation at public launch.
 Checked main updates and compatible version tags rebuild it automatically.
 See the [Atlas guide](site/README.md) and [public-launch guide](docs/PUBLIC-RELEASE.md).
