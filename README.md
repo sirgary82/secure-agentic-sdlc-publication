@@ -11,8 +11,8 @@ The framework connects **threats → security properties → enforcement → evi
 **Version guide:** v0.2 is the repository's framework/research version. Architecture
 v0.1 and Normative Control Catalog v0.1 are separately versioned, frozen
 components; their v0.1 labels are intentional. Historical freeze records retain
-the status at their milestone. Use `main` for the current repository view. This
-version label does not assert that a GitHub Release or version tag was published.
+the status at their milestone. Use `main` for the current repository view.
+GitHub tags and Releases are listed separately from these component versions.
 
 | Component | Current state |
 |---|---|
@@ -44,10 +44,6 @@ The human-readable catalog is the normal reading surface. The [normative YAML](c
 
 ## Help review and improve the framework
 
-This is the **public review repository** for Secure Agentic SDLC. It preserves
-the sanitized project history and checked validation provenance. The original
-repository remains private; see [repository roles and launch checks](docs/PUBLIC-RELEASE.md#repository-roles).
-
 The project is open for public feedback. We welcome developers,
 platform teams, security practitioners, researchers and first-time readers.
 Contribute a question, confusing passage, synthetic counterexample, tooling bug
@@ -59,11 +55,9 @@ Concrete feedback is especially useful on assessment authoring, L3 fault
 scenarios, settlement guidance and example clarity. See [governance](GOVERNANCE.md),
 [community guidelines](CODE_OF_CONDUCT.md) and [confidential reporting](SECURITY.md).
 
-The planned [hosted Atlas](https://sirgary82.github.io/secure-agentic-sdlc-publication/) will
-replace temporary artifact links once GitHub Pages is activated. Until then,
-use the local preview instructions. After activation, checked main updates and
-compatible version tags rebuild it automatically.
-See the [Atlas guide](site/README.md) and [public-launch guide](docs/PUBLIC-RELEASE.md).
+Explore Atlas using the [local preview instructions](site/README.md).
+A [hosted version](https://sirgary82.github.io/secure-agentic-sdlc-publication/)
+is planned but is not live yet.
 
 Original framework by **Ari Kouhia (@sirgary82)**. Framework/docs/structured
 content: **CC BY 4.0**; software/tooling: **Apache-2.0**. Both allow commercial

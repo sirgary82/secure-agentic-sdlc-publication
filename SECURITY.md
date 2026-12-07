@@ -5,14 +5,8 @@
 Do not put exploitable vulnerability details, secrets, customer information or
 private assessment data in public issues, PRs or discussion threads.
 
-Use **Security → Advisories → Report a vulnerability** on
-[this repository](https://github.com/sirgary82/secure-agentic-sdlc-publication/security/advisories)
-when GitHub private vulnerability reporting is enabled. The public-launch
-procedure requires enabling and checking this route. During private release
-preparation that public reporting route is not yet available. If the button is
-unavailable, open only a neutral request for a private reporting channel, without
-technical details or sensitive information; wait for a private route before
-sharing the report. Do not use a tooling bug form as a substitute.
+Report confidential findings through [GitHub private vulnerability reporting](https://github.com/sirgary82/secure-agentic-sdlc-publication/security/advisories/new).
+You can also find this under **Security → Advisories → Report a vulnerability**.
 
 Include the affected revision/component, minimal safe reproduction, impact and
 any workaround you know. Use synthetic data wherever possible. The maintainer

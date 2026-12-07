@@ -36,7 +36,13 @@ This repository is evidence-led. Proposed control additions or revisions should 
 
 Use primary sources where practical. Keep vendor examples as implementation evidence, not universal requirements. Clearly label inference. Avoid copying source wording when a generalized control can be stated independently.
 
-The completed Wave 3 work retains the frozen controls and schema. Record proposed control/schema corrections separately under `research/change-proposals/`; do not merge them without explicit human approval. Changes to the frozen architecture require an explicit architecture-change proposal and decision under the [constitution](FRAMEWORK.md#architecture-change-rule). Open questions and contradictions remain useful inputs to that process. Preserve accepted IDs, golden examples and research history. Record source facts, framework inference and normative decisions separately. A new property requires a granularity decision and adversarial review; a new vendor example does not by itself justify a new control.
+Architecture v0.1, the controls and their schemas are frozen. Propose control
+or schema changes under `research/change-proposals/` and architecture changes
+under `research/architecture-change-proposals/`. Include supporting evidence
+and follow the explicit human decision process in the
+[constitution](FRAMEWORK.md#architecture-change-rule).
+Keep proposed changes separate from accepted requirements, and preserve accepted
+IDs, golden examples and historical evidence.
 
 For a concrete finding, include the exact reference and revision, the scenario,
 expected versus actual interpretation, and why existing requirements do not

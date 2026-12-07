@@ -12,10 +12,9 @@ deployment applicability or establish assurance.
 
 ## Hosted Atlas
 
-The prepared URL is
+The planned hosted URL is
 [sirgary82.github.io/secure-agentic-sdlc-publication](https://sirgary82.github.io/secure-agentic-sdlc-publication/).
-It becomes live after [public-launch activation](../docs/PUBLIC-RELEASE.md#launch-sequence).
-Until then, use local preview below.
+The site is not live yet. Use local preview below.
 
 Publishing remains off until Pages is configured and the Actions repository
 variable `ATLAS_PAGES_ENABLED` is set to `true`. After activation, checked pushes
