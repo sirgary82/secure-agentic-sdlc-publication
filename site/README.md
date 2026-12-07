@@ -17,7 +17,9 @@ The prepared URL is
 It becomes live after [public-launch activation](../docs/PUBLIC-RELEASE.md#launch-sequence).
 Until then, use local preview below.
 
-After activation, checked pushes to `main` update the latest view automatically.
+Publishing remains off until Pages is configured and the Actions repository
+variable `ATLAS_PAGES_ENABLED` is set to `true`. After activation, checked pushes
+to `main` update the latest view automatically.
 Compatible version tags rebuild `versions/` with tagged data snapshots using
 the current navigation renderer and exact source-commit links. Pull requests
 never deploy, and superseded builds cannot replace current main. Hosted pages

@@ -55,13 +55,13 @@ jobs:
           python controls/validation/build_atlas_site.py --out-dir _site
           echo "source_commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Upload the checked Pages site
-        if: github.event_name != 'pull_request' && github.event.repository.private == false
+        if: github.event_name != 'pull_request' && github.event.repository.private == false && vars.ATLAS_PAGES_ENABLED == 'true'
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
           path: _site
 
   deploy-atlas:
-    if: github.event_name != 'pull_request' && github.event.repository.private == false
+    if: github.event_name != 'pull_request' && github.event.repository.private == false && vars.ATLAS_PAGES_ENABLED == 'true'
     needs: validate
     runs-on: ubuntu-24.04
     timeout-minutes: 10
