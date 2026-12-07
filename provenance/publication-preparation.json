@@ -1,0 +1,51 @@
+{
+  "format": "sasdlc-private-publication-preparation-1",
+  "date": "2026-12-07",
+  "publication_repository": "https://github.com/sirgary82/secure-agentic-sdlc-publication",
+  "visibility_at_preparation": "private",
+  "standalone_not_fork": true,
+  "original_repository_remains_private": "https://github.com/sirgary82/secure-agentic-sdlc",
+  "validated_code_commit": "9195cd18700c9b361c0e683735440da913c733e1",
+  "source_sanitized_main": "b5d8f82f23936f137cd7ee8f6359d5133328c79e",
+  "remote_object_audit": {
+    "ordinary_heads": 9,
+    "pull_refs": 0,
+    "replace_refs": 0,
+    "reachable_commits": 73,
+    "original_private_commits_present": 0,
+    "original_redacted_blobs_present": 0,
+    "mapped_sanitized_commits_present": 71,
+    "protected_files_unchanged": 15,
+    "source_main_retained": "b5d8f82f23936f137cd7ee8f6359d5133328c79e",
+    "publication_main": "9195cd18700c9b361c0e683735440da913c733e1",
+    "private_values_in_all_stored_objects": 0
+  },
+  "api_boundary_samples": [
+    {
+      "object": "sanitized-main",
+      "status": 200
+    },
+    {
+      "object": "original-main",
+      "status": 404
+    },
+    {
+      "object": "original-root",
+      "status": 404
+    },
+    {
+      "object": "original-redacted-blob",
+      "status": 404
+    }
+  ],
+  "validation": {
+    "ci_url": "https://github.com/sirgary82/secure-agentic-sdlc-publication/actions/runs/47903248793",
+    "ci_conclusion": "success",
+    "component_tests_passed": 115,
+    "chromium_tests_passed": 8,
+    "freeze_checks_passed": 31,
+    "provenance_map_sha256": "46e7eca74e44516ec8789d0df03bce1f01d7523111aca8c8b8f2a2a2188fcfd2",
+    "pages_deployment": "skipped"
+  },
+  "scope": "Preparation evidence for the validated code commit. This forward commit adds the record only. Neither repository nor Atlas has been made public. Public launch requires a later explicit owner decision."
+}
