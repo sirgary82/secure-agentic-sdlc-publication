@@ -1,0 +1,35 @@
+name: Tooling bug
+description: Report a reproducible Atlas, validator, installation or CI problem.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use synthetic inputs and sanitized logs. Do not attach real credentials or assessment data.
+        For exploitable weaknesses, follow [SECURITY.md](https://github.com/sirgary82/secure-agentic-sdlc/blob/main/SECURITY.md).
+  - type: input
+    id: environment
+    attributes:
+      label: Revision and environment
+      description: Commit/tag or hosted Atlas URL, operating system, Python version and browser where relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include the exact command or interaction and minimal synthetic inputs.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual result
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized output (optional)
+      render: text

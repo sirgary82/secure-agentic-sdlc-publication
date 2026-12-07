@@ -2,9 +2,14 @@
 from __future__ import annotations
 
 import importlib.util
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import re
+import subprocess
+import sys
 import tempfile
+from threading import Thread
 import unittest
 
 from playwright.sync_api import expect, sync_playwright
@@ -24,6 +29,19 @@ class AtlasBrowserTests(unittest.TestCase):
         result = renderer.render(renderer.DEFAULT_CATALOG, renderer.DEFAULT_INDEX,
                                  renderer.DEFAULT_TEMPLATE, Path(cls.temp.name))
         cls.url = Path(result["explorer"]).as_uri()
+        cls.package = Path(cls.temp.name) / "project"
+        subprocess.run([sys.executable, str(ROOT / "controls/validation/build_atlas_site.py"),
+                        "--out-dir", str(cls.package)], check=True, capture_output=True)
+        class QuietHandler(SimpleHTTPRequestHandler):
+            def log_message(self, format, *args):
+                pass
+        cls.server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=cls.temp.name))
+        cls.server_thread = Thread(target=cls.server.serve_forever, daemon=True)
+        cls.server_thread.start()
+        cls.addClassCleanup(cls.server_thread.join)
+        cls.addClassCleanup(cls.server.server_close)
+        cls.addClassCleanup(cls.server.shutdown)
+        cls.package_url = f"http://127.0.0.1:{cls.server.server_port}/project/"
         cls.playwright = sync_playwright().start()
         cls.addClassCleanup(cls.playwright.stop)
         cls.browser = cls.playwright.chromium.launch()
@@ -43,6 +61,14 @@ class AtlasBrowserTests(unittest.TestCase):
 
     def scenarios(self):
         self.page.get_by_role("tab", name="Attack scenarios").click()
+
+    def test_pages_package_has_attribution_and_working_relative_version_navigation(self):
+        self.page.goto(self.package_url)
+        expect(self.page.locator("footer")).to_contain_text("Ari Kouhia (@sirgary82)")
+        self.page.get_by_role("link", name="Versions", exact=True).click()
+        expect(self.page.get_by_role("heading", name="SASDLC Atlas versions")).to_be_visible()
+        self.page.get_by_role("link", name="Latest Atlas", exact=True).click()
+        expect(self.page.get_by_role("tab", name="Framework map")).to_be_visible()
 
     def test_filter_selects_a_matching_story_when_previous_selection_is_excluded(self):
         self.scenarios()
