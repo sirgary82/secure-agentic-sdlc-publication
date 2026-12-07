@@ -5,12 +5,15 @@ from __future__ import annotations
 import hashlib
 import json
 import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "controls/validation"))
+from history_provenance import resolve_revision
 FREEZE_PATH = ROOT / "controls/catalog-freeze.yaml"
 FREEZE_COMMIT = "5258fdd43110ebb9a43c8e8e47e6bc58fb925f3c"
 EXPECTED_PHASE0_HASHES = {
@@ -29,7 +32,7 @@ def canonical_record_hash(record: dict[str, Any]) -> str:
 
 
 def git_blob(commit: str, path: str) -> bytes:
-    return subprocess.check_output(["git", "show", f"{commit}:{path}"], cwd=ROOT)
+    return subprocess.check_output(["git", "show", f"{resolve_revision(ROOT, commit)}:{path}"], cwd=ROOT)
 
 
 def verify() -> dict[str, Any]:
@@ -85,6 +88,8 @@ def verify() -> dict[str, Any]:
     return {
         "verifier": "wave3-phase0-snapshot-1",
         "approved_source_commit": commit,
+        "resolved_approved_source_commit": resolve_revision(ROOT, commit),
+        "resolved_freeze_commit": resolve_revision(ROOT, FREEZE_COMMIT),
         "freeze_manifest": "controls/catalog-freeze.yaml",
         "checks": checks,
         "summary": {"file_checks": sum(c["kind"] == "frozen_file" for c in checks),

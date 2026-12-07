@@ -9,6 +9,7 @@ import tempfile
 import unittest
 
 import build_atlas_site as site
+from history_provenance import resolve_revision
 
 
 class AtlasSiteTests(unittest.TestCase):
@@ -19,6 +20,8 @@ class AtlasSiteTests(unittest.TestCase):
         self.repo = self.base / "repo"
         subprocess.run(["git", "clone", "--quiet", "--shared", "--no-tags", str(site.rg.ROOT), str(self.repo)], check=True)
         shutil.copytree(site.rg.ROOT / "LICENSES", self.repo / "LICENSES", dirs_exist_ok=True)
+        if (site.rg.ROOT / "provenance").exists():
+            shutil.copytree(site.rg.ROOT / "provenance", self.repo / "provenance", dirs_exist_ok=True)
         for name in ["LICENSE", "NOTICE"]:
             shutil.copyfile(site.rg.ROOT / name, self.repo / name)
         self.out = self.base / "public"
@@ -52,7 +55,7 @@ class AtlasSiteTests(unittest.TestCase):
         self.assertIn('href="v0.2/index.html"', (self.out / "versions/index.html").read_text())
 
     def test_pre_atlas_tags_are_listed_as_unavailable_instead_of_failing(self):
-        self.git("tag", "v0.1", "68bac1543911dcaafe782852d9f0bb1ae6857bb1")
+        self.git("tag", "v0.1", resolve_revision(self.repo, "68bac1543911dcaafe782852d9f0bb1ae6857bb1"))
         result = site.build_site(self.repo, self.out)
         self.assertEqual(result["versions"], [])
         self.assertEqual(result["skipped_versions"][0]["tag"], "v0.1")

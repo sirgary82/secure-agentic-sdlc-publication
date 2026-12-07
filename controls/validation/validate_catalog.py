@@ -18,6 +18,8 @@ from urllib.parse import unquote, urlsplit, urlunsplit
 import yaml
 from jsonschema import Draft202012Validator, FormatChecker
 
+from history_provenance import resolve_revision
+
 ROOT = Path(__file__).resolve().parents[2]
 CONTROL_SCHEMA = ROOT / "controls/control-schema.yaml"
 DEFAULT_INDEX = ROOT / "controls/catalog-index.yaml"
@@ -73,11 +75,11 @@ def norm_url(value: str) -> str:
 
 
 def git_blob(revision: str, path: str) -> bytes:
-    return subprocess.check_output(["git", "show", f"{revision}:{path}"], cwd=ROOT)
+    return subprocess.check_output(["git", "show", f"{resolve_revision(ROOT, revision)}:{path}"], cwd=ROOT)
 
 
 def tree_blobs(revision: str) -> dict[str, bytes]:
-    raw = subprocess.check_output(["git", "ls-tree", "-r", "-z", "--full-tree", revision], cwd=ROOT)
+    raw = subprocess.check_output(["git", "ls-tree", "-r", "-z", "--full-tree", resolve_revision(ROOT, revision)], cwd=ROOT)
     result = {}
     for item in raw.split(b"\0"):
         if not item:

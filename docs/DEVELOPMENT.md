@@ -54,6 +54,11 @@ regenerating them to make a digest pass. See the
 These checks establish structural consistency and bounded synthetic results,
 not deployment security or an assurance verdict.
 
+The [privacy history migration](PRIVACY-MIGRATION.md) preserves original evidence
+IDs and resolves their sanitized counterparts explicitly. `scripts/check.py`
+verifies that map and the unchanged protected hashes before component checks.
+For raw Git lookups of old recorded IDs, use the resolver documented there.
+
 ## Chromium interaction tests
 
 Install the extra, pinned test dependencies and matching browser:

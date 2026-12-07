@@ -8,6 +8,7 @@ import importlib.util
 import json
 import re
 import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 from urllib.parse import unquote, urlsplit
@@ -16,6 +17,8 @@ import yaml
 from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "controls/validation"))
+from history_provenance import resolve_revision
 APPROVED_SOURCE_COMMIT = "68bac1543911dcaafe782852d9f0bb1ae6857bb1"
 FREEZE_COMMIT = "5258fdd43110ebb9a43c8e8e47e6bc58fb925f3c"
 PHASE0_SNAPSHOT_SHA256 = {
@@ -588,7 +591,7 @@ def _check_freeze(root: Path, check_git: bool) -> tuple[list[str], list[str]]:
         errors.append("catalog-freeze manifest differs from the exact Phase 0 snapshot")
     if check_git:
         try:
-            phase0_freeze = subprocess.check_output(["git", "show", f"{FREEZE_COMMIT}:controls/catalog-freeze.yaml"], cwd=root)
+            phase0_freeze = subprocess.check_output(["git", "show", f"{resolve_revision(root, FREEZE_COMMIT)}:controls/catalog-freeze.yaml"], cwd=root)
             if digest(phase0_freeze) != pinned_freeze_hash:
                 errors.append("pinned catalog-freeze digest does not match Phase 0 commit")
         except subprocess.CalledProcessError:
@@ -620,7 +623,7 @@ def _check_freeze(root: Path, check_git: bool) -> tuple[list[str], list[str]]:
             rel = entry["path"]
             if check_git:
                 try:
-                    approved = subprocess.check_output(["git", "show", f"{APPROVED_SOURCE_COMMIT}:{rel}"], cwd=root)
+                    approved = subprocess.check_output(["git", "show", f"{resolve_revision(root, APPROVED_SOURCE_COMMIT)}:{rel}"], cwd=root)
                 except subprocess.CalledProcessError:
                     errors.append(f"input manifest baseline file unavailable at approved commit: {rel}")
                     continue
@@ -639,7 +642,7 @@ def _check_freeze(root: Path, check_git: bool) -> tuple[list[str], list[str]]:
     if check_git:
         for directory in PROVENANCE_DIRS:
             try:
-                subprocess.check_call(["git", "diff", "--quiet", APPROVED_SOURCE_COMMIT, "--", directory], cwd=root)
+                subprocess.check_call(["git", "diff", "--quiet", resolve_revision(root, APPROVED_SOURCE_COMMIT), "--", directory], cwd=root)
             except subprocess.CalledProcessError:
                 errors.append(f"historical provenance changed from approved source: {directory}")
             except FileNotFoundError as exc:
@@ -766,6 +769,8 @@ def validate(root: Path = ROOT, require_complete: bool = False, check_git: bool 
         "mode": "require_complete" if require_complete else "incremental",
         "catalog_freeze_commit": FREEZE_COMMIT,
         "approved_catalog_source_commit": APPROVED_SOURCE_COMMIT,
+        "resolved_approved_catalog_source_commit": resolve_revision(root, APPROVED_SOURCE_COMMIT),
+        "resolved_catalog_freeze_commit": resolve_revision(root, FREEZE_COMMIT),
         "checks": checks,
         "summary": {"check_count": len(checks), "passed_checks": sum(c["status"] == "pass" for c in checks),
                     "pending_checks": sum(c["status"] == "pending" for c in checks), "failed_checks": sum(c["status"] == "fail" for c in checks),

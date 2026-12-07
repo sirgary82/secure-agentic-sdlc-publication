@@ -25,7 +25,11 @@ Before changing visibility:
 - [ ] Review tracked files and reachable Git history for material not intended
       for publication, including credentials, private data and author addresses.
       A recognizable-credential pattern scan is useful but not a full audit.
-- [ ] Verify frozen sources and historical research/release evidence are unchanged.
+- [ ] Verify frozen source hashes are unchanged and any path-only privacy
+      redactions to historical evidence have original/sanitized digest records.
+- [ ] Complete the [privacy migration checks](PRIVACY-MIGRATION.md), including
+      provider-retained PR refs and cached objects; branch rewrites alone do not
+      prove that old private information is gone from GitHub.
 - [ ] Obtain the owner's final approval to expose this repository and its history.
 
 At activation:

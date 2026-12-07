@@ -22,6 +22,7 @@ def main() -> int:
         return 1
     output = Path(tempfile.mkdtemp(prefix="sasdlc-check-"))
     checks = [
+        ("privacy-provenance", ["controls/validation/history_provenance.py", "verify"]),
         ("catalog-and-atlas-tests", ["-m", "unittest", "discover", "-s", "controls/validation", "-p", "test_*.py"]),
         ("assessment-tests", ["-m", "unittest", "discover", "-s", "assessment", "-p", "test_*.py"]),
         ("composition-tests", ["-m", "unittest", "discover", "-s", "composition/validation", "-p", "test_*.py"]),
