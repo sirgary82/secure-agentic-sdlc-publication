@@ -1,13 +1,14 @@
 # Public feedback launch
 
-This operator guide prepares repository v0.2 for wider review. It does not
-record that visibility changed, a tag was created, or a release/site was published.
+Repository v0.2 is open for public review. The publication repository is public;
+the original remains private. Atlas Pages activation and a GitHub Release/tag
+remain separate steps.
 
 ## Repository roles
 
-The publication candidate is **`sirgary82/secure-agentic-sdlc-publication`**. It is
-a standalone private repository seeded only from the sanitized ordinary branch
-heads, not a GitHub fork or a mirror of the original provider refs.
+The public review repository is **`sirgary82/secure-agentic-sdlc-publication`**. It is
+a standalone repository seeded only from the sanitized ordinary branch heads,
+not a GitHub fork or a mirror of the original provider refs.
 
 The original **`sirgary82/secure-agentic-sdlc`** remains private with its retained
 PR records and recovery provenance. Do not change the original's visibility or
@@ -54,8 +55,11 @@ At activation:
    Check issue forms, security-policy links and the PR template through GitHub.
 3. Configure GitHub Pages publishing to **GitHub Actions**. Keep the
    `github-pages` deployment environment restricted to trusted release work.
+   After configuring Pages and its environment, set the Actions repository
+   variable `ATLAS_PAGES_ENABLED` to `true`. Leave it unset to keep publishing off.
 4. Run **Validate framework and Atlas** on `main`. Successful validation packages
-   the site. Deployment runs only for a public repository and a non-PR event,
+   the site. Deployment runs only with `ATLAS_PAGES_ENABLED=true`,
+   for a public repository and a non-PR event,
    after checks pass and while the source is still the current main commit.
 5. Verify [the Atlas URL](https://sirgary82.github.io/secure-agentic-sdlc-publication/): map,
    profiles/custom workflow, filters, source, attribution, feedback and version
@@ -86,8 +90,8 @@ with the current checked navigation renderer, and link to exact source commits;
 they are not byte-identical historical HTML bundles. Incompatible tagged data
 stops the build for explicit review.
 
-PRs build/test without deploying. Private repositories skip public Pages upload
-and deployment. Generated `_site/` is ignored and not committed. Temporary
+PRs build/test without deploying. Private repositories and repositories without `ATLAS_PAGES_ENABLED=true` skip
+public Pages upload and deployment. Generated `_site/` is ignored and not committed. Temporary
 artifact sharing is unnecessary once the site is live.
 
 ## Suggested announcement

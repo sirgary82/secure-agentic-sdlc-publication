@@ -44,12 +44,11 @@ The human-readable catalog is the normal reading surface. The [normative YAML](c
 
 ## Help review and improve the framework
 
-This is the **private publication candidate** at
-`sirgary82/secure-agentic-sdlc-publication`. It preserves the sanitized project
-history and checked validation provenance. The original repository remains
-private; see [repository roles and launch checks](docs/PUBLIC-RELEASE.md#repository-roles).
+This is the **public review repository** for Secure Agentic SDLC. It preserves
+the sanitized project history and checked validation provenance. The original
+repository remains private; see [repository roles and launch checks](docs/PUBLIC-RELEASE.md#repository-roles).
 
-This project is being prepared for wider public feedback. We welcome developers,
+The project is open for public feedback. We welcome developers,
 platform teams, security practitioners, researchers and first-time readers.
 Contribute a question, confusing passage, synthetic counterexample, tooling bug
 or experience report; a pull request is not required.
@@ -61,8 +60,9 @@ scenarios, settlement guidance and example clarity. See [governance](GOVERNANCE.
 [community guidelines](CODE_OF_CONDUCT.md) and [confidential reporting](SECURITY.md).
 
 The planned [hosted Atlas](https://sirgary82.github.io/secure-agentic-sdlc-publication/) will
-replace temporary artifact links after GitHub Pages activation at public launch.
-Checked main updates and compatible version tags rebuild it automatically.
+replace temporary artifact links once GitHub Pages is activated. Until then,
+use the local preview instructions. After activation, checked main updates and
+compatible version tags rebuild it automatically.
 See the [Atlas guide](site/README.md) and [public-launch guide](docs/PUBLIC-RELEASE.md).
 
 Original framework by **Ari Kouhia (@sirgary82)**. Framework/docs/structured
