@@ -42,6 +42,29 @@ This work provides a framework, worked examples and bounded validation. It does 
 
 The human-readable catalog is the normal reading surface. The [normative YAML](controls/controls.yaml) and [control schema](controls/control-schema.yaml) support tooling and detailed assessment.
 
+## Help review and improve the framework
+
+This project is being prepared for wider public feedback. We welcome developers,
+platform teams, security practitioners, researchers and first-time readers.
+Contribute a question, confusing passage, synthetic counterexample, tooling bug
+or experience report; a pull request is not required.
+
+Start with [how to contribute](CONTRIBUTING.md), or open a
+[feedback issue](https://github.com/sirgary82/secure-agentic-sdlc/issues/new?template=feedback.yml).
+Concrete feedback is especially useful on assessment authoring, L3 fault
+scenarios, settlement guidance and example clarity. See [governance](GOVERNANCE.md),
+[community guidelines](CODE_OF_CONDUCT.md) and [confidential reporting](SECURITY.md).
+
+The planned [hosted Atlas](https://sirgary82.github.io/secure-agentic-sdlc/) will
+replace temporary artifact links after GitHub Pages activation at public launch.
+Checked main updates and compatible version tags rebuild it automatically.
+See the [Atlas guide](site/README.md) and [public-launch guide](docs/PUBLIC-RELEASE.md).
+
+Original framework by **Ari Kouhia (@sirgary82)**. Framework/docs/structured
+content: **CC BY 4.0**; software/tooling: **Apache-2.0**. Both allow commercial
+use under their terms. See the [license map](LICENSE),
+[attribution guidance](ATTRIBUTION.md) and [citation metadata](CITATION.cff).
+
 ## Architecture
 
 The [constitution](FRAMEWORK.md) and [threat model](framework/threat-model.md) define the framework's scope and core security concepts.

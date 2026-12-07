@@ -1,0 +1,35 @@
+name: Framework finding
+description: Review a specific requirement, interpretation, dependency or counterexample.
+title: "[Framework] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Findings can start as questions. This form does not adopt a normative change.
+        Share only sanitized/synthetic material. Use [SECURITY.md](https://github.com/sirgary82/secure-agentic-sdlc/blob/main/SECURITY.md) for confidential or exploitable findings.
+  - type: input
+    id: reference
+    attributes:
+      label: Reference and revision
+      description: Name the control, predicate, page/heading or Atlas view; include a commit/tag if known.
+    validations:
+      required: true
+  - type: textarea
+    id: finding
+    attributes:
+      label: Finding or question
+      description: What does the current wording appear to allow, require or leave unclear?
+    validations:
+      required: true
+  - type: textarea
+    id: scenario
+    attributes:
+      label: Concrete scenario or evidence
+      description: Describe assumptions, expected behavior and the consequence. State uncertainty and separate observations from inference.
+    validations:
+      required: true
+  - type: textarea
+    id: existing-answer
+    attributes:
+      label: Existing answer or proposed improvement (optional)
+      description: Which current requirement might already answer this? What is the smallest useful clarification or proposal?

@@ -1,0 +1,27 @@
+name: Feedback or question
+description: Tell us what helped, what was confusing, or where the framework could be more useful.
+title: "[Feedback] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        First-time readers are welcome. You do not need a proposed fix or a full assessment.
+        Do not include secrets, customer material or exploitable vulnerability details.
+        For confidential concerns, read [SECURITY.md](https://github.com/sirgary82/secure-agentic-sdlc/blob/main/SECURITY.md).
+  - type: textarea
+    id: feedback
+    attributes:
+      label: What would you like to tell us?
+      description: Explain your question, reading experience or suggestion in your own words.
+    validations:
+      required: true
+  - type: input
+    id: reference
+    attributes:
+      label: Page, Atlas view or revision (if known)
+      description: A link or heading helps us find the same context. It is fine to leave this blank.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context (optional)
+      description: What were you trying to understand or do? Use a generic or synthetic example.

@@ -1,0 +1,28 @@
+# Project licensing
+
+Copyright 2026 Ari Kouhia (@sirgary82) and the respective contributors.
+
+This repository uses two licenses for its original material. These are separate
+licenses for different parts of the project, not a choice between licenses for
+the same file.
+
+- **Framework, documentation and structured content: CC BY 4.0.** This includes
+  Markdown documentation, the framework and control catalog, YAML/JSON schemas,
+  profiles, assessment examples and research records. See
+  `LICENSES/CC-BY-4.0.txt` for the full license.
+- **Software and build tooling: Apache License 2.0.** This includes Python,
+  JavaScript, HTML templates, CSS and shell source files, tests, GitHub Actions
+  workflows under `.github/workflows/`, dependency manifests and `.gitignore`.
+  See `LICENSES/Apache-2.0.txt` for the full license and `NOTICE` for attribution.
+
+Generated Atlas pages contain both: the UI/software is Apache-2.0, while the
+embedded framework content is CC BY 4.0. Regeneration does not change those
+licenses. An explicit existing third-party license or notice takes precedence
+for that third-party material. Citations, linked sources and short quotations
+are not a claim to relicense someone else's work.
+
+Both licenses permit commercial use subject to their terms. Applying framework
+ideas is distinct from reproducing or adapting protected material. The license
+does not grant endorsement, certification, or ownership of other contributors'
+work. See `ATTRIBUTION.md` for a suggested credit and `CONTRIBUTING.md` for
+submission guidance.

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use or adapt this work, please cite the project and the exact revision you used."
+title: Secure Agentic SDLC Framework
+authors:
+  - family-names: Kouhia
+    given-names: Ari
+version: '0.2'
+repository-code: 'https://github.com/sirgary82/secure-agentic-sdlc'
+license:
+  - CC-BY-4.0
+  - Apache-2.0

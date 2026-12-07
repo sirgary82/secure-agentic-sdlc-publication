@@ -86,8 +86,10 @@ Generated output belongs outside tracked source files. Template changes go in
 [GitHub Actions](../.github/workflows/validate.yml) runs the same component and
 Chromium commands for pull requests into `main`, pushes to `main`, and manual
 runs. It checks out full history, installs the pinned dependencies on Ubuntu
-24.04 with Python 3.12, and grants the job read-only repository access. It does not publish Atlas
-or deploy a website.
+24.04 with Python 3.12, and keeps validation read-only. It builds the Atlas Pages
+package for every checked revision. After public launch, a separate deployment
+job with scoped Pages permissions can publish successful main/tag builds; PRs
+and private repositories skip deployment. See [the launch guide](PUBLIC-RELEASE.md).
 
 Repository v0.2 is distinct from frozen Architecture v0.1 and Catalog v0.1.
 Historical schema identifiers, freeze statuses and candidate validation records
