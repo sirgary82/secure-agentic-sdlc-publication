@@ -37,7 +37,7 @@ This work provides a framework, worked examples and bounded validation. It does 
 | Assess an implementation | [Assessment guide](assessment/ASSESSMENT-GUIDE.md), [schema](assessment/assessment-schema.yaml) and [synthetic examples](assessment/examples/) |
 | Understand how controls compose | [Composition invariants](composition/composition-invariants.md), [conditional dependencies](controls/CONTROL-DEPENDENCY-GRAPH.md) and [common-cause failures](composition/COMMON-CAUSE-FAILURES.md) |
 | Inspect the validation evidence | [Wave 3 completion audit](research/notes/wave3/COMPLETION-AUDIT.md) and [subsequent validator corrections](research/tooling-fixes/AE-001-AE-002-VALIDATION.md) |
-| Explore the framework interactively | [SASDLC Atlas setup and preview](site/README.md): framework map, dependency explorer and attack scenarios |
+| Explore the framework interactively | [SASDLC Atlas](https://sirgary82.github.io/secure-agentic-sdlc-publication/): framework map, dependency explorer and attack scenarios |
 | Run or contribute to the tools | [Development setup and validation](docs/DEVELOPMENT.md), including dependencies and CI |
 
 The human-readable catalog is the normal reading surface. The [normative YAML](controls/controls.yaml) and [control schema](controls/control-schema.yaml) support tooling and detailed assessment.
@@ -55,9 +55,9 @@ Concrete feedback is especially useful on assessment authoring, L3 fault
 scenarios, settlement guidance and example clarity. See [governance](GOVERNANCE.md),
 [community guidelines](CODE_OF_CONDUCT.md) and [confidential reporting](SECURITY.md).
 
-Explore Atlas using the [local preview instructions](site/README.md).
-A [hosted version](https://sirgary82.github.io/secure-agentic-sdlc-publication/)
-is planned but is not live yet.
+Explore the [hosted Atlas](https://sirgary82.github.io/secure-agentic-sdlc-publication/).
+It updates automatically after changes to `main` pass validation. For local
+preview and versioned snapshots, see the [Atlas guide](site/README.md).
 
 Original framework by **Ari Kouhia (@sirgary82)**. Framework/docs/structured
 content: **CC BY 4.0**; software/tooling: **Apache-2.0**. Both allow commercial

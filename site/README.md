@@ -12,17 +12,15 @@ deployment applicability or establish assurance.
 
 ## Hosted Atlas
 
-The planned hosted URL is
-[sirgary82.github.io/secure-agentic-sdlc-publication](https://sirgary82.github.io/secure-agentic-sdlc-publication/).
-The site is not live yet. Use local preview below.
+Open [SASDLC Atlas](https://sirgary82.github.io/secure-agentic-sdlc-publication/).
+The hosted view is built from the latest validated `main` commit; its footer
+links to the exact source revision.
 
-Publishing remains off until Pages is configured and the Actions repository
-variable `ATLAS_PAGES_ENABLED` is set to `true`. After activation, checked pushes
-to `main` update the latest view automatically.
+Checked pushes to `main` update the site automatically through GitHub Pages.
 Compatible version tags rebuild `versions/` with tagged data snapshots using
 the current navigation renderer and exact source-commit links. Pull requests
 never deploy, and superseded builds cannot replace current main. Hosted pages
-include feedback and attribution links so they replace temporary shared artifacts.
+include feedback and attribution links.
 
 ## Generate and view
 
